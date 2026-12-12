@@ -160,7 +160,7 @@ function initializeFactory(host) {
   for(let i=0;i<20;i++) {
     const stripe=box(scene,-2.64+i*.28,.022,2.13,.12,.001,.12,M.black);stripe.rotation.y=-.45;stripe.castShadow=false;
   }
-  label(scene,'C E L E R I S   /   CELL 01',1.75,.2,-1.55,-.12,2.356,[0,0,0],true);
+  label(scene,'Y U G O   /   CELL 01',1.75,.2,-1.55,-.12,2.356,[0,0,0],true);
 
   function robot(x,z,scale,shell,name) {
     const base=group(scene,x,0,z);base.scale.setScalar(scale);
@@ -211,8 +211,8 @@ function initializeFactory(host) {
     }
     return {base,pose,tool};
   }
-  const primary=robot(-1.35,-.25,1,M.shell,'CELERIS / 06');
-  const secondary=robot(1.65,-1.10,.78,M.secondary,'CELERIS / 02');
+  const primary=robot(-1.35,-.25,1,M.shell,'YUGO / 06');
+  const secondary=robot(1.65,-1.10,.78,M.secondary,'YUGO / 02');
 
   // Roller conveyor, with machined end caps, drive motor and bolted support frame.
   const conveyor=group(scene,-.45,0,1.35);

@@ -36,7 +36,9 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.waitForSelector('[data-render="ready"]', {timeout:30000});
     assert.equal(await activeStep(page), 'task');
     assert.equal(await page.locator('#hero-signal').count(), 1);
-    assert.equal(await page.locator('[data-hero-rotator] .active').count(), 1);
+    assert.equal(await page.locator('[data-hero-rotator]').count(), 0);
+    assert.ok((await page.locator('.hero-composio h1').innerText()).includes('on-premises intelligence'));
+    assert.equal(await page.locator('.hero-highlight').isVisible(), true);
     assert.ok(await page.locator('.light-sections').count() >= 2);
     assert.equal(await page.locator('.platform-sky .factory-scene').count(), 1);
     assert.equal(await page.locator('#cell').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
@@ -50,9 +52,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await page.locator('[data-feature-panel="runtime"]').isVisible(), true);
     await page.locator('[data-feature-tab="policy"]').click();
     assert.equal(await page.locator('[data-feature-panel="policy"]').isVisible(), true);
-    const firstWord = await page.locator('[data-hero-rotator] .active').textContent();
-    await page.waitForTimeout(2900);
-    assert.notEqual(await page.locator('[data-hero-rotator] .active').textContent(), firstWord);
+    await page.waitForTimeout(600);
     const signal = await page.evaluate(() => {
       const canvas = document.querySelector('#hero-signal');
       const context = canvas.getContext('2d');
@@ -114,6 +114,11 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await page.locator('.cx-security-panels .cx-permission').count(), 2);
     assert.equal(await page.locator('.cx-stack-tile').count(), 6);
     assert.equal(await page.locator('.cx-governance-icon').count(), 6);
+    assert.equal(await page.locator('.motion-chart').count(), 1);
+    assert.equal(await page.locator('.cx-telemetry-metric').count(), 3);
+    assert.equal(await page.locator('.cx-security-meter').count(), 1);
+    assert.equal(await page.locator('.cx-search-toggle').count(), 1);
+    assert.equal(await page.locator('.header-actions').count(), 1);
 
     // Responsive layout and control sizes.
     for (const width of [1440,1100,900,820,700,390,320]) {
@@ -125,6 +130,13 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
         assert.ok(box.width >= 44 && box.height >= 40, `${selector} target at ${width}px`);
       }
     }
+    // Header quick search.
+    await page.setViewportSize({width:1440,height:1000});
+    await page.locator('.cx-search-toggle').click();
+    assert.equal(await page.locator('#cx-search-menu').isVisible(), true);
+    await page.locator('#cx-search-menu a[href="#performance"]').click();
+    assert.equal(await page.locator('#cx-search-menu').isVisible(), false);
+
     await page.setViewportSize({width:390,height:900});
     await page.locator('.menu-toggle').click();
     assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');

@@ -1,85 +1,69 @@
-/* Original blue/green pixel-ribbon hero animation and rotating highlight. */
+/* Original vertical-bar ribbon animation inspired by the reference layout. */
 (() => {
   const hero = document.querySelector('.hero-composio');
   const canvas = document.querySelector('#hero-signal');
-  const rotator = document.querySelector('[data-hero-rotator]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-
-  if (rotator) {
-    const words = [...rotator.children];
-    let index = 0;
-    let timer = 0;
-    const show = next => {
-      words[index].classList.remove('active');
-      index = next;
-      words[index].classList.add('active');
-    };
-    const start = () => {
-      clearInterval(timer);
-      if (reduced.matches) return;
-      timer = setInterval(() => show((index + 1) % words.length), 2600);
-    };
-    start();
-    reduced.addEventListener('change', () => {
-      clearInterval(timer);
-      if (reduced.matches) show(0);
-      else start();
-    });
-  }
-
   if (!hero || !canvas) return;
   const context = canvas.getContext('2d');
   if (!context) return;
+
   let width = 0, height = 0, dpr = 1, frame = 0, visible = true, last = 0;
-  const palette = ['#1a26ff', '#0047ff', '#00a8ff', '#00d4ff', '#33d17a', '#112b8a'];
+  const bar = 2;
+  const layers = [
+    {phase: 0.0, alpha: 0.30, step: 18, speed: 0.00022, colorA: '#00e5ff', colorB: '#2f4cff'},
+    {phase: 1.7, alpha: 0.22, step: 30, speed: 0.00016, colorA: '#2f4cff', colorB: '#8a5cff'},
+    {phase: 3.4, alpha: 0.16, step: 12, speed: 0.00028, colorA: '#22ffb0', colorB: '#00a8ff'}
+  ];
 
   function draw(time) {
     context.clearRect(0, 0, width, height);
-    const cell = Math.max(6, Math.round(width / 150));
-    const columns = Math.ceil(width * .34 / cell);
-    const rows = Math.ceil(height * .72 / cell);
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < columns; i++) {
-        const x = side < 0 ? i * cell : width - (i + 1) * cell;
-        const edge = 1 - i / columns;
-        const wave = Math.sin(time * .00065 + i * .19 + (side < 0 ? 0 : 1.9)) * height * .14;
-        for (let j = 0; j < rows; j++) {
-          const y = height * .12 + j * cell + wave + Math.sin(time * .0009 + j * .52 + i * .11) * cell * 1.6;
-          const alpha = Math.max(0, .62 * edge * (.45 + .55 * Math.sin(i * .8 + j * .4 + time * .0011)));
-          if (alpha < .045) continue;
-          context.globalAlpha = alpha;
-          context.fillStyle = palette[(i + j + Math.floor(time * .0012)) % palette.length];
-          context.fillRect(x, y, cell * .72, cell * .72);
+    context.globalCompositeOperation = 'lighter';
+    const sideWidth = width * 0.36;
+    const columns = Math.ceil(sideWidth / bar);
+    for (const layer of layers) {
+      for (const side of [-1, 1]) {
+        const sidePhase = side < 0 ? 0 : 2.3;
+        for (let i = 0; i < columns; i++) {
+          const edge = 1 - i / columns;
+          if (edge < 0.04) continue;
+          const x = side < 0 ? i * bar : width - (i + 1) * bar;
+          const p = i / 42 + time * layer.speed + layer.phase + sidePhase;
+          const wave =
+            Math.sin(p) * 0.52 +
+            Math.sin(p * 2.17 + 1.2) * 0.24 +
+            Math.sin(p * 0.47 + 0.6) * 0.24;
+          const raw = (0.16 + (wave * 0.5 + 0.5) * 0.34) * height;
+          const h = Math.max(layer.step, Math.round(raw / layer.step) * layer.step);
+          const drift = Math.sin(p * 0.78 + sidePhase) * height * 0.035;
+          const y = height * 0.5 - h * 0.5 + drift;
+          context.globalAlpha = layer.alpha * (0.35 + edge * 0.65);
+          context.fillStyle = layer.gradient;
+          context.fillRect(x, y, bar * 0.78, h);
         }
       }
     }
     context.globalAlpha = 1;
+    context.globalCompositeOperation = 'source-over';
   }
 
   function tick(time) {
     frame = 0;
     if (!visible || document.hidden || reduced.matches) return;
-    if (time - last < 33) {
-      frame = requestAnimationFrame(tick);
-      return;
-    }
+    if (time - last < 33) { frame = requestAnimationFrame(tick); return; }
     last = time;
     draw(time);
     frame = requestAnimationFrame(tick);
   }
-
   function start() {
     if (!frame && visible && !document.hidden && !reduced.matches) {
       last = 0;
       frame = requestAnimationFrame(tick);
     }
   }
-
   function stop() {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
   }
-
   function resize() {
     const rect = hero.getBoundingClientRect();
     width = Math.max(1, rect.width);
@@ -88,23 +72,27 @@
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (const layer of layers) {
+      const gradient = context.createLinearGradient(0, 0, 0, height);
+      gradient.addColorStop(0, layer.colorA);
+      gradient.addColorStop(0.48, layer.colorB);
+      gradient.addColorStop(1, layer.colorA);
+      layer.gradient = gradient;
+    }
     draw(0);
   }
 
   const observer = new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
-    if (visible) start();
-    else stop();
-  }, { threshold: .01 });
+    if (visible) start(); else stop();
+  }, {threshold: 0.01});
   observer.observe(hero);
   const sizing = new ResizeObserver(resize);
   sizing.observe(hero);
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
   reduced.addEventListener('change', () => {
-    if (reduced.matches) { stop(); draw(0); }
-    else start();
+    if (reduced.matches) { stop(); draw(0); } else start();
   });
   resize();
-  if (reduced.matches) draw(0);
-  else start();
+  if (reduced.matches) draw(0); else start();
 })();
