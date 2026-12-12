@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 185" width="300" height="185">
+  <defs>
+    <linearGradient id="top" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e1e8f4"/></linearGradient>
+    <linearGradient id="side"><stop stop-color="#c5cee0"/><stop offset=".45" stop-color="#f0f3f9"/><stop offset="1" stop-color="#b3c2d6"/></linearGradient>
+    <linearGradient id="edge"><stop stop-color="#849abe"/><stop offset="1" stop-color="#ced7e5"/></linearGradient>
+    <linearGradient id="blue" x2=".65" y2="1"><stop stop-color="#669eff"/><stop offset="1" stop-color="#163dff"/></linearGradient>
+    <linearGradient id="front"><stop stop-color="#1523ea"/><stop offset=".69" stop-color="#415cff"/><stop offset="1" stop-color="#0d27c5"/></linearGradient>
+    <pattern id="grid" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 0l24 12M0 12 24 0" stroke="#edf0f9" fill="none" stroke-width=".7"/></pattern>
+    <radialGradient id="wash"><stop offset=".32" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="white"/></radialGradient>
+    <filter id="shadow" x="-40%" y="-70%" width="180%" height="250%"><feGaussianBlur stdDeviation="6"/></filter>
+    <g id="bolt"><ellipse rx="4" ry="2.3" fill="#647699"/><ellipse rx="2.2" ry="1.25" fill="#344464"/></g>
+    <g id="ring">
+      <ellipse rx="20" ry="10" cy="3" fill="#294073" opacity=".18"/>
+      <path d="M-17-10v10a17 8.5 0 1 0 34 0v-10Z" fill="url(#front)" stroke="#1327ce"/>
+      <ellipse rx="17" ry="8.5" cy="-10" fill="url(#blue)" stroke="#adcfff"/>
+      <ellipse rx="8" ry="4" cy="-10" fill="#011586" stroke="#90beff"/>
+      <path d="M-16-3a17 8 0 0 0 32 0" stroke="#5d8eff" fill="none" stroke-width=".9"/>
+    </g>
+  </defs>
+  <rect width="300" height="185" fill="url(#grid)"/>
+  <rect width="300" height="185" fill="url(#wash)"/>
+
+  <ellipse cx="150" cy="117" rx="99" ry="44" fill="#284c9966" filter="url(#shadow)"/>
+    <g transform="translate(132 41)" stroke="#9dafc8" stroke-linejoin="round" stroke-width=".8">
+      <path d="M-95 47.5l131 65.5v13l-131 -65.5Z" fill="url(#side)"/>
+      <path d="M131 65.5l-95 47.5v13l95 -47.5Z" fill="url(#edge)"/>
+      <path d="M0 0l131 65.5 -95 47.5 -131 -65.5Z" fill="url(#top)"/>
+      <path d="M-94 47.5l130 65 94 -47" stroke="white" opacity=".8" fill="none"/>
+    </g>
+  <use href="#bolt" x="132" y="49"/>
+  <use href="#bolt" x="53" y="89"/>
+  <use href="#bolt" x="247" y="106"/>
+  <use href="#bolt" x="168" y="146"/>
+    <g transform="translate(127 34)" stroke="#9dafc8" stroke-linejoin="round" stroke-width=".8">
+      <path d="M-68 34l21 10.5v31l-21 -10.5Z" fill="url(#side)"/>
+      <path d="M21 10.5l-68 34v31l68 -34Z" fill="url(#edge)"/>
+      <path d="M0 0l21 10.5 -68 34 -21 -10.5Z" fill="url(#top)"/>
+      <path d="M-67 34l20 10 67 -33.5" stroke="white" opacity=".8" fill="none"/>
+    </g>
+    <g transform="translate(151 57)" stroke="#1031e3" stroke-linejoin="round" stroke-width=".8">
+      <path d="M-50 25l51 25.5v16l-51 -25.5Z" fill="url(#front)"/>
+      <path d="M51 25.5l-50 25v16l50 -25Z" fill="#0015a4"/>
+      <path d="M0 0l51 25.5 -50 25 -51 -25.5Z" fill="url(#blue)"/>
+      <path d="M-49 25l50 25 49 -24.5" stroke="white" opacity=".8" fill="none"/>
+    </g>
+  <use href="#ring" x="151" y="82"/>
+    <g transform="translate(209 75)" stroke="#9dafc8" stroke-linejoin="round" stroke-width=".8">
+      <path d="M-68 34l21 10.5v31l-21 -10.5Z" fill="url(#side)"/>
+      <path d="M21 10.5l-68 34v31l68 -34Z" fill="url(#edge)"/>
+      <path d="M0 0l21 10.5 -68 34 -21 -10.5Z" fill="url(#top)"/>
+      <path d="M-67 34l20 10 67 -33.5" stroke="white" opacity=".8" fill="none"/>
+    </g>
+  <path d="M64 73l15 7v9l-15-7zM146 114l15 7v9l-15-7z" fill="#8496b4"/>
+  <path d="m142 33 0-16m17 16V17m-22 8 5-7 5 7m7 0 5-7 5 7" transform="translate(0 60) scale(1 -1)" stroke="#2453fa" fill="none" stroke-width="1.5"/>
+  <use href="#bolt" x="119" y="48"/>
+  <use href="#bolt" x="89" y="63"/>
+  <use href="#bolt" x="201" y="89"/>
+  <use href="#bolt" x="171" y="104"/>
+</svg>

@@ -12,15 +12,12 @@ a black vision slide, white story slides with blue-sky product panels, an
 illustrated benchmark, a three-stage factory flow, a dark three-panel product
 scene, use-case illustrations, a visual roadmap, and a blue-sky closing slide.
 
-The landing page borrows the public composio.dev information architecture and
-direct, benefit-led copy style: a blue announcement bar, a black animated hero,
-a white content canvas with blue-sky framed product panels, a six-step workflow
-demo, a cell-integration strip, three proof cards, a shared workflow panel, a
-readable-policy build section, a factory architecture, a governance grid, a
-long FAQ, a closing pilot CTA, and a multi-column footer. No Composio copy,
-branding, logos, screenshots, or other assets are used. The Yugo positioning,
-validation stage, and all claims remain Yugo-specific. The pitch is not linked
-from the landing and is disallowed in robots.txt.
+The landing page follows the layout and motion of [Composio](https://composio.dev).
+The hero pairs a rotating task headline with a benchmark announcement. Its two
+rows link to use cases and equipment. The first white section pairs a six-step
+workflow with the interactive workcell. Three original isometric illustrations
+show the candidate pilot tasks. The copy, brand, artwork and examples are Yugo’s.
+The pitch remains unlisted and disallowed in robots.txt.
 
 ## Run locally
 
@@ -74,13 +71,9 @@ reproduced in this website project. Fully on-premises policy processing is the
 user-specified Yugo product positioning. This website does not implement a
 robot runtime or verify its capabilities.
 
-The landing page must not invent customers, logos, funding, certifications,
-robot-brand compatibility, pilot durations, or telemetry. The shared-workflow
-panel is labelled as proposed, the permission panel as an illustrative policy
-boundary, and the governance grid as proposed pilot controls. The six-step
-workflow is a product concept, not a shipped console. The 3D scene remains
-labelled illustrative, not footage of the 4.3× result. The pilot brief downloads
-locally and is not submitted.
+The capability strip describes industrial tasks and equipment. It makes no
+customer or compatibility claims. The policy panels and workcell illustrate the
+proposed product. The animation does not reproduce the benchmark.
 
 The research source and its Apple attribution remain at the repository root.
 The website's self-hosted fonts include their SIL Open Font License
@@ -89,33 +82,20 @@ Yugo website assets; no Odin demonstration footage or credentials are reused.
 
 ## Design system
 
-The shared specification is [DESIGN.md](../DESIGN.md), based on the Composio
-design from getdesign.md: a black hero, electric-blue accents, compact buttons,
-and a white post-hero canvas with blue-sky frames. Yugo retains Helvetica and
-its 3D workcell; the pitch keeps the darker Composio treatment.
-`composio-tokens.css` contains the exported reference tokens; `design-tokens.css`
-maps them to existing components, and `composio.css` applies the dark shared
-theme used by the pitch. `light.css` applies the landing-only white content
-theme and blue-sky frames; the landing hero remains black. `styles.css` defines
-shared components and the browser pitch; `landing.css` defines the landing layout.
-Helvetica Neue / Helvetica uses installed system fonts, with Arial and sans-serif
-fallbacks. Code samples use the system monospace font.
-The wordmark remains YUGO ROBOTICS on one line. Artwork uses authored neutral
-fills and strokes, with no global grayscale filter.
+The [shared design specification](../DESIGN.md) came from getdesign.md.
+The landing page follows the live reference with locally served Geist Sans for
+headings and body text and JetBrains Mono for navigation, buttons and code.
 
-`story.css` and `story.js` style and enhance the added content sections,
-including the six-step workflow, integration cards, the feature split with a
-blue-sky policy window, the dark connected build scene, shared workflow panel,
-on-premises boundary, governance grid, final CTA, and footer. `light.css`
-switches the landing content to white sections with blue-sky frames while
-keeping the black hero and the dark pitch separate. `pitch/pitch-deck.css`
-applies the same visual language to the eleven-slide deck; the pitch keeps its
-navigation, speaker notes, overview, fullscreen, and print controls.
-`hero-signal.js` paints an original blue/green pixel-ribbon hero animation and
-rotates the highlighted phrase; it pauses offscreen and respects reduced motion.
-`motion.css` and `motion.js` provide section entrances. Both the landing hero
-and pitch opening use the shared `factory-3d.js` workcell and `factory-3d.css`;
-`pitch/workcell.css` fits it to the presentation stage:
+- `landing.css` covers the page foundation, header, navigation and hero.
+- `hero-signal.js` draws the edge lighting, rotates the tasks and pauses offscreen
+  or when the visitor prefers reduced motion.
+- `app.js` handles navigation, section search, the six-step demo and the pilot brief.
+- `story.css` styles the workflow, equipment grid, sample tasks and policy examples.
+  `story.js` handles the policy tabs, copy control and halftone footer.
+- `light.css` covers the FAQ, closing section, footer, brief dialog and narrow layouts.
+
+The landing demo and pitch opening share `factory-3d.js` and `factory-3d.css`.
+The pitch has separate styles in `pitch/pitch-deck.css` and `pitch/workcell.css`.
 
 - Two original industrial manipulators with beveled cast housings, concentric
   joints, fasteners, cable conduits, and a parallel gripper.
@@ -126,7 +106,7 @@ and pitch opening use the shared `factory-3d.js` workcell and `factory-3d.css`;
 - Physically based silver/graphite materials, locally generated environment
   reflections, and soft shadows. No robot brand or hardware compatibility implied.
 - Pointer drag and arrow-key rotation, Home to reset the view, and a compact pause control.
-- Minimal unframed presentation without labels, task panels, or stage indicators.
+- A white workcell viewport inside the landing demo and the pitch opening.
 - Offscreen, background-tab, print, and reduced-motion suspension. Reduced motion
   renders a still view; explicit camera interaction remains available.
 - Instanced static hardware, capped pixel ratio/shadows, and a 30fps mobile cap.
@@ -158,10 +138,10 @@ node tests/website-pitch.cjs
 ```
 
 The landing suite checks the animated hero canvas and rotating phrase, the white
-section canvas and blue-sky frames, the feature accordion, the dark build scene,
+section canvas and blue-sky frames, the feature accordion, the illustrated task cards,
 policy copy, the six workflow steps, keyboard navigation, 3D controls, responsive
 widths, mobile navigation, reduced motion, the no-JavaScript navigation fallback,
-and the static workcell fallback. The pitch suite checks all eleven slides,
+the static workcell fallback and the halftone wordmark. The pitch suite checks all eleven slides,
 slide fit at 1440×900, the overview, speaker notes, the 3D control, responsive
 widths, and the mobile slide.
 
@@ -175,7 +155,3 @@ The shared renderer uses an alpha canvas and a transparent shadow-catching groun
 so the larger model blends into the page. The rear robot has a socket driver
 and an illustrative approach, bolt-tightening, and retract cycle on the part placed by the first robot. The rear arm waits until placement and
 primary-arm clearance before approaching the shared fixture.
-
-`typography.css` applies Helvetica Neue / Helvetica with Arial and generic sans-serif
-fallbacks. It uses installed system fonts, with larger headings and body copy on
-both landing and pitch; no licensed Helvetica font files are redistributed.

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 185" width="300" height="185">
+  <defs>
+    <linearGradient id="top" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e1e8f4"/></linearGradient>
+    <linearGradient id="side"><stop stop-color="#c5cee0"/><stop offset=".45" stop-color="#f0f3f9"/><stop offset="1" stop-color="#b3c2d6"/></linearGradient>
+    <linearGradient id="edge"><stop stop-color="#849abe"/><stop offset="1" stop-color="#ced7e5"/></linearGradient>
+    <linearGradient id="blue" x2=".65" y2="1"><stop stop-color="#669eff"/><stop offset="1" stop-color="#163dff"/></linearGradient>
+    <linearGradient id="front"><stop stop-color="#1523ea"/><stop offset=".69" stop-color="#415cff"/><stop offset="1" stop-color="#0d27c5"/></linearGradient>
+    <pattern id="grid" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 0l24 12M0 12 24 0" stroke="#edf0f9" fill="none" stroke-width=".7"/></pattern>
+    <radialGradient id="wash"><stop offset=".32" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="white"/></radialGradient>
+    <filter id="shadow" x="-40%" y="-70%" width="180%" height="250%"><feGaussianBlur stdDeviation="6"/></filter>
+    <g id="ring">
+      <ellipse rx="20" ry="10" cy="3" fill="#294073" opacity=".18"/>
+      <path d="M-17-10v10a17 8.5 0 1 0 34 0v-10Z" fill="url(#front)" stroke="#1327ce"/>
+      <ellipse rx="17" ry="8.5" cy="-10" fill="url(#blue)" stroke="#adcfff"/>
+      <ellipse rx="8" ry="4" cy="-10" fill="#011586" stroke="#90beff"/>
+      <path d="M-16-3a17 8 0 0 0 32 0" stroke="#5d8eff" fill="none" stroke-width=".9"/>
+    </g>
+    <g id="bolt"><ellipse rx="4" ry="2.3" fill="#647699"/><ellipse rx="2.2" ry="1.25" fill="#344464"/></g>
+  </defs>
+  <rect width="300" height="185" fill="url(#grid)"/>
+  <rect width="300" height="185" fill="url(#wash)"/>
+
+  <ellipse cx="149" cy="105" rx="104" ry="50" fill="#284c9966" filter="url(#shadow)"/>
+    <g transform="translate(126 21)" stroke="#9dafc8" stroke-linejoin="round" stroke-width=".8">
+      <path d="M-100 50l148 74v14l-148 -74Z" fill="url(#side)"/>
+      <path d="M148 74l-100 50v14l100 -50Z" fill="url(#edge)"/>
+      <path d="M0 0l148 74 -100 50 -148 -74Z" fill="url(#top)"/>
+      <path d="M-99 50l147 73.5 99 -49.5" stroke="white" opacity=".8" fill="none"/>
+    </g>
+  <ellipse cx="126" cy="51" rx="21" ry="10.5" fill="#bbc9e0" stroke="#9aaaC9"/>
+  <use href="#ring" x="126" y="51"/>
+  <ellipse cx="172" cy="74" rx="21" ry="10.5" fill="#bbc9e0" stroke="#9aaaC9"/>
+  <use href="#ring" x="172" y="74"/>
+  <ellipse cx="218" cy="97" rx="21" ry="10.5" fill="#bbc9e0" stroke="#9aaaC9"/>
+  <use href="#ring" x="218" y="97"/>
+  <ellipse cx="80" cy="74" rx="21" ry="10.5" fill="#bbc9e0" stroke="#9aaaC9"/>
+  <use href="#ring" x="80" y="74"/>
+  <ellipse cx="126" cy="97" rx="21" ry="10.5" fill="#bbc9e0" stroke="#9aaaC9"/>
+  <use href="#ring" x="126" y="97"/>
+  <ellipse cx="172" cy="120" rx="21" ry="10.5" fill="#bbc9e0" stroke="#9aaaC9"/>
+  <ellipse cx="172" cy="120" rx="17" ry="8.5" stroke="#305dff" stroke-width="1.4" stroke-dasharray="3 2" fill="#eff3ff"/>
+  <use href="#bolt" x="126" y="29"/>
+  <use href="#bolt" x="42" y="71"/>
+  <use href="#bolt" x="258" y="95"/>
+  <use href="#bolt" x="174" y="137"/>
+</svg>
