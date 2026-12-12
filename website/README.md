@@ -1,7 +1,7 @@
 # Yugo Robotics website and pitch
 
 - Public website: https://yugo-robotics.vercel.app/
-- Pitch deck (unlisted): https://yugo-robotics.vercel.app/pitch
+- The pitch is unlisted, noindexed, and not linked from the landing.
 
 This directory contains the production website, the eleven-slide browser pitch,
 self-hosted fonts, original SVG diagrams, and a real-time 3D factory workcell. It is a static site: no build step,

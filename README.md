@@ -18,8 +18,8 @@ physical workcell testing to establish where agentic policies can deliver
 repeatable commercial value.
 
 [Website](https://yugo-robotics.vercel.app/) ·
-[Company pitch](https://yugo-robotics.vercel.app/pitch) ·
-[Apple research](https://apple-aiml-research.github.io/ml-amp/)
+[Research roadmap](docs/yugo/research-roadmap.md) ·
+[Origin](https://apple-aiml-research.github.io/ml-amp/)
 
 ## What we are building
 
