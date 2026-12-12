@@ -31,7 +31,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .speed-metric{font:600 112px/1 var(--display);letter-spacing:-.07em;color:var(--mint);font-variant-numeric:tabular-nums}
 .speed-metric>span{font-size:.64em;letter-spacing:-.04em}.speed-metric-label{font-size:16px;color:var(--cr-color-ink-muted);margin-top:12px}
 .speed-bars{margin-top:32px}.speed-bar-label{display:flex;justify-content:space-between;font-size:14px;gap:16px;margin:20px 0 10px;color:var(--cr-color-ink-muted)}
-.speed-bar-label.celeris{color:var(--mint)}.speed-track{background:var(--co-color-hairline);height:12px;border-radius:3px;overflow:hidden}.speed-bar{height:100%}.speed-bar.baseline{width:100%;background:var(--co-color-muted-soft)}.speed-bar.celeris{width:23.2558%;background:var(--mint)}
+.speed-bar-label.yugo{color:var(--mint)}.speed-track{background:var(--co-color-hairline);height:12px;border-radius:3px;overflow:hidden}.speed-bar{height:100%}.speed-bar.baseline{width:100%;background:var(--co-color-muted-soft)}.speed-bar.yugo{width:23.2558%;background:var(--mint)}
 .benchmark-scope{font-size:13px;line-height:1.6;color:var(--muted);margin-top:24px;max-width:480px}
 /* The pilot brief is prepared locally. */
 dialog{background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(580px,calc(100% - 32px));padding:32px;max-height:90dvh}

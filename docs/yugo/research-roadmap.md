@@ -1,9 +1,9 @@
-# Celeris applied research roadmap
+# Yugo applied research roadmap
 
 **Status: proposed research and validation work.** This document does not report
 completed experiments or production readiness.
 
-Celeris aims to turn Apple's AMP1 research into inspectable, on-premises robot
+Yugo aims to turn Apple's AMP1 research into inspectable, on-premises robot
 software for bounded industrial tasks. The central question is whether a local
 model can author useful policies that a controlled runtime can execute
 reliably, with enough quality and operating benefit to justify deployment.
@@ -11,10 +11,10 @@ reliably, with enough quality and operating benefit to justify deployment.
 ## Foundation and research boundary
 
 AMP1 writes and executes Python through sensing, perception, and motion
-interfaces, with repeated model calls in the action loop. Celeris is exploring
+interfaces, with repeated model calls in the action loop. Yugo is exploring
 local authoring followed by approved execution without live model calls in the
 motion loop. That architectural change needs its own evaluation; the research
-results do not establish Celeris's speed, industrial reliability, or deployment
+results do not establish Yugo's speed, industrial reliability, or deployment
 properties. [Source: Apple's AMP project](https://apple-aiml-research.github.io/ml-amp/).
 
 The repository's [model configuration](../models.md) includes self-hosted
@@ -28,7 +28,7 @@ a local model can match the task quality of the published configuration.
 | Reproduce the foundation | Pin the upstream commit, simulator, task set, model, prompts, and hardware; follow the existing reproduction guide | A reproducible run manifest and results with failures retained; establish the baseline before changing the architecture |
 | Evaluate local authoring | Run candidate local models on the same held-out tasks; measure task success, policy validity, authoring latency, and memory use | A feasible local configuration and documented failure envelope; revise the scope if local quality is insufficient |
 | Constrain the policy | Author against an allowlisted skill interface; check inputs, state transitions, timeouts, and resource limits | Versioned policy artifacts, review records, and tests for rejection and operator escalation |
-| Separate authoring and execution | Compare iterative AMP1, a suitable VLA baseline, and the proposed Celeris policy workflow under matched conditions | Separate measurements for motion time, model time, total cycle time, and task quality; identify tasks that benefit from separation |
+| Separate authoring and execution | Compare iterative AMP1, a suitable VLA baseline, and the proposed Yugo policy workflow under matched conditions | Separate measurements for motion time, model time, total cycle time, and task quality; identify tasks that benefit from separation |
 | Test physical transfer | Move one bounded task from simulation to one defined cell | A hardware report covering nominal behavior, variation, interventions, and recovery; no simulation-only production claim |
 | Prove local operation | Block external network access after provisioning and trace all policy/data paths | Evidence that authoring, processing, review, execution, logs, and restart work locally, without a hidden external fallback |
 

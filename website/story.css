@@ -1,4 +1,4 @@
-/* Composio-informed content sections for the Celeris AMP1 landing page.
+/* Composio-informed content sections for the Yugo AMP1 landing page.
    Uses the existing Composio dark tokens and Helvetica typography. */
 .cx-announce{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:8px 20px;background:var(--co-color-canvas-deep);border-bottom:1px solid var(--co-color-hairline);color:var(--co-color-body);font-size:13px;line-height:1.4;text-align:center}
 .cx-announce-label{display:inline-flex;align-items:center;min-height:20px;padding:2px 7px;border-radius:var(--co-radius-xs);background:var(--co-color-primary-glow);color:var(--co-color-on-primary);font-size:10px;font-weight:600;letter-spacing:.06em;white-space:nowrap}

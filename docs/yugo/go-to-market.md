@@ -5,7 +5,7 @@ pricing, revenue, or market size are asserted here.
 
 ## Commercial thesis
 
-Celeris is commercializing Apple's AMP1 research into software for industrial
+Yugo is commercializing Apple's AMP1 research into software for industrial
 robot tasks that change often enough for programming and changeover effort to
 matter. The proposed customer value is faster motion on suitable tasks,
 inspectable behavior, and complete policy processing inside the factory.

@@ -1,4 +1,4 @@
-/* Composio palette and component language, adapted for Celeris's industrial workcell. */
+/* Composio palette and component language, adapted for Yugo's industrial workcell. */
 :root{
  --mint:var(--co-color-ink);--deep:var(--co-color-surface-card);
  --paper:var(--co-color-surface-card-elevated);--line:var(--co-color-hairline);
@@ -39,7 +39,7 @@ h1,h2,h3{font-weight:var(--co-font-weight-display-mega)}
 .speed-metric{color:var(--co-color-ink);font-weight:500}
 .speed-track{background:var(--co-color-surface-card-elevated)}
 .speed-bar.baseline{background:var(--co-color-muted-soft)}
-.speed-bar.celeris,.slide-progress{background:var(--co-color-primary-glow)}
+.speed-bar.yugo,.slide-progress{background:var(--co-color-primary-glow)}
 .commercialization-grid{gap:var(--co-spacing-lg)}
 .commercialization-grid article{background:var(--co-color-surface-card);padding:var(--co-spacing-xl);border-radius:var(--co-radius-xl)}
 .commercialization-grid .micro{color:var(--co-color-body)}

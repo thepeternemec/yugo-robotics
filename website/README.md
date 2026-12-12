@@ -1,7 +1,7 @@
-# Celeris Robotics website and pitch
+# Yugo Robotics website and pitch
 
-- Public website: https://celeris-robotics.vercel.app/
-- Pitch deck: https://celeris-robotics.vercel.app/pitch
+- Public website: https://yugo-robotics.vercel.app/
+- Pitch deck (unlisted): https://yugo-robotics.vercel.app/pitch
 
 This directory contains the production website, the eleven-slide browser pitch,
 self-hosted fonts, original SVG diagrams, and a real-time 3D factory workcell. It is a static site: no build step,
@@ -18,8 +18,9 @@ a white content canvas with blue-sky framed product panels, a six-step workflow
 demo, a cell-integration strip, three proof cards, a shared workflow panel, a
 readable-policy build section, a factory architecture, a governance grid, a
 long FAQ, a closing pilot CTA, and a multi-column footer. No Composio copy,
-branding, logos, screenshots, or other assets are used. The AMP1 positioning,
-validation stage, and all claims remain Celeris-specific.
+branding, logos, screenshots, or other assets are used. The Yugo positioning,
+validation stage, and all claims remain Yugo-specific. The pitch is not linked
+from the landing and is disallowed in robots.txt.
 
 ## Run locally
 
@@ -35,10 +36,10 @@ fullscreen presentation, and printing to PDF.
 
 ## Deploy
 
-The existing Vercel project is `celeris-robotics` in the `peter-ee6e` team.
+The existing Vercel project is `yugo-robotics` in the `peter-ee6e` team.
 Use these project settings:
 
-- Git repository: `thepeternemec/Celeris-Robotics`
+- Git repository: `thepeternemec/yugo-robotics`
 - Production branch: `main`
 - Root directory: `website`
 - Framework: Other
@@ -55,7 +56,7 @@ project and inspect the resolved team and project, then deploy:
 
 ```sh
 cd website
-npx vercel link --yes --scope peter-ee6e --project celeris-robotics
+npx vercel link --yes --scope peter-ee6e --project yugo-robotics
 npx vercel project inspect --non-interactive --scope peter-ee6e
 npx vercel deploy --prod --yes --scope peter-ee6e
 ```
@@ -70,7 +71,7 @@ or send data to a backend. The pitch's `noindex` metadata is not access control.
 The 4.3× motion-time result versus a VLA baseline is user-supplied and scoped to
 one simulated task. It is not attributed to Apple and has not been independently
 reproduced in this website project. Fully on-premises policy processing is the
-user-specified Celeris product positioning. This website does not implement a
+user-specified Yugo product positioning. This website does not implement a
 robot runtime or verify its capabilities.
 
 The landing page must not invent customers, logos, funding, certifications,
@@ -84,13 +85,13 @@ locally and is not submitted.
 The research source and its Apple attribution remain at the repository root.
 The website's self-hosted fonts include their SIL Open Font License
 notices in `assets/`. The robot and workcell SVG illustrations are original
-Celeris website assets; no Odin demonstration footage or credentials are reused.
+Yugo website assets; no Odin demonstration footage or credentials are reused.
 
 ## Design system
 
 The shared specification is [DESIGN.md](../DESIGN.md), based on the Composio
 design from getdesign.md: a black hero, electric-blue accents, compact buttons,
-and a white post-hero canvas with blue-sky frames. Celeris retains Helvetica and
+and a white post-hero canvas with blue-sky frames. Yugo retains Helvetica and
 its 3D workcell; the pitch keeps the darker Composio treatment.
 `composio-tokens.css` contains the exported reference tokens; `design-tokens.css`
 maps them to existing components, and `composio.css` applies the dark shared
@@ -99,7 +100,7 @@ theme and blue-sky frames; the landing hero remains black. `styles.css` defines
 shared components and the browser pitch; `landing.css` defines the landing layout.
 Helvetica Neue / Helvetica uses installed system fonts, with Arial and sans-serif
 fallbacks. Code samples use the system monospace font.
-The wordmark remains CELERIS ROBOTICS on one line. Artwork uses authored neutral
+The wordmark remains YUGO ROBOTICS on one line. Artwork uses authored neutral
 fills and strokes, with no global grayscale filter.
 
 `story.css` and `story.js` style and enhance the added content sections,

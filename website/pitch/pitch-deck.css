@@ -1,4 +1,4 @@
-/* Celeris pitch deck: black hero, white story slides, blue-sky product frames. */
+/* Yugo pitch deck: black hero, white story slides, blue-sky product frames. */
 .pitch-page{background:#050505}
 .p-sprite{position:absolute;width:0;height:0;overflow:hidden}
 .pitch-page .slide{background:#f6f6f6;color:#0f0f0f;padding:30px max(48px,calc((100vw - 1280px)/2));display:flex;flex-direction:column;justify-content:center;overflow:auto}

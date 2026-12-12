@@ -79,7 +79,7 @@
 .light-sections .speed-metric{color:#0f0f0f}
 .light-sections .speed-track{background:#ececec}
 .light-sections .speed-bar.baseline{background:#bdbdbd}
-.light-sections .speed-bar.celeris{background:#0007cd}
+.light-sections .speed-bar.yugo{background:#0007cd}
 .light-sections .workflow{background:#ffffff;border-color:#e5e5e5}
 .light-sections .workflow-tabs button{background:#ffffff;border-color:#e5e5e5}
 .light-sections .workflow-tabs button[aria-selected=true]{background:#f7f7f7;border-color:#0007cd}
@@ -531,3 +531,5 @@ dialog.light-sections form input::placeholder,dialog.light-sections form textare
 .cx-announce{min-height:36px;padding:4px 20px}
 .cx-announce a{min-height:36px}
 .cx-security-panels{align-items:start}
+.hero-origin{margin:16px auto 0;font-size:11px;line-height:1.5;color:#6f6f6f;text-align:center}
+.hero-origin a{color:#a8a8a8;text-decoration:underline;text-underline-offset:3px}

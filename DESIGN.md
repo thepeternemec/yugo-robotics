@@ -506,14 +506,14 @@ Compact developer-ergonomic radii — 8px CTAs, 12-16px cards. Signals "develope
 - Form validation states beyond focus not visible on captured surfaces.
 
 
-## Celeris adaptation
+## Yugo adaptation
 
 - Retain the requested Helvetica Neue / Helvetica typography and enlarged accessible type scale.
 - Keep the coordinated 3D industrial workcell as the product demo in a blue-sky framed white section, not in the hero. Use the black hero for the pixel-ribbon animation and highlighted phrase; keep the policy workflow in a white panel with a dark code surface.
-- Preserve the one-line CELERIS ROBOTICS wordmark, 4.3× benchmark qualification, and on-premises architecture.
+- Preserve the one-line YUGO ROBOTICS wordmark, 4.3× benchmark qualification, and on-premises architecture.
 - Pitch theme: website/composio.css. Exported source tokens: website/composio-tokens.css.
 - Landing theme: a black animated hero and white content canvas. `website/light.css` overrides the dark shared theme for post-hero sections and adds blue-sky gradient frames; `website/hero-signal.js` paints an original blue/green pixel-ribbon animation and rotates the blue-highlighted phrase. The hero uses the blue announcement bar, black header, white primary CTA, and factual trust labels instead of customer logos.
 - The landing remains visually distinct from the pitch: do not make the landing uniformly black, and do not remove the white sections or sky frames without an explicit request.
 - The pitch deck uses `website/pitch/pitch-deck.css`: a black slide 1 with the shared 3D workcell, light story slides with blue-sky product windows, a dark three-panel product scene, illustrated benchmark and use-case cards, a visual roadmap, and a blue-sky closing slide. Keep the deck's existing navigation, overview, speaker notes, print/PDF, and 3D control behavior.
-- Landing content follows composio.dev's public information architecture and direct copy style: blue announcement bar, black animated hero, white content canvas, blue-sky framed 3D demo, six-step workflow, cell-integration strip, three proof cards, shared workflow, on-premises boundary, readable-policy build section, architecture, governance, applications, FAQ, sky-framed pilot CTA, and multi-column footer. `story.css`, `story.js`, `light.css`, and `hero-signal.js` implement this without copying Composio copy, branding, imagery, or assets. AMP1 positioning and the research/validation stage remain Celeris-specific.
+- Landing content follows composio.dev's public information architecture and direct copy style: blue announcement bar, black animated hero, white content canvas, blue-sky framed 3D demo, six-step workflow, cell-integration strip, three proof cards, shared workflow, on-premises boundary, readable-policy build section, architecture, governance, applications, FAQ, sky-framed pilot CTA, and multi-column footer. `story.css`, `story.js`, `light.css`, and `hero-signal.js` implement this without copying Composio copy, branding, imagery, or assets. AMP1 positioning and the research/validation stage remain Yugo-specific.
 - New sections use `--co-*` tokens and existing `section-heading`/`section-space` patterns. The landing's white surfaces and blue-sky frames are intentional; the pitch keeps the dark theme. Do not reintroduce a uniformly dark landing, customer logos, certifications, or unsupported compatibility claims.
