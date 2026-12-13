@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Technology — Yugo Robotics</title>
+    <meta
+      name="description"
+      content="The technology behind Yugo Robotics. On-premises policy generation, inspectable code and local execution."
+    />
+    <link rel="canonical" href="https://yugo-robotics.vercel.app/technology" />
+    <link rel="icon" href="/assets/favicon-mono.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/landing.css?v=features-1" />
+    <link rel="stylesheet" href="/story.css?v=signals-2" />
+    <link rel="stylesheet" href="/light.css?v=signals-2" />
+    <style>
+      .technology-page .site-header:not(.pinned) .header-inner { background: white; }
+
+      .technology-page .site-header {
+        position: relative;
+        transform: none;
+        height: 76px;
+        color: var(--ink);
+        border-bottom: 1px solid var(--line);
+      }
+      .technology-page .header-inner {
+        height: 76px;
+      }
+      .technology-page .tech-nav {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        font: 12px var(--mono);
+        text-transform: uppercase;
+      }
+      .technology-page h1 {
+        font-size: clamp(34px, 5vw, 56px);
+        white-space: normal;
+        max-width: 900px;
+        margin: auto;
+      }
+      .technology-page h1 em {
+        color: var(--blue);
+        font-style: normal;
+      }
+      .technology-page .tech-copy {
+        max-width: 740px;
+        margin: 40px auto 0;
+        text-align: left;
+      }
+      .technology-page .tech-copy h3 {
+        margin: 28px 0 12px;
+      }
+      .technology-page .tech-copy p {
+        font-size: 18px;
+        line-height: 1.65;
+        margin-bottom: 16px;
+      }
+      .technology-page .tech-copy a {
+        color: var(--blue);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .technology-page .tech-end {
+        padding: 32px;
+        text-align: center;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--text);
+      }
+      @media (max-width: 600px) {
+        .technology-page .tech-nav > a:first-child {
+          display: none;
+        }
+        .technology-page .tech-nav {
+          gap: 12px;
+        }
+        .technology-page .tech-nav .button {
+          font-size: 11px;
+          padding-inline: 12px;
+        }
+        .technology-page .tech-copy p {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body class="technology-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Yugo Robotics home"
+          ><svg class="brand-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+            <path
+              d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
+            /></svg
+          >Yugo Robotics</a
+        >
+        <nav class="tech-nav" aria-label="Technology navigation">
+          <a href="/">Platform</a><a href="/#pilot" class="button">Plan deployment →</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="light-sections">
+        <section>
+          <div class="section-heading">
+            <h1>Intelligence that stays <em>inside your factory.</em></h1>
+            <p>
+              Generate inspectable policies on premises. Review them with your team. Execute locally through the cell’s
+              skill interface.
+            </p>
+          </div>
+          <div class="tech-copy">
+            <h3>From AMP1 research to Yugo software</h3>
+            <p>
+              Yugo Robotics commercializes ideas from Apple’s open AMP1 research. AMP1 uses a model to write and run
+              Python for sensing, perception, and robot motion.
+            </p>
+            <p>
+              Yugo’s industrial software separates policy generation from approved execution. A bounded skill interface,
+              cell integration, operator review, and local runtime connect the policy to the robot and its equipment.
+            </p>
+            <p>
+              <a href="https://apple-aiml-research.github.io/ml-amp/"
+                >Read Apple’s On Agentic Manipulation Policies research ↗</a
+              >
+            </p>
+            <h3>A local policy pipeline</h3>
+            <p>
+              Instructions, images, robot state, policy generation, and execution stay on factory hardware. Approved
+              policies call defined skills without a live model call in the motion loop.
+            </p>
+            <h3>Deployment for a defined cell</h3>
+            <p>
+              Each installation is scoped to the robot controller, tooling, sensing, skill interface, and acceptance
+              criteria. Review and cell validation establish which policies can run on that setup.
+            </p>
+            <h3>About the motion-time result</h3>
+            <p>
+              The founder-reported 4.3× result compares motion time with a VLA baseline on one simulated task. Complete
+              cycle time and hardware performance require task-specific measurements. The website’s workcell animation
+              illustrates the workflow.
+            </p>
+            <p>Yugo Robotics is independent of Apple. Apple does not endorse or operate Yugo.</p>
+          </div>
+          <a class="button" href="/#pilot">Plan your deployment →</a>
+        </section>
+      </div>
+    </main>
+    <footer class="tech-end">© 2026 Yugo Robotics · <a href="/">Back to the platform ↑</a></footer>
+  </body>
+</html>

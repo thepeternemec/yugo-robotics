@@ -10,12 +10,12 @@
     <title>Yugo Robotics — On-premises robot intelligence for industrial cells.</title>
     <meta
       name="description"
-      content="Yugo Robotics builds on-premises robot intelligence for industrial cells. Policy generation, processing, and execution stay inside the factory. Originating from Apple’s open AMP1 research."
+      content="Yugo Robotics builds on-premises robot intelligence for industrial cells. Policy generation, processing, and execution stay inside the factory. Deploy Yugo on your existing robots."
     />
     <meta property="og:title" content="Yugo Robotics — On-premises robot intelligence." />
     <meta
       property="og:description"
-      content="Industrial robot intelligence that stays inside your factory. Originating from Apple’s open AMP1 research."
+      content="Industrial robot intelligence that stays inside your factory. Deploy Yugo on your existing robots."
     />
     <link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="/landing.css?v=features-1" />
     <link rel="stylesheet" href="/story.css?v=signals-2" />
     <link rel="stylesheet" href="/light.css?v=signals-2" />
-    <script src="/app.js?v=signals-2" defer></script>
+    <script src="/app.js?v=deployment-1" defer></script>
     <script src="/story.js?v=signals-2" defer></script>
     <script src="/hero-signal.js?v=signals-2" defer></script>
     <script type="module" src="/factory-3d.js?v=yugo"></script>
@@ -102,7 +102,7 @@
               <a href="#platform"
                 ><span><strong>Workcell demo</strong><small>Interactive cell demo</small></span></a
               ><a href="#cell"
-                ><span><strong>Your equipment</strong><small>Pilot inputs</small></span></a
+                ><span><strong>Your equipment</strong><small>Deployment inputs</small></span></a
               ><a href="#build"
                 ><span><strong>Build it in</strong><small>Readable policy</small></span></a
               ><a href="#technology"
@@ -125,19 +125,19 @@
           <details class="nav-item">
             <summary>Resources</summary>
             <div class="nav-drop">
-              <a href="#origin"
-                ><span><strong>Our origin</strong><small>From AMP1 to Yugo</small></span></a
+              <a href="/technology"
+                ><span><strong>Technology</strong><small>How Yugo works</small></span></a
               ><a href="#questions"
-                ><span><strong>Questions</strong><small>Pilot and architecture FAQ</small></span></a
+                ><span><strong>Questions</strong><small>Deployment and architecture FAQ</small></span></a
               ><a
                 href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md"
                 target="_blank"
                 rel="noopener noreferrer"
-                ><span><strong>Testing protocol</strong><small>How a pilot is measured</small></span></a
+                ><span><strong>Testing protocol</strong><small>Cell acceptance criteria</small></span></a
               >
             </div>
           </details>
-          <a href="#origin">Research</a><a href="#performance">Results</a>
+          <a href="/technology">Technology</a><a href="#performance">Results</a>
         </nav>
         <div class="header-actions">
           <button
@@ -151,20 +151,21 @@
               <circle cx="11" cy="11" r="7" />
               <path d="m16 16 4 4" />
             </svg></button
-          ><a class="header-login" href="#questions">FAQ</a><a class="button header-cta" href="#pilot">START A PILOT</a>
+          ><a class="header-login" href="#questions">FAQ</a
+          ><a class="button header-cta" href="#pilot">PLAN DEPLOYMENT</a>
         </div>
         <div class="cx-search-menu" id="cx-search-menu" hidden>
           <p class="cx-search-label">Quick search</p>
           <input type="search" aria-label="Search sections" placeholder="Search Yugo Robotics" autocomplete="off" />
-          <p class="search-empty" hidden>No results. Try “pilot” or “policy”.</p>
+          <p class="search-empty" hidden>No results. Try “robots” or “policy”.</p>
           <a href="#platform">Platform demo <span>01</span></a
           ><a href="#performance">Motion benchmark <span>02</span></a
-          ><a href="#controls">Pilot controls <span>03</span></a
+          ><a href="#controls">Deployment controls <span>03</span></a
           ><a href="#applications">Applications <span>04</span></a
           ><a href="#questions">Questions <span>05</span></a
           ><a href="#build">Policy code <span>06</span></a
-          ><a href="#origin">AMP1 research <span>07</span></a
-          ><a href="#pilot">Start a pilot <span>08</span></a
+          ><a href="/technology">Technology <span>07</span></a
+          ><a href="#pilot">Plan deployment <span>08</span></a
           ><a href="#technology">Factory network <span>09</span></a>
         </div>
       </div>
@@ -174,17 +175,17 @@
         <canvas class="hero-signal" id="hero-signal" aria-hidden="true"></canvas>
         <div class="hero-composio-inner">
           <h1
-            aria-label="Give your robots the skills to pick parts, pack kits, load fixtures and tighten bolts on premises"
+            aria-label="Deploy Yugo on your robots to pick parts, pack kits, load fixtures and tighten bolts on premises"
           >
-            <span class="hero-first">Give your robots <br class="phone-break" />the skills</span>
+            <span class="hero-first">Deploy Yugo <br class="phone-break" />on your robots</span>
             <span class="hero-second"
               ><span>to</span> <span data-hero-rotator>pick parts</span>
               <span class="hero-highlight">on premises</span></span
             >
           </h1>
           <div class="hero-actions">
-            <a class="button hero-primary" href="#platform">Explore the platform</a
-            ><button type="button" class="button hero-outline" data-open-brief>Get a pilot brief</button>
+            <a class="button hero-primary" href="#platform">Explore the software</a
+            ><button type="button" class="button hero-outline" data-open-brief>Plan deployment</button>
           </div>
         </div>
         <div class="cx-logo-cloud">
@@ -223,13 +224,17 @@
               </a>
               <a href="#cell">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z" />
+                  <path
+                    d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z"
+                  />
                 </svg>
                 <span>Vision</span>
               </a>
               <a href="#cell">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 22h12M5 22v-4h8v4M7 18 4 10M11 18 8 10M4 10a2.3 2.3 0 0 1 1-3l9-5a2.3 2.3 0 0 1 2.3 4L7 11a2.3 2.3 0 0 1-3-1ZM17 5l3 5m-2 0 3 1 1 3-1 2m-3-6-2 3 2 3" />
+                  <path
+                    d="M3 22h12M5 22v-4h8v4M7 18 4 10M11 18 8 10M4 10a2.3 2.3 0 0 1 1-3l9-5a2.3 2.3 0 0 1 2.3 4L7 11a2.3 2.3 0 0 1-3-1ZM17 5l3 5m-2 0 3 1 1 3-1 2m-3-6-2 3 2 3"
+                  />
                 </svg>
                 <span>Six-axis arms</span>
               </a>
@@ -260,14 +265,14 @@
           <div class="section-heading">
             <h2>From one instruction to <em>robot motion</em></h2>
             <p>
-              Yugo turns a task into a policy your team can inspect. Generation, review, and execution stay inside your
-              factory.
+              Deploy Yugo on your existing robots. Turn tasks into inspectable policies, with generation, review, and
+              execution inside your factory.
             </p>
             <a class="button" href="#build">See the policy <span>→</span></a>
           </div>
           <div class="cx-demo">
             <div id="workflow-panel" role="tabpanel" aria-labelledby="tab-task" tabindex="0" class="workflow-panel">
-              <div class="panel-top"><span id="panel-stage">TASK INSTRUCTION</span><span>PRODUCT CONCEPT</span></div>
+              <div class="panel-top"><span id="panel-stage">TASK INSTRUCTION</span><span>WORKFLOW DEMO</span></div>
               <div id="workflow-content">
                 <div class="instruction">“Place the component in the fixture.”</div>
                 <div class="review-list">
@@ -276,7 +281,7 @@
                   <div class="review-row">Network boundary<span>On premises</span></div>
                 </div>
               </div>
-              <p class="panel-foot">Proposed workflow · hardware testing is next</p>
+              <p class="panel-foot">From task instruction to local execution</p>
             </div>
             <div class="cx-demo-rail" role="tablist" aria-orientation="vertical" aria-label="Explore the Yugo workflow">
               <button id="tab-task" role="tab" aria-selected="true" aria-controls="workflow-panel" data-step="task">
@@ -390,7 +395,7 @@
         <section id="cell">
           <div class="section-heading">
             <h2>Built around <em>your workcell</em></h2>
-            <p>Each pilot starts with the equipment on your floor. <a href="#pilot">Plan a pilot</a></p>
+            <p>Start with the robots and equipment on your floor. <a href="#pilot">Plan deployment</a></p>
           </div>
           <div class="cx-integration-grid">
             <div class="cx-integration">
@@ -607,8 +612,8 @@
                 >Machine tending
               </h3>
               <p>
-                Load a machine with a known fixture. A later pilot will test seating quality and recovery when a machine
-                signal is missing.
+                Load machines using known fixtures and defined signals. Check seating quality and handle missing signals
+                within the cell’s controls.
               </p>
             </article>
           </div>
@@ -622,8 +627,8 @@
           <div class="section-heading">
             <h2>Robot motion <em>4.3× faster</em></h2>
             <p>
-              In one simulated task, Yugo took 23.3% of the motion time of a vision-language-action (VLA) model. The
-              next test is a complete cycle on physical hardware.
+              Yugo separates policy generation from execution. On one simulated task, motion took 23.3% of the time of a
+              vision-language-action (VLA) baseline.
             </p>
           </div>
 
@@ -641,9 +646,7 @@
               <div class="track"><i></i></div>
             </div>
           </div>
-          <p class="fine">
-            Founder-reported motion time for one simulated task. The workcell animation is illustrative.
-          </p>
+          <p class="fine">Motion-time comparison against a VLA baseline on one simulated task.</p>
         </section>
         <section class="cx-feature-section" id="technology" data-feature-section>
           <div class="section-heading">
@@ -793,12 +796,10 @@ skills.verify_placement(part, fixture)</code></pre>
                       <div><span>Model in motion loop</span><b>NONE</b></div>
                     </div>
                     <div class="cx-feature-progress"><i></i></div>
-                    <p class="cx-feature-note">
-                      Illustrative execution state. The approved policy runs locally without live model calls.
-                    </p>
+                    <p class="cx-feature-note">The approved policy runs locally without live model calls.</p>
                   </div>
                 </div>
-                <p class="cx-feature-caption">Illustrative product concept · hardware validation is next.</p>
+                <p class="cx-feature-caption">Local generation. Operator review. On-premises execution.</p>
               </div>
             </div>
           </div>
@@ -846,7 +847,7 @@ skills.verify_placement(part, fixture)</code></pre>
             <p>An example of how a task becomes code. Your team reviews the policy before the cell runs it.</p>
           </div>
 
-          <a class="button" href="#origin">Explore the research <span>→</span></a>
+          <a class="button" href="/technology">Explore the technology <span>→</span></a>
           <div class="cx-build-scene">
             <div class="cx-terminal">
               <div class="cx-panel-top">
@@ -889,19 +890,16 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
             </div>
           </div>
 
-          <p class="fine">
-            Illustrative code for a proposed interface. Integration and safety checks depend on the complete cell.
-          </p>
+          <p class="fine">Example policy. Define the skill interface and cell controls for your deployment.</p>
         </section>
         <section id="origin">
           <div class="section-heading">
-            <h2>From open research <em>to the factory</em></h2>
+            <h2>Robot software. <em>Ready for your floor.</em></h2>
             <p>
-              Yugo Robotics is commercializing ideas from Apple’s open AMP1 research. Yugo develops the industrial
-              software and tests it independently.
+              Bring Yugo to the equipment you already operate. Connect the cell, define the task, and deploy on
+              premises.
             </p>
           </div>
-
           <div class="origin-grid">
             <article>
               <svg
@@ -915,9 +913,9 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
               >
                 <path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3" />
               </svg>
-              <h3>AMP1 research</h3>
-              <p>Apple’s model writes and runs code to sense its surroundings and move a robot.</p>
-              <a href="https://apple-aiml-research.github.io/ml-amp/">Read the research ↗</a>
+              <h3>Connect your cell</h3>
+              <p>Integrate Yugo with the robot, gripper, sensors, and fixtures on your floor.</p>
+              <a href="#cell">Your equipment →</a>
             </article>
             <article>
               <svg
@@ -931,11 +929,9 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
               >
                 <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
               </svg>
-              <h3>Yugo software</h3>
-              <p>
-                We separate policy generation from execution so an operator can inspect the code before the robot moves.
-              </p>
-              <a href="https://github.com/thepeternemec/yugo-robotics">See the roadmap ↗</a>
+              <h3>Define the task</h3>
+              <p>Give your robot a clear instruction and define the skills it can use.</p>
+              <a href="#platform">See the workflow →</a>
             </article>
             <article>
               <svg
@@ -949,12 +945,9 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
               >
                 <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M7 12l5-5 5 5-5 5z" />
               </svg>
-              <h3>Physical validation</h3>
-              <p>
-                We’re looking for a first pilot cell to measure cycle time, task quality, and recovery with internet
-                access blocked.
-              </p>
-              <a href="#pilot">Plan a pilot →</a>
+              <h3>Deploy locally</h3>
+              <p>Review the policy and run it inside your factory network. Keep your data on premises.</p>
+              <a href="#pilot">Plan deployment →</a>
             </article>
           </div>
         </section>
@@ -962,93 +955,79 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
           <h2>Frequently asked questions</h2>
           <div class="faq-list">
             <details>
-              <summary>What is Yugo’s relationship to AMP1?</summary>
+              <summary>How do we deploy Yugo?</summary>
               <p>
-                AMP1 is our research origin. Apple’s published work uses code-writing models for robot sensing,
-                perception, and motion. Yugo is developing software for local authoring, inspectable policies, cell
-                integration, operator review, and approved local execution. We are in research and industrial
-                validation, with physical-cell proof still ahead. Yugo is independent of Apple.
+                Start with your robot, tooling, sensors, and target task. Define the cell’s skill interface, connect
+                local compute, and review and validate the policy before releasing it to the robot.
               </p>
             </details>
             <details>
               <summary>Does anything go to the cloud?</summary>
               <p>
                 No. Policy generation, processing, review, and execution run on premises. Factory images, instructions,
-                robot state, and policies stay inside the factory network.
+                robot state, and policies stay inside your factory network.
               </p>
             </details>
             <details>
               <summary>What does the 4.3× result measure?</summary>
               <p>
-                The reported result compares motion time with a VLA baseline on one simulated task. It is not yet a
-                physical-cell or end-to-end cycle-time result. The next step is a measured hardware trial.
+                It compares motion time against a VLA baseline on one simulated task. Hardware and complete cycle-time
+                measurements depend on the task and cell.
               </p>
             </details>
             <details>
               <summary>Does Yugo replace the robot?</summary>
               <p>
-                Yugo is the software layer. Each pilot starts with a specific robot, gripper, sensors, and task.
-                Compatibility and cell integration are assessed for that setup.
+                Yugo is the software layer for your robot. Deployment is configured around your arm, tooling, sensors,
+                and production task.
               </p>
             </details>
             <details>
               <summary>Who approves the robot policy?</summary>
               <p>
-                The workflow includes a human review point before execution. The policy is inspected, tested, and
-                approved for the defined task and cell. Safety depends on the complete cell and its controls.
-              </p>
-            </details>
-            <details>
-              <summary>How does a first pilot begin?</summary>
-              <p>
-                Define one task, the parts and equipment involved, and a measurable acceptance test. Then establish the
-                baseline, validate the local policy, and evaluate performance on hardware.
+                Your team reviews, tests, and approves the policy for the defined task and cell before execution. The
+                cell’s safety controls remain part of the deployment.
               </p>
             </details>
             <details>
               <summary>Does Yugo work with my robot?</summary>
               <p>
-                That is established during cell assessment. Yugo does not publish a compatibility list. The first pilot
-                is scoped to the robot, tooling, sensing, and constraints you actually run.
+                Compatibility is assessed against your robot controller, tooling, sensors, and task. These define the
+                integration and skill interface for your deployment.
               </p>
             </details>
             <details>
-              <summary>Do I need to know how to code?</summary>
+              <summary>Do operators need to code?</summary>
               <p>
-                The operator workflow is built around a task instruction and a review gate. The depth of integration
-                depends on the cell and the defined skill interface, so engineering involvement is assessed per pilot.
-              </p>
-            </details>
-            <details>
-              <summary>How long does a pilot take?</summary>
-              <p>
-                The timeline is scoped after the cell assessment. Yugo does not publish a fixed duration because robot,
-                tooling, sensing, and acceptance criteria vary by cell.
-              </p>
-            </details>
-            <details>
-              <summary>Is Yugo secure?</summary>
-              <p>
-                The proposed architecture keeps policy processing and factory data on premises. Security still depends
-                on the factory network, the cell controls, and the operator approval process. Yugo makes no
-                certification claim.
+                Operators describe the task and review the policy. Your engineering team configures the robot
+                interfaces, skills, and cell constraints.
               </p>
             </details>
             <details>
               <summary>Can it run without an internet connection?</summary>
               <p>
-                The proposed policy loop runs without cloud processing. Generation, review, and execution run on the
-                factory network. Any remote support or software maintenance would be agreed separately for the pilot.
+                The policy loop runs on your factory network. Generation, processing, review, and execution operate
+                without cloud processing.
+              </p>
+            </details>
+            <details>
+              <summary>How do we plan our deployment?</summary>
+              <p>
+                Prepare your robot and cell setup, the task you want to automate, and the cycle-time and quality targets
+                you want to achieve. Use the deployment brief to organize these requirements with your team.
               </p>
             </details>
           </div>
         </section>
         <section id="pilot" class="cx-final">
           <div class="cx-final-inner">
-            <h2>What should your robot<br /><em>do next?</em></h2>
-            <p>Choose one task and define what a successful run looks like on your factory floor.</p>
+            <h2>Deploy Yugo.<br /><em>Put your robots to work.</em></h2>
+            <p>
+              Bring intelligent robot software to your factory. Start with your equipment, your task, and your
+              production goals.
+            </p>
             <div class="hero-actions">
-              <button class="button" data-open-brief>Prepare a pilot brief <span>→</span></button
+              <button class="button" data-open-brief>Prepare deployment brief <span>→</span></button
               ><a class="button" href="#platform">See it work</a>
             </div>
           </div>
@@ -1075,9 +1054,8 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
           <a href="#applications">Applications</a><a href="#cell">Cell equipment</a><a href="#controls">Controls</a>
         </div>
         <div>
-          <h3>Research</h3>
-          <a href="#origin">Our origin</a><a href="#performance">Benchmark</a
-          ><a href="https://apple-aiml-research.github.io/ml-amp/">Apple AMP1 ↗</a>
+          <h3>Technology</h3>
+          <a href="/technology">Technology</a><a href="#performance">Benchmark</a><a href="#build">Policy execution</a>
         </div>
         <div>
           <h3>Resources</h3>
@@ -1087,21 +1065,19 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
           ><a href="#questions">FAQ</a>
         </div>
         <div>
-          <h3>Pilots</h3>
-          <a href="#pilot">Get started</a><button type="button" data-open-brief>Pilot brief</button>
+          <h3>Deployment</h3>
+          <a href="#pilot">Get started</a><button type="button" data-open-brief>Deployment brief</button>
         </div>
       </div>
-      <div class="legal">
-        <span>Independent project. No affiliation with or endorsement by Apple.</span><span>© 2026 Yugo Robotics</span>
-      </div>
+      <div class="legal"><span>Robot intelligence. On premises.</span><span>© 2026 Yugo Robotics</span></div>
       <canvas id="halftone" aria-hidden="true"></canvas>
     </footer>
     <dialog id="brief-dialog" class="light-sections" aria-labelledby="brief-title">
       <div class="dialog-header">
         <span class="eyebrow">A CONCRETE STARTING POINT</span
-        ><button class="close-dialog" aria-label="Close pilot brief">×</button>
+        ><button class="close-dialog" aria-label="Close deployment brief">×</button>
       </div>
-      <h2 id="brief-title">Define your first task.</h2>
+      <h2 id="brief-title">Plan your robot deployment.</h2>
       <p>Create a brief to share with your team. The file stays on your device. Nothing is sent to Yugo.</p>
       <form id="brief-form">
         <label
@@ -1129,7 +1105,7 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
             required
             placeholder="Cycle time, quality, volume, recovery…"
           ></textarea></label
-        ><button class="button blue" type="submit">Download pilot brief</button>
+        ><button class="button blue" type="submit">Download deployment brief</button>
         <p class="form-status" role="status"></p>
       </form>
     </dialog>

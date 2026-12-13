@@ -93,7 +93,7 @@ const workflow = {
   },
   policy: {
     title: 'ON-PREMISES POLICY',
-    html: `<pre class="code-block"><span class="code-muted"># Illustrative policy · constrained skill API</span>
+    html: `<pre class="code-block"><span class="code-muted"># Example policy · constrained skill API</span>
 part = scene.find(<span class="code-green">"component"</span>)
 fixture = scene.find(<span class="code-green">"fixture"</span>)
 skills.pick(part)
@@ -110,7 +110,7 @@ skills.verify_placement(part, fixture)</pre>`,
   },
   verify: {
     title: 'COMPLETION CHECK',
-    html: `<div class="instruction">The task has a measurable finish line.</div><div class="review-list"><div class="review-row">Part selected<span>Verified</span></div><div class="review-row">Placement in fixture<span>Verified</span></div><div class="review-row">Completion condition<span>Met</span></div><div class="review-row">Illustrative state<span>Concept</span></div></div>`,
+    html: `<div class="instruction">The task has a measurable finish line.</div><div class="review-list"><div class="review-row">Part selected<span>Verified</span></div><div class="review-row">Placement in fixture<span>Verified</span></div><div class="review-row">Completion condition<span>Met</span></div><div class="review-row">Execution record<span>Local</span></div></div>`,
   },
   log: {
     title: 'LOCAL RECORD',
@@ -163,14 +163,15 @@ dialog?.addEventListener('click', (e) => {
 document.querySelector('#brief-form')?.addEventListener('submit', (e) => {
   e.preventDefault();
   const d = new FormData(e.target);
-  const content = `YUGO ROBOTICS — PILOT BRIEF\nPrepared ${new Date().toISOString().slice(0, 10)}\n\nORGANIZATION\n${d.get('organization').trim()}\n\nTASK\n${d.get('task').trim()}\n\nCELL SETUP\n${d.get('setup').trim()}\n\nSUCCESS CRITERIA\n${d.get('success').trim()}\n\nDISCUSSION POINTS\n- Robot and tooling compatibility\n- Data flow and on-premises requirements\n- Safety assessment and operator approval\n- Cycle time, task quality, and recovery tests\n\nPrepared locally. This brief has not been submitted to Yugo.\n`;
+  const content = `YUGO ROBOTICS — DEPLOYMENT BRIEF\nPrepared ${new Date().toISOString().slice(0, 10)}\n\nORGANIZATION\n${d.get('organization').trim()}\n\nTASK\n${d.get('task').trim()}\n\nCELL SETUP\n${d.get('setup').trim()}\n\nSUCCESS CRITERIA\n${d.get('success').trim()}\n\nDISCUSSION POINTS\n- Robot and tooling compatibility\n- Data flow and on-premises requirements\n- Safety assessment and operator approval\n- Cycle time, task quality, and recovery tests\n\nPrepared locally. This brief has not been submitted to Yugo.\n`;
   const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'yugo-pilot-brief.txt';
+  a.download = 'yugo-deployment-brief.txt';
   document.body.appendChild(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  e.target.querySelector('.form-status').textContent = 'Your brief is ready. Keep it for your team’s pilot discussion.';
+  e.target.querySelector('.form-status').textContent =
+    'Your brief is ready. Keep it for your team’s deployment planning.';
 });

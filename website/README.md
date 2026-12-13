@@ -19,6 +19,11 @@ The hero pairs a rotating task headline with a benchmark announcement. One row
 links to use cases and equipment. The first white section pairs a six-step
 workflow with the interactive workcell. Three original isometric illustrations
 show the candidate pilot tasks. The copy, brand, artwork and examples are Yugo’s.
+The landing leads with deploying Yugo on existing robots. Research attribution
+and the AMP1 background are on the separate /technology page, linked from the
+navigation and footer. The deployment brief downloads locally without submitting
+an inquiry. The 4.3× motion-time result remains scoped to one simulated task.
+
 The pitch remains unlisted and disallowed in robots.txt.
 
 ## Run locally
@@ -64,7 +69,7 @@ Do not commit `.vercel/` or `.env*` files created by the CLI.
 
 ## Content and data
 
-The pilot brief form creates a local text download. It does not submit inquiries
+The deployment brief form creates a local text download. It does not submit inquiries
 or send data to a backend. The pitch's `noindex` metadata is not access control.
 
 The 4.3× motion-time result versus a VLA baseline is user-supplied and scoped to
