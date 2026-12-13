@@ -65,6 +65,27 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('.tech-line.yugo').evaluate(el => getComputedStyle(el).animationName), 'none');
     await page.emulateMedia({reducedMotion:'no-preference'});
 
+    // Both routes expose the same navigation, footer and deployment controls.
+    const chromeLinks = async target => target.locator('.site-header a, .site-footer a').evaluateAll(links =>
+      links.map(link => [link.textContent.replace(/\s+/g,' ').trim(), link.getAttribute('href')])
+    );
+    await page.goto(pageUrl);
+    const technologyLinks = await chromeLinks(page);
+    const homepage = await browser.newPage({viewport:{width:1440,height:1000}});
+    await homepage.goto(url);
+    assert.deepEqual(await chromeLinks(homepage), technologyLinks, 'Shared site navigation and footer');
+    await homepage.close();
+    await page.setViewportSize({width:1440,height:1000});
+    await page.locator('.cx-search-toggle').click();
+    await page.locator('#cx-search-menu input').fill('pricing');
+    await page.locator('#cx-search-menu a[href="/#pricing"]').click();
+    await page.waitForURL(/#pricing$/);
+    assert.equal(await page.locator('#pricing h2').isVisible(), true);
+    await page.goto(pageUrl);
+    await page.locator('.site-footer [data-open-brief]').click();
+    assert.equal(await page.locator('#brief-dialog').evaluate(el => el.open), true);
+    await page.keyboard.press('Escape');
+
     // No-JavaScript fallback keeps the content and CSS layout.
     const noJs = await browser.newContext({viewport:{width:390,height:900}, javaScriptEnabled:false});
     const fallback = await noJs.newPage();

@@ -103,7 +103,8 @@ headings and body text and JetBrains Mono for navigation, buttons and code.
 - `landing.css` covers the page foundation, header, navigation and hero.
 - `hero-signal.js` draws the edge lighting, rotates the tasks and pauses offscreen
   or when the visitor prefers reduced motion.
-- `app.js` handles navigation, section search, the six-step demo and the deployment form.
+- `site.js` handles shared navigation, search and the deployment form.
+- `app.js` handles the landing page’s six-step demo.
 - `story.css` styles the workflow, equipment grid, sample tasks and policy examples.
   `story.js` handles the policy tabs, copy control and halftone footer.
 - `light.css` covers the FAQ, closing section, footer, brief dialog and narrow layouts.
@@ -175,3 +176,15 @@ The shared renderer uses an alpha canvas and a transparent shadow-catching groun
 so the larger model blends into the page. The rear robot has a socket driver
 and an illustrative approach, bolt-tightening, and retract cycle on the part placed by the first robot. The rear arm waits until placement and
 primary-arm clearance before approaching the shared fixture.
+
+
+## Shared site navigation
+
+The homepage and Technology page use the same header, announcement, footer and
+deployment dialog. Their source HTML lives in `website-source/partials/` at the
+repository root. Edit a shared partial, then run `python3 scripts/sync-site-chrome.py`
+from the repository root to update both static pages. The rendered HTML is
+committed so navigation remains available without a client-side fetch.
+
+`site.js` provides the shared dropdowns, search, mobile menu and deployment
+contact form. The Technology page retains its own diagrams and code example.

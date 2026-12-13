@@ -1,0 +1,39 @@
+<dialog id="brief-dialog" class="light-sections" aria-labelledby="brief-title">
+  <div class="dialog-header">
+    <span class="eyebrow">A CONCRETE STARTING POINT</span
+    ><button class="close-dialog" aria-label="Close deployment brief">×</button>
+  </div>
+  <h2 id="brief-title">Plan your robot deployment.</h2>
+  <p>
+    Tell us about your robot and task. Prepare an email to
+    <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a>, then send it from your email app.
+  </p>
+  <form id="brief-form">
+    <label
+      >Your organization<input
+        name="organization"
+        autocomplete="organization"
+        required
+        placeholder="Company or team" /></label
+    ><label
+      >The task<textarea
+        name="task"
+        rows="3"
+        required
+        placeholder="e.g. Pick three components and place them in a kit tray"
+      ></textarea></label
+    ><label
+      >Robot and cell setup<input name="setup" required placeholder="Robot, gripper, sensors, and constraints" /></label
+    ><label
+      >What would success look like?<textarea
+        name="success"
+        rows="2"
+        required
+        placeholder="Cycle time, quality, volume, recovery…"
+      ></textarea></label
+    ><label>Working hours per robot<input name="hours" placeholder="e.g. 8 hours per shift, 2 shifts per day" /></label
+    ><button class="button blue" type="submit">Prepare deployment email</button
+    ><button class="button" type="button" data-download-brief>Download brief instead</button>
+    <p class="form-status" role="status"></p>
+  </form>
+</dialog>

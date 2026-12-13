@@ -21,10 +21,10 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
-    <link rel="stylesheet" href="/landing.css?v=features-1" />
+    <link rel="stylesheet" href="/landing.css?v=unified-1" />
     <link rel="stylesheet" href="/story.css?v=pricing-1" />
     <link rel="stylesheet" href="/light.css?v=signals-2" />
-    <script src="/app.js?v=pricing-contact-1" defer></script>
+    <script src="/app.js?v=unified-1" defer></script>
     <script src="/story.js?v=signals-2" defer></script>
     <script src="/hero-signal.js?v=signals-2" defer></script>
     <script type="module" src="/factory-3d.js?v=yugo"></script>
@@ -75,10 +75,12 @@
         }
       </style></noscript
     >
+    <script src="/site.js?v=unified-1" defer></script>
   </head>
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
-    <a class="cx-announce" href="#performance"
+    <!-- site-header:start -->
+    <a class="cx-announce" href="/#performance"
       ><span class="cx-announce-label long-label">TEST</span>
       <span><strong>4.3× faster motion</strong> vs. VLA · one simulated task</span>
       <span class="explore"><span class="long-label">Explore </span>→</span></a
@@ -99,13 +101,13 @@
           <details class="nav-item">
             <summary>Platform</summary>
             <div class="nav-drop">
-              <a href="#platform"
+              <a href="/#platform"
                 ><span><strong>Workcell demo</strong><small>Interactive cell demo</small></span></a
-              ><a href="#cell"
+              ><a href="/#cell"
                 ><span><strong>Your equipment</strong><small>Deployment inputs</small></span></a
-              ><a href="#build"
+              ><a href="/#build"
                 ><span><strong>Build it in</strong><small>Readable policy</small></span></a
-              ><a href="#technology"
+              ><a href="/#technology"
                 ><span><strong>Architecture</strong><small>On-premises flow</small></span></a
               >
             </div>
@@ -113,11 +115,11 @@
           <details class="nav-item">
             <summary>Solutions</summary>
             <div class="nav-drop">
-              <a href="#applications"
+              <a href="/#applications"
                 ><span><strong>Applications</strong><small>Kitting · pick &amp; place · tending</small></span></a
-              ><a href="#performance"
+              ><a href="/#performance"
                 ><span><strong>Benchmark</strong><small>4.3× motion result</small></span></a
-              ><a href="#controls"
+              ><a href="/#controls"
                 ><span><strong>Controls</strong><small>Operator review</small></span></a
               >
             </div>
@@ -127,7 +129,7 @@
             <div class="nav-drop">
               <a href="/technology"
                 ><span><strong>Technology</strong><small>How Yugo works</small></span></a
-              ><a href="#questions"
+              ><a href="/#questions"
                 ><span><strong>Questions</strong><small>Deployment and architecture FAQ</small></span></a
               ><a
                 href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md"
@@ -137,7 +139,7 @@
               >
             </div>
           </details>
-          <a href="/technology">Technology</a><a href="#pricing">Pricing</a>
+          <a href="/technology">Technology</a><a href="/#pricing">Pricing</a>
         </nav>
         <div class="header-actions">
           <button
@@ -151,25 +153,27 @@
               <circle cx="11" cy="11" r="7" />
               <path d="m16 16 4 4" />
             </svg></button
-          ><a class="header-login" href="#questions">FAQ</a
-          ><a class="button header-cta" href="#pilot">PLAN DEPLOYMENT</a>
+          ><a class="header-login" href="/#questions">FAQ</a
+          ><a class="button header-cta" href="/#pilot">PLAN DEPLOYMENT</a>
         </div>
         <div class="cx-search-menu" id="cx-search-menu" hidden>
           <p class="cx-search-label">Quick search</p>
           <input type="search" aria-label="Search sections" placeholder="Search Yugo Robotics" autocomplete="off" />
           <p class="search-empty" hidden>No results. Try “robots” or “policy”.</p>
-          <a href="#platform">Platform demo <span>01</span></a
-          ><a href="#performance">Motion benchmark <span>02</span></a
-          ><a href="#controls">Deployment controls <span>03</span></a
-          ><a href="#applications">Applications <span>04</span></a
-          ><a href="#questions">Questions <span>05</span></a
-          ><a href="#build">Policy code <span>06</span></a
+          <a href="/#pricing">Pricing per robot <span>10</span></a>
+          <a href="/#platform">Platform demo <span>01</span></a
+          ><a href="/#performance">Motion benchmark <span>02</span></a
+          ><a href="/#controls">Deployment controls <span>03</span></a
+          ><a href="/#applications">Applications <span>04</span></a
+          ><a href="/#questions">Questions <span>05</span></a
+          ><a href="/#build">Policy code <span>06</span></a
           ><a href="/technology">Technology <span>07</span></a
-          ><a href="#pilot">Plan deployment <span>08</span></a
-          ><a href="#technology">Factory network <span>09</span></a>
+          ><a href="/#pilot">Plan deployment <span>08</span></a
+          ><a href="/#technology">Factory network <span>09</span></a>
         </div>
       </div>
     </header>
+    <!-- site-header:end -->
     <main id="main">
       <section class="hero hero-composio">
         <canvas class="hero-signal" id="hero-signal" aria-hidden="true"></canvas>
@@ -1071,6 +1075,7 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
         </section>
       </div>
     </main>
+    <!-- site-footer:start -->
     <footer class="site-footer light-sections">
       <div class="footer-lead">
         <a class="brand" href="/" aria-label="Yugo Robotics home"
@@ -1084,33 +1089,36 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
       <div class="footer-grid">
         <div>
           <h3>Platform</h3>
-          <a href="#pricing">Pricing per robot</a> <a href="#platform">Workcell demo</a><a href="#build">Policy code</a
-          ><a href="#technology">Architecture</a>
+          <a href="/#pricing">Pricing per robot</a> <a href="/#platform">Workcell demo</a
+          ><a href="/#build">Policy code</a><a href="/#technology">Architecture</a>
         </div>
         <div>
           <h3>Solutions</h3>
-          <a href="#applications">Applications</a><a href="#cell">Cell equipment</a><a href="#controls">Controls</a>
+          <a href="/#applications">Applications</a><a href="/#cell">Cell equipment</a><a href="/#controls">Controls</a>
         </div>
         <div>
           <h3>Technology</h3>
-          <a href="/technology">Technology</a><a href="#performance">Benchmark</a><a href="#build">Policy execution</a>
+          <a href="/technology">Technology</a><a href="/#performance">Benchmark</a
+          ><a href="/#build">Policy execution</a>
         </div>
         <div>
           <h3>Resources</h3>
           <a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a
           ><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md"
             >Testing protocol ↗</a
-          ><a href="#questions">FAQ</a>
+          ><a href="/#questions">FAQ</a>
         </div>
         <div>
           <h3>Deployment</h3>
-          <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a> <a href="#pilot">Get started</a
+          <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a> <a href="/#pilot">Get started</a
           ><button type="button" data-open-brief>Deployment brief</button>
         </div>
       </div>
       <div class="legal"><span>Robot intelligence. On premises.</span><span>© 2026 Yugo Robotics</span></div>
       <canvas id="halftone" aria-hidden="true"></canvas>
     </footer>
+    <!-- site-footer:end -->
+    <!-- site-dialog:start -->
     <dialog id="brief-dialog" class="light-sections" aria-labelledby="brief-title">
       <div class="dialog-header">
         <span class="eyebrow">A CONCRETE STARTING POINT</span
@@ -1154,5 +1162,6 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
         <p class="form-status" role="status"></p>
       </form>
     </dialog>
+    <!-- site-dialog:end -->
   </body>
 </html>

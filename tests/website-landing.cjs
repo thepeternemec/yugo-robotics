@@ -161,7 +161,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await page.locator('#cx-search-menu').isVisible(), true);
     await page.locator('#cx-search-menu input').fill('motion');
     assert.equal(await page.locator('#cx-search-menu a:visible').count(), 1);
-    await page.locator('#cx-search-menu a[href="#performance"]').click();
+    await page.locator('#cx-search-menu a[href="/#performance"]').click();
     assert.equal(await page.locator('#cx-search-menu').isVisible(), false);
 
     await page.setViewportSize({width:390,height:900});
@@ -169,7 +169,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
     assert.ok(await page.locator('#main-nav').evaluate(el => el.classList.contains('open')));
     await page.locator('.site-header .nav-item summary', {hasText:'Platform'}).click();
-    await page.locator('#main-nav a[href="#cell"]').click();
+    await page.locator('#main-nav a[href="/#cell"]').click();
     assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'false');
 
     // Reduced motion keeps a still 3D view and disables the motion control.
