@@ -8,10 +8,7 @@
     <meta property="og:url" content="https://yugo-robotics.vercel.app/" />
     <meta property="og:site_name" content="Yugo Robotics" />
     <title>Yugo Robotics — On-premises robot intelligence for industrial cells.</title>
-    <meta
-      name="description"
-      content="Yugo runs industrial robots with Python code. Train for new tasks with GPT-6.3 Astra, build on Apple’s AMP1 research and run approved programs on premises."
-    />
+    <meta name="description" content="Give your industrial robots new skills with Yugo. Deploy on the equipment you own, keep production on premises and expand to new tasks." />
     <meta property="og:title" content="Yugo Robotics — On-premises robot intelligence." />
     <meta
       property="og:description"
@@ -122,7 +119,7 @@
               <span class="hero-highlight">on premises</span></span
             >
           </h1>
-          <p class="hero-product">Yugo turns tasks into Python code for industrial robots. Your team reviews the code and runs it inside your factory.</p>
+          <p class="hero-product">Give the robots you already own their next job. From picking parts to tightening bolts, Yugo brings new skills to your factory floor.</p>
           <div class="hero-actions">
             <a class="button hero-primary" href="#platform">Explore the software</a
             ><button type="button" class="button hero-outline" data-open-brief>Plan deployment</button>
@@ -802,54 +799,10 @@ skills.verify_placement(part, fixture)</code></pre>
         </section>
         <section id="build">
           <div class="section-heading">
-            <h2>Robot programs <em>in Python</em></h2>
-            <p>A robot policy is a Python program that tells the robot what to do. Engineers can inspect the sequence and test it before an operator approves it.</p>
+            <h2>Your team stays <em>in control.</em></h2>
+            <p>See what the robot will do, approve the task and run it inside your factory. The software stays close to the people and equipment that make production work.</p>
+            <a class="button" href="/technology">How Yugo works <span aria-hidden="true">→</span></a>
           </div>
-
-          <a class="button" href="/technology#runtime">Explore task examples <span>→</span></a>
-          <div class="cx-build-scene">
-            <div class="cx-terminal">
-              <div class="cx-panel-top">
-                <span>~/cell-01 / policy</span><button type="button" data-copy-code>Copy</button>
-              </div>
-              <pre
-                class="cx-terminal-body"
-                id="policy-code"
-              ><span class="cx-code-muted"># task / bounded manipulation</span>
-task = "place component"
-part = scene.find(<span class="cx-code-str">"component"</span>)
-fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
-<span class="cx-code-key">skills.pick</span>(part)
-<span class="cx-code-key">skills.place</span>(fixture.slot(1))
-<span class="cx-code-key">skills.verify_placement</span>(part, fixture)
-<span class="cx-code-muted"># review required before motion</span></pre>
-            </div>
-            <div class="cx-build-stack">
-              <div class="cx-panel-top"><span>YUGO / SKILLS</span><span>ON PREMISES</span></div>
-              <div class="cx-stack-panel">
-                <div class="cx-stack-row"><span>Task context</span><b>LOCAL</b></div>
-                <div class="cx-stack-row"><span>Constrained skills</span><b>DEFINED</b></div>
-                <div class="cx-stack-row"><span>Operator review</span><b>REQUIRED</b></div>
-                <div class="cx-stack-row"><span>Cloud processing</span><b>NONE</b></div>
-                <div class="cx-stack-center">YUGO</div>
-                <div class="cx-stack-row"><span>Local runtime</span><b>CELL 01</b></div>
-                <div class="cx-stack-row"><span>Policy record</span><b>INSPECTABLE</b></div>
-              </div>
-            </div>
-            <div class="cx-build-board">
-              <div class="cx-panel-top"><span>EXAMPLE / CELL 01</span><span>LOCAL</span></div>
-              <div class="cx-board-body">
-                <div class="cx-board-title"><span></span>Shared fixture</div>
-                <div class="cx-board-row"><span>Part in fixture</span><b>CONFIRMED</b></div>
-                <div class="cx-board-row"><span>Bolt torque</span><b>VERIFIED</b></div>
-                <div class="cx-board-row"><span>Conveyor clear</span><b>YES</b></div>
-                <div class="cx-board-row"><span>Policy source</span><b>LOCAL</b></div>
-                <div class="cx-board-row"><span>Review gate</span><b>PASSED</b></div>
-              </div>
-            </div>
-          </div>
-
-          <p class="fine">Example policy. Define the skill interface and cell controls for your deployment.</p>
         </section>
         <section id="origin">
           <div class="section-heading">

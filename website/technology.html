@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/landing.css?v=nav-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
-    <link rel="stylesheet" href="/technology.css?v=python-1" />
+    <link rel="stylesheet" href="/technology.css?v=detail-1" />
     <link rel="stylesheet" href="/assembly.css?v=sync-1" />
     <script type="module" src="/factory-3d.js?v=python-1"></script>
     <script src="/technology.js?v=sync-1" defer></script>
@@ -99,8 +99,8 @@
         <div class="tech-hero-inner python-demo">
           <div class="tech-copy">
             <p class="tech-label">Yugo technology</p>
-            <h1 id="tech-title">Python for<br /><span class="hero-highlight">industrial robots.</span></h1>
-            <p class="tech-lead">One arm places the bracket. The other tightens the bolt. Both follow Python code that runs inside your factory.</p>
+            <h1 id="tech-title">From a task to<br /><span class="hero-highlight">robot execution.</span></h1>
+            <p class="tech-lead">Yugo is software for programming and operating industrial robots with Python. Explore how task reasoning, cell interfaces and local execution work together.</p>
             <div class="assembly-code">
               <div class="code-top">
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
@@ -162,8 +162,9 @@
         <section id="runtime" class="tech-split">
           <div class="tech-copy">
             <p class="tech-label">Python policies</p>
-            <h2>One platform. <br /><em>More tasks.</em></h2>
-            <p>Each task gets a Python program called a policy. Your team can change the sequence, reuse skills like picking and placing, and test the new job with the right tooling.</p>
+            <h2>A policy your team<br /><em>can inspect</em></h2>
+            <p>A policy is the Python program that coordinates a task. It finds parts, calls the cell’s available skills, checks machine signals and verifies the result. Engineers can inspect the sequence before an operator releases it.</p>
+            <p>These examples show the task logic. Engineers configure the underlying robot commands, camera calibration, tooling and checks for each installation.</p>
             <div class="example-picker" role="group" aria-label="Choose a Python example">
               <button type="button" data-example="assembly" aria-pressed="false" aria-controls="example-view">
                 <span>01</span><span>Assembly<small>Place the part, then tighten its bolt.</small></span><span aria-hidden="true">→</span>
@@ -215,10 +216,10 @@ cell.verify_assembly(fixture)</code></template>
         <section id="training" class="tech-split">
           <div class="tech-copy">
             <p class="tech-label">Robot training</p>
-            <h2>How robots learn<br /> <em>new tasks</em></h2>
-            <p>Yugo builds on <a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1 research ↗</a>, which shows how an AI model can use Python to observe a scene, move a robot and check the result.</p>
-            <p>We use <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra ↗</a> to develop and evaluate robot policies during training. In production, the approved Python program runs locally without calling Astra.</p>
-            <p>Beyond robotics, Astra led the <a href="https://www.vals.ai/blogs/gpt-6-3-astra-evaluation">Vals Index ↗</a> and set new highs on 9 of the 23 benchmarks Vals AI evaluated.</p>
+            <h2>Where GPT-6.3 Astra<br /><em>fits in</em></h2>
+            <p>We use <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra ↗</a> during robot training to develop and evaluate Python policies. A task description, scene context and the skills available to the robot define what a candidate program can do.</p>
+            <p>Engineers inspect the program, test the sequence and revise it when a grasp, placement or recovery fails. This training workflow produces task code for review. It does not put a live Astra call between every robot movement.</p>
+            <p>The 96/100 result is an external model evaluation on AA-Robotics v0.1. It measures Astra’s performance on that benchmark. Production cycle time and quality are measured separately on your cell.</p>
           </div>
           <figure class="rank-chart">
             <figcaption class="plot-caption">AA-Robotics v0.1 <span>Model score / 100</span></figcaption>
@@ -233,11 +234,45 @@ cell.verify_assembly(fixture)</code></template>
           </figure>
         </section>
 
+        <section id="architecture" class="tech-process">
+          <div class="section-heading">
+            <p class="tech-label">Software architecture</p>
+            <h2>What sits between<br /> <em>Python and your robot?</em></h2>
+            <p>A task program calls skills configured for the cell. The robot controller carries out motion within the equipment’s operating limits.</p>
+          </div>
+          <div class="tech-steps architecture-steps">
+            <article><span>01 / CONTEXT</span><h3>Observe the cell</h3><p>Camera observations, robot state, fixture locations and machine signals give the program context. Calibration connects what the camera sees to coordinates the robot can use.</p></article>
+            <article><span>02 / SKILLS</span><h3>Call a defined operation</h3><p>Functions such as picking, placing or tightening expose the operations the cell supports. Their implementation depends on the controller, gripper, sensors and tooling.</p></article>
+            <article><span>03 / FEEDBACK</span><h3>Check the outcome</h3><p>The program checks the signals that matter to the job, such as a seated part or target torque. Engineers define the response when a check fails before release.</p></article>
+          </div>
+          <div class="architecture-flow" aria-label="Software execution path">
+            <span>Python policy</span><i aria-hidden="true">→</i><span>Cell skills</span><i aria-hidden="true">→</i><span>Robot controller</span><i aria-hidden="true">→</i><span>Sensors and checks</span>
+          </div>
+          <p class="tech-detail-note">Yugo coordinates the task. Cell interlocks, emergency stops and the robot’s controller remain part of the equipment’s control system.</p>
+        </section>
+
+        <section id="foundation" class="tech-split">
+          <div class="tech-copy">
+            <p class="tech-label">Research foundation</p>
+            <h2>From AMP1 research<br /> <em>to an industrial cell</em></h2>
+            <p><a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1 research ↗</a> demonstrates a model writing Python to access sensing, perception and motion tools. The model can inspect outcomes and decide what to observe next.</p>
+            <p>Yugo commercializes this code-based approach for industrial tasks. It combines Python policies with equipment integration, local policy generation, operator review and execution records. Yugo is independent of Apple.</p>
+          </div>
+          <div class="foundation-detail">
+            <p class="tech-label">What deployment adds</p>
+            <dl>
+              <div><dt>Equipment connection</dt><dd>Map task skills to the actual robot, tool and machine signals.</dd></div>
+              <div><dt>Task acceptance</dt><dd>Test the sequence, variations and recovery against the site’s targets.</dd></div>
+              <div><dt>Local operation</dt><dd>Generate, process and execute approved task programs inside the plant.</dd></div>
+            </dl>
+          </div>
+        </section>
+
         <section id="pipeline" class="tech-process">
           <div class="section-heading" id="boundary">
             <p class="tech-label">Factory network</p>
             <h2>Every production step <em>stays local.</em></h2>
-            <p>Instructions, camera images, robot state and code stay on your network. Production can continue without an internet connection.</p>
+            <p>In production, instructions, camera images, robot state, generated code and logs stay on the factory network. Policy generation, processing and execution use local infrastructure. Robot motion requires no live GPT or cloud calls.</p>
           </div>
           <div class="tech-flow">
             <article class="tech-step">
@@ -289,23 +324,23 @@ cell.verify_assembly(fixture)</code></template>
           <div class="section-heading">
             <p class="tech-label">Industrial deployment</p>
             <h2>Start with the robots <em>you own.</em></h2>
-            <p>Choose one job, measure it on the line and expand to new tasks as your team approves them.</p>
+            <p>Deployment starts with the controller model, tooling, camera setup, machine interfaces and production target. We agree on what success means before releasing a task.</p>
           </div>
           <div class="tech-steps">
             <article>
               <span>01</span>
               <h3>Connect the cell</h3>
-              <p>Check controller compatibility and connect the robot, gripper, sensors and machine signals.</p>
+              <p>Confirm controller compatibility and command access. Configure the gripper, camera calibration, fixture coordinates, machine signals and on-site compute.</p>
             </article>
             <article>
               <span>02</span>
               <h3>Test against your baseline</h3>
-              <p>Compare cycle time and placement quality. Test what happens when a part is missing or a fixture is occupied.</p>
+              <p>Measure full cycle time, placement quality and operator interventions. Test missing parts, occupied fixtures, incorrect poses and recovery after an interrupted cycle.</p>
             </article>
             <article>
               <span>03</span>
               <h3>Add the next task</h3>
-              <p>Reuse the cell integration. Adapt the Python policy, check tooling and repeat the acceptance test for each new job.</p>
+              <p>Record the approved program and operating conditions. Reuse compatible equipment connections for the next job, then repeat task-specific tests before release.</p>
             </article>
           </div>
         </section>

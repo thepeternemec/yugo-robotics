@@ -554,3 +554,33 @@
 @media (prefers-reduced-motion: reduce) {
   .studio-phases b { color: inherit; }
 }
+
+/* Architecture detail extends the same section rails, labels and type scale. */
+.architecture-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+  padding: 24px;
+  border: 1px solid #dce5f6;
+  border-radius: 9px;
+  background: #f5f8ff;
+  color: var(--blue);
+  font: 13px/1.5 var(--mono);
+}
+.architecture-flow i { font-style: normal; color: #8294c0; }
+.tech-detail-note { margin: 20px auto 0; max-width: 700px; font-size: 15px; line-height: 1.6; }
+.foundation-detail { padding: 30px; border: 1px solid #dfe2e9; border-radius: 10px; text-align: left; }
+.foundation-detail dl { margin: 0; }
+.foundation-detail dl > div { padding: 20px 0; border-top: 1px solid var(--line); }
+.foundation-detail dl > div:last-child { padding-bottom: 0; }
+.foundation-detail dt { font-size: 20px; letter-spacing: -.025em; }
+.foundation-detail dd { margin: 8px 0 0; color: var(--text); font-size: 16px; line-height: 1.6; }
+@media(max-width:680px) {
+  .architecture-flow { gap: 12px; padding: 20px; }
+  .architecture-flow span { width: calc(50% - 24px); }
+  .architecture-flow i:nth-child(4) { display: none; }
+  .foundation-detail { padding: 24px; }
+}
