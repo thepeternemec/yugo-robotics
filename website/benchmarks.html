@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Benchmarks — Yugo Robotics</title>
+    <meta
+      name="description"
+      content="Compare Apple AMP1 with other robot policies across five simulated manipulation benchmarks."
+    />
+    <meta name="theme-color" content="#0f0f0f" />
+    <link rel="canonical" href="https://yugo-robotics.vercel.app/benchmarks" />
+    <link rel="icon" href="/assets/favicon-mono.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
+    <link rel="stylesheet" href="/landing.css?v=nav-1" />
+    <link rel="stylesheet" href="/story.css?v=python-1" />
+    <link rel="stylesheet" href="/light.css?v=workflow-1" />
+    <link rel="stylesheet" href="/technology.css?v=detail-1" />
+    <link rel="stylesheet" href="/assembly.css?v=sync-1" />
+    <link rel="stylesheet" href="/benchmarks.css" />
+    <noscript
+      ><style>
+        .menu-toggle,
+        .header-actions,
+        [data-open-brief],
+        [data-copy-code] {
+          display: none !important;
+        }
+        .site-header {
+          position: relative;
+          height: auto;
+          margin: 0 auto;
+          background: #0f0f0f;
+        }
+        .header-inner {
+          flex-wrap: wrap;
+          height: auto;
+          padding-block: 12px;
+        }
+        #main-nav {
+          display: flex;
+          position: static;
+          flex-wrap: wrap;
+          width: 100%;
+          padding: 0;
+          gap: 12px;
+          background: none;
+          border: 0;
+        }
+        #main-nav .nav-drop {
+          position: static;
+        }
+        .capability-track {
+          animation: none;
+          width: 100%;
+          overflow: auto;
+        }
+        .example-picker { display: none; }
+      </style></noscript
+    >
+    <script src="/site.js?v=inquiry-1" defer></script>
+  </head>
+  <body class="landing-page benchmarks-page" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- site-header:start -->
+<a class="cx-announce" href="/technology#benchmark"
+  ><span class="cx-announce-label long-label">SIMULATION</span>
+  <span><strong>4.3× faster motion</strong> vs. VLA · one simulated task</span>
+  <span class="explore"><span class="long-label">Explore </span>→</span></a
+>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Yugo Robotics home"
+      ><svg class="brand-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+        <path
+          d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
+        /></svg
+      >Yugo Robotics</a
+    >
+    <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span>
+    </button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/technology">Technology</a><a href="/benchmarks">Benchmarks</a>
+      <button type="button" class="nav-contact" data-open-contact>Contact</button>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="button header-cta" data-open-brief>Plan deployment</button>
+    </div>
+  </div>
+</header>
+<!-- site-header:end -->
+
+    <main id="main" class="bench">
+  <header class="bench-intro">
+    <span class="b-tag">Apple AMP1 research</span>
+    <h1>Robot manipulation<br><em>benchmarks</em></h1>
+    <p>How often can a robot finish the task? Explore five simulations from Apple’s AMP1 research, the foundation for Yugo’s approach to robot control.</p>
+    <nav aria-label="Jump to a benchmark"><a href="#RoboLab-120">RoboLab-120<strong>86%</strong></a><a href="#LIBERO-PRO">LIBERO-PRO<strong>95.2%</strong></a><a href="#robosuite">robosuite<strong>100%</strong></a><a href="#BEHAVIOR-1K">BEHAVIOR-1K<strong>96%</strong></a><a href="#RoboDojo">RoboDojo<strong>84.1%</strong></a></nav>
+  </header>
+  <div class="b-key"><span>AMP1 / AMP1+</span><span>Other methods</span><small>Task success · Higher is better</small></div>
+  <section id="RoboLab-120">
+    <div><span class="b-tag">01 / 05</span><h2>RoboLab-120</h2><h3>Following instructions</h3><p>Across 120 tasks, AMP1 with Gemini 4 Argon scored 86% in 3,000 leaderboard episodes. The chart uses the paper’s 1,200 episodes per instruction style. Switch styles to see how wording affects performance.</p><small>* Astranomy ran separately with five attempts per task. Missing results are omitted.</small></div>
+    <figure><figcaption><label>Instructions <select aria-label="Instruction style"><option value="default">Default</option><option value="vague">Vague</option><option value="specific">Specific</option></select></label><span>0 – 100%</span></figcaption>
+    <div aria-live="polite"><ul  aria-label="RoboLab-120 default results"><li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>85.6%</b><i style="--score:85.6%"></i></li>
+<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>82.8%</b><i style="--score:82.8%"></i></li>
+<li><span>Astranomy (GPT-6 Astra)*</span><b>74.8%</b><i style="--score:74.8%"></i></li>
+<li><span>SenseNova-RoboRSI (GPT-6 Astra)</span><b>57.1%</b><i style="--score:57.1%"></i></li>
+<li><span>Lakeside</span><b>51%</b><i style="--score:51%"></i></li>
+<li><span>BiMind v0.5 (strongest VLA)</span><b>49.2%</b><i style="--score:49.2%"></i></li>
+<li><span>FLUX 3 Action</span><b>40.2%</b><i style="--score:40.2%"></i></li>
+<li><span>π0.5</span><b>28%</b><i style="--score:28%"></i></li></ul>
+<ul hidden aria-label="RoboLab-120 vague results"><li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>84%</b><i style="--score:84%"></i></li>
+<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>79.8%</b><i style="--score:79.8%"></i></li>
+<li><span>BiMind v0.5 (strongest VLA)</span><b>46.2%</b><i style="--score:46.2%"></i></li>
+<li><span>FLUX 3 Action</span><b>28.4%</b><i style="--score:28.4%"></i></li>
+<li><span>π0.5</span><b>15.2%</b><i style="--score:15.2%"></i></li></ul>
+<ul hidden aria-label="RoboLab-120 specific results"><li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>87.1%</b><i style="--score:87.1%"></i></li>
+<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>82.8%</b><i style="--score:82.8%"></i></li>
+<li><span>BiMind v0.5 (strongest VLA)</span><b>47.2%</b><i style="--score:47.2%"></i></li>
+<li><span>FLUX 3 Action</span><b>41.9%</b><i style="--score:41.9%"></i></li>
+<li><span>π0.5</span><b>28.1%</b><i style="--score:28.1%"></i></li></ul></div>
+    </figure></section>
+<section id="LIBERO-PRO">
+    <div><span class="b-tag">02 / 05</span><h2>LIBERO-PRO</h2><h3>Starting without practice</h3><p>AMP1 with Gemini 4 Argon completed 95.2% of 3,000 trials without practicing on these tasks. HarnessPAI reached 96.5% after adapting its code on examples from the evaluation.</p><small>CaP-Gym · 50 trials per task</small></div>
+    <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
+    <div aria-live="polite"><ul  aria-label="LIBERO-PRO default results"><li><span>HarnessPAI</span><b>96.5%</b><i style="--score:96.5%"></i></li>
+<li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>95.2%</b><i style="--score:95.2%"></i></li>
+<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>93.2%</b><i style="--score:93.2%"></i></li>
+<li><span>Harness VLA (CC)</span><b>87.7%</b><i style="--score:87.7%"></i></li>
+<li><span>Harness VLA (Codex)</span><b>79.3%</b><i style="--score:79.3%"></i></li>
+<li><span>ASPIRE</span><b>71.7%</b><i style="--score:71.7%"></i></li>
+<li><span>π0.5 (fine-tuned VLA)</span><b>34.9%</b><i style="--score:34.9%"></i></li>
+<li><span>CaP-Agent0 (zero-shot agent)</span><b>18.2%</b><i style="--score:18.2%"></i></li>
+<li><span>OpenVLA (fine-tuned)</span><b>0%</b><i style="--score:0%"></i></li>
+<li><span>π0 (fine-tuned)</span><b>0%</b><i style="--score:0%"></i></li></ul></div>
+    </figure></section>
+<section id="robosuite">
+    <div><span class="b-tag">03 / 05</span><h2>robosuite</h2><h3>Coordinating two arms</h3><p>Seven tasks tested manipulation with one or two arms. AMP1 with Gemini 4 Argon completed all 700 trials, including two tasks that required both arms to work together.</p><small>CaP-Gym · 100 trials per task</small></div>
+    <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
+    <div aria-live="polite"><ul  aria-label="robosuite default results"><li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>100%</b><i style="--score:100%"></i></li>
+<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>98.4%</b><i style="--score:98.4%"></i></li>
+<li><span>HarnessPAI</span><b>96.3%</b><i style="--score:96.3%"></i></li>
+<li><span>Human-expert programs</span><b>82.6%</b><i style="--score:82.6%"></i></li>
+<li><span>ASPIRE</span><b>81%</b><i style="--score:81%"></i></li>
+<li><span>CaP-Agent0</span><b>68.3%</b><i style="--score:68.3%"></i></li></ul></div>
+    </figure></section>
+<section id="BEHAVIOR-1K">
+    <div><span class="b-tag">04 / 05</span><h2>BEHAVIOR-1K</h2><h3>Moving and manipulating</h3><p>A mobile robot had to move into position and handle objects. Both AMP1 models succeeded in 48 of 50 trials. ASPIRE refined its programs over repeated attempts.</p><small>CaP-Gym · Two tasks with 25 trials each</small></div>
+    <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
+    <div aria-live="polite"><ul  aria-label="BEHAVIOR-1K default results"><li><span>ASPIRE (Opus 5.5)</span><b>100%</b><i style="--score:100%"></i></li>
+<li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>96%</b><i style="--score:96%"></i></li>
+<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>96%</b><i style="--score:96%"></i></li>
+<li><span>HarnessPAI</span><b>96%</b><i style="--score:96%"></i></li>
+<li><span>ASPIRE (GPT-6 Astra)</span><b>96%</b><i style="--score:96%"></i></li>
+<li><span>ASPIRE (Opus 4.6)</span><b>88%</b><i style="--score:88%"></i></li>
+<li><span>CaP-Agent0</span><b>64%</b><i style="--score:64%"></i></li>
+<li><span>Human-written programs</span><b>54%</b><i style="--score:54%"></i></li></ul></div>
+    </figure></section>
+<section id="RoboDojo">
+    <div><span class="b-tag">05 / 05</span><h2>RoboDojo</h2><h3>Learning from practice</h3><p>AMP1+ reached 84.1% after practice, 15.2 percentage points ahead of Q0-Preview. This result measures a policy that had opportunities to refine its approach.</p><small>AMP1+ · After practice</small></div>
+    <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
+    <div aria-live="polite"><ul  aria-label="RoboDojo default results"><li class="amp"><span>AMP1+</span><b>84.1%</b><i style="--score:84.1%"></i></li>
+<li><span>Q0-Preview</span><b>68.9%</b><i style="--score:68.9%"></i></li>
+<li><span>GO-3 Nano Preview</span><b>56.4%</b><i style="--score:56.4%"></i></li>
+<li><span>PyRUA-Lean</span><b>50.4%</b><i style="--score:50.4%"></i></li>
+<li><span>HexaShell-Preview</span><b>46.9%</b><i style="--score:46.9%"></i></li>
+<li><span>WorldScape-R²SI</span><b>39.4%</b><i style="--score:39.4%"></i></li>
+<li><span>EmbodiedEvo</span><b>39%</b><i style="--score:39%"></i></li>
+<li><span>WALL-OSS-1.0-lite</span><b>35%</b><i style="--score:35%"></i></li></ul></div>
+    </figure></section>
+  <aside><h2>What this means for your robot</h2><p>Apple’s scores describe simulated tasks. To evaluate Yugo on your line, measure completed cycles, placement error and recovery time with your own parts and tooling.</p><a href="https://apple-aiml-research.github.io/ml-amp/#benchmarks">Source · Apple’s AMP1 benchmarks ↗</a></aside>
+</main>
+<script>
+  const stylePicker = document.querySelector('.bench select');
+  stylePicker.addEventListener('change', () => {
+    stylePicker.closest('figure').querySelectorAll('ul').forEach((list, i) => list.hidden = i !== stylePicker.selectedIndex);
+  });
+</script>
+
+    <!-- site-footer:start -->
+<footer class="site-footer light-sections">
+  <div class="footer-lead">
+    <a class="brand" href="/" aria-label="Yugo Robotics home"
+      ><svg class="brand-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+        <path
+          d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
+        /></svg
+      >Yugo Robotics</a
+    ><a href="#top">Back to top ↑</a>
+  </div>
+  <div class="footer-grid simple-footer">
+    <div><h3>Explore</h3><a href="/">Home</a><a href="/technology">Technology</a><a href="/benchmarks">Benchmarks</a></div>
+    <div><h3>Resources</h3><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
+    <div><h3>Contact</h3><button type="button" data-open-contact>Contact us</button><button type="button" data-open-brief>Plan deployment</button></div>
+  </div>
+  <div class="legal"><span>Robot intelligence. On premises.</span><span>© 2026 Yugo Robotics</span></div>
+  <canvas id="halftone" aria-hidden="true"></canvas>
+</footer>
+<!-- site-footer:end -->
+
+    <script src="/story.js?v=motion-1" defer></script>
+    <!-- site-dialog:start -->
+<dialog id="brief-dialog" class="light-sections" aria-labelledby="brief-title">
+<div class="dialog-header"><span class="eyebrow">LET’S BUILD YOUR NEXT CELL</span><button class="close-dialog" aria-label="Close inquiry">×</button></div>
+<div class="inquiry-tabs" role="tablist" aria-label="Inquiry type">
+<button type="button" id="contact-tab" role="tab" aria-controls="contact-panel" aria-selected="true">Contact</button>
+<button type="button" id="deployment-tab" role="tab" aria-controls="deployment-panel" aria-selected="false" tabindex="-1">Plan deployment</button>
+</div>
+<section id="contact-panel" role="tabpanel" aria-labelledby="contact-tab"><h2 id="brief-title">Let’s talk robotics.</h2><p>Questions, partnerships or a new project. Send us a message.</p><form id="contact-form" data-inquiry="contact">
+<div class="inquiry-fields">
+<label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+<label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+<label>Company<input name="organization" autocomplete="organization"  maxlength="180"></label>
+
+</div>
+<label>Your message<textarea name="message" required rows="3" maxlength="4000" placeholder="Tell us how we can help"></textarea></label>
+
+<label class="inquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="inquiry-note">We’ll use these details to respond to your inquiry.</p>
+<button type="submit" class="button blue">Send message <span aria-hidden="true">↗</span></button>
+<p class="form-status" role="status" aria-live="polite"></p>
+</form></section>
+<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us about your robots, process and goals so we can scope the right deployment.</p><form id="brief-form" data-inquiry="deployment">
+<div class="inquiry-fields">
+<label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+<label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+<label>Company<input name="organization" autocomplete="organization" required maxlength="180"></label>
+<label>Number of robots<input type="number" name="robots" min="1" max="100000" required></label>
+<label>Robot model and tooling<input name="setup" required maxlength="500" placeholder="Arm, gripper, sensors and controller"></label>
+<label>Location<input name="location" required maxlength="180" placeholder="Country and factory"></label>
+<label>Deployment timeline<select name="timeline" required><option value="">Select a timeline</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Exploring options</option></select></label>
+<label>Working hours per robot<input name="hours" required maxlength="180" placeholder="8 hours per shift, 2 shifts per day"></label>
+</div>
+<label>Task to automate<textarea name="task" required rows="3" maxlength="4000" placeholder="Parts, process and current workflow"></textarea></label>
+<label>Success criteria<textarea name="success" required rows="2" maxlength="2000" placeholder="Target cycle time, placement tolerance, torque or output"></textarea></label>
+<label class="inquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="inquiry-note">We’ll use these details to respond to your inquiry.</p>
+<button type="submit" class="button blue">Send deployment request <span aria-hidden="true">↗</span></button>
+<p class="form-status" role="status" aria-live="polite"></p>
+</form></section>
+<p class="inquiry-note">Prefer email? <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a></p>
+</dialog>
+<!-- site-dialog:end -->
+  </body>
+</html>
