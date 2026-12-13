@@ -20,7 +20,9 @@ function initializeFactory(host) {
   let motionReduced = reduced.matches, printing = print.matches;
   const compact = matchMedia('(max-width: 600px)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, compact ? 1.5 : 2));
+  const inWorkflow = Boolean(host.closest('.cx-demo'));
+  const density = inWorkflow && !compact ? Math.max(devicePixelRatio, 1.5) : devicePixelRatio;
+  renderer.setPixelRatio(Math.min(density, compact ? 1.5 : 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -30,7 +32,6 @@ function initializeFactory(host) {
   scene.background = null;
   renderer.setClearColor(0x000000, 0);
   const camera = new THREE.PerspectiveCamera(34, 1, .1, 60);
-  const inWorkflow = Boolean(host.closest('.cx-demo'));
   const darkStudio = host.hasAttribute('data-dark-studio');
   const target = new THREE.Vector3(0, inWorkflow || darkStudio ? .14 : .5, .1);
   let azimuth = -.52, elevation = .43, distance = 10.8;
@@ -94,6 +95,23 @@ function initializeFactory(host) {
     M.part.emissive.set('#143bea');
     M.edge.color.set('#46547a');
     M.dark.color.set('#0c1123');
+  } else if (inWorkflow) {
+    // White studio with brushed silver arms and a distinct workpiece.
+    scene.environmentIntensity = .56;
+    key.position.set(-4, 8, 3);
+    key.intensity = 2.65;
+    key.shadow.normalBias = .012;
+    rim.color.set('#c5d8ff');
+    rim.intensity = 3.4;
+    M.shell.color.set('#dce2ed');
+    M.shell.roughness = .36;
+    M.secondary.color.set('#67758c');
+    M.dark.color.set('#182134');
+    M.edge.color.set('#79879e');
+    M.white.color.set('#eef2fa');
+    M.floor.color.set('#d5dce7');
+    M.part.color.set('#284dff');
+    M.part.metalness = .36;
   }
   const boxGeo = new THREE.BoxGeometry(1,1,1);
   const cylinderGeo = new THREE.CylinderGeometry(1,1,1,40);

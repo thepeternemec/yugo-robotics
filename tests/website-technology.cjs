@@ -38,6 +38,7 @@ const server = http.createServer((request, response) => {
       assert.ok(await code.isVisible());
       const phases = await demo.evaluate(async (el) => {
         const studio = el.querySelector('[data-factory-scene]');
+        const ink = el.classList.contains('cx-demo') ? 'rgb(20, 55, 197)' : 'rgb(141, 255, 237)';
         const seen = new Set();
         const until = performance.now() + 15000;
         while (seen.size < 6 && performance.now() < until) {
@@ -45,7 +46,7 @@ const server = http.createServer((request, response) => {
           const phase = studio.dataset.phase;
           const line = { engage: 'tighten', return: 'check' }[phase] || phase;
           const active = [...el.querySelectorAll('.assembly-code [class^="op-"]')].filter(op =>
-            getComputedStyle(op).color === 'rgb(141, 255, 237)');
+            getComputedStyle(op).color === ink);
           if (active.length !== 1 || active[0].className !== 'op-' + line) throw Error('Wrong highlight at ' + phase);
           seen.add(phase);
         }
@@ -137,6 +138,7 @@ const server = http.createServer((request, response) => {
     const technologyLinks = await chromeLinks(page);
     const homepage = await browser.newPage({viewport:{width:1440,height:1000}});
     await homepage.goto(url);
+    assert.equal(await homepage.locator('.cx-demo').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
     await checkAssembly(homepage, 'landing');
     assert.deepEqual(await chromeLinks(homepage), technologyLinks, 'Shared site navigation and footer');
     await homepage.locator('#main-nav summary', {hasText:'Platform'}).click();

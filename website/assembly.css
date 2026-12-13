@@ -33,9 +33,9 @@
   .python-demo:has([data-render='ready'][data-phase='clear']) .op-clear,
   .python-demo:has([data-render='ready'][data-phase='engage'], [data-render='ready'][data-phase='tighten']) .op-tighten,
   .python-demo:has([data-render='ready'][data-phase='return']) .op-check {
-    background: #183541;
-    color: #8dffed;
-    box-shadow: inset 2px 0 #8dffed;
+    background: var(--active-fill, #183541);
+    color: var(--active-ink, #8dffed);
+    box-shadow: inset 2px 0 var(--active-edge, #8dffed);
   }
 }
 
@@ -66,22 +66,36 @@
 
 /* The landing workflow keeps all six stages in one stable layout. */
 .cx-demo.python-demo {
-  --line: #ffffff24;
-  --text: #c1c6d9;
-  --blue: #95b0ff;
-  color: white;
-  background: radial-gradient(ellipse 52% 70% at 76% 57%, #183d90a6, transparent), var(--night);
-  border-color: #222636;
+  --active-ink: #1437c5;
+  --active-fill: #e6edff;
+  --active-edge: var(--blue);
 }
-.python-demo .cx-demo-rail { background: #101117; }
-.python-demo .cx-demo-rail button { color: #bfc3cf; }
-.python-demo .cx-demo-rail button:hover,
-.python-demo .cx-demo-rail button[aria-selected='true'] { background: #1a2037; color: white; }
-.python-demo .cx-demo-rail button::after { background: #547cff; }
 .python-demo .workflow-panel { min-width: 0; border-color: transparent; padding-right: 0; }
-.python-demo .workflow-caption { color: #aab9e1; }
-.python-demo .workflow-details > div + div { border-color: var(--line); }
-.python-demo .workflow-log li + li time::before { background: #657393; }
+.cx-demo .assembly-code {
+  color: #242d42;
+  background: #f9faff;
+  border-color: #dee4f1;
+}
+.cx-demo .code-top { color: #5b6275; background: white; border-color: #dee4f1; }
+.cx-demo .code-top > span { color: var(--ink); }
+.cx-demo .code-top svg, .cx-demo .py-var { color: var(--blue); }
+.cx-demo .py-string { color: #087258; }
+.cx-demo .tech-studio::before { opacity: .46; inset: -6%; }
+.cx-demo .studio-caption { color: #5b6275; }
+.cx-demo .studio-phases b { text-shadow: none; }
+.cx-demo [data-phase='pick'] .studio-phases b:first-child,
+.cx-demo :is([data-phase='place'], [data-phase='clear']) .studio-phases b:nth-child(3),
+.cx-demo :is([data-phase='engage'], [data-phase='tighten'], [data-phase='return']) .studio-phases b:last-child {
+  color: var(--blue);
+  text-shadow: none;
+}
+.cx-demo .tech-studio .scene-play {
+  color: var(--ink);
+  background: white;
+  border-color: #dce1ec;
+  box-shadow: 0 2px 6px #12285c0a;
+}
+.cx-demo .tech-studio .scene-play:hover:not(:disabled) { color: white; }
 .python-demo #workflow-content {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
