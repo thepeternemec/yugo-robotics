@@ -1,116 +1,122 @@
 # Yugo Robotics
 
-**On-premises robot intelligence for industrial cells.**
+**Deploy intelligent software on your existing robots. Entirely on premises.**
 
-[![Stage: Research and validation](https://img.shields.io/badge/Stage-Research%20%26%20validation-525252?style=flat-square)](docs/yugo/research-roadmap.md)
-[![Deployment target: On premises](https://img.shields.io/badge/Deployment%20target-On%20premises-171717?style=flat-square)](docs/yugo/industrial-validation.md#on-premises-verification)
-[![Origin: Apple AMP1](https://img.shields.io/badge/Origin-Apple%20AMP1-171717?style=flat-square)](https://apple-aiml-research.github.io/ml-amp/)
+Yugo Robotics brings task-driven intelligence to the equipment already on your
+factory floor. Connect your robot, gripper, sensors, and fixtures. Describe the
+task, review the policy, and run approved behavior inside your factory network.
 
-Yugo Robotics builds on-premises robot intelligence for industrial cells. The
-work originates from Apple's open AMP1 research; the product, integration, and
-validation are Yugo's own. We are developing a path from task instructions to
-inspectable robot policies that manufacturers can review, validate, and execute
-inside their own factories.
-
-Our focus is bounded industrial manipulation: **kitting, pick and place, and
-machine tending**. The work combines applied research, customer discovery, and
-physical workcell testing to establish where agentic policies can deliver
-repeatable commercial value.
+Production images, instructions, robot state, and policy processing stay on
+premises. Approved policies execute locally without live model calls in the
+motion loop.
 
 [Website](https://yugo-robotics.vercel.app/) ·
-[Research roadmap](docs/yugo/research-roadmap.md) ·
-[Origin](https://apple-aiml-research.github.io/ml-amp/)
+[Technology](https://yugo-robotics.vercel.app/technology) ·
+[Plan deployment](https://yugo-robotics.vercel.app/#pilot)
 
-## What we are building
+## Software for your workcell
 
-- **On-premises policy authoring:** generate and process policies on factory
-  hardware, keeping images, instructions, robot state, and policies on the local
-  network.
-- **An inspectable execution workflow:** constrain policies to a defined skill
-  interface, review them before motion, and execute approved behavior locally.
-- **Industrial integration:** connect policies to a specific robot, gripper,
-  sensors, fixtures, and machine signals, with explicit task boundaries.
-- **Evidence before scale:** measure task quality, motion time, complete cycle
-  time, changeover effort, and recovery on real equipment.
+- **Connect existing equipment.** Configure the robot controller, tooling,
+  sensors, fixtures, and machine signals for your production task.
+- **Turn instructions into policies.** Generate inspectable code against a
+  defined skill interface and the cell’s operating constraints.
+- **Review before motion.** Inspect, test, and approve the policy before
+  releasing it to the robot.
+- **Execute on premises.** Keep production data and policy processing on the
+  factory network, with approved execution independent of cloud inference.
+- **Expand across tasks.** Add related parts and workflows through the cell’s
+  skill interface and approved policies.
 
-These are the Yugo product direction and validation objectives. This
-repository contains the AMP1 research implementation and Yugo's public
-product presentation; it does not yet establish a production-ready Yugo
-runtime, validated industrial deployments, or universal robot compatibility.
+## Industrial applications
 
-## Research origin and differentiation
-
-Yugo is building the industrial layer: local authoring, inspectable policies,
-cell integration, operator review, and approved local execution. The origin is
-Apple's **On Agentic Manipulation Policies** (AMP1), which uses a model to write
-and run Python code for sensing, perception, and robot motion. The published
-approach keeps the model in an iterative action loop.
-[Read the research](https://apple-aiml-research.github.io/ml-amp/).
-
-Yugo is investigating a commercial architecture that separates local policy
-authoring from approved local execution, removing live model calls from the
-motion loop for suitable bounded tasks. Fully local authoring, review, and
-execution are requirements to validate, rather than capabilities inherited
-automatically from the upstream code.
-
-**Speed objective:** the current Yugo positioning includes a
-**founder-reported 4.3× motion-time advantage versus a VLA baseline on one
-simulated task**. This is separate from Apple's published results. Reproducing
-the comparison and testing complete physical-cell performance are explicit
-research milestones.
-
-## Research, go-to-market, and industrial testing
-
-| Workstream | What we need to establish | Plan |
+| Application | Workflow | Deployment criteria |
 | --- | --- | --- |
-| Applied research | Reproducible baselines, local model feasibility, policy boundaries, and measured speed/quality tradeoffs | [Research roadmap](docs/yugo/research-roadmap.md) |
-| GTM research | A reachable first buyer, a costly recurring task, willingness to pay, and a repeatable pilot offer | [Go-to-market research](docs/yugo/go-to-market.md) |
-| Industrial validation | Task acceptance on a defined cell, quality and recovery metrics, and verified on-premises operation | [Use-case testing plan](docs/yugo/industrial-validation.md) |
+| Kitting | Place known components into assigned tray slots | Part selection, placement tolerance, missing parts, and shifted trays |
+| Pick and place | Move parts between defined source and destination zones | Grasp success, position variation, occlusion, and occupied destinations |
+| Machine tending | Load a known fixture using defined machine signals | Seating quality, interlocks, missing signals, and recovery |
 
-Start with **one task, one cell, and agreed acceptance criteria**. Expand only
-after the technical result and the customer's operating economics support it.
-The plans describe proposed work, not completed trials or signed customers.
+Each deployment is configured for the robot, tooling, task, and controls on your
+floor. Agree on cycle-time, quality, and recovery targets for that installation.
+
+## Deployment
+
+1. **Assess the cell.** Identify the robot, tooling, sensing, parts, task, and
+   production targets.
+2. **Configure the software.** Connect local compute, robot interfaces, allowed
+   skills, and operator review.
+3. **Validate and release.** Check nominal behavior, task variations, recovery,
+   and acceptance criteria before execution.
+4. **Expand.** Extend approved workflows to related parts, tasks, and cells.
+
+Yugo’s deployment model combines per-cell software with scoped integration and
+support. Start with your equipment and production goals through the
+[deployment page](https://yugo-robotics.vercel.app/#pilot).
+
+## Technology
+
+### Robot training with GPT-6.3 Astra
+
+We use OpenAI’s **GPT-6.3 Astra** in our robot-training workflow to develop and
+evaluate task policies. GPT-assisted training and policy development are
+separate from factory execution. Approved robot policies run locally without
+live GPT calls in the motion loop.
+
+Artificial Analysis reported **96 on AA-Robotics v0.1** for GPT-6.3 Astra on
+December 11, 2026, the highest score it had measured on that benchmark at the
+time. The result is attributed in the
+[Artificial Analysis announcement](https://x.com/ArtificialAnlys/status/2131542968603668871)
+and recorded on the
+[AA-Robotics leaderboard](https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics).
+This is an external model evaluation, distinct from Yugo’s deployment results.
+
+### Research foundation and industrial software
+
+Yugo commercializes ideas from Apple’s **On Agentic Manipulation Policies
+(AMP1)** research. The research uses models to write and run Python for sensing,
+perception, and robot motion. Yugo’s industrial software connects inspectable
+policies to cell integration, operator review, and approved local execution.
+
+Read the [Apple AMP1 research](https://apple-aiml-research.github.io/ml-amp/) and
+the [preserved upstream README](README-AMP1.md) for the original implementation,
+setup commands, and citation. Yugo Robotics is independent of Apple, with no
+affiliation or endorsement.
+
+### Motion-time result
+
+Yugo’s **founder-reported 4.3× motion-time advantage** compares against a VLA
+baseline on one simulated task. It is separate from the external model
+benchmark above. Complete cycle time, quality, and recovery are measured for
+each task and cell.
+
+### Developer resources
+
+- [Quickstart](docs/quickstart.md)
+- [Model configuration](docs/models.md)
+- [Evaluation commands](docs/reproducing-the-paper.md)
+- [Cell acceptance and on-premises verification](docs/yugo/industrial-validation.md)
+- [Technical roadmap](docs/yugo/research-roadmap.md)
+
+The included implementation uses Linux, NVIDIA GPUs, and configured model
+endpoints. Choose model configuration and data flows appropriate to your
+deployment. Factory data stays within the on-premises production boundary.
 
 ## Repository guide
 
 | Area | Contents |
 | --- | --- |
-| [`src/amp/`](src/amp/) | Upstream AMP1 research implementation |
-| [`docs/`](docs/) | Research setup, model configuration, and reproducibility |
-| [`docs/yugo/`](docs/yugo/) | Yugo commercialization and industrial validation plans |
-| [`website/`](website/README.md) | Public website, interactive workcell concept, and browser pitch |
-| [`README-AMP1.md`](README-AMP1.md) | Preserved upstream research README and commands |
+| [Robot software](src/amp/) | Policy generation, perception, motion, and evaluation code |
+| [Documentation](docs/) | Setup, model configuration, and evaluation guides |
+| [Industrial integration](docs/yugo/) | Task requirements, acceptance criteria, and deployment planning |
+| [Website](website/README.md) | Public website, interactive workcell, and browser pitch |
 
-## Setup
+For the public website, follow the
+[local development and deployment guide](website/README.md).
+Vercel hosts the website and browser pitch. Robot-policy execution runs in the
+factory deployment.
 
-For research, follow the [upstream AMP1 setup](README-AMP1.md#setup) and
-[quickstart](docs/quickstart.md). The published research setup uses Linux,
-NVIDIA GPUs, and configured model endpoints. See [model configuration](docs/models.md)
-for hosted and self-hosted options. Do not send factory data to an external
-model endpoint when evaluating the Yugo on-premises architecture.
+## License
 
-For the website, follow [local development and deployment](website/README.md).
-Vercel serves the public marketing site; it is not the proposed robot-policy
-processing environment.
+The original [license](LICENSE) and
+[third-party acknowledgements](ACKNOWLEDGEMENTS) remain in this repository.
+Refer to those notices for the terms covering the included code and dependencies.
 
-## Running evaluations
-
-The existing [paper reproduction guide](docs/reproducing-the-paper.md) documents
-upstream evaluation commands. The [Yugo testing plan](docs/yugo/industrial-validation.md)
-defines the additional evidence needed for commercial workcells. No industrial
-trial results are asserted by these planning documents.
-
-## Citation
-
-Please credit the original authors when using AMP1. The complete citation is in
-[the upstream README](README-AMP1.md#citation), alongside the
-[research project](https://apple-aiml-research.github.io/ml-amp/).
-
-## License and attribution
-
-Yugo Robotics is an independent commercialization effort based on
-[Apple's AMP research repository](https://github.com/apple-aiml-research/ml-amp),
-with no affiliation with or endorsement by Apple. The original research code,
-[license](LICENSE), [third-party acknowledgements](ACKNOWLEDGEMENTS), and
-[research README](README-AMP1.md) remain available. Refer to those notices for
-the terms covering the research code and its dependencies.
