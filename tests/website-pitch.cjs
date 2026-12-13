@@ -10,7 +10,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const root = path.resolve(__dirname, '../website');
 const artifacts = path.resolve(process.env.ARTIFACTS_DIR || path.join(require('node:os').tmpdir(), 'yugo-pitch-tests'));
 fs.mkdirSync(artifacts, { recursive: true });
-const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
+const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
 const server = http.createServer((request, response) => {
   let file;
   try { file = path.resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname)); }
@@ -42,15 +42,14 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '400');
     assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /JetBrains/);
     assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
-    await page.waitForFunction(() => {
-      const canvas = document.querySelector('#hero-signal');
-      return canvas.width > 0 && canvas.height > 0;
-    });
-    const pixels = await page.locator('#hero-signal').evaluate(canvas => {
-      const data = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
-      return data.some((value, i) => i % 4 === 3 && value > 0);
-    });
-    assert.ok(pixels, 'Shared hero lighting should paint the opening slide');
+    const studio = page.locator('[data-factory-scene][data-dark-studio]');
+    assert.equal(await studio.count(), 1);
+    await page.waitForFunction(() => document.querySelector('#vision .tech-studio').factorySnapshot().elapsed > 200);
+    assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The shared 3D studio draws the workcell');
+    assert.equal(await page.locator('.slide:has-text("AMP1")').count(), 1);
+    assert.match(await page.locator('#foundation').innerText(), /AMP1/);
+    assert.match(await page.locator('#performance').innerText(), /23.3%/);
+    await page.evaluate(() => document.fonts.ready);
     await page.screenshot({path:path.join(artifacts,'vision.png')});
 
     // Keyboard navigation through all 11 slides.
@@ -81,6 +80,20 @@ const server = http.createServer((request, response) => {
     assert.ok((await page.locator('#notes-content').innerText()).length > 20);
     await page.locator('.notes-toggle').click();
     const play = page.locator('.slide:not([hidden]) .scene-play');
+    await page.waitForFunction(() => document.querySelector('#product .tech-studio').factorySnapshot().running);
+    await play.click();
+    assert.ok(await studio.evaluate(el => el.factorySnapshot().paused));
+    const highlight = await page.locator('#product').evaluate(el => {
+      const phase = el.querySelector('.tech-studio').dataset.phase;
+      const line = { engage: 'tighten', return: 'check' }[phase] || phase;
+      return getComputedStyle(el.querySelector('.op-' + line)).color;
+    });
+    assert.equal(highlight, 'rgb(141, 255, 237)');
+    await play.click();
+    await page.locator('#product canvas').focus();
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'product');
+    await page.keyboard.press('Tab');
     // Return to the vision slide before checking the 3D control.
     await page.keyboard.press('Home');
     await page.waitForTimeout(200);
@@ -89,7 +102,11 @@ const server = http.createServer((request, response) => {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(() => document.querySelector('.scene-play').disabled);
     await page.emulateMedia({reducedMotion:'no-preference'});
-    assert.equal(await page.locator('#product').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+    for (const id of ['performance', 'foundation', 'approach']) {
+      await page.locator('#vision .tech-stats a[href="#' + id + '"]').click();
+      assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), id);
+      await page.keyboard.press('Home');
+    }
     for (let i=0; i<3; i++) {
       assert.equal(await page.locator('#beachhead .p-use-preview img').nth(i).getAttribute('src'), '/assets/workflow-' + i + '.svg');
     }
@@ -117,14 +134,35 @@ const server = http.createServer((request, response) => {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
     }
     await page.setViewportSize({width:390,height:844});
+    for (const width of [390,320]) {
+      await page.setViewportSize({width,height:844});
+      await page.keyboard.press('Home');
+      for (let n=0; n<11; n++) {
+        if (n) await page.keyboard.press('ArrowRight');
+        const fit = await page.locator('.slide:not([hidden])').evaluate(el => el.scrollWidth - el.clientWidth);
+        if (width === 390 && [0,4,5,8].includes(n)) {
+          await page.waitForTimeout(420);
+          await page.screenshot({path:path.join(artifacts, 'mobile-' + (n+1) + '.png')});
+        }
+        assert.ok(fit <= 1, 'Slide ' + (n+1) + ' overflows by ' + fit + 'px at ' + width);
+      }
+    }
+    await page.setViewportSize({width:390,height:844});
     await page.goto(url + 'pitch/#problem');
     await page.waitForTimeout(200);
     assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
     await page.screenshot({path:path.join(artifacts,'mobile-problem.png')});
 
+    await page.setViewportSize({width:1280,height:720});
     await page.emulateMedia({media:'print'});
     assert.equal(await page.locator('.slide:visible').count(), 11);
     assert.equal(await page.locator('.deck-footer').isVisible(), false);
+    const clipped = await page.locator('.slide').evaluateAll(slides =>
+      slides.filter(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1).map(el => el.id));
+    assert.deepEqual(clipped, [], 'No print clipping in the wide layout');
+    assert.equal(await page.locator('.studio-still:visible').count(), 3);
+    const pdf = await page.pdf({preferCSSPageSize:true, printBackground:true, path:path.join(artifacts,'pitch.pdf')});
+    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 11);
     await page.emulateMedia({media:'screen'});
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');

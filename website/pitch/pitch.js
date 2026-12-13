@@ -1,72 +1,19 @@
-const slideData = [
-  {
-    id: 'vision',
-    title: 'The vision',
-    notes:
-      'Yugo deploys intelligent software on existing robots. Lead with the customer’s equipment and production task. Policy generation, review, processing, and execution stay on premises.',
-  },
-  {
-    id: 'problem',
-    title: 'The problem',
-    notes:
-      'Connect the task to the cell’s equipment and production goals. Local policy execution keeps the motion loop independent of live model calls.',
-  },
-  {
-    id: 'performance',
-    title: '4.3× speed advantage',
-    notes:
-      'The 4.3× result compares motion time against a VLA baseline on one simulated task. It is not a general cycle-time guarantee. Set task-specific cycle-time, quality, and recovery targets for each installation.',
-  },
-  {
-    id: 'approach',
-    title: 'The approach',
-    notes:
-      'Keep the complete policy pipeline inside the factory. The operator reviews the policy before execution. Cell safety depends on the complete equipment and control system.',
-  },
-  {
-    id: 'foundation',
-    title: 'Technology',
-    notes:
-      'Yugo uses GPT-6.3 Astra for robot training and task-policy development. Artificial Analysis reported a score of 96 on AA-Robotics v0.1 on December 11, 2026. This is an external model result, separate from Yugo deployment metrics. Approved factory execution stays on premises without live GPT calls in the motion loop. Apple AMP1 is the research foundation. Yugo is independent of Apple.',
-  },
-  {
-    id: 'product',
-    title: 'The product',
-    notes:
-      'Walk through the example policy, bounded skill interface, review gate, and local execution. The panels illustrate the software workflow.',
-  },
-  {
-    id: 'beachhead',
-    title: 'Industrial use cases',
-    notes:
-      'Configure kitting, pick and place, or machine tending around the robot, tooling, parts, fixtures, signals, and acceptance criteria. Each task is validated for the cell.',
-  },
-  {
-    id: 'model',
-    title: 'Pricing per robot',
-    notes:
-      'The commercial unit is one robot. A custom subscription covers task training and agreed working hours. Pricing depends on the robot, task complexity, training scope, and operating schedule. Integration and support are scoped for the installation. No fixed rates, billing period, hour rollover, or overage terms are published.',
-  },
-  {
-    id: 'advantage',
-    title: 'Cell integration',
-    notes:
-      'Show how the robot interfaces, local data boundary, and operator workflow form the deployment. Integrate with the customer’s operating constraints.',
-  },
-  {
-    id: 'milestones',
-    title: 'Deployment plan',
-    notes:
-      'Assess the cell, configure local compute and skills, validate and release the task, then expand. Agree on the production targets and acceptance criteria for each installation.',
-  },
-  {
-    id: 'next',
-    title: 'Build with us',
-    notes:
-      'Invite the customer to plan deployment on existing robots. Collect the task, equipment, cycle-time, quality, and recovery requirements. Deployment inquiries go to contact@yugorobotics.com. The website prepares an email in the visitor’s email app and also offers a brief download.',
-  },
-];
+const speakerNotes = {
+  vision: 'Which of your existing robots would you like to give a new job? Use the workcell to introduce the two arms. The figures link to the motion comparison, model evaluation and on-site workflow.',
+  problem: 'Ask how the team handles changeovers today. In this example a wider bracket affects both robots. A tooling change may still be necessary, even if the controller interface stays the same.',
+  performance: 'Yugo compared robot motion time with a VLA baseline on one simulated task. Taking the baseline as 100%, dividing by 4.3 gives 23.3% after rounding. Waiting for parts, machine time and inspection can all limit output. The animation illustrates the task sequence and does not reproduce the benchmark.',
+  approach: 'Ask which data must stay within the plant. Production policy generation, processing, review, execution and logging take place on the factory network. Robot motion does not depend on an internet connection.',
+  foundation: 'Apple’s AMP1 research demonstrated a model using Python to sense, move and check outcomes. Yugo is independent of Apple and adds industrial integration, local policy generation, operator approval and execution records. We use GPT-6.3 Astra for robot training. Artificial Analysis reported 96 on AA-Robotics v0.1 on December 11, 2026. That score describes the model. We measure production performance separately at each installation.',
+  product: 'Follow the highlighted lines as the first arm retracts and the second moves into position. Pause or rotate the simulation for discussion. This illustrative Python example assumes the cell interfaces are already configured. In production, engineers test each program and operators approve it before release.',
+  beachhead: 'Ask which task repeats most frequently and where operators intervene. Pick a measurable result such as a complete kit, correct placement or a seated blank. Agree on the response to an exception.',
+  model: 'The commercial unit is one robot. Pricing depends on task complexity, training scope, tooling and the operating schedule. Integration and support depend on the installation. Ask how many robots run on each shift.',
+  advantage: 'Revisit the wider bracket. The team can retain the interface to compatible equipment as the job changes. Each new job still needs its own acceptance tests. Ask how many product variants share this cell.',
+  milestones: 'Agree on who owns the baseline, the tests and the release decision. Compare the entire cycle under comparable conditions, including faults and recovery. Confirm acceptance on the customer’s equipment.',
+  next: 'For a deployment discussion, ask for the robot model, tooling, production task and target cycle time. For an investment conversation, discuss how a first installation can expand to additional jobs, operating hours and robots. Contact Yugo at contact@yugorobotics.com.',
+};
 const slides = Array.from(document.querySelectorAll('.slide'));
+const studio = document.querySelector('[data-factory-scene]');
+const links = Array.from(document.querySelectorAll('#deck-overview [data-go]'));
 let current = 0;
 const overview = document.querySelector('#deck-overview');
 const overviewToggle = document.querySelector('.overview-toggle');
@@ -78,33 +25,37 @@ function closeOverview() {
 }
 function showSlide(index, updateHash = true) {
   current = Math.max(0, Math.min(slides.length - 1, index));
-  document.body.classList.toggle('deck-dark', current === 0);
+  const active = slides[current];
+  document.body.classList.toggle('deck-dark', active.classList.contains('tech-hero'));
+  // Keep the same WebGL context, camera and play state across the three studio views.
+  const slot = active.querySelector('.studio-slot');
+  if (slot && studio.parentElement !== slot) slot.append(studio);
   slides.forEach((s, i) => {
     s.hidden = i !== current;
     if (i === current) s.scrollTop = 0;
   });
   document.querySelector('.deck-counter').textContent =
     String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-  document.querySelector('.deck-title').textContent = slideData[current].title;
+  document.querySelector('.deck-title').textContent = links[current].lastChild.textContent.trim();
   document.querySelector('.slide-progress').style.width = ((current + 1) / slides.length) * 100 + '%';
   document.querySelector('.prev-slide').disabled = current === 0;
   const next = document.querySelector('.next-slide');
   next.disabled = current === slides.length - 1;
-  document.querySelector('#notes-content').textContent = slideData[current].notes;
-  document.querySelectorAll('[data-go]').forEach((a, i) => {
+  document.querySelector('#notes-content').textContent = speakerNotes[active.id];
+  links.forEach((a, i) => {
     if (i === current) a.setAttribute('aria-current', 'true');
     else a.removeAttribute('aria-current');
   });
-  if (updateHash) history.replaceState(null, '', '#' + slideData[current].id);
-  document.title = 'Yugo Robotics — ' + slideData[current].title;
+  if (updateHash) history.replaceState(null, '', '#' + active.id);
+  document.title = 'Yugo Robotics — ' + document.querySelector('.deck-title').textContent;
 }
 function fromHash() {
-  const index = slideData.findIndex((s) => s.id === location.hash.slice(1));
+  const index = slides.findIndex((s) => s.id === location.hash.slice(1));
   showSlide(index < 0 ? 0 : index, false);
 }
 document.querySelector('.prev-slide').addEventListener('click', () => showSlide(current - 1));
 document.querySelector('.next-slide').addEventListener('click', () => showSlide(current + 1));
-document.querySelectorAll('[data-go]').forEach((a) =>
+links.forEach((a) =>
   a.addEventListener('click', (e) => {
     e.preventDefault();
     showSlide(Number(a.dataset.go));
@@ -137,7 +88,7 @@ document.addEventListener('fullscreenchange', () => {
   fullButton.textContent = document.fullscreenElement ? 'Exit presentation' : 'Present';
 });
 document.addEventListener('keydown', (e) => {
-  if (document.activeElement.matches('.factory-canvas')) return;
+  if (e.defaultPrevented) return;
   if (e.altKey || e.ctrlKey || e.metaKey || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName))
     return;
   if (e.key === 'Escape') {
@@ -161,6 +112,14 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault();
     showSlide(slides.length - 1);
   }
+});
+document.querySelectorAll('.tech-stats a').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showSlide(slides.findIndex((slide) => '#' + slide.id === link.hash));
+    document.querySelector('#presentation').focus({ preventScroll: true });
+  });
 });
 window.addEventListener('hashchange', fromHash);
 fromHash();
