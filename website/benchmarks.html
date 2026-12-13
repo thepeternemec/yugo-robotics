@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Benchmarks — Yugo Robotics</title>
+    <title>Yugo’s AMP1 foundation — Benchmarks</title>
     <meta
       name="description"
-      content="Compare Apple AMP1 with other robot policies across five simulated manipulation benchmarks."
+      content="Explore the AMP1 research foundation behind Yugo Robotics, with five published benchmark comparisons and their relevance to industrial deployment."
     />
     <meta name="theme-color" content="#0f0f0f" />
     <link rel="canonical" href="https://yugo-robotics.vercel.app/benchmarks" />
@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
     <link rel="stylesheet" href="/technology.css?v=detail-1" />
     <link rel="stylesheet" href="/assembly.css?v=sync-1" />
-    <link rel="stylesheet" href="/benchmarks.css" />
+    <link rel="stylesheet" href="/benchmarks.css?v=yugo-context" />
     <noscript
       ><style>
         .menu-toggle,
@@ -95,14 +95,15 @@
 
     <main id="main" class="bench">
   <header class="bench-intro">
-    <span class="b-tag">Apple AMP1 research</span>
-    <h1>Robot manipulation<br><em>benchmarks</em></h1>
-    <p>How often can a robot finish the task? Explore five simulations from Apple’s AMP1 research, the foundation for Yugo’s approach to robot control.</p>
+    <span class="b-tag">Yugo Robotics · Based on AMP1</span>
+    <h1>The research behind<br><em>Yugo Robotics</em></h1>
+    <p>Yugo builds on Apple’s AMP1 approach to robot control. A model writes Python, uses perception tools and checks motion before execution. These five benchmarks show the research foundation we bring to industrial robots.</p>
     <nav aria-label="Jump to a benchmark"><a href="#RoboLab-120">RoboLab-120<strong>86%</strong></a><a href="#LIBERO-PRO">LIBERO-PRO<strong>95.2%</strong></a><a href="#robosuite">robosuite<strong>100%</strong></a><a href="#BEHAVIOR-1K">BEHAVIOR-1K<strong>96%</strong></a><a href="#RoboDojo">RoboDojo<strong>84.1%</strong></a></nav>
+<p class="b-attribution">Scores below are Apple’s published AMP1 and AMP1+ results. Yugo’s deployment performance is measured on the customer’s robot and task.</p>
   </header>
-  <div class="b-key"><span>AMP1 / AMP1+</span><span>Other methods</span><small>Task success · Higher is better</small></div>
+  <div class="b-key"><span>Yugo’s research foundation · AMP1 / AMP1+</span><span>Other methods</span><small>Task success · Higher is better</small></div>
   <section id="RoboLab-120">
-    <div><span class="b-tag">01 / 05</span><h2>RoboLab-120</h2><h3>Following instructions</h3><p>Across 120 tasks, AMP1 with Gemini 4 Argon scored 86% in 3,000 leaderboard episodes. The chart uses the paper’s 1,200 episodes per instruction style. Switch styles to see how wording affects performance.</p><small>* Astranomy ran separately with five attempts per task. Missing results are omitted.</small></div>
+    <div><span class="b-tag">01 / 05</span><h2>RoboLab-120</h2><h3>Following instructions</h3><p>Across 120 tasks, AMP1 with Gemini 4 Argon scored 86% in 3,000 leaderboard episodes. The chart uses the paper’s 1,200 episodes per instruction style. Switch styles to see how wording affects performance.</p><small>* Astranomy ran separately with five attempts per task. Missing results are omitted.</small><p class="b-context"><strong>In the Yugo context</strong>Yugo uses task instructions to generate robot programs. This benchmark helps explain why the wording of a task matters when defining a deployment.</p></div>
     <figure><figcaption><label>Instructions <select aria-label="Instruction style"><option value="default">Default</option><option value="vague">Vague</option><option value="specific">Specific</option></select></label><span>0 – 100%</span></figcaption>
     <div aria-live="polite"><ul  aria-label="RoboLab-120 default results"><li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>85.6%</b><i style="--score:85.6%"></i></li>
 <li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>82.8%</b><i style="--score:82.8%"></i></li>
@@ -124,7 +125,7 @@
 <li><span>π0.5</span><b>28.1%</b><i style="--score:28.1%"></i></li></ul></div>
     </figure></section>
 <section id="LIBERO-PRO">
-    <div><span class="b-tag">02 / 05</span><h2>LIBERO-PRO</h2><h3>Starting without practice</h3><p>AMP1 with Gemini 4 Argon completed 95.2% of 3,000 trials without practicing on these tasks. HarnessPAI reached 96.5% after adapting its code on examples from the evaluation.</p><small>CaP-Gym · 50 trials per task</small></div>
+    <div><span class="b-tag">02 / 05</span><h2>LIBERO-PRO</h2><h3>Starting without practice</h3><p>AMP1 with Gemini 4 Argon completed 95.2% of 3,000 trials without practicing on these tasks. HarnessPAI reached 96.5% after adapting its code on examples from the evaluation.</p><small>CaP-Gym · 50 trials per task</small><p class="b-context"><strong>In the Yugo context</strong>For Yugo deployments, this research supports exploring new tasks from instructions. Production acceptance still requires tests with the actual parts and workcell.</p></div>
     <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
     <div aria-live="polite"><ul  aria-label="LIBERO-PRO default results"><li><span>HarnessPAI</span><b>96.5%</b><i style="--score:96.5%"></i></li>
 <li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>95.2%</b><i style="--score:95.2%"></i></li>
@@ -138,7 +139,7 @@
 <li><span>π0 (fine-tuned)</span><b>0%</b><i style="--score:0%"></i></li></ul></div>
     </figure></section>
 <section id="robosuite">
-    <div><span class="b-tag">03 / 05</span><h2>robosuite</h2><h3>Coordinating two arms</h3><p>Seven tasks tested manipulation with one or two arms. AMP1 with Gemini 4 Argon completed all 700 trials, including two tasks that required both arms to work together.</p><small>CaP-Gym · 100 trials per task</small></div>
+    <div><span class="b-tag">03 / 05</span><h2>robosuite</h2><h3>Coordinating two arms</h3><p>Seven tasks tested manipulation with one or two arms. AMP1 with Gemini 4 Argon completed all 700 trials, including two tasks that required both arms to work together.</p><small>CaP-Gym · 100 trials per task</small><p class="b-context"><strong>In the Yugo context</strong>Yugo’s coordinated workcell illustrates this capability through a place-and-tighten sequence. These scores assess AMP1’s simulated tasks, with different robots and tooling.</p></div>
     <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
     <div aria-live="polite"><ul  aria-label="robosuite default results"><li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>100%</b><i style="--score:100%"></i></li>
 <li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>98.4%</b><i style="--score:98.4%"></i></li>
@@ -148,7 +149,7 @@
 <li><span>CaP-Agent0</span><b>68.3%</b><i style="--score:68.3%"></i></li></ul></div>
     </figure></section>
 <section id="BEHAVIOR-1K">
-    <div><span class="b-tag">04 / 05</span><h2>BEHAVIOR-1K</h2><h3>Moving and manipulating</h3><p>A mobile robot had to move into position and handle objects. Both AMP1 models succeeded in 48 of 50 trials. ASPIRE refined its programs over repeated attempts.</p><small>CaP-Gym · Two tasks with 25 trials each</small></div>
+    <div><span class="b-tag">04 / 05</span><h2>BEHAVIOR-1K</h2><h3>Moving and manipulating</h3><p>A mobile robot had to move into position and handle objects. Both AMP1 models succeeded in 48 of 50 trials. ASPIRE refined its programs over repeated attempts.</p><small>CaP-Gym · Two tasks with 25 trials each</small><p class="b-context"><strong>In the Yugo context</strong>For industrial partners, mobile manipulation means testing navigation and object handling together. This research gives context for evaluating that broader workflow.</p></div>
     <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
     <div aria-live="polite"><ul  aria-label="BEHAVIOR-1K default results"><li><span>ASPIRE (Opus 5.5)</span><b>100%</b><i style="--score:100%"></i></li>
 <li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>96%</b><i style="--score:96%"></i></li>
@@ -160,7 +161,7 @@
 <li><span>Human-written programs</span><b>54%</b><i style="--score:54%"></i></li></ul></div>
     </figure></section>
 <section id="RoboDojo">
-    <div><span class="b-tag">05 / 05</span><h2>RoboDojo</h2><h3>Learning from practice</h3><p>AMP1+ reached 84.1% after practice, 15.2 percentage points ahead of Q0-Preview. This result measures a policy that had opportunities to refine its approach.</p><small>AMP1+ · After practice</small></div>
+    <div><span class="b-tag">05 / 05</span><h2>RoboDojo</h2><h3>Learning from practice</h3><p>AMP1+ reached 84.1% after practice, 15.2 percentage points ahead of Q0-Preview. This result measures a policy that had opportunities to refine its approach.</p><small>AMP1+ · After practice</small><p class="b-context"><strong>In the Yugo context</strong>For Yugo, the deployment process includes refining a task and checking the outcome. This benchmark shows the effect of practice in the underlying AMP1 research.</p></div>
     <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
     <div aria-live="polite"><ul  aria-label="RoboDojo default results"><li class="amp"><span>AMP1+</span><b>84.1%</b><i style="--score:84.1%"></i></li>
 <li><span>Q0-Preview</span><b>68.9%</b><i style="--score:68.9%"></i></li>
@@ -171,7 +172,7 @@
 <li><span>EmbodiedEvo</span><b>39%</b><i style="--score:39%"></i></li>
 <li><span>WALL-OSS-1.0-lite</span><b>35%</b><i style="--score:35%"></i></li></ul></div>
     </figure></section>
-  <aside><h2>What this means for your robot</h2><p>Apple’s scores describe simulated tasks. To evaluate Yugo on your line, measure completed cycles, placement error and recovery time with your own parts and tooling.</p><a href="https://apple-aiml-research.github.io/ml-amp/#benchmarks">Source · Apple’s AMP1 benchmarks ↗</a></aside>
+  <aside><h2>From AMP1 research<br>to your factory floor</h2><p>Yugo applies this foundation through Python robot programs, on-premises execution and checks around your robot, tooling and process. Deployment evaluation measures completed cycles, placement error and recovery time on your line.</p><div class="b-actions"><button type="button" class="button blue" data-open-brief>Plan your deployment ↗</button><a href="/technology">Explore Yugo’s technology →</a></div><a href="https://apple-aiml-research.github.io/ml-amp/#benchmarks">Source · Apple’s AMP1 benchmarks ↗</a></aside>
 </main>
 <script>
   const stylePicker = document.querySelector('.bench select');

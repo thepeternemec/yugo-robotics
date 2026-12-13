@@ -36,3 +36,9 @@
 .bench aside p {max-width:680px;margin:auto}
 .bench aside a {display:inline-block;color:var(--blue)}
 @media(max-width:800px){.bench section{grid-template-columns:1fr;gap:30px}.bench nav{grid-template-columns:repeat(2,1fr)}.bench nav a:last-child{grid-column:1/-1}.b-key small{margin:0}.bench figcaption{gap:4px}.bench nav a{padding:10px}.bench li{font-size:14px}}
+
+.bench-intro .b-attribution {font-size:13px;line-height:1.55;color:#aaa;margin:22px auto 0;max-width:740px}
+.bench .b-context {font-size:15px;border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+.b-context strong {display:block;font:12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--blue);margin-bottom:8px}
+.b-actions {display:flex;justify-content:center;align-items:center;gap:24px;margin:28px 0 8px;flex-wrap:wrap}
+.bench .b-actions a {margin:0}
