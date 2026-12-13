@@ -3,67 +3,67 @@ const slideData = [
     id: 'vision',
     title: 'The vision',
     notes:
-      'Yugo builds on-premises robot intelligence for industrial cells; its origin is Apple’s open AMP1 research. Lead with 4.3× faster motion versus the VLA baseline on one simulated task and the complete on-premises boundary. Physical-cell proof is still a validation milestone.',
+      'Yugo deploys intelligent software on existing robots. Lead with the customer’s equipment and production task. Policy generation, review, processing, and execution stay on premises.',
   },
   {
     id: 'problem',
     title: 'The problem',
     notes:
-      'Treat these as discovery hypotheses, not established findings about Yugo customers. Ask prospective design partners to show their last changeover: time spent, people involved, failure modes, and data requirements.',
+      'Connect the task to the cell’s equipment and production goals. Local policy execution keeps the motion loop independent of live model calls.',
   },
   {
     id: 'performance',
     title: '4.3× speed advantage',
     notes:
-      'The user reports a 4.3× speedup versus the VLA baseline. The supplied earlier pitch describes motion time on one simulated task. Keep that scope visible: this is not yet a physical robot result, end-to-end cycle-time claim, or general guarantee across tasks. The 23.3% bar is 100 divided by 4.3, rounded. Do not invent absolute seconds, task names, run counts, hardware, a VLA model name, or a methodology. Keep supporting benchmark artifacts available for investor review. A VLA can run locally; do not claim VLA architecture inherently requires a cloud.',
+      'The 4.3× result compares motion time against a VLA baseline on one simulated task. It is not a general cycle-time guarantee. Set task-specific cycle-time, quality, and recovery targets for each installation.',
   },
   {
     id: 'approach',
     title: 'The approach',
     notes:
-      'Draw one factory boundary around all three stages. Policy generation and processing are local, not just robot execution. The authoring model runs on factory hardware. Approved policies execute without a live model in the motion loop. Safety remains the responsibility of the complete cell design and suitable controls.',
+      'Keep the complete policy pipeline inside the factory. The operator reviews the policy before execution. Cell safety depends on the complete equipment and control system.',
   },
   {
     id: 'foundation',
-    title: 'Our origin',
+    title: 'Technology',
     notes:
-      'Attribute AMP1 to Apple as the research origin, not the product. Its model writes and executes code in an iterative action loop. Yugo is developing separate local authoring and approved local execution, cell adapters and operator review. These require their own local-model and physical-cell evaluation. The 4.3× result is founder-reported, not an Apple result. Yugo is independent of Apple.',
+      'Apple’s AMP1 research is the foundation for the code-writing approach. Yugo supplies the industrial layer for local policy generation, cell integration, review, and execution. Yugo is independent of Apple.',
   },
   {
     id: 'product',
     title: 'The product',
     notes:
-      'Walk through the boundaries rather than the syntax. The model authors against a controlled interface. The approved policy calls skills; the local runtime enforces operational constraints. Safety must come from the complete cell design and suitable controls, not a language model’s output.',
+      'Walk through the example policy, bounded skill interface, review gate, and local execution. The panels illustrate the software workflow.',
   },
   {
     id: 'beachhead',
     title: 'Industrial use cases',
     notes:
-      'These are pilot candidates, not completed trials. Start with kitting or bounded pick and place in an existing cell. Define parts, fixtures, robot, quality checks, and recovery. Machine tending follows only with understood signals, interlocks and integration responsibility. Report every started attempt and intervention.',
+      'Configure kitting, pick and place, or machine tending around the robot, tooling, parts, fixtures, signals, and acceptance criteria. Each task is validated for the cell.',
   },
   {
     id: 'model',
-    title: 'Go to market',
+    title: 'Deployment model',
     notes:
-      'Commercial research is planned, not completed outreach. Reconstruct actual changeovers with plant managers, engineers, operators, IT/OT owners and integrators. Test willingness to pay with a scoped paid-pilot proposal. Per-cell software plus scoped integration is a hypothesis; no prices, customers or revenue are asserted.',
+      'Scope the cell, deploy local software, and expand to related tasks. The commercial model combines per-cell software with scoped integration and support. This slide makes no customer or revenue claims.',
   },
   {
     id: 'advantage',
-    title: 'What must compound',
+    title: 'Cell integration',
     notes:
-      'This is an intended source of differentiation, not an existing moat. Be ready to explain what Yugo will own beyond an open-source wrapper: integration assets, evaluations, deployment discipline, and operator adoption. Do not make unsupported assertions about named competitors.',
+      'Show how the robot interfaces, local data boundary, and operator workflow form the deployment. Integrate with the customer’s operating constraints.',
   },
   {
     id: 'milestones',
-    title: 'Research to proof',
+    title: 'Deployment plan',
     notes:
-      'First obtain the underlying 4.3× task, VLA checkpoint, hardware, timing boundaries and raw attempts. Evaluate local authoring on held-out tasks. Test nominal behavior, controlled exceptions and recovery on one defined cell. Separate motion time from complete cycle time, authoring, review and changeover. Verify all data paths with external egress blocked.',
+      'Assess the cell, configure local compute and skills, validate and release the task, then expand. Agree on the production targets and acceptance criteria for each installation.',
   },
   {
     id: 'next',
     title: 'Build with us',
     notes:
-      'The current call to action is a design-partner discussion. Add verified founder biographies, current prototype status, customer evidence, and a specific funding ask once supplied. Until then, do not imply an active fundraise, named team, or signed customers.',
+      'Invite the customer to plan deployment on existing robots. Collect the task, equipment, cycle-time, quality, and recovery requirements. The website brief downloads locally and does not submit an inquiry.',
   },
 ];
 const slides = Array.from(document.querySelectorAll('.slide'));
