@@ -6,138 +6,23 @@
     <title>Technology — Yugo Robotics</title>
     <meta
       name="description"
-      content="The technology behind Yugo Robotics. On-premises policy generation, inspectable code and local execution."
+      content="Inside Yugo Robotics: an on-premises policy pipeline, inspectable robot code, operator review, and local execution for industrial cells."
     />
+    <meta name="theme-color" content="#0f0f0f" />
     <link rel="canonical" href="https://yugo-robotics.vercel.app/technology" />
     <link rel="icon" href="/assets/favicon-mono.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/landing.css?v=features-1" />
-    <link rel="stylesheet" href="/story.css?v=signals-2" />
+    <link rel="stylesheet" href="/landing.css?v=features-2" />
+    <link rel="stylesheet" href="/story.css?v=pricing-1" />
     <link rel="stylesheet" href="/light.css?v=signals-2" />
-    <style>
-      .technology-page .site-header:not(.pinned) .header-inner {
-        background: white;
-      }
-
-      .technology-page .site-header {
-        position: relative;
-        transform: none;
-        height: 76px;
-        color: var(--ink);
-        border-bottom: 1px solid var(--line);
-      }
-      .technology-page .header-inner {
-        height: 76px;
-      }
-      .technology-page .tech-nav {
-        display: flex;
-        gap: 24px;
-        align-items: center;
-        font: 12px var(--mono);
-        text-transform: uppercase;
-      }
-      .technology-page h1 {
-        font-size: clamp(34px, 5vw, 56px);
-        white-space: normal;
-        max-width: 900px;
-        margin: auto;
-      }
-      .technology-page h1 em {
-        color: var(--blue);
-        font-style: normal;
-      }
-      .technology-page .tech-copy {
-        max-width: 740px;
-        margin: 40px auto 0;
-        text-align: left;
-      }
-      .technology-page .tech-copy h3 {
-        margin: 28px 0 12px;
-      }
-      .technology-page .tech-copy p {
-        font-size: 18px;
-        line-height: 1.65;
-        margin-bottom: 16px;
-      }
-      .technology-page .tech-copy a {
-        color: var(--blue);
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-      .technology-page .tech-end {
-        padding: 32px;
-        text-align: center;
-        border-top: 1px solid var(--line);
-        font-size: 13px;
-        color: var(--text);
-      }
-      @media (max-width: 600px) {
-        .technology-page .tech-nav > a:first-child {
-          display: none;
-        }
-        .technology-page .tech-nav {
-          gap: 12px;
-        }
-        .technology-page .tech-nav .button {
-          font-size: 11px;
-          padding-inline: 12px;
-        }
-        .technology-page .tech-copy p {
-          font-size: 16px;
-        }
-      }
-      .technology-page .tech-benchmark {
-        display: grid;
-        grid-template-columns: 150px 1fr;
-        gap: 24px;
-        padding: 28px;
-        border: 1px solid #d6e5ff;
-        border-radius: 8px;
-        background: linear-gradient(145deg, #f3f8ff, white);
-        margin: 28px 0 12px;
-        align-items: center;
-      }
-      .technology-page .tech-score {
-        font:
-          400 76px/1 Geist,
-          sans-serif;
-        letter-spacing: -0.05em;
-        color: var(--blue);
-      }
-      .technology-page .tech-score > span {
-        display: block;
-        font: 12px var(--mono);
-        letter-spacing: 0;
-        margin-top: 8px;
-        color: var(--text);
-      }
-      .technology-page .tech-benchmark h3 {
-        margin: 0 0 12px;
-      }
-      .technology-page .tech-benchmark p {
-        font-size: 15px;
-        line-height: 1.55;
-      }
-      .technology-page .tech-benchmark .tech-source,
-      .technology-page .tech-caption {
-        font-size: 12px;
-        line-height: 1.6;
-        margin-bottom: 0;
-      }
-      @media (max-width: 600px) {
-        .technology-page .tech-benchmark {
-          grid-template-columns: 1fr;
-          padding: 22px;
-          gap: 20px;
-        }
-        .technology-page .tech-score > span {
-          display: inline;
-          margin-left: 10px;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="/technology.css?v=tech-1" />
   </head>
-  <body class="technology-page">
+  <body class="landing-page technology-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
+    <a class="cx-announce" href="#pipeline"
+      ><span class="cx-announce-label">TECHNOLOGY</span
+      ><span><strong>On-premises policy pipeline</strong> · task to local execution</span
+      ><span class="explore">Explore →</span></a
+    >
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="/" aria-label="Yugo Robotics home"
@@ -147,101 +32,460 @@
             /></svg
           >Yugo Robotics</a
         >
-        <nav class="tech-nav" aria-label="Technology navigation">
-          <a href="/">Platform</a><a href="/#pilot" class="button">Plan deployment →</a>
+        <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+        </button>
+        <nav id="main-nav" aria-label="Main navigation">
+          <a href="/">Platform</a><a href="/technology" aria-current="page">Technology</a><a href="/#pricing">Pricing</a
+          ><a href="#training">Astra training</a><a href="/#questions">FAQ</a>
         </nav>
+        <div class="header-actions">
+          <a class="header-login" href="/#questions">FAQ</a
+          ><a class="button header-cta" href="#deploy">PLAN DEPLOYMENT</a>
+        </div>
       </div>
     </header>
+
     <main id="main">
-      <div class="light-sections">
-        <section>
-          <div class="section-heading">
-            <h1>Train with Astra.<br /><em>Run on premises.</em></h1>
-            <p>
-              Generate inspectable policies on premises. Review them with your team. Execute locally through the cell’s
-              skill interface.
+      <section class="tech-hero">
+        <div class="tech-hero-inner">
+          <div class="tech-hero-copy">
+            <p class="eyebrow light">TECHNOLOGY / ON PREMISES</p>
+            <h1>Intelligence that stays <span class="hero-highlight">inside your factory.</span></h1>
+            <p class="tech-hero-lead">
+              Yugo turns a task instruction and cell context into an inspectable policy, reviews it with your team, and
+              executes it locally through a bounded skill interface.
             </p>
+            <div class="hero-actions tech-hero-actions">
+              <a class="button tech-primary" href="#pipeline">See the pipeline <span aria-hidden="true">→</span></a
+              ><a class="button tech-secondary" href="#deploy">Plan deployment</a>
+            </div>
+            <div class="tech-stats">
+              <div><strong>4.3×</strong><span>motion-time result*</span></div>
+              <div><strong>100%</strong><span>policy processing on premises</span></div>
+              <div><strong>0</strong><span>cloud calls in the motion loop</span></div>
+            </div>
+            <p class="tech-fine">*Founder-reported versus the VLA baseline on one simulated task.</p>
           </div>
-          <div class="tech-copy">
-            <h3>Robot training with GPT-6.3 Astra</h3>
-            <p>
-              We use OpenAI’s GPT-6.3 Astra in our robot-training workflow to develop and evaluate task policies.
-              Training and development are separate from production execution. Your factory runtime executes approved
-              policies locally.
-            </p>
-            <div class="tech-benchmark">
-              <div class="tech-score">96<span>/100</span></div>
-              <div>
-                <h3>AA-Robotics v0.1</h3>
-                <p>
-                  Artificial Analysis reported the highest score it had measured on this benchmark for GPT-6.3 Astra on
-                  December 11, 2026.
-                </p>
-                <p class="tech-source">
-                  <a
-                    href="https://x.com/ArtificialAnlys/status/2131542968603668871"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Artificial Analysis announcement ↗</a
-                  >
-                  ·
-                  <a
-                    href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Benchmark results ↗</a
-                  >
-                </p>
+          <div class="tech-map" aria-label="On-premises policy pipeline diagram">
+            <div class="tech-map-head">
+              <span>FACTORY NETWORK / CELL 01</span><span class="tech-live"><i></i> LOCAL</span>
+            </div>
+            <div class="tech-map-body">
+              <div class="tech-map-flow">
+                <div class="tech-map-node">
+                  <span class="tech-node-num">01</span>
+                  <div><b>Task</b><small>Instruction + cell context</small></div>
+                  <em>INPUT</em>
+                </div>
+                <span class="tech-connector" aria-hidden="true"></span>
+                <div class="tech-map-node">
+                  <span class="tech-node-num">02</span>
+                  <div><b>Local model</b><small>Authors an inspectable policy</small></div>
+                  <em>ON PREM</em>
+                </div>
+                <span class="tech-connector" aria-hidden="true"></span>
+                <div class="tech-map-node tech-gate">
+                  <span class="tech-node-num">03</span>
+                  <div><b>Review</b><small>Operator approves the policy</small></div>
+                  <em>GATE</em>
+                </div>
+                <span class="tech-connector" aria-hidden="true"></span>
+                <div class="tech-map-node tech-active">
+                  <span class="tech-node-num">04</span>
+                  <div><b>Skill API</b><small>Bounded robot actions</small></div>
+                  <em>EXECUTE</em>
+                </div>
+              </div>
+              <div class="tech-map-side">
+                <div class="tech-boundary-card">
+                  <span>FACTORY BOUNDARY</span><b>0 cloud calls</b><small>Policy + factory data stay local</small>
+                </div>
+                <div class="tech-mini">
+                  <span>CYCLE TIME</span><strong>Task-specific</strong
+                  ><svg viewBox="0 0 120 28" aria-hidden="true">
+                    <polyline points="0,20 14,18 28,21 42,15 56,17 70,11 84,14 98,8 112,10 120,7" />
+                  </svg>
+                </div>
+                <div class="tech-mini"><span>REVIEW</span><strong>Required</strong><small>Before motion</small></div>
               </div>
             </div>
-            <p class="tech-caption">
-              External model evaluation. Yugo’s cycle time, quality, and recovery are measured for each robot and task.
-            </p>
-            <h3>On-premises production execution</h3>
-            <p>
-              Approved policies run through the robot’s defined skill interface on factory hardware. Execution does not
-              wait for live Astra or cloud inference. Production images, robot state, and execution records stay on the
-              factory network.
-            </p>
-            <h3>From AMP1 research to Yugo software</h3>
-            <p>
-              Yugo Robotics commercializes ideas from Apple’s open AMP1 research. AMP1 uses a model to write and run
-              Python for sensing, perception, and robot motion.
-            </p>
-            <p>
-              Yugo’s industrial software separates policy generation from approved execution. A bounded skill interface,
-              cell integration, operator review, and local runtime connect the policy to the robot and its equipment.
-            </p>
-            <p>
-              <a href="https://apple-aiml-research.github.io/ml-amp/"
-                >Read Apple’s On Agentic Manipulation Policies research ↗</a
-              >
-            </p>
-            <h3>A local policy pipeline</h3>
-            <p>
-              Instructions, images, robot state, policy generation, and execution stay on factory hardware. Approved
-              policies call defined skills without a live model call in the motion loop.
-            </p>
-            <h3>Deployment for a defined cell</h3>
-            <p>
-              Each installation is scoped to the robot controller, tooling, sensing, skill interface, and acceptance
-              criteria. Review and cell validation establish which policies can run on that setup.
-            </p>
-            <h3>About the motion-time result</h3>
-            <p>
-              The founder-reported 4.3× result compares motion time with a VLA baseline on one simulated task. Complete
-              cycle time and hardware performance require task-specific measurements. The website’s workcell animation
-              illustrates the workflow.
-            </p>
-            <p>Yugo Robotics is independent of Apple. Apple does not endorse or operate Yugo.</p>
+            <div class="tech-map-foot"><span>policy.py</span><span>inspectable · local · reviewed</span></div>
           </div>
-          <a class="button" href="/#pricing">Explore pricing per robot →</a>
+        </div>
+      </section>
+
+      <div class="light-sections">
+        <section id="training" class="tech-section">
+          <div class="section-heading">
+            <p class="eyebrow">ROBOT TRAINING</p>
+            <h2>Train with Astra. <em>Run on premises.</em></h2>
+            <p>
+              We use GPT-6.3 Astra to develop and evaluate task policies. Training and development are separate from
+              approved production execution on factory hardware.
+            </p>
+          </div>
+          <div class="tech-bench-grid">
+            <div class="tech-bench-stat">
+              <strong>96<span>/100</span></strong>
+              <p>GPT-6.3 Astra<br />AA-Robotics v0.1</p>
+              <span>EXTERNAL MODEL EVALUATION</span>
+            </div>
+            <div class="tech-bench-chart">
+              <h3>Robot training with GPT-6.3 Astra</h3>
+              <p style="font-size: 16px; line-height: 1.6; color: var(--text); margin-top: 16px">
+                Artificial Analysis reported its highest measured score on AA-Robotics v0.1 for GPT-6.3 Astra on
+                December 11, 2026.
+              </p>
+              <p style="font-size: 14px; line-height: 1.6; margin-top: 16px">
+                <a
+                  class="text-link"
+                  href="https://x.com/ArtificialAnlys/status/2131542968603668871"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Artificial Analysis announcement ↗</a
+                >
+                ·
+                <a
+                  class="text-link"
+                  href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Benchmark results ↗</a
+                >
+              </p>
+              <h3 style="margin-top: 28px">Approved policies execute locally.</h3>
+              <p style="font-size: 16px; line-height: 1.6; color: var(--text); margin-top: 16px">
+                Factory execution runs through the cell’s defined skill interface, without live GPT or cloud calls in
+                the motion loop. Production images, robot state, and execution records stay on premises.
+              </p>
+              <p>
+                External model score. Yugo’s cycle time, quality, and recovery are measured for each robot and task.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section id="pipeline" class="tech-section tech-pipeline">
+          <div class="section-heading">
+            <p class="eyebrow">THE PIPELINE</p>
+            <h2>One instruction. <em>Four boundaries.</em></h2>
+            <p>Authoring, review, and execution are separate steps. Each one leaves evidence your team can inspect.</p>
+          </div>
+          <div class="tech-flow">
+            <article class="tech-step">
+              <span class="tech-step-num">01 / INGEST</span
+              ><span class="tech-step-icon"
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" /></svg
+              ></span>
+              <h3>Task + cell context</h3>
+              <p>The instruction, parts, fixture, robot, and constraints define the job.</p>
+              <span class="tech-step-tag">LOCAL INPUT</span>
+            </article>
+            <article class="tech-step">
+              <span class="tech-step-num">02 / AUTHOR</span
+              ><span class="tech-step-icon"
+                ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8-4 4 4 4m6-8 4 4-4 4M13 5l-2 14" /></svg
+              ></span>
+              <h3>Inspectable policy</h3>
+              <p>A local model writes policy.py against the cell’s bounded skill interface.</p>
+              <span class="tech-step-tag">ON PREMISES</span>
+            </article>
+            <article class="tech-step">
+              <span class="tech-step-num">03 / REVIEW</span
+              ><span class="tech-step-icon"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m9 12 2 2 4-4M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" /></svg
+              ></span>
+              <h3>Operator gate</h3>
+              <p>Static checks, simulation, and an explicit approval happen before motion.</p>
+              <span class="tech-step-tag">HUMAN APPROVAL</span>
+            </article>
+            <article class="tech-step">
+              <span class="tech-step-num">04 / EXECUTE</span
+              ><span class="tech-step-icon"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                  <path d="m10 8 6 4-6 4Z" /></svg
+              ></span>
+              <h3>Local runtime</h3>
+              <p>The approved policy calls defined skills in the cell, without a live model call.</p>
+              <span class="tech-step-tag">CELL 01</span>
+            </article>
+          </div>
+          <p class="tech-note">Illustrative workflow. Task setup and acceptance criteria are defined for each cell.</p>
+        </section>
+
+        <section id="runtime" class="tech-section tech-runtime">
+          <div class="tech-runtime-grid">
+            <div class="tech-runtime-copy">
+              <p class="eyebrow">THE RUNTIME</p>
+              <h2>A readable policy.<br /><em>A local runtime.</em></h2>
+              <p>
+                The policy is code, not a hidden model response. Your team can read what the robot will do, check the
+                skill calls, and approve the run before it reaches motion.
+              </p>
+              <div class="tech-runtime-list">
+                <div><span>01</span><b>Local authoring</b><small>Generated on factory hardware.</small></div>
+                <div><span>02</span><b>Bounded skills</b><small>Only the actions the cell exposes.</small></div>
+                <div><span>03</span><b>Review gate</b><small>An operator approves the policy.</small></div>
+                <div><span>04</span><b>No cloud loop</b><small>Execution does not call a model.</small></div>
+              </div>
+            </div>
+            <div class="tech-code-card">
+              <div class="tech-code-top">
+                <span>policy.py / CELL 01</span><button type="button" data-copy-code>Copy</button>
+              </div>
+              <pre id="policy-code"><span class="tech-code-muted"># on-premises policy · cell 01</span>
+task = "place component"
+part = scene.find(<span class="tech-code-string">"component"</span>)
+fixture = scene.find(<span class="tech-code-string">"fixture"</span>)
+
+<span class="tech-code-key">skills.pick</span>(part)
+<span class="tech-code-key">skills.place</span>(fixture.slot(1))
+<span class="tech-code-key">skills.verify_placement</span>(part, fixture)
+
+<span class="tech-code-muted"># review required before motion</span></pre>
+              <div class="tech-code-foot"><span>BOUNDED SKILL API</span><span>REVIEW REQUIRED</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="boundary" class="tech-section tech-boundary">
+          <div class="section-heading">
+            <p class="eyebrow">THE BOUNDARY</p>
+            <h2>The boundary is <em>the architecture.</em></h2>
+            <p>
+              Images, instructions, robot state, and policies stay on the factory network. There is no cloud step in the
+              policy pipeline.
+            </p>
+          </div>
+          <div class="tech-boundary-grid">
+            <div class="tech-boundary-copy">
+              <div class="tech-boundary-row"><span>Task and cell data</span><b>LOCAL ONLY</b></div>
+              <div class="tech-boundary-row"><span>Policy generation</span><b>ON PREMISES</b></div>
+              <div class="tech-boundary-row"><span>Operator review</span><b>IN THE FACTORY</b></div>
+              <div class="tech-boundary-row"><span>Execution</span><b>LOCAL RUNTIME</b></div>
+              <div class="tech-boundary-row"><span>Cloud processing</span><b class="blocked">BLOCKED</b></div>
+              <p class="tech-note">Safety remains the responsibility of the complete cell design and its controls.</p>
+            </div>
+            <div class="tech-boundary-card">
+              <div class="tech-boundary-card-head"><span>ON-PREMISES COMPLETION</span><span>CELL 01</span></div>
+              <div class="tech-donut-wrap">
+                <svg
+                  class="tech-donut"
+                  viewBox="0 0 100 100"
+                  role="img"
+                  aria-label="100 percent of policy processing on premises, zero cloud calls"
+                >
+                  <circle class="tech-donut-track" cx="50" cy="50" r="40" />
+                  <circle class="tech-donut-value" cx="50" cy="50" r="40" />
+                </svg>
+                <div><strong>100%</strong><span>policy processing on premises</span></div>
+              </div>
+              <div class="tech-boundary-card-row"><span>Cloud calls</span><b>0</b></div>
+              <div class="tech-boundary-card-row"><span>External egress</span><b>NONE</b></div>
+              <div class="tech-boundary-card-row"><span>Policy record</span><b>INSPECTABLE</b></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="benchmark" class="tech-section tech-bench">
+          <div class="section-heading">
+            <p class="eyebrow">THE MEASURED SCOPE</p>
+            <h2>4.3× faster motion. <em>One measured scope.</em></h2>
+            <p>Generate the policy on premises. Execute it locally without live inference in the motion loop.</p>
+          </div>
+          <div class="tech-bench-grid">
+            <div class="tech-bench-stat">
+              <strong>4.3<span>×</span></strong>
+              <p>faster motion versus the VLA baseline</p>
+              <span>Founder-reported · one simulated task</span>
+            </div>
+            <div class="tech-bench-chart">
+              <div class="tech-chart-head"><span>RELATIVE MOTION TIME</span><span>ILLUSTRATIVE</span></div>
+              <div class="tech-bar-row">
+                <div><span>VLA baseline</span><b>100%</b></div>
+                <div class="tech-track"><span class="tech-bar baseline"></span></div>
+              </div>
+              <div class="tech-bar-row">
+                <div><span>Yugo local policy</span><b>23.3%</b></div>
+                <div class="tech-track"><span class="tech-bar yugo"></span></div>
+              </div>
+              <svg
+                class="tech-line-chart"
+                viewBox="0 0 520 120"
+                role="img"
+                aria-label="Illustrative relative motion time: baseline stays near 100 percent while the Yugo policy drops toward 23 percent."
+              >
+                <g class="tech-grid">
+                  <path d="M0 100H520M0 70H520M0 40H520M0 10H520" />
+                  <path d="M0 10V110M130 10V110M260 10V110M390 10V110M520 10V110" />
+                </g>
+                <path class="tech-area" d="M0 86 C60 82 100 80 150 76 S260 66 320 52 S430 28 520 20 L520 110 L0 110Z" />
+                <path class="tech-line baseline" d="M0 78 C120 76 260 74 400 72 S500 70 520 70" />
+                <path class="tech-line yugo" d="M0 102 C80 94 140 82 210 66 S360 34 440 24 S500 19 520 18" />
+                <circle class="tech-dot" cx="520" cy="18" r="4" />
+              </svg>
+              <div class="tech-chart-foot"><span>START</span><span>COMPLETE</span></div>
+              <p>Relative motion time · VLA baseline = 100%. Not a physical-cell or end-to-end cycle-time result.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="deploy" class="tech-section tech-deploy">
+          <div class="section-heading">
+            <p class="eyebrow">THE DEPLOYMENT PATH</p>
+            <h2>Start with <em>one cell.</em></h2>
+            <p>
+              A bounded first deployment. One task, one cell, a measurable baseline, and an explicit acceptance test.
+            </p>
+          </div>
+          <div class="tech-steps">
+            <article>
+              <span>01</span>
+              <h3>Scope</h3>
+              <p>Define the robot, tooling, parts, fixtures, signals, and the task’s completion condition.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Validate</h3>
+              <p>
+                Record the baseline, generate and review the policy, then test nominal behavior and controlled
+                exceptions.
+              </p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Deploy</h3>
+              <p>
+                Run the approved policy locally, keep the operator gate, and measure complete cycle time and recovery.
+              </p>
+            </article>
+          </div>
+          <div class="tech-deploy-actions">
+            <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20Robotics%20deployment"
+              >Plan a deployment <span aria-hidden="true">→</span></a
+            ><a class="text-link" href="/#pricing">Custom pricing per robot →</a>
+          </div>
+        </section>
+
+        <section id="faq" class="tech-section tech-faq">
+          <div class="section-heading">
+            <p class="eyebrow">QUESTIONS</p>
+            <h2>Before the <em>first cell.</em></h2>
+            <p>The architecture, the benchmark, and what needs to be established for your task.</p>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>Does Yugo replace the robot?</summary>
+              <p>
+                No. Yugo is the software layer. The deployment starts with a specific robot, gripper, sensors, fixtures,
+                and task. Compatibility and integration are assessed for that setup.
+              </p>
+            </details>
+            <details>
+              <summary>What runs on premises?</summary>
+              <p>
+                Policy generation, processing, review, and execution stay on factory hardware. Images, instructions,
+                robot state, and policies do not go to the cloud for processing.
+              </p>
+            </details>
+            <details>
+              <summary>What does the 4.3× result measure?</summary>
+              <p>
+                The founder-reported result compares motion time with a VLA baseline on one simulated task. It is not
+                yet a physical-cell or end-to-end cycle-time result.
+              </p>
+            </details>
+            <details>
+              <summary>Where does AMP1 fit?</summary>
+              <p>
+                Apple’s open AMP1 research is the origin of our approach. Yugo supplies the industrial layer for local
+                authoring, inspectable policies, cell integration, operator review, and approved local execution. Yugo
+                is independent of Apple.
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <section class="tech-final">
+          <div class="tech-final-inner">
+            <p class="eyebrow">THE NEXT STEP</p>
+            <h2>Put your robots <em>to work.</em></h2>
+            <p>Bring a task, a cell, and a measurable baseline. We’ll scope the first deployment together.</p>
+            <div class="hero-actions">
+              <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20Robotics%20deployment"
+                >Plan a deployment <span aria-hidden="true">→</span></a
+              ><a class="button tech-final-secondary" href="/">Back to the platform</a>
+            </div>
+            <p class="tech-fine">4.3× motion in simulation. Fully on-premises processing.</p>
+          </div>
         </section>
       </div>
     </main>
-    <footer class="tech-end">
-      <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a> · © 2026 Yugo Robotics ·
-      <a href="/">Back to the platform ↑</a>
+
+    <footer class="site-footer light-sections">
+      <div class="footer-lead">
+        <a class="brand" href="/" aria-label="Yugo Robotics home"
+          ><svg class="brand-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+            <path
+              d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
+            /></svg
+          >Yugo Robotics</a
+        ><a href="#top">Back to top ↑</a>
+      </div>
+      <div class="footer-grid">
+        <div>
+          <h3>Technology</h3>
+          <a href="#pipeline">Pipeline</a><a href="#runtime">Runtime</a><a href="#boundary">Boundary</a>
+        </div>
+        <div>
+          <h3>Platform</h3>
+          <a href="/">Overview</a><a href="/#platform">Workcell demo</a><a href="#training">Astra training</a>
+        </div>
+        <div>
+          <h3>Resources</h3>
+          <a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a
+          ><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md"
+            >Testing protocol ↗</a
+          ><a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h3>Deployment</h3>
+          <a href="/#pilot">Plan deployment</a><a href="/#questions">Questions</a>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <a href="#training">Astra training</a><a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a>
+        </div>
+      </div>
+      <div class="legal"><span>Robot intelligence. On premises.</span><span>© 2026 Yugo Robotics</span></div>
+      <canvas id="halftone" aria-hidden="true"></canvas>
     </footer>
+
+    <script>
+      (() => {
+        const header = document.querySelector('.site-header');
+        const menu = header.querySelector('.menu-toggle');
+        const nav = header.querySelector('#main-nav');
+        const close = () => {
+          nav.classList.remove('open');
+          menu.setAttribute('aria-expanded', 'false');
+        };
+        menu.addEventListener('click', () => {
+          const open = !nav.classList.contains('open');
+          nav.classList.toggle('open', open);
+          menu.setAttribute('aria-expanded', String(open));
+        });
+        nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
+        document.addEventListener('click', (event) => {
+          if (!header.contains(event.target)) close();
+        });
+        const pin = () => header.classList.toggle('pinned', window.scrollY > 40);
+        window.addEventListener('scroll', pin, { passive: true });
+        pin();
+      })();
+    </script>
+    <script src="/story.js?v=tech-1" defer></script>
   </body>
 </html>
