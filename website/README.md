@@ -13,8 +13,8 @@ illustrated benchmark, a three-stage factory flow, a dark three-panel product
 scene, use-case illustrations, a visual roadmap, and a blue-sky closing slide.
 
 The landing page follows the layout and motion of [Composio](https://composio.dev).
-The hero pairs a rotating task headline with a benchmark announcement. Its two
-rows link to use cases and equipment. The first white section pairs a six-step
+The hero pairs a rotating task headline with a benchmark announcement. One row
+links to use cases and equipment. The first white section pairs a six-step
 workflow with the interactive workcell. Three original isometric illustrations
 show the candidate pilot tasks. The copy, brand, artwork and examples are Yugo’s.
 The pitch remains unlisted and disallowed in robots.txt.

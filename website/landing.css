@@ -392,7 +392,7 @@ code {
   color: white;
   height: clamp(646px, 100svh - 36px, 900px);
   display: grid;
-  grid-template-rows: 1fr 210px;
+  grid-template-rows: 1fr 174px;
 }
 .hero-signal {
   position: absolute;
@@ -443,7 +443,8 @@ h1 {
   background: #242424;
 }
 .cx-logo-cloud {
-  width: min(100%, 1112px);
+  width: min(94%, 1720px);
+  min-width: 0;
   margin: 0 auto;
 }
 .cx-logo-cloud-label {
@@ -456,64 +457,39 @@ h1 {
 .cx-logo-cloud-label:hover {
   color: white;
 }
-.cx-logo-cloud-row[aria-hidden] {
-  display: none;
+.capability-track {
+  margin-top: 21px;
 }
 .cx-logo-cloud-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 32px;
+  gap: 16px;
+  font: 400 clamp(14px, 1.07vw, 19px) var(--mono);
+  letter-spacing: -0.05em;
 }
-.capability-track {
-  padding: 0 22px;
-  margin-top: 17px;
-}
-.capability-track + .capability-track {
-  margin-top: 33px;
-  padding: 0 40px;
+.cx-logo-cloud-row[aria-hidden] {
+  display: none;
 }
 .cx-logo-cloud-row a {
-  display: flex;
-  gap: 8px;
+  display: inline-flex;
   align-items: center;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  font-weight: 600;
-  font-size: clamp(17px, 1.9vw, 25px);
+  gap: 8px;
   white-space: nowrap;
+  min-height: 40px;
   transition: opacity 0.2s;
 }
 .cx-logo-cloud-row svg {
-  width: 1.26em;
-  height: 1.26em;
+  width: 1.52em;
+  height: 1.52em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .cx-logo-cloud-row a:hover {
   opacity: 0.68;
-}
-.cx-logo-cloud-row a:nth-child(2),
-.capability-track:last-child a:nth-child(4) {
-  font-weight: 420;
-  letter-spacing: -0.043em;
-}
-.cx-logo-cloud-row a:nth-child(3),
-.capability-track:last-child a:first-child {
-  font-weight: 735;
-}
-.capability-track:nth-child(2) a:nth-child(4),
-.capability-track:last-child a:last-child {
-  font: 400 clamp(14px, 1.48vw, 19px) var(--mono);
-  letter-spacing: -0.05em;
-}
-.capability-track:nth-child(2) a:nth-child(4) svg,
-.capability-track:last-child a:last-child svg {
-  width: 1.52em;
-  height: 1.52em;
-}
-.capability-track:nth-child(2) a:first-child,
-.capability-track:last-child a:nth-child(3) {
-  font-weight: 680;
-  letter-spacing: -0.045em;
 }
 @media (max-width: 1060px) {
   .header-inner {
@@ -627,43 +603,42 @@ h1 {
     position: static;
     width: auto;
   }
+}
+@media (max-width: 1279px) {
   .cx-logo-cloud {
-    min-width: 0;
+    width: 100%;
     overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, black 6% 94%, transparent);
   }
-  .capability-track,
-  .capability-track + .capability-track {
+  .capability-track {
     display: flex;
     width: max-content;
-    padding: 0;
-    gap: 0;
-    animation: travel 42s linear infinite;
+    animation: travel 52s linear infinite;
   }
-  .capability-track + .capability-track {
-    animation-direction: reverse;
-    animation-duration: 38s;
+  .cx-logo-cloud-row {
+    --feature-gap: clamp(32px, 4vw, 52px);
+    gap: var(--feature-gap);
+    padding-right: var(--feature-gap);
   }
   .cx-logo-cloud-row[aria-hidden] {
     display: flex;
   }
-  .cx-logo-cloud-row {
-    gap: 48px;
-    padding-right: 48px;
+  .cx-logo-cloud:has(:focus-visible) {
+    mask-image: none;
   }
-  .cx-logo-cloud-row a {
-    font-size: 22px;
+  .cx-logo-cloud-row a:focus-visible {
+    outline-offset: -1px;
   }
   .cx-logo-cloud:hover .capability-track {
     animation-play-state: paused;
   }
-  .cx-logo-cloud:focus-within .capability-track {
+  .cx-logo-cloud:has(:focus-visible) .capability-track {
     animation: none;
     width: 100%;
-    overflow: auto;
+    overflow-x: auto;
     scrollbar-width: none;
   }
-  .cx-logo-cloud:focus-within .cx-logo-cloud-row[aria-hidden] {
+  .cx-logo-cloud:has(:focus-visible) .cx-logo-cloud-row[aria-hidden] {
     display: none;
   }
 }
@@ -715,16 +690,8 @@ h1 {
     padding-top: 16px;
     border-top: 1px solid #ffffff24;
   }
-  .capability-track,
-  .capability-track + .capability-track {
-    margin-top: 20px;
-  }
-  .cx-logo-cloud-row {
-    gap: 35px;
-    padding-right: 35px;
-  }
-  .cx-logo-cloud-row a {
-    font-size: 20px;
+  .capability-track {
+    margin-top: 15px;
   }
   .hero-outline {
     background: var(--night);
@@ -739,6 +706,9 @@ h1 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .cx-logo-cloud {
+    mask-image: none;
+  }
   .cx-logo-cloud-row[aria-hidden] {
     display: none;
   }
@@ -748,13 +718,9 @@ h1 {
     animation: none !important;
     transition: none !important;
   }
-  .capability-track,
-  .capability-track + .capability-track {
+  .capability-track {
     width: 100%;
     overflow: auto;
     scrollbar-width: none;
-  }
-  .cx-logo-cloud-row {
-    padding-inline: 25px;
   }
 }
