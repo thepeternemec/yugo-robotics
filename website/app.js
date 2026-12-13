@@ -160,10 +160,24 @@ dialog?.addEventListener('click', (e) => {
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
   }
 });
-document.querySelector('#brief-form')?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const d = new FormData(e.target);
-  const content = `YUGO ROBOTICS — DEPLOYMENT BRIEF\nPrepared ${new Date().toISOString().slice(0, 10)}\n\nORGANIZATION\n${d.get('organization').trim()}\n\nTASK\n${d.get('task').trim()}\n\nCELL SETUP\n${d.get('setup').trim()}\n\nSUCCESS CRITERIA\n${d.get('success').trim()}\n\nDISCUSSION POINTS\n- Robot and tooling compatibility\n- Data flow and on-premises requirements\n- Safety assessment and operator approval\n- Cycle time, task quality, and recovery tests\n\nPrepared locally. This brief has not been submitted to Yugo.\n`;
+function deploymentContent(form) {
+  const d = new FormData(form);
+  const content = `YUGO ROBOTICS — DEPLOYMENT INQUIRY\nPrepared ${new Date().toISOString().slice(0, 10)}\n\nORGANIZATION\n${d.get('organization').trim()}\n\nTASK\n${d.get('task').trim()}\n\nCELL SETUP\n${d.get('setup').trim()}\n\nSUCCESS CRITERIA\n${d.get('success').trim()}\n\nWORKING HOURS PER ROBOT\n${String(d.get('hours') || 'To be defined').trim()}\n\nDISCUSSION POINTS\n- Robot and tooling compatibility\n- Data flow and on-premises requirements\n- Safety assessment and operator approval\n- Cycle time, task quality, and recovery tests\n\n`;
+  return content;
+}
+const deploymentForm = document.querySelector('#brief-form');
+deploymentForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const content = deploymentContent(event.target);
+  const subject = 'Yugo Robotics deployment — ' + new FormData(event.target).get('organization').trim();
+  window.location.href =
+    'mailto:contact@yugorobotics.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(content);
+  event.target.querySelector('.form-status').textContent =
+    'Send the prepared draft from your email app to contact@yugorobotics.com. You can also download the brief below.';
+});
+document.querySelector('[data-download-brief]')?.addEventListener('click', () => {
+  if (!deploymentForm.reportValidity()) return;
+  const content = deploymentContent(deploymentForm);
   const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
@@ -172,6 +186,6 @@ document.querySelector('#brief-form')?.addEventListener('submit', (e) => {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  e.target.querySelector('.form-status').textContent =
-    'Your brief is ready. Keep it for your team’s deployment planning.';
+  deploymentForm.querySelector('.form-status').textContent =
+    'Brief downloaded. Email it to contact@yugorobotics.com to discuss your deployment.';
 });

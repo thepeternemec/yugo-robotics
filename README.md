@@ -48,8 +48,8 @@ floor. Agree on cycle-time, quality, and recovery targets for that installation.
    and acceptance criteria before execution.
 4. **Expand.** Extend approved workflows to related parts, tasks, and cells.
 
-Yugo’s deployment model combines per-cell software with scoped integration and
-support. Start with your equipment and production goals through the
+Yugo’s pricing is a custom subscription per robot, covering task training and
+agreed working hours. Integration and support are scoped for the installation. Start with your equipment and production goals through the
 [deployment page](https://yugo-robotics.vercel.app/#pilot).
 
 ## Technology
@@ -119,4 +119,3 @@ factory deployment.
 The original [license](LICENSE) and
 [third-party acknowledgements](ACKNOWLEDGEMENTS) remain in this repository.
 Refer to those notices for the terms covering the included code and dependencies.
-

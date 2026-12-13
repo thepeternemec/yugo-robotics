@@ -21,10 +21,10 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
-    <link rel="stylesheet" href="/landing.css?v=features-2" />
-    <link rel="stylesheet" href="/story.css?v=signals-2" />
+    <link rel="stylesheet" href="/landing.css?v=features-1" />
+    <link rel="stylesheet" href="/story.css?v=pricing-1" />
     <link rel="stylesheet" href="/light.css?v=signals-2" />
-    <script src="/app.js?v=deployment-1" defer></script>
+    <script src="/app.js?v=pricing-contact-1" defer></script>
     <script src="/story.js?v=signals-2" defer></script>
     <script src="/hero-signal.js?v=signals-2" defer></script>
     <script type="module" src="/factory-3d.js?v=yugo"></script>
@@ -137,7 +137,7 @@
               >
             </div>
           </details>
-          <a href="/technology">Technology</a><a href="#performance">Results</a>
+          <a href="/technology">Technology</a><a href="#pricing">Pricing</a>
         </nav>
         <div class="header-actions">
           <button
@@ -951,6 +951,42 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
             </article>
           </div>
         </section>
+        <section id="pricing">
+          <div class="section-heading">
+            <h2>One robot. <em>One subscription.</em></h2>
+            <p>Task training and working hours, priced around the robots and workflows you deploy.</p>
+          </div>
+          <div class="pricing-plan">
+            <div class="pricing-head">
+              <div>
+                <span class="pricing-label">PER-ROBOT SUBSCRIPTION</span>
+                <h3>Custom pricing</h3>
+              </div>
+              <a class="button" href="#pilot">Plan deployment <span>→</span></a>
+            </div>
+            <div class="pricing-components">
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8-4 4 4 4m6-8 4 4-4 4M13 5l-2 14" /></svg>
+                <h3>Training for your tasks</h3>
+                <p>Develop and validate policies for your robot, tooling, parts, and production goals.</p>
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="M12 8v4l3 2" />
+                </svg>
+                <h3>Working hours per robot</h3>
+                <p>
+                  Subscribe to the agreed operating hours your production schedule needs. Execution stays on premises.
+                </p>
+              </div>
+            </div>
+            <p class="pricing-note">
+              Your quote is scoped to the robot, task complexity, training requirements, and working hours. Integration
+              and support are defined for your installation.
+            </p>
+          </div>
+        </section>
         <section id="questions">
           <h2>Frequently asked questions</h2>
           <div class="faq-list">
@@ -1014,7 +1050,8 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
               <summary>How do we plan our deployment?</summary>
               <p>
                 Prepare your robot and cell setup, the task you want to automate, and the cycle-time and quality targets
-                you want to achieve. Use the deployment brief to organize these requirements with your team.
+                you want to achieve. Share these requirements with
+                <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a> to discuss your deployment.
               </p>
             </details>
           </div>
@@ -1027,7 +1064,7 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
               production goals.
             </p>
             <div class="hero-actions">
-              <button class="button" data-open-brief>Prepare deployment brief <span>→</span></button
+              <button class="button" data-open-brief>Contact deployment team <span>→</span></button
               ><a class="button" href="#platform">See it work</a>
             </div>
           </div>
@@ -1047,7 +1084,8 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
       <div class="footer-grid">
         <div>
           <h3>Platform</h3>
-          <a href="#platform">Workcell demo</a><a href="#build">Policy code</a><a href="#technology">Architecture</a>
+          <a href="#pricing">Pricing per robot</a> <a href="#platform">Workcell demo</a><a href="#build">Policy code</a
+          ><a href="#technology">Architecture</a>
         </div>
         <div>
           <h3>Solutions</h3>
@@ -1066,7 +1104,8 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
         </div>
         <div>
           <h3>Deployment</h3>
-          <a href="#pilot">Get started</a><button type="button" data-open-brief>Deployment brief</button>
+          <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a> <a href="#pilot">Get started</a
+          ><button type="button" data-open-brief>Deployment brief</button>
         </div>
       </div>
       <div class="legal"><span>Robot intelligence. On premises.</span><span>© 2026 Yugo Robotics</span></div>
@@ -1078,7 +1117,10 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
         ><button class="close-dialog" aria-label="Close deployment brief">×</button>
       </div>
       <h2 id="brief-title">Plan your robot deployment.</h2>
-      <p>Create a brief to share with your team. The file stays on your device. Nothing is sent to Yugo.</p>
+      <p>
+        Tell us about your robot and task. Prepare an email to
+        <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a>, then send it from your email app.
+      </p>
       <form id="brief-form">
         <label
           >Your organization<input
@@ -1105,7 +1147,10 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
             required
             placeholder="Cycle time, quality, volume, recovery…"
           ></textarea></label
-        ><button class="button blue" type="submit">Download deployment brief</button>
+        ><label
+          >Working hours per robot<input name="hours" placeholder="e.g. 8 hours per shift, 2 shifts per day" /></label
+        ><button class="button blue" type="submit">Prepare deployment email</button
+        ><button class="button" type="button" data-download-brief>Download brief instead</button>
         <p class="form-status" role="status"></p>
       </form>
     </dialog>

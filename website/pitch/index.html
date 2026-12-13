@@ -21,7 +21,7 @@
     <script>
       document.documentElement.classList.remove('no-js');
     </script>
-    <script src="/pitch/pitch.js?v=deployment-1" defer></script>
+    <script src="/pitch/pitch.js?v=astra-pricing-1" defer></script>
     <script src="/hero-signal.js?v=pitch-design-1" defer></script>
     <script type="module" src="/factory-3d.js?v=yugo"></script>
   </head>
@@ -393,50 +393,61 @@
       <article class="slide p-slide p-slide-light" id="foundation" aria-label="Slide 5 of 11: Technology" hidden>
         <div class="p-slide-head">
           <p class="p-kicker">TECHNOLOGY</p>
-          <h2 class="p-title">The technology.<br /><span class="p-blue">Built for local execution.</span></h2>
+          <h2 class="p-title">Train with Astra.<br /><span class="p-blue">Run on premises.</span></h2>
         </div>
         <div class="p-split">
           <div class="p-copy">
-            <h3>Apple’s AMP1</h3>
+            <h3>GPT-6.3 Astra for robot training</h3>
             <p>
-              Apple’s published AMP1 research uses a model to write and run Python for sensing, perception, and motion.
-              It is the origin of our approach, not the product itself.
+              We use Astra to develop and evaluate task policies in our robot-training workflow. Training and
+              development are separate from production execution.
             </p>
-            <h3 style="margin-top: 24px">The Yugo layer</h3>
+            <h3 style="margin-top: 24px">Local production execution</h3>
             <p>
-              Yugo connects local policy generation, inspectable code, cell integration, operator review, and approved
-              execution on factory hardware.
+              Approved policies run on factory hardware through a defined skill interface. No live GPT or cloud calls
+              sit in the motion loop.
+            </p>
+            <p class="p-fine">
+              Yugo commercializes ideas from Apple’s AMP1 research, with its own cell integration, operator review, and
+              runtime. Yugo is independent of Apple.
             </p>
             <a
               class="p-source"
               href="https://apple-aiml-research.github.io/ml-amp/"
               target="_blank"
               rel="noopener noreferrer"
-              >Read the AMP1 research ↗</a
+              >AMP1 research ↗</a
             >
-            <p class="p-fine">Yugo is independent of Apple. No affiliation or endorsement.</p>
           </div>
           <div class="p-visual">
             <div class="p-sky">
-              <div class="p-layer-stack">
-                <div class="p-layer-card">
-                  <span class="p-badge">ORIGIN / AMP1</span><b>Research origin</b>
-                  <p>Code-writing model for sensing, perception, and motion.</p>
-                  <div class="p-flow-mini">
-                    <span>Observe</span><span>→</span><span>Reason</span><span>→</span><span>Act</span>
-                  </div>
+              <div class="p-benchmark">
+                <div class="p-benchmark-top">
+                  <span>GPT-6.3 ASTRA</span><span class="p-badge">EXTERNAL EVALUATION</span>
                 </div>
-                <div class="p-arrow-down">↓</div>
-                <div class="p-layer-card p-layer-blue">
-                  <span class="p-badge">YUGO LAYER</span><b>Authoring separated from execution</b>
-                  <p>A bounded policy, an operator review gate, and local execution.</p>
-                  <div class="p-flow-mini">
-                    <span>Author</span><span>→</span><span>Review</span><span>→</span><span>Execute</span>
-                  </div>
-                </div>
-                <div class="p-boundary-line">FACTORY BOUNDARY · NO CLOUD PROCESSING</div>
+                <div class="p-benchmark-number">96<span>/100</span></div>
+                <p class="p-benchmark-label">AA-Robotics v0.1</p>
+                <p class="p-fine">
+                  Artificial Analysis reported its highest measured score on this benchmark on December 11, 2026.
+                </p>
+                <a
+                  class="p-source"
+                  href="https://x.com/ArtificialAnlys/status/2131542968603668871"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Artificial Analysis ↗</a
+                >
+                <a
+                  class="p-source"
+                  href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Results ↗</a
+                >
+                <div class="p-cell-base"><span>FACTORY EXECUTION</span><span>ON PREMISES</span></div>
               </div>
             </div>
+            <p class="p-fine">External model score. Yugo task performance is measured per deployment.</p>
           </div>
         </div>
       </article>
@@ -602,92 +613,63 @@
         </p>
       </article>
 
-      <article class="slide p-slide p-slide-light" id="model" aria-label="Slide 8 of 11: Go to market" hidden>
+      <article class="slide p-slide p-slide-light" id="model" aria-label="Slide 8 of 11: Pricing per robot" hidden>
         <div class="p-slide-head">
-          <p class="p-kicker">DEPLOYMENT MODEL</p>
-          <h2 class="p-title">Deploy one task.<br /><span class="p-blue">Expand across your floor.</span></h2>
+          <p class="p-kicker">PRICING &amp; DEPLOYMENT</p>
+          <h2 class="p-title">One robot.<br /><span class="p-blue">One subscription.</span></h2>
+          <p class="p-lead">Task training and agreed working hours, priced for each robot you deploy.</p>
         </div>
         <div class="p-split">
           <div class="p-copy">
             <div class="p-points">
               <div class="p-point">
-                <svg class="p-ic"><use href="#i-users" /></svg>
+                <svg class="p-ic" aria-hidden="true"><use href="#i-code" /></svg>
                 <div>
-                  <b>Scope your cell.</b
+                  <b>Training for your tasks.</b
                   ><span
-                    >Define your robot, tooling, task, data requirements, and production targets with your plant team
-                    and integrator.</span
+                    >Develop policies around your robot, tooling, parts, and production goals. Review and validate them
+                    for the cell.</span
                   >
                 </div>
               </div>
               <div class="p-point">
-                <svg class="p-ic"><use href="#i-target" /></svg>
+                <svg class="p-ic" aria-hidden="true"><use href="#i-clock" /></svg>
                 <div>
-                  <b>Deploy on premises.</b
+                  <b>Working hours per robot.</b
                   ><span
-                    >Connect local compute and the cell’s skill interface. Review the policy, validate the task, and
-                    release approved execution.</span
+                    >Subscribe to the operating hours your production schedule requires. Approved execution stays on
+                    premises.</span
                   >
                 </div>
               </div>
               <div class="p-point">
-                <svg class="p-ic"><use href="#i-layers" /></svg>
+                <svg class="p-ic" aria-hidden="true"><use href="#i-layers" /></svg>
                 <div>
-                  <b>Software per cell.</b
+                  <b>Expand with your floor.</b
                   ><span
-                    >Scoped integration, then recurring software and support. Expand to related tasks and cells when
-                    delivery becomes repeatable.</span
+                    >Add tasks and robots as your operation grows. Scope integration and support for each
+                    installation.</span
                   >
                 </div>
               </div>
             </div>
-            <p class="p-fine">
-              Per-cell software and scoped integration support your rollout. Factory policy processing remains entirely
-              on premises.
-            </p>
           </div>
           <div class="p-visual">
             <div class="p-sky">
-              <div class="p-window">
-                <div class="p-window-top">
-                  <span class="p-dots"><i></i><i></i><i></i></span><span>DEPLOYMENT PATH</span
-                  ><span class="p-badge">PER CELL</span>
+              <div class="p-benchmark">
+                <div class="p-benchmark-top">
+                  <span>PER-ROBOT SUBSCRIPTION</span><span class="p-badge">CUSTOM PRICING</span>
                 </div>
-                <div class="p-window-body">
-                  <div class="p-timeline">
-                    <div class="p-timeline-step">
-                      <span class="p-timeline-dot">01</span>
-                      <div class="p-timeline-body">
-                        <b>Assess</b><span>Reconstruct the changeover and the cost of the task.</span
-                        ><span class="p-status p-status-ok">ASSESS</span>
-                      </div>
-                    </div>
-                    <div class="p-timeline-step">
-                      <span class="p-timeline-dot">02</span>
-                      <div class="p-timeline-body">
-                        <b>Scope</b><span>One task, one cell, parts, fixtures, and acceptance criteria.</span
-                        ><span class="p-status p-status-muted">CONFIGURE</span>
-                      </div>
-                    </div>
-                    <div class="p-timeline-step">
-                      <span class="p-timeline-dot">03</span>
-                      <div class="p-timeline-body">
-                        <b>Prove</b><span>Baseline, local policy, hardware trial, measured result.</span
-                        ><span class="p-status p-status-muted">VALIDATE</span>
-                      </div>
-                    </div>
-                    <div class="p-timeline-step">
-                      <span class="p-timeline-dot">04</span>
-                      <div class="p-timeline-body">
-                        <b>Expand</b><span>Related tasks and cells when delivery becomes repeatable.</span
-                        ><span class="p-status p-status-muted">EXPAND</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="p-cta-note">
-                    <span class="p-dot"></span>Software deployment scoped to your production cell.
-                  </div>
-                </div>
+                <h3 style="font-size: 32px; font-weight: 400; letter-spacing: -0.025em; margin-top: 24px">
+                  Built around<br />your operation.
+                </h3>
+                <div class="p-board-row"><span>Training</span><b>TASK-SPECIFIC</b></div>
+                <div class="p-board-row"><span>Working hours</span><b>AGREED IN YOUR QUOTE</b></div>
+                <div class="p-board-row"><span>Execution</span><b>ON PREMISES</b></div>
+                <p class="p-fine">
+                  Pricing reflects your robot, task complexity, training scope, and required working hours.
+                </p>
+                <a class="p-source" href="/#pricing">Explore deployment pricing →</a>
               </div>
             </div>
           </div>
@@ -808,7 +790,10 @@
               deploy Yugo inside your factory.
             </p>
             <div class="p-cta-actions">
-              <a class="p-button p-button-dark" href="/#pilot">Plan deployment</a
+              <a
+                class="p-button p-button-dark"
+                href="mailto:contact@yugorobotics.com?subject=Yugo%20Robotics%20deployment"
+                >Plan deployment</a
               ><a class="p-button p-button-outline" href="/">Visit Yugo Robotics</a>
             </div>
             <p class="p-fine">
@@ -858,7 +843,7 @@
       ><a href="#foundation" data-go="4"><span>05</span>Technology</a
       ><a href="#product" data-go="5"><span>06</span>The product</a
       ><a href="#beachhead" data-go="6"><span>07</span>Industrial use cases</a
-      ><a href="#model" data-go="7"><span>08</span>Go to market</a
+      ><a href="#model" data-go="7"><span>08</span>Pricing per robot</a
       ><a href="#advantage" data-go="8"><span>09</span>What must compound</a
       ><a href="#milestones" data-go="9"><span>10</span>Deployment plan</a
       ><a href="#next" data-go="10"><span>11</span>Build with us</a>

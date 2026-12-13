@@ -12,7 +12,7 @@ fonts, geometric wordmark, light icon outlines and blue gradients. Its opening
 shares the landing’s scan-line animation and interactive workcell. White story
 slides include a motion-time benchmark, factory policy flow, readable policy
 example and the same three industrial task illustrations. A blue-gradient
-closing slide invites a pilot discussion.
+closing slide invites a deployment discussion.
 
 The landing page follows the layout and motion of [Composio](https://composio.dev).
 The hero pairs a rotating task headline with a benchmark announcement. One row
@@ -21,8 +21,8 @@ workflow with the interactive workcell. Three original isometric illustrations
 show the candidate pilot tasks. The copy, brand, artwork and examples are Yugo’s.
 The landing leads with deploying Yugo on existing robots. Research attribution
 and the AMP1 background are on the separate /technology page, linked from the
-navigation and footer. The deployment brief downloads locally without submitting
-an inquiry. The 4.3× motion-time result remains scoped to one simulated task.
+navigation and footer. The deployment form prepares an email in the visitor’s email app, with a local
+brief download also available. The 4.3× motion-time result remains scoped to one simulated task.
 
 The pitch remains unlisted and disallowed in robots.txt.
 
@@ -69,8 +69,15 @@ Do not commit `.vercel/` or `.env*` files created by the CLI.
 
 ## Content and data
 
-The deployment brief form creates a local text download. It does not submit inquiries
-or send data to a backend. The pitch's `noindex` metadata is not access control.
+Pricing is a custom subscription per robot, covering task training and agreed
+working hours. Fixed rates, a billing period, and overage terms are not published.
+The technology page and technology slide attribute the external 96/100
+AA-Robotics v0.1 score to Artificial Analysis and separate Astra-assisted training
+from on-premises production execution.
+
+The deployment form prepares an email to contact@yugorobotics.com in the visitor’s
+email app. The visitor sends the draft. A local brief download is also available.
+The static site does not send mail through a backend. The pitch's `noindex` metadata is not access control.
 
 The 4.3× motion-time result versus a VLA baseline is user-supplied and scoped to
 one simulated task. It is not attributed to Apple and has not been independently
@@ -96,7 +103,7 @@ headings and body text and JetBrains Mono for navigation, buttons and code.
 - `landing.css` covers the page foundation, header, navigation and hero.
 - `hero-signal.js` draws the edge lighting, rotates the tasks and pauses offscreen
   or when the visitor prefers reduced motion.
-- `app.js` handles navigation, section search, the six-step demo and the pilot brief.
+- `app.js` handles navigation, section search, the six-step demo and the deployment form.
 - `story.css` styles the workflow, equipment grid, sample tasks and policy examples.
   `story.js` handles the policy tabs, copy control and halftone footer.
 - `light.css` covers the FAQ, closing section, footer, brief dialog and narrow layouts.

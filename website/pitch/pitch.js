@@ -27,7 +27,7 @@ const slideData = [
     id: 'foundation',
     title: 'Technology',
     notes:
-      'Apple’s AMP1 research is the foundation for the code-writing approach. Yugo supplies the industrial layer for local policy generation, cell integration, review, and execution. Yugo is independent of Apple.',
+      'Yugo uses GPT-6.3 Astra for robot training and task-policy development. Artificial Analysis reported a score of 96 on AA-Robotics v0.1 on December 11, 2026. This is an external model result, separate from Yugo deployment metrics. Approved factory execution stays on premises without live GPT calls in the motion loop. Apple AMP1 is the research foundation. Yugo is independent of Apple.',
   },
   {
     id: 'product',
@@ -43,9 +43,9 @@ const slideData = [
   },
   {
     id: 'model',
-    title: 'Deployment model',
+    title: 'Pricing per robot',
     notes:
-      'Scope the cell, deploy local software, and expand to related tasks. The commercial model combines per-cell software with scoped integration and support. This slide makes no customer or revenue claims.',
+      'The commercial unit is one robot. A custom subscription covers task training and agreed working hours. Pricing depends on the robot, task complexity, training scope, and operating schedule. Integration and support are scoped for the installation. No fixed rates, billing period, hour rollover, or overage terms are published.',
   },
   {
     id: 'advantage',
@@ -63,7 +63,7 @@ const slideData = [
     id: 'next',
     title: 'Build with us',
     notes:
-      'Invite the customer to plan deployment on existing robots. Collect the task, equipment, cycle-time, quality, and recovery requirements. The website brief downloads locally and does not submit an inquiry.',
+      'Invite the customer to plan deployment on existing robots. Collect the task, equipment, cycle-time, quality, and recovery requirements. Deployment inquiries go to contact@yugorobotics.com. The website prepares an email in the visitor’s email app and also offers a brief download.',
   },
 ];
 const slides = Array.from(document.querySelectorAll('.slide'));
