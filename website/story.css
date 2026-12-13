@@ -525,23 +525,33 @@ p {
   overflow: hidden;
   aspect-ratio: 3 / 2;
   border-radius: 9px;
-  background: #e8eef8;
+  background: radial-gradient(ellipse at 50% 32%, #fff, #edf3fc 85%);
+  box-shadow: inset 0 0 0 1px #e4ebf6;
+}
+.application-render::before {
+  content: "";
+  position: absolute;
+  inset: 73% 10% 3%;
+  background: radial-gradient(ellipse, #273c6036, transparent 70%);
+  transform: rotate(-4deg);
+}
+.application-render > span {
+  position: absolute;
+  inset: 7%;
+  overflow: hidden;
 }
 .application-render img {
   position: absolute;
-  width: 307%;
+  width: 300%;
   max-width: none;
   height: auto;
   top: 50%;
   left: 50%;
   transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
-  transform-origin: var(--x) var(--y);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .application-render img { transition: transform .6s cubic-bezier(.2,.7,.25,1); }
-  article:hover .application-render img {
-    transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y))) scale(1.035);
-  }
+  .application-render > span { transition: transform .6s cubic-bezier(.2,.7,.25,1); }
+  article:hover .application-render > span { transform: scale(1.035); }
 }
 .application-use-cases h3 {
   display: flex;
