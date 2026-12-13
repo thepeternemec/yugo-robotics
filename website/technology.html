@@ -12,13 +12,11 @@
     <link rel="canonical" href="https://yugo-robotics.vercel.app/technology" />
     <link rel="icon" href="/assets/favicon-mono.svg" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
     <link rel="stylesheet" href="/landing.css?v=nav-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
-    <link rel="stylesheet" href="/technology.css?v=detail-1" />
+    <link rel="stylesheet" href="/technology.css?v=runtime-map" />
     <link rel="stylesheet" href="/assembly.css?v=sync-1" />
-    <script type="module" src="/factory-3d.js?v=python-1"></script>
     <script src="/technology.js?v=sync-1" defer></script>
     <noscript
       ><style>
@@ -116,36 +114,20 @@
 <span class="op-check">cell.verify_assembly(fixture)</span></code></pre>
             </div>
           </div>
-          <div class="tech-studio factory-scene" data-dark-studio data-factory-scene data-render="fallback">
-            <div class="factory-viewport">
-              <img
-                class="factory-fallback assembly-still"
-                src="/pitch/studio.webp"
-                alt="Two industrial robot arms in a factory workcell with a roller conveyor and precision fixture"
-                width="1317"
-                height="968"
-              /><canvas
-                class="factory-canvas"
-                tabindex="0"
-                role="img"
-                aria-label="Interactive 3D workcell. One robot places a part in the fixture and the second tightens its bolt. Drag to rotate, or use arrow keys. Press Home to reset the view."
-              ></canvas
-              ><button
-                type="button"
-                class="scene-play"
-                aria-label="3D animation unavailable"
-                aria-pressed="false"
-                disabled
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z" /></svg>
-              </button>
+          <div class="runtime-map" aria-label="Yugo runtime architecture">
+            <div class="runtime-map-top"><span>YUGO / LOCAL RUNTIME</span><span>ARCHITECTURE</span></div>
+            <div class="runtime-map-body">
+              <div class="runtime-node"><span>01 / INPUT</span><strong>Task + cell state</strong><p>Instructions · RGB-D · Robot telemetry</p></div>
+              <div class="runtime-wire" aria-hidden="true">↓</div>
+              <div class="runtime-node runtime-core"><span>02 / POLICY</span><strong>Python program</strong><p>Perception → Planning → Motion commands</p><code>scene → policy.py → cell</code></div>
+              <div class="runtime-wire" aria-hidden="true">↓</div>
+              <div class="runtime-pair">
+                <div class="runtime-node"><span>03 / CHECK</span><strong>Review + preview</strong><p>Operator approval<br>Limits and collisions</p></div>
+                <div class="runtime-node"><span>04 / EXECUTE</span><strong>Local controller</strong><p>Timed waypoints<br>Gripper and tool commands</p></div>
+              </div>
+              <div class="runtime-loop"><span aria-hidden="true">↳</span> Observe · Verify · Log · Repeat</div>
             </div>
-            <div class="studio-caption">
-              <span>Cell 01 <i>/</i> 3D simulation</span>
-              <span class="studio-phases" aria-label="Pick, place, then tighten">
-                <b>Pick</b><i>→</i><b>Place</b><i>→</i><b>Tighten</b>
-              </span>
-            </div>
+            <div class="runtime-map-bottom">FACTORY NETWORK <span>ON PREMISES</span></div>
           </div>
           <div class="hero-actions">
             <a class="button" href="#runtime">More examples <span aria-hidden="true">↓</span></a>
