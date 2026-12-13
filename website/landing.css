@@ -768,3 +768,13 @@ h1 {
     scrollbar-width: none;
   }
 }
+
+/* One blue mark and a short page-level navigation across the site. */
+.brand-mark { color: #284dff; }
+#main-nav a[aria-current="page"] { color: #5271ff; }
+.simple-footer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#main-nav .nav-contact { display: none; }
+@media (max-width: 680px) {
+  #main-nav .nav-contact { display: block; }
+  .simple-footer { grid-template-columns: 1fr; }
+}

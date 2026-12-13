@@ -2,85 +2,33 @@
   const header = document.querySelector('.site-header');
   const menu = header.querySelector('.menu-toggle');
   const nav = header.querySelector('#main-nav');
-  const dropdowns = [...nav.querySelectorAll('details')];
-  const toggle = header.querySelector('.cx-search-toggle');
-  const search = header.querySelector('.cx-search-menu');
-  const input = search.querySelector('input');
-  const items = [...search.querySelectorAll('a')];
   const mobile = matchMedia('(max-width: 940px)');
   const route = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
-  nav.querySelectorAll('a[href]').forEach((link) => {
-    if (!new URL(link.href).hash && new URL(link.href).pathname === route) link.setAttribute('aria-current', 'page');
+  nav.querySelectorAll('a[href]').forEach(link => {
+    if (new URL(link.href).pathname === route) link.setAttribute('aria-current', 'page');
   });
-
-  function closeMenus() {
-    dropdowns.forEach((item) => (item.open = false));
+  const closeMenu = () => {
     menu.setAttribute('aria-expanded', 'false');
     nav.classList.remove('open');
-    search.hidden = true;
-    toggle.setAttribute('aria-expanded', 'false');
-  }
-  function filter() {
-    const query = input.value.toLowerCase().trim();
-    items.forEach((item) => (item.hidden = !item.textContent.toLowerCase().includes(query)));
-    search.querySelector('.search-empty').hidden = items.some((item) => !item.hidden);
-  }
-  function toggleSearch() {
-    const open = search.hidden;
-    closeMenus();
-    if (open) {
-      search.hidden = false;
-      toggle.setAttribute('aria-expanded', 'true');
-      input.value = '';
-      filter();
-      input.focus();
-    }
-  }
+  };
   menu.addEventListener('click', () => {
     const open = !nav.classList.contains('open');
-    closeMenus();
     menu.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('open', open);
   });
-  dropdowns.forEach((item) =>
-    item.querySelector('summary').addEventListener('click', () => {
-      dropdowns.filter((other) => other !== item).forEach((other) => (other.open = false));
-      search.hidden = true;
-      toggle.setAttribute('aria-expanded', 'false');
-    }),
-  );
-  toggle.addEventListener('click', toggleSearch);
-  input.addEventListener('input', filter);
-  input.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') items.find((item) => !item.hidden)?.click();
+  document.addEventListener('click', event => {
+    if (!header.contains(event.target) || event.target.closest('a')) closeMenu();
   });
-  document.addEventListener('click', (event) => {
-    if (!header.contains(event.target) || event.target.closest('a')) closeMenus();
-  });
-  document.addEventListener('focusin', (event) => {
-    if (!header.contains(event.target)) closeMenus();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (dialog.open) return;
-    if (event.key === 'Escape') {
-      const active = !search.hidden
-        ? toggle
-        : nav.classList.contains('open')
-          ? menu
-          : nav.querySelector('details[open] summary');
-      closeMenus();
-      active?.focus();
-    }
-    if (!mobile.matches && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault();
-      toggleSearch();
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      closeMenu();
+      menu.focus();
     }
   });
-  mobile.addEventListener('change', closeMenus);
+  mobile.addEventListener('change', closeMenu);
   const pin = () => header.classList.toggle('pinned', window.scrollY > 40);
   window.addEventListener('scroll', pin, { passive: true });
   pin();
-
   // Repeat capability links for a continuous narrow-screen track.
   document.querySelectorAll('.cx-logo-cloud-row').forEach((row) => {
     const clone = row.cloneNode(true);
@@ -89,6 +37,7 @@
     row.after(clone);
   });
 })();
+
 
 const dialog = document.querySelector('#brief-dialog');
 document.querySelectorAll('[data-open-brief]').forEach((b) =>
