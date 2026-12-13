@@ -608,3 +608,7 @@
  .inquiry-fields { grid-template-columns: 1fr; gap: 0; }
  .technology-page .tech-hero h1 { font-size: clamp(36px, 10.5vw, 52px); }
 }
+
+#brief-dialog > section { padding: 0; text-align: left; border: 0; background: transparent; overflow: visible; }
+#brief-dialog form { min-width: 0; }
+#brief-dialog form > * { min-width: 0; }
