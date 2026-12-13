@@ -39,47 +39,38 @@
 })();
 
 
-const dialog = document.querySelector('#brief-dialog');
-document.querySelectorAll('[data-open-brief]').forEach((b) =>
-  b.addEventListener('click', () => {
-    dialog.showModal();
-    document.body.classList.add('modal-open');
-  }),
-);
-document.querySelector('.close-dialog')?.addEventListener('click', () => dialog.close());
-dialog?.addEventListener('close', () => document.body.classList.remove('modal-open'));
-dialog?.addEventListener('click', (e) => {
-  if (e.target === dialog) {
-    const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-  }
-});
-function deploymentContent(form) {
-  const d = new FormData(form);
-  const content = `YUGO ROBOTICS — DEPLOYMENT INQUIRY\nPrepared ${new Date().toISOString().slice(0, 10)}\n\nORGANIZATION\n${d.get('organization').trim()}\n\nTASK\n${d.get('task').trim()}\n\nCELL SETUP\n${d.get('setup').trim()}\n\nSUCCESS CRITERIA\n${d.get('success').trim()}\n\nWORKING HOURS PER ROBOT\n${String(d.get('hours') || 'To be defined').trim()}\n\nDISCUSSION POINTS\n- Robot and tooling compatibility\n- Data flow and on-premises requirements\n- Safety assessment and operator approval\n- Cycle time, task quality, and recovery tests\n\n`;
-  return content;
-}
-const deploymentForm = document.querySelector('#brief-form');
-deploymentForm?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const content = deploymentContent(event.target);
-  const subject = 'Yugo Robotics deployment — ' + new FormData(event.target).get('organization').trim();
-  window.location.href =
-    'mailto:contact@yugorobotics.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(content);
-  event.target.querySelector('.form-status').textContent =
-    'Send the prepared draft from your email app to contact@yugorobotics.com. You can also download the brief below.';
-});
-document.querySelector('[data-download-brief]')?.addEventListener('click', () => {
-  if (!deploymentForm.reportValidity()) return;
-  const content = deploymentContent(deploymentForm);
-  const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'yugo-deployment-brief.txt';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  deploymentForm.querySelector('.form-status').textContent =
-    'Brief downloaded. Email it to contact@yugorobotics.com to discuss your deployment.';
-});
+
+(() => {
+ const dialog = document.querySelector('#brief-dialog');
+ if (!dialog) return;
+ const tabs = [...dialog.querySelectorAll('[role="tab"]')];
+ function select(tab) {
+  tabs.forEach(t => { const selected=t===tab; t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!selected; });
+  dialog.setAttribute('aria-labelledby',tab.id);
+ }
+ function open(deployment) { select(tabs[deployment?1:0]);dialog.showModal();document.body.classList.add('modal-open'); }
+ document.querySelectorAll('[data-open-brief]').forEach(b=>b.addEventListener('click',()=>open(true)));
+ document.querySelectorAll('[data-open-contact]').forEach(b=>b.addEventListener('click',()=>open(false)));
+ tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?1:1-i;select(tabs[next]);tabs[next].focus();});});
+ dialog.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
+ dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
+ dialog.querySelectorAll('form').forEach(form=>{
+  let requestId;
+  form.addEventListener('input',()=>{ requestId=null; });
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();
+   const button=form.querySelector('[type="submit"]'), status=form.querySelector('.form-status');
+   if(button.disabled)return;
+   button.disabled=true; form.setAttribute('aria-busy','true');status.textContent='Sending…';
+   requestId ||= crypto.randomUUID();
+   try {
+    const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),kind:form.dataset.inquiry,requestId}),signal:AbortSignal.timeout(18000)});
+    const result=await response.json();
+    if(!response.ok||!result.ok)throw Error(result.error||'Your message could not be sent. Please try again or email contact@yugorobotics.com.');
+    status.textContent='Thank you. Your message has been sent to Yugo Robotics.';form.reset();requestId=null;
+   } catch(error) { status.textContent=error.name==='TimeoutError'?'Sending timed out. Please try again.':error.message==='Failed to fetch'?'Connection failed. Please try again or email contact@yugorobotics.com.':error.message; }
+   finally { button.disabled=false;form.removeAttribute('aria-busy'); }
+  });
+ });
+})();

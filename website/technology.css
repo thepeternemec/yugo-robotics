@@ -584,3 +584,27 @@
   .architecture-flow i:nth-child(4) { display: none; }
   .foundation-detail { padding: 24px; }
 }
+
+/* Shared inquiry form and Technology typography. */
+.technology-page .tech-hero h1 { font-size: clamp(42px, 5.25vw, 70px); font-weight: 610; letter-spacing: -.045em; }
+.technology-page main .light-sections h2 { font-size: clamp(32px, 4.35vw, 56px); font-weight: 610; letter-spacing: -.04em; }
+.technology-page main h3 { font-weight: 600; }
+#brief-dialog { width: min(760px, calc(100% - 24px)); max-height: 90svh; overflow-y: auto; }
+#brief-dialog h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 610; margin: 24px 0 12px; }
+#brief-dialog [hidden] { display: none !important; }
+.inquiry-tabs { display: flex; border-bottom: 1px solid var(--line); margin-top: 20px; }
+.inquiry-tabs button { padding: 14px 18px; border-bottom: 2px solid transparent; color: #666; }
+.inquiry-tabs [aria-selected="true"] { border-color: var(--blue); color: var(--blue); }
+.inquiry-fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+#brief-dialog label { display: grid; gap: 8px; margin: 16px 0; font-size: 15px; color: #262626; }
+#brief-dialog .inquiry-fields label { margin-bottom: 0; min-width: 0; }
+#brief-dialog :is(input,textarea,select) { width: 100%; min-width: 0; padding: 12px; border: 1px solid #d5d6da; border-radius: 6px; background: #fff; color: #161616; font: inherit; }
+#brief-dialog :is(input,textarea,select):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+#brief-dialog .inquiry-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#brief-dialog .inquiry-note { font-size: 13px; color: #666; margin: 18px 0; }
+#brief-dialog .form-status { font-size: 15px; line-height: 1.5; }
+#brief-dialog button:disabled { opacity: .6; cursor: wait; }
+@media(max-width: 540px) {
+ .inquiry-fields { grid-template-columns: 1fr; gap: 0; }
+ .technology-page .tech-hero h1 { font-size: clamp(36px, 10.5vw, 52px); }
+}
