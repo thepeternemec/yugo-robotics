@@ -446,6 +446,8 @@ h1 {
   width: min(94%, 1720px);
   min-width: 0;
   margin: 0 auto;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 6% 94%, transparent);
 }
 .cx-logo-cloud-label {
   color: #aaa;
@@ -459,16 +461,34 @@ h1 {
 }
 .capability-track {
   margin-top: 21px;
+  display: flex;
+  width: max-content;
+  animation: travel 52s linear infinite;
 }
 .cx-logo-cloud-row {
+  --feature-gap: clamp(32px, 4vw, 52px);
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  gap: 16px;
+  gap: var(--feature-gap);
+  padding-right: var(--feature-gap);
+  flex-shrink: 0;
   font: 400 clamp(14px, 1.07vw, 19px) var(--mono);
   letter-spacing: -0.05em;
 }
 .cx-logo-cloud-row[aria-hidden] {
+  display: flex;
+}
+.cx-logo-cloud:hover .capability-track {
+  animation-play-state: paused;
+}
+.cx-logo-cloud:has(:focus-visible) .capability-track {
+  animation: none;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cx-logo-cloud:has(:focus-visible) .cx-logo-cloud-row[aria-hidden] {
   display: none;
 }
 .cx-logo-cloud-row a {

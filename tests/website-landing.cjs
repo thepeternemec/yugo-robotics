@@ -116,6 +116,20 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     }
     assert.equal(await page.locator('.site-header .nav-item').count(), 3);
     assert.equal(await page.locator('.cx-logo-cloud-row:not([aria-hidden]) span').count(), 10);
+    assert.equal(await page.locator('.cx-logo-cloud-row').count(), 2);
+    assert.equal(await page.locator('.cx-logo-cloud-row[aria-hidden]').count(), 1);
+    assert.ok((await page.locator('.capability-track').evaluate(el => getComputedStyle(el).animationName)).includes('travel'));
+    const trackX = () => page.locator('.capability-track').evaluate(el => {
+      const transform = getComputedStyle(el).transform;
+      return transform === 'none' ? 0 : parseFloat(transform.split('(')[1].split(',')[4]);
+    });
+    const beforeX = await trackX();
+    await page.waitForTimeout(1000);
+    const afterX = await trackX();
+    assert.ok(afterX < beforeX, `Capability row should travel right-to-left (${beforeX} -> ${afterX})`);
+    await page.locator('.cx-logo-cloud').hover();
+    assert.equal(await page.locator('.capability-track').evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
+    await page.mouse.move(0, 0);
     assert.equal(await page.locator('.cx-demo-rail [role="tab"]').count(), 6);
     assert.equal(await page.locator('.cx-integration-icon').count(), 6);
     assert.equal(await page.locator('.cx-security-section .cx-permission').count(), 2);
@@ -165,6 +179,8 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     // Reduced motion keeps a still 3D view and disables the motion control.
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.platform-sky .scene-play')?.disabled===true);
+    assert.equal(await page.locator('.capability-track').evaluate(el => getComputedStyle(el).animationName), 'none');
+    assert.equal(await page.locator('.cx-logo-cloud-row[aria-hidden]').evaluate(el => getComputedStyle(el).display), 'none');
     await page.emulateMedia({reducedMotion:'no-preference'});
 
     // No JavaScript: static workcell and CSS-only mobile navigation.
