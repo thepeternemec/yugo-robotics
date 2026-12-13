@@ -2,7 +2,8 @@
 (() => {
   const picker = document.querySelector('.example-picker');
   const code = document.querySelector('#policy-code');
-  const examples = new Map([['assembly', code.firstElementChild]]);
+  const initial = picker.querySelector('[aria-pressed="true"]').dataset.example;
+  const examples = new Map([[initial, code.firstElementChild]]);
   document.querySelectorAll('#example-view template').forEach((template) => {
     examples.set(template.id.slice('example-'.length), template.content.firstElementChild);
   });

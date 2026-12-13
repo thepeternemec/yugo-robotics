@@ -24,6 +24,8 @@
     <link rel="stylesheet" href="/landing.css?v=python-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
+    <link rel="stylesheet" href="/technology.css?v=python-1" />
+    <link rel="stylesheet" href="/assembly.css?v=sync-1" />
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=signals-2" defer></script>
     <script src="/hero-signal.js?v=signals-2" defer></script>
@@ -268,11 +270,11 @@
           <div class="section-heading">
             <h2>From one instruction to <em>robot motion</em></h2>
             <p>
-              Yugo builds on Apple’s AMP1 research and uses GPT-6.3 Astra for robot training. With the right tooling, the same robot can switch from kitting to assembly when you deploy a new Python program.
+              Follow the Python code as the first arm places a bracket and the second tightens its bolt. Yugo runs the approved program entirely on premises.
             </p>
             <a class="button" href="/technology">Explore the technology <span>→</span></a>
           </div>
-          <div class="cx-demo">
+          <div class="cx-demo python-demo">
             <div class="cx-demo-rail" role="tablist" aria-label="Explore the Yugo workflow">
               <button id="tab-task" role="tab" data-step="task" aria-controls="workflow-panel" aria-selected="true">
                 <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5Z M14 3v5h5 M9 12h6 M9 16h4" /></svg>
@@ -308,19 +310,9 @@
               <div id="workflow-content">
                 <div data-stage="task" data-title="TASK INSTRUCTION">
                   <h3>“Place the component in the fixture. Then tighten the bolt.”</h3>
-                  <dl class="workflow-details">
-                    <div><dt>Source</dt><dd>Conveyor</dd></div>
-                    <div><dt>Destination</dt><dd>Fixture 01</dd></div>
-                    <div><dt>Final operation</dt><dd>Bolt tightening</dd></div>
-                  </dl>
                 </div>
                 <div data-stage="policy" data-title="ON-PREMISES POLICY" aria-hidden="true">
-                  <h3>Yugo turns the task into a sequence of robot skills.</h3>
-                  <pre class="workflow-code" aria-label="Example policy"><code><span>arm_1</span>.pick(component)
-<span>arm_1</span>.place(fixture)
-<span>arm_1</span>.retract()
-<span>arm_2</span>.tighten(bolt)
-<span>cell</span>.verify(placement, torque)</code></pre>
+                  <h3>Yugo writes a Python program using this cell’s skills.</h3>
                 </div>
                 <div data-stage="review" data-title="REVIEW & VALIDATION" aria-hidden="true">
                   <h3>The operator reviews the sequence before either arm moves.</h3>
@@ -332,11 +324,6 @@
                 </div>
                 <div data-stage="execute" data-title="LOCAL EXECUTION" aria-hidden="true">
                   <h3>Both arms follow the approved policy on premises.</h3>
-                  <dl class="workflow-details">
-                    <div><dt>Arm 01</dt><dd>Place and retract</dd></div>
-                    <div><dt>Arm 02</dt><dd>Tighten the bolt</dd></div>
-                    <div><dt>Cloud processing</dt><dd>None</dd></div>
-                  </dl>
                 </div>
                 <div data-stage="verify" data-title="COMPLETION CHECK" aria-hidden="true">
                   <h3>The cell checks the fit and the final torque.</h3>
@@ -357,6 +344,20 @@
                     <li><time>09:41:27</time>Cycle verified</li>
                   </ol>
                 </div>
+                <div class="assembly-code">
+                  <div class="code-top">
+                    <span><svg viewBox="0 0 24 24" role="presentation"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
+                    Example policy
+                  </div>
+                  <pre aria-label="Example assembly policy in Python"><code><span class="py-var">part</span> = scene.find(<span class="py-string">"bracket"</span>)
+<span class="py-var">fixture</span> = cell.fixture(<span class="py-string">1</span>)
+
+<span class="op-pick">arm_1.pick(part)</span>
+<span class="op-place">arm_1.place(fixture)</span>
+<span class="op-clear">arm_1.retract()</span>
+<span class="op-tighten">arm_2.tighten(fixture.bolt)</span>
+<span class="op-check">cell.verify_assembly(fixture)</span></code></pre>
+                </div>
               </div>
               <div class="workflow-actions">
                 <span>
@@ -374,20 +375,14 @@
             </div>
 
             <div class="platform-sky">
-              <div class="workcell-caption">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" />
-                </svg>
-                Cell 01 <span>3D simulation</span>
-              </div>
-              <div class="platform-visual factory-scene" data-factory-scene data-render="fallback">
+              <div class="tech-studio factory-scene" data-dark-studio data-factory-scene data-render="fallback">
                 <div class="factory-viewport">
                   <img
-                    class="factory-fallback"
-                    src="/assets/factory-workcell.png"
+                    class="factory-fallback assembly-still"
+                    src="/pitch/studio.webp"
                     alt="Two industrial robot arms in a factory workcell with a roller conveyor and precision fixture"
-                    width="1344"
-                    height="880"
+                    width="1317"
+                    height="968"
                   /><canvas
                     class="factory-canvas"
                     tabindex="0"
@@ -403,9 +398,11 @@
                   >
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z" /></svg>
                   </button>
-                  <span class="workcell-hint" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M5 8C7 6 16 6 20 9c5 4-2 8-8 8S2 15 2 12M6 4 4 8l5 1" /></svg>
-                    Drag to rotate
+                </div>
+                <div class="studio-caption">
+                  <span>Cell 01 <i>/</i> 3D simulation</span>
+                  <span class="studio-phases" aria-label="Pick, place, then tighten">
+                    <b>Pick</b><i>→</i><b>Place</b><i>→</i><b>Tighten</b>
                   </span>
                 </div>
               </div>

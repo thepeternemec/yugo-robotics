@@ -17,8 +17,9 @@
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
     <link rel="stylesheet" href="/technology.css?v=python-1" />
+    <link rel="stylesheet" href="/assembly.css?v=sync-1" />
     <script type="module" src="/factory-3d.js?v=python-1"></script>
-    <script src="/technology.js?v=python-1" defer></script>
+    <script src="/technology.js?v=sync-1" defer></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -159,25 +160,35 @@
 <!-- site-header:end -->
 
     <main id="main">
-      <section class="tech-hero" aria-labelledby="tech-title">
-        <div class="tech-hero-inner">
+      <section class="tech-hero assembly-hero" aria-labelledby="tech-title">
+        <div class="tech-hero-inner python-demo">
           <div class="tech-copy">
             <p class="tech-label">Yugo technology</p>
             <h1 id="tech-title">Python for<br /><span class="hero-highlight">industrial robots.</span></h1>
-            <p class="tech-lead">Yugo turns a task into Python code your engineers can review. Deploy it on the robots you already own and run it entirely inside your factory.</p>
-            <div class="hero-actions">
-              <a class="button" href="#runtime">Explore the code <span aria-hidden="true">↓</span></a>
-              <button class="button hero-outline" type="button" data-open-brief>Plan deployment</button>
+            <p class="tech-lead">One arm places the bracket. The other tightens the bolt. Both follow Python code that runs inside your factory.</p>
+            <div class="assembly-code">
+              <div class="code-top">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
+                Example policy
+              </div>
+              <pre aria-label="Example assembly policy in Python"><code><span class="py-var">part</span> = scene.find(<span class="py-string">"bracket"</span>)
+<span class="py-var">fixture</span> = cell.fixture(<span class="py-string">1</span>)
+
+<span class="op-pick">arm_1.pick(part)</span>
+<span class="op-place">arm_1.place(fixture)</span>
+<span class="op-clear">arm_1.retract()</span>
+<span class="op-tighten">arm_2.tighten(fixture.bolt)</span>
+<span class="op-check">cell.verify_assembly(fixture)</span></code></pre>
             </div>
           </div>
           <div class="tech-studio factory-scene" data-dark-studio data-factory-scene data-render="fallback">
             <div class="factory-viewport">
               <img
-                class="factory-fallback"
-                src="/assets/factory-workcell.png"
+                class="factory-fallback assembly-still"
+                src="/pitch/studio.webp"
                 alt="Two industrial robot arms in a factory workcell with a roller conveyor and precision fixture"
-                width="1344"
-                height="880"
+                width="1317"
+                height="968"
               /><canvas
                 class="factory-canvas"
                 tabindex="0"
@@ -201,6 +212,10 @@
               </span>
             </div>
           </div>
+          <div class="hero-actions">
+            <a class="button" href="#runtime">More examples <span aria-hidden="true">↓</span></a>
+            <button class="button hero-outline" type="button" data-open-brief>Plan deployment</button>
+          </div>
         </div>
         <div class="tech-stats">
           <a href="#benchmark"><strong>4.3×</strong><span>Faster motion vs. VLA<small>One simulated task</small></span></a>
@@ -215,10 +230,10 @@
             <h2>One platform. <br /><em>More tasks.</em></h2>
             <p>Each task gets a Python program called a policy. Your team can change the sequence, reuse skills like picking and placing, and test the new job with the right tooling.</p>
             <div class="example-picker" role="group" aria-label="Choose a Python example">
-              <button type="button" data-example="assembly" aria-pressed="true" aria-controls="example-view">
+              <button type="button" data-example="assembly" aria-pressed="false" aria-controls="example-view">
                 <span>01</span><span>Assembly<small>Place the part, then tighten its bolt.</small></span><span aria-hidden="true">→</span>
               </button>
-              <button type="button" data-example="kitting" aria-pressed="false" aria-controls="example-view">
+              <button type="button" data-example="kitting" aria-pressed="true" aria-controls="example-view">
                 <span>02</span><span>Kitting<small>Fill each tray slot with the right part.</small></span><span aria-hidden="true">→</span>
               </button>
               <button type="button" data-example="tending" aria-pressed="false" aria-controls="example-view">
@@ -229,19 +244,11 @@
           <div class="tech-code-card" id="example-view">
             <div class="code-top">
               <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>
-                <span id="example-file">assembly.py</span>
+                <span id="example-file">kitting.py</span>
               </span>
               <button type="button" data-copy-code>Copy</button>
             </div>
-            <pre id="policy-code" tabindex="0" aria-label="Example Python code"><code><span class="py-var">part</span> = scene.find(<span class="py-string">"bracket"</span>)
-<span class="py-var">fixture</span> = cell.fixture(<span class="py-string">1</span>)
-
-arm_1.pick(part)
-arm_1.place(fixture)
-arm_1.retract()
-arm_2.tighten(fixture.bolt)
-cell.verify_assembly(fixture)</code></pre>
-            <template id="example-kitting"><code><span class="py-var">tray</span> = cell.tray(<span class="py-string">1</span>)
+            <pre id="policy-code" tabindex="0" aria-label="Example Python code"><code><span class="py-var">tray</span> = cell.tray(<span class="py-string">1</span>)
 
 <span class="py-key">for</span> slot <span class="py-key">in</span> tray.slots:
     part = scene.find(slot.part)
@@ -249,7 +256,15 @@ cell.verify_assembly(fixture)</code></pre>
     arm.place(slot)
     cell.verify_placement(slot)
 
-cell.verify_kit(tray)</code></template>
+cell.verify_kit(tray)</code></pre>
+            <template id="example-assembly"><code><span class="py-var">part</span> = scene.find(<span class="py-string">"bracket"</span>)
+<span class="py-var">fixture</span> = cell.fixture(<span class="py-string">1</span>)
+
+arm_1.pick(part)
+arm_1.place(fixture)
+arm_1.retract()
+arm_2.tighten(fixture.bolt)
+cell.verify_assembly(fixture)</code></template>
             <template id="example-tending"><code><span class="py-var">blank</span> = scene.find(<span class="py-string">"blank"</span>)
 <span class="py-var">fixture</span> = machine.fixture
 

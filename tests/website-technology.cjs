@@ -7,7 +7,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const root = path.resolve(__dirname, '../website');
 const artifacts = path.resolve(process.env.ARTIFACTS_DIR || path.join(require('node:os').tmpdir(), 'yugo-technology-tests'));
 fs.mkdirSync(artifacts, { recursive: true });
-const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.ttf':'font/ttf'};
+const mime = {'.webp':'image/webp','.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.ttf':'font/ttf'};
 const server = http.createServer((request, response) => {
   let file;
   try { file = path.resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname)); }
@@ -29,7 +29,56 @@ const server = http.createServer((request, response) => {
     const page = await browser.newPage({viewport:{width:1440,height:1000}});
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
+    // Sample the renderer and the visible line in the same frame, including after a pause.
+    async function checkAssembly(target, name) {
+      const demo = target.locator('.python-demo');
+      await demo.scrollIntoViewIfNeeded();
+      await target.waitForSelector('.python-demo [data-render="ready"]');
+      const code = demo.locator('.assembly-code');
+      assert.ok(await code.isVisible());
+      const phases = await demo.evaluate(async (el) => {
+        const studio = el.querySelector('[data-factory-scene]');
+        const seen = new Set();
+        const until = performance.now() + 15000;
+        while (seen.size < 6 && performance.now() < until) {
+          await new Promise(requestAnimationFrame);
+          const phase = studio.dataset.phase;
+          const line = { engage: 'tighten', return: 'check' }[phase] || phase;
+          const active = [...el.querySelectorAll('.assembly-code [class^="op-"]')].filter(op =>
+            getComputedStyle(op).color === 'rgb(141, 255, 237)');
+          if (active.length !== 1 || active[0].className !== 'op-' + line) throw Error('Wrong highlight at ' + phase);
+          seen.add(phase);
+        }
+        return seen.size;
+      });
+      assert.equal(phases, 6);
+      const play = demo.locator('.scene-play');
+      await play.click();
+      const elapsed = () => demo.locator('[data-factory-scene]').evaluate(e => e.factorySnapshot().elapsed);
+      const paused = await elapsed();
+      await target.waitForTimeout(300);
+      assert.equal(await elapsed(), paused);
+      await demo.screenshot({path:path.join(artifacts, name + '-assembly.png')});
+      for (const width of [1100, 820, 320, 390]) {
+        await target.setViewportSize({width,height:844});
+        const fits = await demo.evaluate(el => {
+          const outer = el.getBoundingClientRect();
+          return ['.scene-play','.studio-caption','.assembly-code pre'].every(sel => {
+            const node = el.querySelector(sel);
+            const box = node.getBoundingClientRect();
+            return box.left >= outer.left - 1 && box.right <= outer.right + 1 && node.scrollWidth <= node.clientWidth + 1;
+          });
+        });
+        assert.ok(fits, name + ' demo fits at ' + width + 'px');
+      }
+      await demo.screenshot({path:path.join(artifacts, name + '-mobile.png')});
+      await target.setViewportSize({width:1440,height:1000});
+      await play.click();
+      await target.waitForFunction(() => document.querySelector('.python-demo [data-factory-scene]').factorySnapshot().running);
+      await target.evaluate(() => scrollTo(0,0));
+    }
     await page.goto(pageUrl);
+    await checkAssembly(page, 'technology');
     await page.waitForTimeout(500);
     assert.equal(await page.title(), 'Technology — Yugo Robotics');
     assert.match(await page.locator('.tech-hero h1').innerText(), /Python for\s+industrial robots/);
@@ -88,6 +137,7 @@ const server = http.createServer((request, response) => {
     const technologyLinks = await chromeLinks(page);
     const homepage = await browser.newPage({viewport:{width:1440,height:1000}});
     await homepage.goto(url);
+    await checkAssembly(homepage, 'landing');
     assert.deepEqual(await chromeLinks(homepage), technologyLinks, 'Shared site navigation and footer');
     await homepage.locator('#main-nav summary', {hasText:'Platform'}).click();
     await homepage.locator('#main-nav a[href="/technology"]').click();
@@ -111,13 +161,14 @@ const server = http.createServer((request, response) => {
     await fallback.goto(pageUrl);
     assert.equal(await fallback.locator('.tech-hero').count(), 1);
     assert.equal(await fallback.locator('.factory-fallback').isVisible(), true);
-    assert.match(await fallback.locator('#policy-code').innerText(), /tighten/);
+    assert.match(await fallback.locator('.assembly-code').innerText(), /tighten/);
+    assert.match(await fallback.locator('#policy-code').innerText(), /verify_kit/);
     assert.equal(await fallback.locator('.tech-step').count(), 4);
     assert.equal(await fallback.locator('.tech-faq details').count(), 4);
     await noJs.close();
 
     assert.deepEqual(errors, [], 'No uncaught page errors');
-    console.log('PASS: technology hero, system map, pipeline, runtime code, boundary, benchmark, deployment path, FAQ, footer, copy control, responsive widths, mobile menu, sticky header, reduced motion, and no-JS fallback.');
+    console.log('PASS: synchronized Python and workcells on both pages, technology hero, system map, pipeline, runtime code, boundary, benchmark, deployment path, FAQ, footer, copy control, responsive widths, mobile menu, sticky header, reduced motion, and no-JS fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
