@@ -1,9 +1,11 @@
 // Rectangular scan lines in perspective, moving along the edges of the hero.
 (() => {
   const canvas = document.querySelector('#hero-signal');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
+  const host = canvas.closest('.hero, .p-hero-slide');
   const rotator = document.querySelector('[data-hero-rotator]');
-  const words = [rotator.textContent, 'pack kits', 'load fixtures', 'tighten bolts'];
+  const words = [rotator?.textContent, 'pack kits', 'load fixtures', 'tighten bolts'];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 680px)');
   const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -108,14 +110,15 @@
     density = Math.min(2, window.devicePixelRatio || 1);
     width = canvas.clientWidth;
     height = canvas.clientHeight;
+    if (!width || !height) return;
     phone = narrow.matches;
     span = phone ? width : height;
     depth = Math.max(width * 0.16, (width - Math.min(730, width * 0.57)) / 2);
-    top = Math.max(72, document.querySelector('.hero h1').offsetTop - 25);
+    top = Math.max(72, host.querySelector('h1').offsetTop - 25);
     bottom = Math.max(
       65,
       height -
-        document.querySelector('.capability-track:last-child').getBoundingClientRect().bottom +
+        host.querySelector('.capability-track:last-child, [data-signal-bottom]').getBoundingClientRect().bottom +
         canvas.getBoundingClientRect().top +
         12,
     );
@@ -131,7 +134,7 @@
     clock += Math.min(80, now - last) / 1000;
     last = now;
     const next = Math.floor(clock / 2.85) % words.length;
-    if (next !== index) {
+    if (rotator && next !== index) {
       index = next;
       const line = rotator.parentElement;
       const moving = [rotator, line.lastElementChild, line.firstElementChild];

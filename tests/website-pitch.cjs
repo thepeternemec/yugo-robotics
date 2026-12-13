@@ -38,12 +38,27 @@ const server = http.createServer((request, response) => {
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 11');
     assert.equal((await page.locator('.deck-title').textContent()).trim(), 'The vision');
     assert.equal(await page.locator('.deck-overview a').count(), 11);
+    assert.match(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
+    assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '400');
+    assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /JetBrains/);
+    assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('#hero-signal');
+      return canvas.width > 0 && canvas.height > 0;
+    });
+    const pixels = await page.locator('#hero-signal').evaluate(canvas => {
+      const data = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+      return data.some((value, i) => i % 4 === 3 && value > 0);
+    });
+    assert.ok(pixels, 'Shared hero lighting should paint the opening slide');
     await page.screenshot({path:path.join(artifacts,'vision.png')});
 
     // Keyboard navigation through all 11 slides.
     for (let index = 1; index < 11; index++) {
       await page.keyboard.press('ArrowRight');
-      await page.waitForTimeout(80);
+      await page.waitForFunction(() => document.getAnimations().every(animation =>
+        animation.playState !== 'running' || animation.effect.getTiming().iterations === Infinity
+      ));
       assert.equal((await page.locator('.deck-counter').textContent()).trim(), String(index + 1).padStart(2, '0') + ' / 11');
       assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
       const slide = page.locator('.slide:not([hidden])');
@@ -71,7 +86,31 @@ const server = http.createServer((request, response) => {
     await page.waitForTimeout(200);
     assert.equal(await page.locator('.slide:not([hidden]) .scene-play').isDisabled(), false);
 
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForFunction(() => document.querySelector('.scene-play').disabled);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    assert.equal(await page.locator('#product').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+    for (let i=0; i<3; i++) {
+      assert.equal(await page.locator('#beachhead .p-use-preview img').nth(i).getAttribute('src'), '/assets/workflow-' + i + '.svg');
+    }
+
+    // Fit every slide on a standard laptop and allow vertical scrolling on phones.
+    await page.setViewportSize({width:1280,height:720});
+    await page.keyboard.press('Home');
+    const laptopOverflows = [];
+    for (let index=0; index<11; index++) {
+      if (index) await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(() => document.getAnimations().every(animation =>
+        animation.playState !== 'running' || animation.effect.getTiming().iterations === Infinity
+      ));
+      const fit = await page.locator('.slide:not([hidden])').evaluate(el => el.scrollHeight - el.clientHeight);
+      if (fit > 4) laptopOverflows.push([index + 1,fit]);
+
+    }
+
+    assert.deepEqual(laptopOverflows, [], 'Laptop slides must fit without vertical overflow');
     // Responsive widths.
+    await page.keyboard.press('Home');
     for (const width of [1440,1280,1100,900,820,390,320]) {
       await page.setViewportSize({width,height:900});
       await page.waitForTimeout(100);
@@ -82,6 +121,11 @@ const server = http.createServer((request, response) => {
     await page.waitForTimeout(200);
     assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
     await page.screenshot({path:path.join(artifacts,'mobile-problem.png')});
+
+    await page.emulateMedia({media:'print'});
+    assert.equal(await page.locator('.slide:visible').count(), 11);
+    assert.equal(await page.locator('.deck-footer').isVisible(), false);
+    await page.emulateMedia({media:'screen'});
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');

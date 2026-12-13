@@ -7,10 +7,12 @@ This directory contains the production website, the eleven-slide browser pitch,
 self-hosted fonts, original SVG diagrams, and a real-time 3D factory workcell. It is a static site: no build step,
 package installation, application server, database, or API keys are required.
 
-The pitch is a designed deck, not a text outline: `pitch/pitch-deck.css` gives it
-a black vision slide, white story slides with blue-sky product panels, an
-illustrated benchmark, a three-stage factory flow, a dark three-panel product
-scene, use-case illustrations, a visual roadmap, and a blue-sky closing slide.
+The eleven-slide pitch uses the landing page’s Geist Sans and JetBrains Mono
+fonts, geometric wordmark, light icon outlines and blue gradients. Its opening
+shares the landing’s scan-line animation and interactive workcell. White story
+slides include a motion-time benchmark, factory policy flow, readable policy
+example and the same three industrial task illustrations. A blue-gradient
+closing slide invites a pilot discussion.
 
 The landing page follows the layout and motion of [Composio](https://composio.dev).
 The hero pairs a rotating task headline with a benchmark announcement. One row
@@ -95,7 +97,13 @@ headings and body text and JetBrains Mono for navigation, buttons and code.
 - `light.css` covers the FAQ, closing section, footer, brief dialog and narrow layouts.
 
 The landing demo and pitch opening share `factory-3d.js` and `factory-3d.css`.
-The pitch has separate styles in `pitch/pitch-deck.css` and `pitch/workcell.css`.
+The pitch loads the landing foundation in `landing.css` and uses
+`pitch/pitch-deck.css` for slide layouts, controls, transitions and printing.
+`pitch/workcell.css` fits the shared workcell to the presentation stage.
+The shared `hero-signal.js` pauses hidden canvases and respects reduced motion.
+Presentation controls switch between the dark opening and white story slides.
+Without JavaScript, the deck displays every slide in sequence. Printing includes
+all eleven slides and uses the workcell’s static fallback.
 
 - Two original industrial manipulators with beveled cast housings, concentric
   joints, fasteners, cable conduits, and a parallel gripper.
@@ -143,7 +151,7 @@ policy copy, the six workflow steps, keyboard navigation, 3D controls, responsiv
 widths, mobile navigation, reduced motion, the no-JavaScript navigation fallback,
 the static workcell fallback and the halftone wordmark. The pitch suite checks all eleven slides,
 slide fit at 1440×900, the overview, speaker notes, the 3D control, responsive
-widths, and the mobile slide.
+widths, and mobile layouts, shared fonts and icons, reduced motion, hero lighting and print visibility.
 
 `PLAYWRIGHT_PATH` and `CHROMIUM_PATH` can be omitted when the package and its
 matching browser are available normally. `ARTIFACTS_DIR` selects screenshot

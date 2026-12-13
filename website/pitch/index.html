@@ -1,119 +1,891 @@
 <!doctype html>
-<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><meta name="robots" content="noindex"><link rel="canonical" href="https://yugo-robotics.vercel.app/pitch"><title>Yugo Robotics — Company pitch</title><meta name="description" content="Yugo Robotics builds on-premises robot intelligence for industrial cells. 4.3× motion-time result on one simulated task. Origin: Apple’s open AMP1 research."><link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell"><link rel="stylesheet" href="/pitch/workcell.css?v=coordinated-cell"><script type="module" src="/factory-3d.js?v=yugo"></script><script src="/motion.js" defer></script><script>document.documentElement.classList.remove('no-js')</script><script src="/pitch/pitch.js?v=yugo" defer></script><link rel="stylesheet" href="/typography.css?v=helvetica"><link rel="stylesheet" href="/composio.css?v=composio-1"><link rel="stylesheet" href="/pitch/pitch-deck.css?v=composio-light"></head><body class="pitch-page">
-<a class="skip" href="#presentation">Skip to presentation</a>
-<svg class="p-sprite" aria-hidden="true"><symbol id="i-cell" viewBox="0 0 24 24"><path d="M4 20h16M6 20V9h12v11M9 9V5h6v4M9 13h6M9 16h6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol><symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M4 4l16 16M7 18H6a4 4 0 0 1-.6-7.9A6 6 0 0 1 17 8a4 4 0 0 1 3.5 4.5M9 18h6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="m9 12 2 2 4-4M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4M13 5l-2 14"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m10 8 6 4-6 4V8Z"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M15 20c0-2 .5-3.5 1.5-4.5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 8-12h-6l1-8Z"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></symbol><symbol id="i-tray" viewBox="0 0 24 24"><path d="M4 13h16l-2 7H6l-2-7Z"/><path d="M6 13V7h12v6M9 7V4h6v3"/></symbol><symbol id="i-machine" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 6V3h8v3M8 11h8M8 15h5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol></svg>
-<header class="pitch-header"><a class="brand" href="/" aria-label="Yugo Robotics home"><span class="brand-wordmark">YUGO ROBOTICS</span></a><span class="deck-label">COMPANY VISION / DECEMBER 2026</span><button class="notes-toggle" aria-pressed="false" aria-controls="deck-notes">Speaker notes</button><button class="print-deck">Print / save PDF</button><button class="overview-toggle" aria-expanded="false" aria-controls="deck-overview">Slides +</button><a href="/">Website</a></header>
-<main id="presentation" class="pitch-stage" aria-label="Yugo Robotics pitch presentation">
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0f0f0f" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://yugo-robotics.vercel.app/pitch" />
+    <title>Yugo Robotics — Company pitch</title>
+    <meta
+      name="description"
+      content="Yugo Robotics builds on-premises robot intelligence for industrial cells. 4.3× motion-time result on one simulated task. Origin: Apple’s open AMP1 research."
+    />
+    <link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml" />
+    <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/landing.css?v=pitch-design-1" />
+    <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
+    <link rel="stylesheet" href="/pitch/workcell.css?v=coordinated-cell" />
+    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=landing-1" />
+    <script>
+      document.documentElement.classList.remove('no-js');
+    </script>
+    <script src="/pitch/pitch.js?v=landing-1" defer></script>
+    <script src="/hero-signal.js?v=pitch-design-1" defer></script>
+    <script type="module" src="/factory-3d.js?v=yugo"></script>
+  </head>
+  <body class="pitch-page deck-dark">
+    <a class="skip" href="#presentation">Skip to presentation</a>
+    <svg class="p-sprite" aria-hidden="true">
+      <symbol id="i-cell" viewBox="0 0 24 24"><path d="M4 20h16M6 20V9h12v11M9 9V5h6v4M9 13h6M9 16h6" /></symbol>
+      <symbol id="i-pick-place" viewBox="0 0 24 24">
+        <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M7 12l5-5 5 5-5 5z" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <path d="M12 8v4l3 2" />
+      </symbol>
+      <symbol id="i-cloud-off" viewBox="0 0 24 24">
+        <path d="M4 4l16 16M7 18H6a4 4 0 0 1-.6-7.9A6 6 0 0 1 17 8a4 4 0 0 1 3.5 4.5M9 18h6" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="m9 12 2 2 4-4M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4M13 5l-2 14" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <path d="m10 8 6 4-6 4V8Z" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" /></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="3" />
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3 20c0-3 2.5-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M15 20c0-2 .5-3.5 1.5-4.5" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="10" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M12 2l9 5v10l-9 5-9-5V7zM12 7l4.4 2.5v5L12 17l-4.4-2.5v-5z" />
+      </symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24">
+        <path d="M2 7 12 2l10 5-10 5zM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5v4" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M6 3h8l4 4v14H6V3Z" />
+        <path d="M14 3v5h5M9 12h6M9 16h6" />
+      </symbol>
+      <symbol id="i-tray" viewBox="0 0 24 24">
+        <path d="M4 13h16l-2 7H6l-2-7Z" />
+        <path d="M6 13V7h12v6M9 7V4h6v3" />
+      </symbol>
+      <symbol id="i-machine" viewBox="0 0 24 24">
+        <path d="M2 3h20v18H2zM5 6h10v11H5zM10 6v5m-2 0h4m-5 4h6M18 7h1m-1 4h1" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5" /></symbol>
+    </svg>
+    <header class="pitch-header">
+      <a class="brand" href="/" aria-label="Yugo Robotics home"
+        ><svg class="brand-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+          <path
+            d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
+          /></svg
+        >Yugo Robotics</a
+      ><span class="deck-label">Company pitch / December 2026</span>
+      <button class="notes-toggle" aria-pressed="false" aria-controls="deck-notes">Speaker notes</button>
+      <button class="print-deck">Print / save PDF</button>
+      <button class="overview-toggle" aria-expanded="false" aria-controls="deck-overview">Slides +</button>
+      <a href="/">Website</a>
+    </header>
+    <main id="presentation" class="pitch-stage" aria-label="Yugo Robotics pitch presentation">
+      <article class="slide p-slide p-slide-dark p-hero-slide" id="vision" aria-label="Slide 1 of 11: The vision">
+        <canvas class="p-hero-signal" id="hero-signal" aria-hidden="true"></canvas>
+        <div class="p-slide-top">
+          <span class="p-kicker p-kicker-light">YUGO ROBOTICS / COMPANY VISION</span
+          ><span class="p-badge p-badge-dark">ON-PREMISES ROBOT INTELLIGENCE</span>
+        </div>
+        <div class="p-hero-grid">
+          <div class="p-hero-copy">
+            <h1>4.3× faster.<br />100% inside<br /><span class="p-highlight">your factory.</span></h1>
+            <p class="p-lead p-lead-light">
+              Yugo Robotics builds on-premises robot intelligence for industrial cells. Policy generation, processing,
+              and execution stay on premises. Factory data never goes to the cloud.
+            </p>
+            <div class="p-stat-row" data-signal-bottom>
+              <div><strong>4.3×</strong><span>motion-time result*</span></div>
+              <div><strong>100%</strong><span>policy processing on premises</span></div>
+              <div><strong>01</strong><span>physical cell to prove</span></div>
+            </div>
+            <p class="p-fine p-fine-light">
+              *Founder-reported versus the VLA baseline on one simulated task. Workcell animation is illustrative.
+              Physical-cell validation is next.
+            </p>
+          </div>
+          <div class="p-hero-visual">
+            <div class="p-frame">
+              <div class="p-frame-top"><span>CELL 01 / INTERACTIVE</span><span>ON PREMISES</span></div>
+              <div class="slide-robot factory-scene" data-factory-scene data-render="fallback">
+                <div class="factory-viewport">
+                  <img
+                    class="factory-fallback"
+                    src="/assets/factory-workcell.png"
+                    alt="Two industrial robot arms in a factory workcell with a roller conveyor and precision fixture"
+                    width="1344"
+                    height="880"
+                  /><canvas
+                    class="factory-canvas"
+                    tabindex="0"
+                    role="img"
+                    aria-label="Interactive 3D workcell. One robot places a part in the fixture and the second tightens its bolt. Drag to rotate, or use arrow keys. Press Home to reset the view."
+                  ></canvas
+                  ><button
+                    type="button"
+                    class="scene-play"
+                    aria-label="3D animation unavailable"
+                    aria-pressed="false"
+                    disabled
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
 
-<article class="slide p-slide p-slide-dark p-hero-slide" id="vision" aria-label="Slide 1 of 11: The vision">
-<div class="p-slide-top"><span class="p-kicker p-kicker-light">YUGO ROBOTICS / COMPANY VISION</span><span class="p-badge p-badge-dark">ON-PREMISES ROBOT INTELLIGENCE</span></div>
-<div class="p-hero-grid">
-<div class="p-hero-copy">
-<h1>4.3× faster.<br>100% inside<br><span class="p-highlight">your factory.</span></h1>
-<p class="p-lead p-lead-light">Yugo Robotics builds on-premises robot intelligence for industrial cells. Policy generation, processing, and execution stay on premises. Factory data never goes to the cloud.</p>
-<div class="p-stat-row"><div><strong>4.3×</strong><span>motion-time result*</span></div><div><strong>100%</strong><span>policy processing on premises</span></div><div><strong>01</strong><span>physical cell to prove</span></div></div>
-<p class="p-fine p-fine-light">*Founder-reported versus the VLA baseline on one simulated task. Workcell animation is illustrative. Physical-cell validation is next.</p>
-</div>
-<div class="p-hero-visual"><div class="p-hero-glow"></div><div class="p-frame p-frame-dark"><div class="p-frame-top"><span>CELL 01 / INTERACTIVE</span><span>ON PREMISES</span></div><div class="slide-robot factory-scene" data-factory-scene data-render="fallback"><div class="factory-viewport"><img class="factory-fallback" src="/assets/factory-workcell.png" alt="Two industrial robot arms in a factory workcell with a roller conveyor and precision fixture" width="1344" height="880"><canvas class="factory-canvas" tabindex="0" role="img" aria-label="Interactive 3D factory workcell: two coordinated industrial robots, a roller conveyor, and a precision fixture. Drag to rotate, or use arrow keys. Press Home to reset the view."></canvas><button type="button" class="scene-play" aria-label="3D animation unavailable" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z"/></svg></button></div></div></div></div>
-</div>
-</article>
+      <article class="slide p-slide p-slide-light" id="problem" aria-label="Slide 2 of 11: The problem" hidden>
+        <div class="p-slide-head">
+          <p class="p-kicker">THE PROBLEM</p>
+          <h2 class="p-title">Robots should move.<br /><span class="p-blue">Your data shouldn’t.</span></h2>
+          <p class="p-lead">
+            Manufacturers need faster robot workflows and control over their production data. Yugo keeps the complete
+            policy pipeline inside the factory.
+          </p>
+        </div>
+        <div class="p-split">
+          <div class="p-copy">
+            <div class="p-accordion">
+              <div class="p-acc active">
+                <span class="p-icon-box"
+                  ><svg class="p-ic"><use href="#i-clock" /></svg
+                ></span>
+                <div>
+                  <h3>New part. New work.</h3>
+                  <p>Programming, fixtures, and validation have to come together again when the task changes.</p>
+                </div>
+              </div>
+              <div class="p-acc">
+                <span class="p-icon-box"
+                  ><svg class="p-ic"><use href="#i-bolt" /></svg
+                ></span>
+                <div>
+                  <h3>Keep motion moving.</h3>
+                  <p>
+                    Separate policy authoring from execution so the robot runs a local policy without live model calls
+                    in the motion loop.
+                  </p>
+                </div>
+              </div>
+              <div class="p-acc">
+                <span class="p-icon-box"
+                  ><svg class="p-ic"><use href="#i-cloud-off" /></svg
+                ></span>
+                <div>
+                  <h3>Keep it in the factory.</h3>
+                  <p>
+                    Images, instructions, robot state, and policies stay on premises. Nothing goes to the cloud for
+                    processing.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-visual">
+            <div class="p-sky">
+              <div class="p-window">
+                <div class="p-window-top">
+                  <span class="p-dots"><i></i><i></i><i></i></span><span>FACTORY NETWORK</span
+                  ><span class="p-badge p-badge-blue">ON PREMISES</span>
+                </div>
+                <div class="p-window-body">
+                  <div class="p-window-head">
+                    <strong>Production cell 01</strong><span class="p-status p-status-ok">EXAMPLE</span>
+                  </div>
+                  <div class="p-node-grid">
+                    <div class="p-node">
+                      <svg class="p-ic"><use href="#i-cell" /></svg>
+                      <div><b>Robot</b><small>6-axis arm</small></div>
+                    </div>
+                    <div class="p-node">
+                      <svg class="p-ic"><use href="#i-eye" /></svg>
+                      <div><b>Vision</b><small>local frames</small></div>
+                    </div>
+                    <div class="p-node">
+                      <svg class="p-ic"><use href="#i-code" /></svg>
+                      <div><b>Policy</b><small>authored locally</small></div>
+                    </div>
+                  </div>
+                  <div class="p-divider"></div>
+                  <div class="p-blocked">
+                    <svg class="p-ic"><use href="#i-cloud-off" /></svg>
+                    <div><b>Cloud processing</b><small>No factory data leaves the plant</small></div>
+                    <span class="p-status p-status-block">BLOCKED</span>
+                  </div>
+                  <div class="p-divider"></div>
+                  <div class="p-node-grid" style="grid-template-columns: 1fr 1fr">
+                    <div class="p-node">
+                      <svg class="p-ic"><use href="#i-code" /></svg>
+                      <div><b>Local policy</b><small>ready for review</small></div>
+                    </div>
+                    <div class="p-node">
+                      <svg class="p-ic"><use href="#i-shield" /></svg>
+                      <div><b>Operator gate</b><small>approval required</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
 
-<article class="slide p-slide p-slide-light" id="problem" aria-label="Slide 2 of 11: The problem" hidden>
-<div class="p-slide-head"><p class="p-kicker">THE PROBLEM</p><h2 class="p-title">Robots should move.<br><span class="p-blue">Your data shouldn’t.</span></h2><p class="p-lead">Manufacturers need faster robot workflows and control over their production data. Yugo keeps the complete policy pipeline inside the factory.</p></div>
-<div class="p-split">
-<div class="p-copy">
-<div class="p-accordion">
-<div class="p-acc active"><span class="p-icon-box"><svg class="p-ic"><use href="#i-clock"/></svg></span><div><h3>New part. New work.</h3><p>Programming, fixtures, and validation have to come together again when the task changes.</p></div></div>
-<div class="p-acc"><span class="p-icon-box"><svg class="p-ic"><use href="#i-bolt"/></svg></span><div><h3>Keep motion moving.</h3><p>Separate policy authoring from execution so the robot runs a local policy without live model calls in the motion loop.</p></div></div>
-<div class="p-acc"><span class="p-icon-box"><svg class="p-ic"><use href="#i-cloud-off"/></svg></span><div><h3>Keep it in the factory.</h3><p>Images, instructions, robot state, and policies stay on premises. Nothing goes to the cloud for processing.</p></div></div>
-</div>
-</div>
-<div class="p-visual"><div class="p-sky"><div class="p-window"><div class="p-window-top"><span class="p-dots"><i></i><i></i><i></i></span><span>FACTORY NETWORK</span><span class="p-badge p-badge-blue">ON PREMISES</span></div><div class="p-window-body"><div class="p-window-head"><strong>Production cell 01</strong><span class="p-status p-status-ok">CONNECTED</span></div><div class="p-node-grid"><div class="p-node"><svg class="p-ic"><use href="#i-cell"/></svg><div><b>Robot</b><small>6-axis arm</small></div></div><div class="p-node"><svg class="p-ic"><use href="#i-eye"/></svg><div><b>Vision</b><small>local frames</small></div></div><div class="p-node"><svg class="p-ic"><use href="#i-code"/></svg><div><b>Policy</b><small>authored locally</small></div></div></div><div class="p-divider"></div><div class="p-blocked"><svg class="p-ic"><use href="#i-cloud-off"/></svg><div><b>Cloud processing</b><small>No factory data leaves the plant</small></div><span class="p-status p-status-block">BLOCKED</span></div><div class="p-divider"></div><div class="p-node-grid" style="grid-template-columns:1fr 1fr"><div class="p-node"><svg class="p-ic"><use href="#i-code"/></svg><div><b>Local policy</b><small>ready for review</small></div></div><div class="p-node"><svg class="p-ic"><use href="#i-shield"/></svg><div><b>Operator gate</b><small>approval required</small></div></div></div></div></div></div></div>
-</div>
-</article>
+      <article
+        class="slide p-slide p-slide-light"
+        id="performance"
+        aria-label="Slide 3 of 11: 4.3× speed advantage"
+        hidden
+      >
+        <div class="p-slide-head">
+          <p class="p-kicker">THE SPEED ADVANTAGE</p>
+          <h2 class="p-title">4.3× faster motion.<br /><span class="p-blue">Versus the VLA baseline.</span></h2>
+          <p class="p-lead">
+            Generate the policy on premises. Execute it locally without live inference in the motion loop.
+          </p>
+        </div>
+        <div class="p-split">
+          <div class="p-copy">
+            <div class="p-points">
+              <div class="p-point">
+                <svg class="p-ic"><use href="#i-target" /></svg>
+                <div>
+                  <b>One simulated task.</b><span>The reported result compares motion time with the VLA baseline.</span>
+                </div>
+              </div>
+              <div class="p-point">
+                <svg class="p-ic"><use href="#i-lock" /></svg>
+                <div>
+                  <b>No live model in the motion loop.</b
+                  ><span>A local policy runs without waiting for inference.</span>
+                </div>
+              </div>
+              <div class="p-point">
+                <svg class="p-ic"><use href="#i-chart" /></svg>
+                <div>
+                  <b>Physical proof is next.</b><span>Complete cycle time and hardware validation remain ahead.</span>
+                </div>
+              </div>
+            </div>
+            <p class="p-fine">
+              Founder-reported benchmark on one simulated task. It measures motion time. Physical-cell and end-to-end
+              cycle-time validation are next.
+            </p>
+          </div>
+          <div class="p-visual">
+            <div class="p-sky">
+              <div class="p-benchmark">
+                <div class="p-benchmark-top">
+                  <span>REPORTED RESULT / ONE SIMULATED TASK</span><span class="p-badge">2026</span>
+                </div>
+                <div class="p-benchmark-number">4.3<span>×</span></div>
+                <p class="p-benchmark-label">faster motion versus the VLA baseline</p>
+                <div class="p-bars">
+                  <div class="p-bar-label"><span>VLA baseline</span><b>100%</b></div>
+                  <div class="p-track"><div class="p-bar p-bar-baseline"></div></div>
+                  <div class="p-bar-label"><span>Yugo local policy</span><b>23.3%</b></div>
+                  <div class="p-track"><div class="p-bar p-bar-local"></div></div>
+                </div>
+                <div class="p-chart">
+                  <svg viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 56h300M0 40h300M0 24h300" stroke="#eaf2f5" stroke-width="1" />
+                    <path
+                      d="M0 50h40V34h40v12h40V22h40v10h40V14h40v8h60"
+                      fill="none"
+                      stroke="#0007cd"
+                      stroke-width="2"
+                    />
+                    <circle cx="300" cy="22" r="3" fill="#0007cd" />
+                  </svg>
+                  <div class="p-bar-label">
+                    <span>Motion-time profile · illustrative</span><span>100% → 23.3%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
 
-<article class="slide p-slide p-slide-light" id="performance" aria-label="Slide 3 of 11: 4.3× speed advantage" hidden>
-<div class="p-slide-head"><p class="p-kicker">THE SPEED ADVANTAGE</p><h2 class="p-title">4.3× faster motion.<br><span class="p-blue">Versus the VLA baseline.</span></h2><p class="p-lead">Generate the policy on premises. Execute it locally without live inference in the motion loop.</p></div>
-<div class="p-split">
-<div class="p-copy"><div class="p-points"><div class="p-point"><svg class="p-ic"><use href="#i-target"/></svg><div><b>One simulated task.</b><span>The reported result compares motion time with the VLA baseline.</span></div></div><div class="p-point"><svg class="p-ic"><use href="#i-lock"/></svg><div><b>No live model in the motion loop.</b><span>A local policy runs without waiting for inference.</span></div></div><div class="p-point"><svg class="p-ic"><use href="#i-chart"/></svg><div><b>Physical proof is next.</b><span>Complete cycle time and hardware validation remain ahead.</span></div></div></div><p class="p-fine">Founder-reported benchmark on one simulated task. The metric is motion time; physical-cell and end-to-end cycle-time validation are next.</p></div>
-<div class="p-visual"><div class="p-sky"><div class="p-benchmark"><div class="p-benchmark-top"><span>REPORTED RESULT / ONE SIMULATED TASK</span><span class="p-badge">2026</span></div><div class="p-benchmark-number">4.3<span>×</span></div><p class="p-benchmark-label">faster motion versus the VLA baseline</p><div class="p-bars"><div class="p-bar-label"><span>VLA baseline</span><b>100%</b></div><div class="p-track"><div class="p-bar p-bar-baseline"></div></div><div class="p-bar-label"><span>Yugo local policy</span><b>23.3%</b></div><div class="p-track"><div class="p-bar p-bar-local"></div></div></div><div class="p-chart"><svg viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56h300M0 40h300M0 24h300" stroke="#eaf2f5" stroke-width="1"/><path d="M0 50h40V34h40v12h40V22h40v10h40V14h40v8h60" fill="none" stroke="#0007cd" stroke-width="2"/><circle cx="300" cy="22" r="3" fill="#0007cd"/></svg><div class="p-bar-label"><span>Motion-time profile · illustrative</span><span>100% → 23.3%</span></div></div></div></div></div>
-</div>
-</article>
+      <article class="slide p-slide p-slide-light" id="approach" aria-label="Slide 4 of 11: The approach" hidden>
+        <div class="p-slide-head">
+          <p class="p-kicker">THE YUGO APPROACH</p>
+          <h2 class="p-title">Generate. Process. Execute.<br /><span class="p-blue">All inside the factory.</span></h2>
+          <p class="p-lead">
+            The model runs on premises to prepare the policy. The approved policy runs locally on the factory floor. No
+            factory data or robotic policy is processed in the cloud.
+          </p>
+        </div>
+        <div class="p-flow-wrap">
+          <div class="p-flow">
+            <div class="p-flow-card">
+              <span class="p-icon-box"
+                ><svg class="p-ic"><use href="#i-code" /></svg
+              ></span>
+              <h3>Author a policy.</h3>
+              <p>
+                Generate and process the policy on factory hardware using the task, cell context, and a defined skill
+                interface.
+              </p>
+              <div class="p-mini">
+                <span class="p-mini-row"><b>TASK</b><span>place component</span></span
+                ><span class="p-mini-row"><b>MODEL</b><span>local authoring</span></span
+                ><span class="p-mini-row"><b>OUTPUT</b><span>readable policy</span></span>
+              </div>
+            </div>
+            <div class="p-flow-card">
+              <span class="p-icon-box"
+                ><svg class="p-ic"><use href="#i-shield" /></svg
+              ></span>
+              <h3>Review it locally.</h3>
+              <p>Inspect the policy, simulate the motion, and validate on hardware within the factory network.</p>
+              <div class="p-mini">
+                <span class="p-mini-row"><b>POLICY</b><span>static checks</span></span
+                ><span class="p-mini-row"><b>MOTION</b><span>simulation</span></span
+                ><span class="p-mini-row"><b>RELEASE</b><span>operator approval</span></span>
+              </div>
+            </div>
+            <div class="p-flow-card">
+              <span class="p-icon-box"
+                ><svg class="p-ic"><use href="#i-play" /></svg
+              ></span>
+              <h3>Run without cloud.</h3>
+              <p>
+                Execute the approved policy on premises without live model calls or an external processing dependency.
+              </p>
+              <div class="p-mini">
+                <span class="p-mini-row"><b>RUNTIME</b><span>on premises</span></span
+                ><span class="p-mini-row"><b>CLOUD</b><span>none</span></span
+                ><span class="p-mini-row"><b>STATE</b><span>cell 01</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="p-boundary-bar">
+            <span>FACTORY NETWORK</span><span>Author · Review · Execute</span><span>NO CLOUD PROCESSING</span>
+          </div>
+        </div>
+        <p class="p-fine">Policy generation, processing, review, and execution stay on premises.</p>
+      </article>
 
-<article class="slide p-slide p-slide-light" id="approach" aria-label="Slide 4 of 11: The approach" hidden>
-<div class="p-slide-head"><p class="p-kicker">THE YUGO APPROACH</p><h2 class="p-title">Generate. Process. Execute.<br><span class="p-blue">All inside the factory.</span></h2><p class="p-lead">The model runs on premises to prepare the policy. The approved policy runs locally on the factory floor. No factory data or robotic policy is processed in the cloud.</p></div>
-<div class="p-flow-wrap"><div class="p-flow">
-<div class="p-flow-card"><span class="p-icon-box"><svg class="p-ic"><use href="#i-code"/></svg></span><h3>Author a policy.</h3><p>Generate and process the policy on factory hardware using the task, cell context, and a defined skill interface.</p><div class="p-mini"><span class="p-mini-row"><b>TASK</b><span>place component</span></span><span class="p-mini-row"><b>MODEL</b><span>local authoring</span></span><span class="p-mini-row"><b>OUTPUT</b><span>readable policy</span></span></div></div>
-<div class="p-flow-card"><span class="p-icon-box"><svg class="p-ic"><use href="#i-shield"/></svg></span><h3>Review it locally.</h3><p>Inspect the policy, simulate the motion, and validate on hardware within the factory network.</p><div class="p-mini"><span class="p-mini-row"><b>POLICY</b><span>static checks</span></span><span class="p-mini-row"><b>MOTION</b><span>simulation</span></span><span class="p-mini-row"><b>RELEASE</b><span>operator approval</span></span></div></div>
-<div class="p-flow-card"><span class="p-icon-box"><svg class="p-ic"><use href="#i-play"/></svg></span><h3>Run without cloud.</h3><p>Execute the approved policy on premises without live model calls or an external processing dependency.</p><div class="p-mini"><span class="p-mini-row"><b>RUNTIME</b><span>on premises</span></span><span class="p-mini-row"><b>CLOUD</b><span>none</span></span><span class="p-mini-row"><b>STATE</b><span>cell 01</span></span></div></div>
-</div><div class="p-boundary-bar"><span>FACTORY NETWORK</span><span>Author · Review · Execute</span><span>NO CLOUD PROCESSING</span></div></div>
-<p class="p-fine">Factory boundary: policy generation, processing, review, and execution. Every stage stays on premises.</p>
-</article>
+      <article class="slide p-slide p-slide-light" id="foundation" aria-label="Slide 5 of 11: Our origin" hidden>
+        <div class="p-slide-head">
+          <p class="p-kicker">OUR ORIGIN</p>
+          <h2 class="p-title">Open research.<br /><span class="p-blue">A Yugo industrial layer.</span></h2>
+        </div>
+        <div class="p-split">
+          <div class="p-copy">
+            <h3>Apple’s AMP1</h3>
+            <p>
+              Apple’s published AMP1 research uses a model to write and run Python for sensing, perception, and motion.
+              It is the origin of our approach, not the product itself.
+            </p>
+            <h3 style="margin-top: 24px">The Yugo layer</h3>
+            <p>
+              Yugo is developing the industrial layer: local authoring, inspectable policies, cell integration, operator
+              review, and approved local execution.
+            </p>
+            <a
+              class="p-source"
+              href="https://apple-aiml-research.github.io/ml-amp/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Read the AMP1 research ↗</a
+            >
+            <p class="p-fine">
+              Research and industrial validation stage. Independent of Apple. No affiliation or endorsement.
+            </p>
+          </div>
+          <div class="p-visual">
+            <div class="p-sky">
+              <div class="p-layer-stack">
+                <div class="p-layer-card">
+                  <span class="p-badge">ORIGIN / AMP1</span><b>Research origin</b>
+                  <p>Code-writing model for sensing, perception, and motion.</p>
+                  <div class="p-flow-mini">
+                    <span>Observe</span><span>→</span><span>Reason</span><span>→</span><span>Act</span>
+                  </div>
+                </div>
+                <div class="p-arrow-down">↓</div>
+                <div class="p-layer-card p-layer-blue">
+                  <span class="p-badge">YUGO LAYER</span><b>Authoring separated from execution</b>
+                  <p>A bounded policy, an operator review gate, and local execution.</p>
+                  <div class="p-flow-mini">
+                    <span>Author</span><span>→</span><span>Review</span><span>→</span><span>Execute</span>
+                  </div>
+                </div>
+                <div class="p-boundary-line">FACTORY BOUNDARY · NO CLOUD PROCESSING</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
 
-<article class="slide p-slide p-slide-light" id="foundation" aria-label="Slide 5 of 11: Our origin" hidden>
-<div class="p-slide-head"><p class="p-kicker">OUR ORIGIN</p><h2 class="p-title">Open research.<br><span class="p-blue">A Yugo industrial layer.</span></h2></div>
-<div class="p-split">
-<div class="p-copy"><h3>Apple’s AMP1</h3><p>Apple’s published AMP1 research uses a model to write and run Python for sensing, perception, and motion. It is the origin of our approach, not the product itself.</p><h3 style="margin-top:24px">The Yugo layer</h3><p>Yugo is developing the industrial layer: local authoring, inspectable policies, cell integration, operator review, and approved local execution.</p><a class="p-source" href="https://apple-aiml-research.github.io/ml-amp/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:16px;font-size:13px;color:#0007cd;text-decoration:underline;text-underline-offset:4px">Source: On Agentic Manipulation Policies</a><p class="p-fine">Research and industrial validation stage. Independent of Apple; no affiliation or endorsement.</p></div>
-<div class="p-visual"><div class="p-sky"><div class="p-layer-stack"><div class="p-layer-card"><span class="p-badge">ORIGIN / AMP1</span><b>Research origin</b><p>Code-writing model for sensing, perception, and motion.</p><div class="p-flow-mini"><span>Observe</span><span>→</span><span>Reason</span><span>→</span><span>Act</span></div></div><div class="p-arrow-down">↓</div><div class="p-layer-card p-layer-blue"><span class="p-badge">YUGO LAYER</span><b>Authoring separated from execution</b><p>A bounded policy, an operator review gate, and local execution.</p><div class="p-flow-mini"><span>Author</span><span>→</span><span>Review</span><span>→</span><span>Execute</span></div></div><div class="p-boundary-line">FACTORY BOUNDARY · NO CLOUD PROCESSING</div></div></div></div>
-</div>
-</article>
+      <article
+        class="slide p-slide p-slide-light p-build-slide"
+        id="product"
+        aria-label="Slide 6 of 11: The product"
+        hidden
+      >
+        <div class="p-slide-top">
+          <span class="p-kicker">PRODUCT CONCEPT</span><span class="p-badge">ILLUSTRATIVE ARCHITECTURE</span>
+        </div>
+        <div class="p-slide-head">
+          <h2 class="p-title">A readable policy.<br /><span class="p-blue">A defined boundary.</span></h2>
+          <p class="p-lead">
+            A policy generated and processed on premises, a constrained skill API, and a local runtime tied to a known
+            workcell.
+          </p>
+        </div>
+        <div class="p-build-scene">
+          <div class="p-terminal">
+            <div class="p-panel-top">
+              <span>~/cell-01 / policy</span><span class="p-status p-status-ok">LOCAL</span>
+            </div>
+            <div class="p-terminal-body">
+              <span class="p-line p-dim"># task / bounded manipulation</span
+              ><span class="p-line p-white">task = "place component"</span
+              ><span class="p-line p-green">part = scene.find("component")</span
+              ><span class="p-line p-green">fixture = scene.find("fixture")</span
+              ><span class="p-line p-blue">skills.pick(part)</span
+              ><span class="p-line p-blue">skills.place(fixture.slot(1))</span
+              ><span class="p-line p-blue">skills.verify_placement(part, fixture)</span
+              ><span class="p-line p-dim"># review required before motion</span>
+            </div>
+          </div>
+          <div class="p-stack">
+            <div class="p-panel-top"><span>YUGO / SKILL LAYER</span><span>ON PREMISES</span></div>
+            <div class="p-stack-panel">
+              <div class="p-stack-row">
+                <span class="p-ic"
+                  ><svg class="p-ic"><use href="#i-code" /></svg></span
+                ><span>Task context</span><b>LOCAL</b>
+              </div>
+              <div class="p-stack-row">
+                <span class="p-ic"
+                  ><svg class="p-ic"><use href="#i-cube" /></svg></span
+                ><span>Constrained skills</span><b>DEFINED</b>
+              </div>
+              <div class="p-stack-row">
+                <span class="p-ic"
+                  ><svg class="p-ic"><use href="#i-shield" /></svg></span
+                ><span>Operator review</span><b>REQUIRED</b>
+              </div>
+              <div class="p-stack-row">
+                <span class="p-ic"
+                  ><svg class="p-ic"><use href="#i-lock" /></svg></span
+                ><span>Cloud processing</span><b>NONE</b>
+              </div>
+              <div class="p-stack-center">YUGO</div>
+              <div class="p-stack-row">
+                <span class="p-ic"
+                  ><svg class="p-ic"><use href="#i-play" /></svg></span
+                ><span>Local runtime</span><b>CELL 01</b>
+              </div>
+              <div class="p-stack-row">
+                <span class="p-ic"
+                  ><svg class="p-ic"><use href="#i-file" /></svg></span
+                ><span>Policy record</span><b>INSPECTABLE</b>
+              </div>
+            </div>
+          </div>
+          <div class="p-board">
+            <div class="p-panel-top"><span>EXAMPLE / CELL 01</span><span>LOCAL</span></div>
+            <div class="p-board-body">
+              <div class="p-board-title"><span class="p-dot"></span>Shared fixture</div>
+              <div class="p-board-row"><span>Part in fixture</span><b>CONFIRMED</b></div>
+              <div class="p-board-row"><span>Bolt torque</span><b>VERIFIED</b></div>
+              <div class="p-board-row"><span>Conveyor clear</span><b>YES</b></div>
+              <div class="p-board-row"><span>Policy source</span><b>LOCAL</b></div>
+              <div class="p-board-row"><span>Review gate</span><b>PASSED</b></div>
+            </div>
+          </div>
+        </div>
+        <p class="p-fine">
+          Concept pseudocode and illustrative cell status. Cell safety remains a separate hardware and integration
+          responsibility.
+        </p>
+      </article>
 
-<article class="slide p-slide p-slide-dark p-build-slide" id="product" aria-label="Slide 6 of 11: The product" hidden>
-<div class="p-slide-top"><span class="p-kicker p-kicker-light">PRODUCT CONCEPT</span><span class="p-badge p-badge-dark">ILLUSTRATIVE ARCHITECTURE</span></div>
-<div class="p-slide-head"><h2 class="p-title p-title-light">A readable policy.<br><span class="p-blue-light">A defined boundary.</span></h2><p class="p-lead p-lead-light">A policy generated and processed on premises, a constrained skill API, and a local runtime tied to a known workcell.</p></div>
-<div class="p-build-scene">
-<div class="p-terminal"><div class="p-panel-top"><span>~/cell-01 / policy</span><span class="p-status p-status-ok">LOCAL</span></div><div class="p-terminal-body"><span class="p-line p-dim"># task / bounded manipulation</span><span class="p-line p-white">task = "place component"</span><span class="p-line p-green">part = scene.find("component")</span><span class="p-line p-green">fixture = scene.find("fixture")</span><span class="p-line p-blue">skills.pick(part)</span><span class="p-line p-blue">skills.place(fixture.slot(1))</span><span class="p-line p-blue">skills.verify_placement(part, fixture)</span><span class="p-line p-dim"># review required before motion</span></div></div>
-<div class="p-stack"><div class="p-panel-top"><span>YUGO / SKILL LAYER</span><span>ON PREMISES</span></div><div class="p-stack-panel"><div class="p-stack-row"><span class="p-ic"><svg class="p-ic"><use href="#i-code"/></svg></span><span>Task context</span><b>LOCAL</b></div><div class="p-stack-row"><span class="p-ic"><svg class="p-ic"><use href="#i-cube"/></svg></span><span>Constrained skills</span><b>6 ACTIONS</b></div><div class="p-stack-row"><span class="p-ic"><svg class="p-ic"><use href="#i-shield"/></svg></span><span>Operator review</span><b>REQUIRED</b></div><div class="p-stack-row"><span class="p-ic"><svg class="p-ic"><use href="#i-lock"/></svg></span><span>Cloud processing</span><b>NONE</b></div><div class="p-stack-center">YUGO</div><div class="p-stack-row"><span class="p-ic"><svg class="p-ic"><use href="#i-play"/></svg></span><span>Local runtime</span><b>CELL 01</b></div><div class="p-stack-row"><span class="p-ic"><svg class="p-ic"><use href="#i-file"/></svg></span><span>Policy record</span><b>INSPECTABLE</b></div></div></div>
-<div class="p-board"><div class="p-panel-top"><span>CELL 01 / STATUS</span><span>LOCAL</span></div><div class="p-board-body"><div class="p-board-title"><span class="p-dot"></span>Shared fixture</div><div class="p-board-row"><span>Part in fixture</span><b>CONFIRMED</b></div><div class="p-board-row"><span>Bolt torque</span><b>VERIFIED</b></div><div class="p-board-row"><span>Conveyor clear</span><b>YES</b></div><div class="p-board-row"><span>Policy source</span><b>LOCAL</b></div><div class="p-board-row"><span>Review gate</span><b>PASSED</b></div></div></div>
-</div>
-<p class="p-fine p-fine-light">Concept pseudocode and illustrative cell status. Cell safety remains a separate hardware and integration responsibility.</p>
-</article>
+      <article
+        class="slide p-slide p-slide-light"
+        id="beachhead"
+        aria-label="Slide 7 of 11: Industrial use cases"
+        hidden
+      >
+        <div class="p-slide-head">
+          <p class="p-kicker">INDUSTRIAL USE CASES / PILOT CANDIDATES</p>
+          <h2 class="p-title">Known parts.<br /><span class="p-blue">Measurable outcomes.</span></h2>
+          <p class="p-lead">
+            Start with manufacturers that have an existing robot cell, repeatable manipulation, and a costly recurring
+            changeover.
+          </p>
+        </div>
+        <div class="p-use-grid">
+          <div class="p-use-card">
+            <div class="p-use-art" aria-hidden="true">
+              <div class="p-use-preview">
+                <div class="p-panel-top"><span>Tray 01</span><span>01 / 03</span></div>
+                <img src="/assets/workflow-0.svg" alt="" width="300" height="185" />
+                <div class="p-panel-bottom"><span>Check tray slots</span><i class="p-dot"></i></div>
+              </div>
+            </div>
+            <span class="p-badge">FIRST CANDIDATE</span>
+            <h3>
+              <svg class="p-ic" aria-hidden="true"><use href="#i-cube" /></svg>Kitting
+            </h3>
+            <p>
+              Known components into defined tray slots. Test selection, placement tolerance, missing parts, and shifted
+              trays.
+            </p>
+            <div class="p-chips"><span>pick</span><span>place</span><span>verify</span></div>
+          </div>
+          <div class="p-use-card">
+            <div class="p-use-art" aria-hidden="true">
+              <div class="p-use-preview">
+                <div class="p-panel-top"><span>Fixture 02</span><span>02 / 03</span></div>
+                <img src="/assets/workflow-1.svg" alt="" width="300" height="185" />
+                <div class="p-panel-bottom"><span>Confirm placement</span><i class="p-dot"></i></div>
+              </div>
+            </div>
+            <span class="p-badge">FIRST CANDIDATE</span>
+            <h3>
+              <svg class="p-ic" aria-hidden="true"><use href="#i-pick-place" /></svg>Pick &amp; place
+            </h3>
+            <p>
+              Bounded pick and destination zones. Test grasp success, position variation, occlusion, and occupied
+              destinations.
+            </p>
+            <div class="p-chips"><span>grasp</span><span>tolerance</span><span>recovery</span></div>
+          </div>
+          <div class="p-use-card">
+            <div class="p-use-art" aria-hidden="true">
+              <div class="p-use-preview">
+                <div class="p-panel-top"><span>Station 03</span><span>03 / 03</span></div>
+                <img src="/assets/workflow-2.svg" alt="" width="300" height="185" />
+                <div class="p-panel-bottom"><span>Check fixture</span><i class="p-dot"></i></div>
+              </div>
+            </div>
+            <span class="p-badge">LATER CANDIDATE</span>
+            <h3>
+              <svg class="p-ic" aria-hidden="true"><use href="#i-machine" /></svg>Machine tending
+            </h3>
+            <p>
+              One fixture and defined machine signals. Test seating, missing signals, and recovery within the cell’s
+              controls.
+            </p>
+            <div class="p-chips"><span>fixture</span><span>signals</span><span>interlocks</span></div>
+          </div>
+        </div>
+        <p class="p-fine">
+          Proposed pilot workflows. Hardware testing comes next. Scope each robot, tooling, fixture, and acceptance
+          test. All policy processing stays on premises.
+        </p>
+      </article>
 
-<article class="slide p-slide p-slide-light" id="beachhead" aria-label="Slide 7 of 11: Industrial use cases" hidden>
-<div class="p-slide-head"><p class="p-kicker">INDUSTRIAL USE CASES / PILOT CANDIDATES</p><h2 class="p-title">Known parts.<br><span class="p-blue">Measurable outcomes.</span></h2><p class="p-lead">Start with manufacturers that have an existing robot cell, repeatable manipulation, and a costly recurring changeover.</p></div>
-<div class="p-use-grid">
-<div class="p-use-card"><div class="p-use-art" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M18 58h84l-8 14H26l-8-14Z"/><path d="M28 58V38h64v20M40 38V24h40v14"/><path d="M48 58V44h24v14M54 44h4M62 44h4"/><path d="M60 18v10M54 22l6-6 6 6"/></svg></div><span class="p-badge">FIRST CANDIDATE</span><h3>Kitting</h3><p>Known components into defined tray slots. Test selection, placement tolerance, missing parts, and shifted trays.</p><div class="p-chips"><span>pick</span><span>place</span><span>verify</span></div></div>
-<div class="p-use-card"><div class="p-use-art" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M16 54h88v12H16zM22 66v6M98 66v6"/><path d="M38 44h20v10H38zM68 32h20v22H68z"/><path d="M58 42h10M78 26l8-8 8 8"/><path d="M20 42h12M20 36v12"/></svg></div><span class="p-badge">FIRST CANDIDATE</span><h3>Pick &amp; place</h3><p>Bounded pick and destination zones. Test grasp success, position variation, occlusion, and occupied destinations.</p><div class="p-chips"><span>grasp</span><span>tolerance</span><span>recovery</span></div></div>
-<div class="p-use-card"><div class="p-use-art" aria-hidden="true"><svg viewBox="0 0 120 80"><path d="M66 18h34v52H66zM74 28h18v10H74zM74 44h18v16H74z"/><path d="M30 58V38h22v20M30 58h22"/><path d="M52 46h12M52 40l12 6-12 6"/><circle cx="22" cy="24" r="6"/><path d="M22 18v12M16 24h12"/></svg></div><span class="p-badge">LATER CANDIDATE</span><h3>Machine tending</h3><p>One fixture and defined machine signals. Test seating, missing signals, and recovery within the cell’s controls.</p><div class="p-chips"><span>fixture</span><span>signals</span><span>interlocks</span></div></div>
-</div>
-<p class="p-fine">Candidate workflows, not completed deployments. Scope each robot, tooling, fixture, and acceptance test. All policy processing stays on premises.</p>
-</article>
+      <article class="slide p-slide p-slide-light" id="model" aria-label="Slide 8 of 11: Go to market" hidden>
+        <div class="p-slide-head">
+          <p class="p-kicker">GO-TO-MARKET / COMMERCIAL HYPOTHESES</p>
+          <h2 class="p-title">Discover the task.<br /><span class="p-blue">Earn the deployment.</span></h2>
+        </div>
+        <div class="p-split">
+          <div class="p-copy">
+            <div class="p-points">
+              <div class="p-point">
+                <svg class="p-ic"><use href="#i-users" /></svg>
+                <div>
+                  <b>Customer research.</b
+                  ><span
+                    >Work with plant teams and integrators. Measure changeover effort, interventions, data requirements,
+                    and purchasing criteria.</span
+                  >
+                </div>
+              </div>
+              <div class="p-point">
+                <svg class="p-ic"><use href="#i-target" /></svg>
+                <div>
+                  <b>A scoped paid pilot.</b
+                  ><span
+                    >One task, one cell, a baseline, and agreed acceptance criteria. Prove quality and operating value
+                    on the customer’s parts.</span
+                  >
+                </div>
+              </div>
+              <div class="p-point">
+                <svg class="p-ic"><use href="#i-layers" /></svg>
+                <div>
+                  <b>Software per cell.</b
+                  ><span
+                    >Scoped integration, then recurring software and support. Expand to related tasks and cells when
+                    delivery becomes repeatable.</span
+                  >
+                </div>
+              </div>
+            </div>
+            <p class="p-fine">
+              Pricing and willingness to pay remain to be validated. No signed customers or commercial results are
+              asserted. Factory policy processing remains entirely on premises.
+            </p>
+          </div>
+          <div class="p-visual">
+            <div class="p-sky">
+              <div class="p-window">
+                <div class="p-window-top">
+                  <span class="p-dots"><i></i><i></i><i></i></span><span>PILOT PATH</span
+                  ><span class="p-badge">HYPOTHESIS</span>
+                </div>
+                <div class="p-window-body">
+                  <div class="p-timeline">
+                    <div class="p-timeline-step">
+                      <span class="p-timeline-dot">01</span>
+                      <div class="p-timeline-body">
+                        <b>Discover</b><span>Reconstruct the changeover and the cost of the task.</span
+                        ><span class="p-status p-status-ok">RESEARCH</span>
+                      </div>
+                    </div>
+                    <div class="p-timeline-step">
+                      <span class="p-timeline-dot">02</span>
+                      <div class="p-timeline-body">
+                        <b>Scope</b><span>One task, one cell, parts, fixtures, and acceptance criteria.</span
+                        ><span class="p-status p-status-muted">PROPOSED</span>
+                      </div>
+                    </div>
+                    <div class="p-timeline-step">
+                      <span class="p-timeline-dot">03</span>
+                      <div class="p-timeline-body">
+                        <b>Prove</b><span>Baseline, local policy, hardware trial, measured result.</span
+                        ><span class="p-status p-status-muted">PLANNED</span>
+                      </div>
+                    </div>
+                    <div class="p-timeline-step">
+                      <span class="p-timeline-dot">04</span>
+                      <div class="p-timeline-body">
+                        <b>Expand</b><span>Related tasks and cells when delivery becomes repeatable.</span
+                        ><span class="p-status p-status-muted">LATER</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-cta-note"><span class="p-dot"></span>No revenue, customer, or price claims.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
 
-<article class="slide p-slide p-slide-light" id="model" aria-label="Slide 8 of 11: Go to market" hidden>
-<div class="p-slide-head"><p class="p-kicker">GO-TO-MARKET / COMMERCIAL HYPOTHESES</p><h2 class="p-title">Discover the task.<br><span class="p-blue">Earn the deployment.</span></h2></div>
-<div class="p-split">
-<div class="p-copy"><div class="p-points"><div class="p-point"><svg class="p-ic"><use href="#i-users"/></svg><div><b>Customer research.</b><span>Work with plant teams and integrators. Measure changeover effort, interventions, data requirements, and purchasing criteria.</span></div></div><div class="p-point"><svg class="p-ic"><use href="#i-target"/></svg><div><b>A scoped paid pilot.</b><span>One task, one cell, a baseline, and agreed acceptance criteria. Prove quality and operating value on the customer’s parts.</span></div></div><div class="p-point"><svg class="p-ic"><use href="#i-layers"/></svg><div><b>Software per cell.</b><span>Scoped integration, then recurring software and support. Expand to related tasks and cells when delivery becomes repeatable.</span></div></div></div><p class="p-fine">Pricing and willingness to pay remain to be validated. No signed customers or commercial results are asserted. Factory policy processing remains entirely on premises.</p></div>
-<div class="p-visual"><div class="p-sky"><div class="p-window"><div class="p-window-top"><span class="p-dots"><i></i><i></i><i></i></span><span>PILOT PATH</span><span class="p-badge">HYPOTHESIS</span></div><div class="p-window-body"><div class="p-timeline"><div class="p-timeline-step"><span class="p-timeline-dot">01</span><div class="p-timeline-body"><b>Discover</b><span>Reconstruct the changeover and the cost of the task.</span><span class="p-status p-status-ok">RESEARCH</span></div></div><div class="p-timeline-step"><span class="p-timeline-dot">02</span><div class="p-timeline-body"><b>Scope</b><span>One task, one cell, parts, fixtures, and acceptance criteria.</span><span class="p-status p-status-muted">PROPOSED</span></div></div><div class="p-timeline-step"><span class="p-timeline-dot">03</span><div class="p-timeline-body"><b>Prove</b><span>Baseline, local policy, hardware trial, measured result.</span><span class="p-status p-status-muted">PLANNED</span></div></div><div class="p-timeline-step"><span class="p-timeline-dot">04</span><div class="p-timeline-body"><b>Expand</b><span>Related tasks and cells when delivery becomes repeatable.</span><span class="p-status p-status-muted">LATER</span></div></div></div><div class="p-cta-note"><span class="p-dot"></span>No revenue, customer, or price claims.</div></div></div></div></div>
-</div>
-</article>
+      <article class="slide p-slide p-slide-light" id="advantage" aria-label="Slide 9 of 11: What must compound" hidden>
+        <div class="p-slide-head">
+          <p class="p-kicker">WHERE WE INTEND TO BUILD VALUE</p>
+          <h2 class="p-title">The research is open.<br /><span class="p-blue">The cell knowledge compounds.</span></h2>
+          <p class="p-lead">
+            Faster policy execution, complete on-premises processing, and cell integration that operators can inspect.
+          </p>
+        </div>
+        <div class="p-split">
+          <div class="p-copy">
+            <div class="p-points">
+              <div class="p-point">
+                <svg class="p-ic"><use href="#i-cube" /></svg>
+                <div>
+                  <b>Cell integration.</b
+                  ><span>Robot, tooling, sensor, and machine interfaces grounded in real operating constraints.</span>
+                </div>
+              </div>
+              <div class="p-point">
+                <svg class="p-ic"><use href="#i-lock" /></svg>
+                <div>
+                  <b>Factory data.</b
+                  ><span
+                    >The policy model, images, instructions, robot state, and policies remain inside the factory.</span
+                  >
+                </div>
+              </div>
+              <div class="p-point">
+                <svg class="p-ic"><use href="#i-shield" /></svg>
+                <div>
+                  <b>Operator workflow.</b
+                  ><span>A practical path to review, approve, run, stop, and revise a task.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-visual">
+            <div class="p-sky">
+              <div class="p-value-stack">
+                <div class="p-value-card">
+                  <span class="p-icon-box"
+                    ><svg class="p-ic"><use href="#i-cube" /></svg
+                  ></span>
+                  <div><b>Cell adapters</b><span>Robot · gripper · sensors · machine signals</span></div>
+                </div>
+                <div class="p-value-card">
+                  <span class="p-icon-box"
+                    ><svg class="p-ic"><use href="#i-lock" /></svg
+                  ></span>
+                  <div><b>Local data boundary</b><span>Images · instructions · state · policies</span></div>
+                </div>
+                <div class="p-value-card">
+                  <span class="p-icon-box"
+                    ><svg class="p-ic"><use href="#i-shield" /></svg
+                  ></span>
+                  <div><b>Operator control</b><span>Review · approve · run · stop · revise</span></div>
+                </div>
+              </div>
+              <div class="p-cell-base"><span>CELL 01 / SHARED FIXTURE</span><span>ON PREMISES</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
 
-<article class="slide p-slide p-slide-light" id="advantage" aria-label="Slide 9 of 11: What must compound" hidden>
-<div class="p-slide-head"><p class="p-kicker">WHERE WE INTEND TO BUILD VALUE</p><h2 class="p-title">The research is open.<br><span class="p-blue">The cell knowledge compounds.</span></h2><p class="p-lead">Our position: faster policy execution, complete on-premises processing, and cell integration that operators can inspect.</p></div>
-<div class="p-split">
-<div class="p-copy"><div class="p-points"><div class="p-point"><svg class="p-ic"><use href="#i-cube"/></svg><div><b>Cell integration.</b><span>Robot, tooling, sensor, and machine interfaces grounded in real operating constraints.</span></div></div><div class="p-point"><svg class="p-ic"><use href="#i-lock"/></svg><div><b>Factory data.</b><span>The policy model, images, instructions, robot state, and policies remain inside the factory.</span></div></div><div class="p-point"><svg class="p-ic"><use href="#i-shield"/></svg><div><b>Operator workflow.</b><span>A practical path to review, approve, run, stop, and revise a task.</span></div></div></div></div>
-<div class="p-visual"><div class="p-sky"><div class="p-value-stack"><div class="p-value-card"><span class="p-icon-box"><svg class="p-ic"><use href="#i-cube"/></svg></span><div><b>Cell adapters</b><span>Robot · gripper · sensors · machine signals</span></div></div><div class="p-value-card"><span class="p-icon-box"><svg class="p-ic"><use href="#i-lock"/></svg></span><div><b>Local data boundary</b><span>Images · instructions · state · policies</span></div></div><div class="p-value-card"><span class="p-icon-box"><svg class="p-ic"><use href="#i-shield"/></svg></span><div><b>Operator control</b><span>Review · approve · run · stop · revise</span></div></div></div><div class="p-cell-base"><span>CELL 01 / SHARED FIXTURE</span><span>ON PREMISES</span></div></div></div>
-</div>
-</article>
+      <article
+        class="slide p-slide p-slide-light"
+        id="milestones"
+        aria-label="Slide 10 of 11: Research to proof"
+        hidden
+      >
+        <div class="p-slide-head">
+          <p class="p-kicker">APPLIED RESEARCH &amp; INDUSTRIAL VALIDATION</p>
+          <h2 class="p-title">Research to proof.<br /><span class="p-blue">One physical cell.</span></h2>
+          <p class="p-lead">
+            Reproduce the 4.3× simulated motion-time comparison, then measure complete cycle time, quality,
+            interventions, and changeover effort on hardware.
+          </p>
+        </div>
+        <div class="p-roadmap-wrap">
+          <div class="p-roadmap">
+            <div class="p-roadmap-step">
+              <span class="p-roadmap-num">01 / REPRODUCE</span>
+              <h3>Pin the baseline</h3>
+              <p>Identify the task, VLA checkpoint, hardware, timing boundaries, and all attempts.</p>
+              <span class="p-status p-status-ok">NEXT</span>
+            </div>
+            <div class="p-roadmap-step">
+              <span class="p-roadmap-num">02 / LOCALIZE</span>
+              <h3>Prove local authoring</h3>
+              <p>
+                Evaluate local model quality and constrained policies. Verify operation with external egress blocked.
+              </p>
+              <span class="p-status p-status-muted">PLANNED</span>
+            </div>
+            <div class="p-roadmap-step">
+              <span class="p-roadmap-num">03 / VALIDATE</span>
+              <h3>Test the whole task</h3>
+              <p>Nominal runs, held-out variations, controlled exceptions, recovery, and acceptance criteria.</p>
+              <span class="p-status p-status-muted">PLANNED</span>
+            </div>
+            <div class="p-roadmap-step">
+              <span class="p-roadmap-num">04 / REPEAT</span>
+              <h3>Change the part</h3>
+              <p>Measure integration, review, revalidation, and the effort needed for the next task.</p>
+              <span class="p-status p-status-muted">LATER</span>
+            </div>
+          </div>
+        </div>
+        <p class="p-fine">
+          Planned validation work. Current speed evidence is founder-reported on one simulated task; physical-cell proof
+          is next.
+        </p>
+      </article>
 
-<article class="slide p-slide p-slide-light" id="milestones" aria-label="Slide 10 of 11: Research to proof" hidden>
-<div class="p-slide-head"><p class="p-kicker">APPLIED RESEARCH &amp; INDUSTRIAL VALIDATION</p><h2 class="p-title">Research to proof.<br><span class="p-blue">One physical cell.</span></h2><p class="p-lead">Reproduce the 4.3× simulated motion-time comparison, then measure complete cycle time, quality, interventions, and changeover effort on hardware.</p></div>
-<div class="p-roadmap-wrap"><div class="p-roadmap">
-<div class="p-roadmap-step"><span class="p-roadmap-num">01 / REPRODUCE</span><h3>Pin the baseline</h3><p>Identify the task, VLA checkpoint, hardware, timing boundaries, and all attempts.</p><span class="p-status p-status-ok">NEXT</span></div>
-<div class="p-roadmap-step"><span class="p-roadmap-num">02 / LOCALIZE</span><h3>Prove local authoring</h3><p>Evaluate local model quality and constrained policies. Verify operation with external egress blocked.</p><span class="p-status p-status-muted">PLANNED</span></div>
-<div class="p-roadmap-step"><span class="p-roadmap-num">03 / VALIDATE</span><h3>Test the whole task</h3><p>Nominal runs, held-out variations, controlled exceptions, recovery, and acceptance criteria.</p><span class="p-status p-status-muted">PLANNED</span></div>
-<div class="p-roadmap-step"><span class="p-roadmap-num">04 / REPEAT</span><h3>Change the part</h3><p>Measure integration, review, revalidation, and the effort needed for the next task.</p><span class="p-status p-status-muted">LATER</span></div>
-</div></div>
-<p class="p-fine">Planned validation work. Current speed evidence is founder-reported on one simulated task; physical-cell proof is next.</p>
-</article>
-
-<article class="slide p-slide p-slide-sky p-next" id="next" aria-label="Slide 11 of 11: Build with us" hidden>
-<div class="p-cta-grid">
-<div class="p-copy"><p class="p-kicker">THE NEXT CONVERSATION</p><h2 class="p-title">Let’s prove <span class="p-blue">one cell.</span></h2><p class="p-lead">We’re looking for manufacturers and integrators with an existing cell, a repeatable task, and a measurable baseline. Help turn on-premises robot intelligence into a validated industrial workflow.</p><div class="p-cta-actions"><a class="p-button p-button-dark" href="/#pilot">Explore a pilot</a><a class="p-button p-button-outline" href="/">Visit Yugo Robotics</a></div><p class="p-fine">4.3× faster motion in simulation. Fully on-premises processing. Physical-cell proof is next.</p></div>
-<div class="p-visual"><div class="p-window p-window-float"><div class="p-window-top"><span class="p-dots"><i></i><i></i><i></i></span><span>THE FIRST DISCUSSION</span><span class="p-badge p-badge-blue">PILOT</span></div><div class="p-window-body"><h3 style="font-size:20px;font-weight:500;margin-bottom:10px">Bring a real task.</h3><div class="p-checklist"><div class="p-checklist-row"><svg class="p-ic"><use href="#i-check"/></svg><div><b>The task.</b> What changes between jobs? Where does setup effort go?</div></div><div class="p-checklist-row"><svg class="p-ic"><use href="#i-check"/></svg><div><b>The cell.</b> Robot, tooling, parts, fixtures, signals, and constraints.</div></div><div class="p-checklist-row"><svg class="p-ic"><use href="#i-check"/></svg><div><b>The proof.</b> A measurable baseline and an agreed test on physical hardware.</div></div></div><div class="p-cta-note"><span class="p-dot"></span>All factory data and policy processing stay inside the plant.</div><div class="p-cell-base" style="margin-top:12px"><span>CELL 01 / FIRST PILOT</span><span>ON PREMISES</span></div></div></div></div>
-</div>
-</article>
-</main>
-<aside id="deck-overview" class="deck-overview" hidden aria-label="Slide navigation"><h2>The Yugo story</h2><a href="#vision" data-go="0"><span>01</span>The vision</a><a href="#problem" data-go="1"><span>02</span>The problem</a><a href="#performance" data-go="2"><span>03</span>4.3× speed advantage</a><a href="#approach" data-go="3"><span>04</span>The approach</a><a href="#foundation" data-go="4"><span>05</span>Our origin</a><a href="#product" data-go="5"><span>06</span>The product</a><a href="#beachhead" data-go="6"><span>07</span>Industrial use cases</a><a href="#model" data-go="7"><span>08</span>Go to market</a><a href="#advantage" data-go="8"><span>09</span>What must compound</a><a href="#milestones" data-go="9"><span>10</span>Research to proof</a><a href="#next" data-go="10"><span>11</span>Build with us</a></aside>
-<aside id="deck-notes" class="deck-notes" hidden><span class="micro">SPEAKER NOTES</span><p id="notes-content"></p></aside>
-<footer class="deck-footer"><div class="slide-progress-track" aria-hidden="true"><div class="slide-progress"></div></div><span class="deck-counter" aria-live="polite">01 / 11</span><span class="deck-title">The vision</span><div class="deck-controls"><span class="key-hint">Use left / right keys to navigate</span><button class="fullscreen-toggle">Present</button><button class="prev-slide" aria-label="Previous slide" disabled>Previous</button><button class="next-slide" aria-label="Next slide">Next</button></div></footer>
-</body></html>
+      <article class="slide p-slide p-slide-sky p-next" id="next" aria-label="Slide 11 of 11: Build with us" hidden>
+        <div class="p-cta-grid">
+          <div class="p-copy">
+            <p class="p-kicker">THE NEXT CONVERSATION</p>
+            <h2 class="p-title">Let’s prove <span class="p-blue">one cell.</span></h2>
+            <p class="p-lead">
+              We’re looking for manufacturers and integrators with an existing cell, a repeatable task, and a measurable
+              baseline. Help turn on-premises robot intelligence into a validated industrial workflow.
+            </p>
+            <div class="p-cta-actions">
+              <a class="p-button p-button-dark" href="/#pilot">Explore a pilot</a
+              ><a class="p-button p-button-outline" href="/">Visit Yugo Robotics</a>
+            </div>
+            <p class="p-fine">
+              4.3× faster motion in simulation. Fully on-premises processing. Physical-cell proof is next.
+            </p>
+          </div>
+          <div class="p-visual">
+            <div class="p-window p-window-float">
+              <div class="p-window-top">
+                <span class="p-dots"><i></i><i></i><i></i></span><span>THE FIRST DISCUSSION</span
+                ><span class="p-badge p-badge-blue">PILOT</span>
+              </div>
+              <div class="p-window-body">
+                <h3 class="p-checklist-title">Bring a real task.</h3>
+                <div class="p-checklist">
+                  <div class="p-checklist-row">
+                    <svg class="p-ic"><use href="#i-check" /></svg>
+                    <div><b>The task.</b> What changes between jobs? Where does setup effort go?</div>
+                  </div>
+                  <div class="p-checklist-row">
+                    <svg class="p-ic"><use href="#i-check" /></svg>
+                    <div><b>The cell.</b> Robot, tooling, parts, fixtures, signals, and constraints.</div>
+                  </div>
+                  <div class="p-checklist-row">
+                    <svg class="p-ic"><use href="#i-check" /></svg>
+                    <div><b>The proof.</b> A measurable baseline and an agreed test on physical hardware.</div>
+                  </div>
+                </div>
+                <div class="p-cta-note">
+                  <span class="p-dot"></span>All factory data and policy processing stay inside the plant.
+                </div>
+                <div class="p-cell-base" style="margin-top: 12px">
+                  <span>CELL 01 / FIRST PILOT</span><span>ON PREMISES</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+    <aside id="deck-overview" class="deck-overview" hidden aria-label="Slide navigation">
+      <h2>The Yugo story</h2>
+      <a href="#vision" data-go="0"><span>01</span>The vision</a
+      ><a href="#problem" data-go="1"><span>02</span>The problem</a
+      ><a href="#performance" data-go="2"><span>03</span>4.3× speed advantage</a
+      ><a href="#approach" data-go="3"><span>04</span>The approach</a
+      ><a href="#foundation" data-go="4"><span>05</span>Our origin</a
+      ><a href="#product" data-go="5"><span>06</span>The product</a
+      ><a href="#beachhead" data-go="6"><span>07</span>Industrial use cases</a
+      ><a href="#model" data-go="7"><span>08</span>Go to market</a
+      ><a href="#advantage" data-go="8"><span>09</span>What must compound</a
+      ><a href="#milestones" data-go="9"><span>10</span>Research to proof</a
+      ><a href="#next" data-go="10"><span>11</span>Build with us</a>
+    </aside>
+    <aside id="deck-notes" class="deck-notes" hidden>
+      <span class="micro">SPEAKER NOTES</span>
+      <p id="notes-content"></p>
+    </aside>
+    <footer class="deck-footer">
+      <div class="slide-progress-track" aria-hidden="true"><div class="slide-progress"></div></div>
+      <span class="deck-counter" aria-live="polite">01 / 11</span><span class="deck-title">The vision</span>
+      <div class="deck-controls">
+        <span class="key-hint">Use left / right keys to navigate</span><button class="fullscreen-toggle">Present</button
+        ><button class="prev-slide" aria-label="Previous slide" disabled>Previous</button
+        ><button class="next-slide" aria-label="Next slide">Next</button>
+      </div>
+    </footer>
+  </body>
+</html>
