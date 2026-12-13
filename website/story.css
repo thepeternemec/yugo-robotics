@@ -565,31 +565,45 @@ p {
   .application-render > span { transition: transform .6s cubic-bezier(.2,.7,.25,1); }
   article:hover .application-render > span { transform: scale(1.035); }
 }
-.application-use-cases h3 {
+.application-use-cases article { position: relative; }
+#applications .application-use-cases h3 {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 22px 0 10px;
+  gap: clamp(6px, .75vw, 12px);
+  margin: 18px 0 8px;
+  font-size: clamp(19px, 2.1vw, 28px);
+  font-weight: 610;
 }
 .application-use-cases h3 span { color: var(--blue); font: 13px var(--mono); letter-spacing: 0; }
-@media (min-width: 900px) { .application-use-cases article > p { min-height: 2lh; } }
-.application-use-cases details { margin-top: 16px; }
-.application-use-cases summary {
+.application-use-cases h3::after {
+  content: '+';
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  margin-left: auto;
+  flex: 0 0 34px;
+  height: 34px;
   border: 1px solid #d5d6da;
   border-radius: 6px;
-  cursor: pointer;
-  list-style: none;
+  font: 21px/1 var(--mono);
   color: #242424;
 }
+.application-use-cases article:has(details[open]) h3::after { content: '−'; }
+.application-use-cases article:is(:hover, :focus-within) h3::after { color: var(--blue); border-color: currentColor; }
+/* Stretch the native disclosure hit area from the title across its article. */
+.application-use-cases summary {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 9px;
+}
 .application-use-cases summary::-webkit-details-marker { display: none; }
-.application-use-cases summary:is(:hover, :focus-visible) { border-color: currentColor; }
-.application-use-cases summary::after { content: '+'; font: 22px/1 var(--mono); }
-.application-use-cases details[open] summary::after { content: '−'; }
-.application-use-cases details p { margin-top: 12px; font-size: 15px; }
+.application-use-cases summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.application-use-cases details p { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; }
+@media (max-width: 740px) {
+  #applications .application-use-cases h3 { font-size: clamp(21px, 6.1vw, 27px); }
+}
 #applications > .button {
   margin-top: 48px;
 }
@@ -604,30 +618,39 @@ p {
 }
 .bar-label {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  letter-spacing: -0.01em;
+  font-weight: 550;
 }
-.bar-label span {
-  font-family: var(--mono);
-}
+.bar-label span { font-size: clamp(24px, 3vw, 34px); font-weight: 650; letter-spacing: -.04em; }
+.track + .bar-label { color: var(--blue); }
 .track {
-  margin: 10px 0 28px;
-  background: #f6f6f6;
-  border-radius: 3px;
+  margin: 8px 0 24px;
+  background: #f3f4f7;
+  border-radius: 4px;
   overflow: hidden;
 }
 .track i {
   display: block;
-  height: 35px;
-  background: repeating-linear-gradient(90deg, #9aa0ad 0 3px, transparent 3px 5px);
+  width: calc(100% / 4.3);
+  height: 34px;
+  background: #858b97;
+  transform-origin: left;
 }
-.track:last-child {
-  margin-bottom: 0;
-}
+.track:last-child { margin-bottom: 0; }
 .track:last-child i {
-  width: 23.3%;
-  background: repeating-linear-gradient(90deg, var(--blue) 0 3px, transparent 3px 5px);
+  width: 100%;
+  background: repeating-linear-gradient(90deg, var(--blue) 0 4px, #4b63ff 4px 6px);
 }
+.speed-replay:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  color: var(--blue);
+  font: inherit;
+}
+@media (prefers-reduced-motion: reduce) { .motion-chart .speed-replay { display: none; } }
 .fine {
   margin: 20px auto 0;
   max-width: 700px;
@@ -1033,4 +1056,19 @@ p {
     gap: 14px;
     margin-top: 30px;
   }
+}
+
+.landing-page .hero h1 {
+  font-size: clamp(40px, 5.25vw, 70px);
+  font-weight: 590;
+  letter-spacing: -.045em;
+}
+.landing-page main .light-sections h2 {
+  font-size: clamp(32px, 4.35vw, 56px);
+  font-weight: 610;
+  letter-spacing: -.04em;
+}
+.landing-page .cx-integration h3, .landing-page .origin-grid h3 { font-weight: 600; }
+@media (max-width: 680px) {
+  .landing-page .hero h1 { font-size: min(11.25vw, 54px); }
 }

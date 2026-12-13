@@ -19,12 +19,12 @@
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
     <link rel="stylesheet" href="/landing.css?v=nav-1" />
-    <link rel="stylesheet" href="/story.css?v=application-tools" />
+    <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
     <link rel="stylesheet" href="/technology.css?v=python-1" />
     <link rel="stylesheet" href="/assembly.css?v=white-1" />
     <script src="/app.js?v=workflow-1" defer></script>
-    <script src="/story.js?v=motion-1" defer></script>
+    <script src="/story.js?v=speed-1" defer></script>
     <script src="/hero-signal.js?v=signals-2" defer></script>
     <script type="module" src="/factory-3d.js?v=white-1"></script>
     <noscript
@@ -119,7 +119,7 @@
               <span class="hero-highlight">on premises</span></span
             >
           </h1>
-          <p class="hero-product">Give the robots you already own their next job. From picking parts to tightening bolts, Yugo brings new skills to your factory floor.</p>
+          <p class="hero-product">Move faster between points. Place parts precisely. Yugo runs on your factory network, with checks for position and torque.</p>
           <div class="hero-actions">
             <a class="button hero-primary" href="#platform">Explore the software</a
             ><button type="button" class="button hero-outline" data-open-brief>Plan deployment</button>
@@ -444,7 +444,7 @@
         <section id="applications">
           <div class="section-heading">
             <h2>Industrial <em>applications</em></h2>
-            <p>Explore nine jobs for a robot cell. Each example includes checks to run with your equipment, tooling and parts.</p>
+            <p>Select a task to see how to check the result, from part alignment to torque.</p>
           </div>
           <div class="application-use-cases">
             <article>
@@ -498,7 +498,7 @@
             <article>
               <div class="application-render">
                 <span><img loading="lazy" decoding="async" width="1536" height="1024" src="/assets/application-tools.webp"
-                  style="--x: 50%; --y: 50%" alt="A robot positioning a blue part above a metal fixture" /></span>
+                  style="--x: 50%; --y: 50%" alt="A robot positioning a part above a metal fixture" /></span>
               </div>
               <h3><span aria-hidden="true">05</span>Pick &amp; place</h3>
               <p>Transfer parts from a feeder to a fixture as their starting position varies.</p>
@@ -560,28 +560,25 @@
         </section>
         <section id="performance" class="performance">
           <div class="section-heading">
-            <h2>Robot motion <em>4.3× faster</em></h2>
-            <p>
-              Yugo separates policy generation from execution. On one simulated task, motion took 23.3% of the time of a
-              vision-language-action (VLA) baseline.
-            </p>
+            <h2><em>4.3× faster</em> robot motion</h2>
+            <p>On one simulated task, Yugo completed the same motion in less than a quarter of the time taken by a vision-language-action (VLA) model.</p>
           </div>
-
-          <div
-            class="motion-chart"
-            id="motion-chart"
-            role="img"
-            aria-label="Relative motion time. VLA baseline 100 percent, Yugo 23.3 percent."
-          >
-            <div class="panel-top"><span>Relative motion time</span><span>Simulation</span></div>
-            <div class="chart-body">
-              <div class="bar-label">VLA baseline <span>100%</span></div>
+          <div class="motion-chart" id="motion-chart">
+            <div class="panel-top">
+              <span>Motion speed · Simulation</span>
+              <button type="button" class="speed-replay" hidden aria-label="Replay speed comparison">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="chart-body" role="img" aria-label="Relative motion speed in one simulation. VLA baseline 1 times. Yugo 4.3 times as fast. Higher is faster.">
+              <div class="bar-label">VLA baseline <span>1×</span></div>
               <div class="track"><i></i></div>
-              <div class="bar-label">Yugo local policy <span>23.3%</span></div>
+              <div class="bar-label">Yugo <span>4.3×</span></div>
               <div class="track"><i></i></div>
             </div>
           </div>
-          <p class="fine">Yugo simulation · Motion time only. Full cycle time depends on the workcell.</p>
+          <p class="fine">Motion only. Full cycle time and placement accuracy depend on your robot, tooling and task.</p>
           <a class="model-result" href="/technology#training">
             <span class="model-score">96<span>/100</span></span>
             <span class="model-text"><strong>GPT-6.3 Astra leads AA-Robotics v0.1</strong>

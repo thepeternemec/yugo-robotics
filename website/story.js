@@ -205,3 +205,34 @@
     if (e.matches) active.forEach(animation => animation.cancel());
   });
 })();
+
+// Both bars run for the same interval, with distance proportional to motion speed.
+(() => {
+  const chart = document.getElementById('motion-chart');
+  if (!chart || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const replay = chart.querySelector('.speed-replay');
+  const bars = [...chart.querySelectorAll('.track i')];
+  let animations = [];
+  function stop() {
+    animations.forEach(animation => animation.cancel());
+    animations = [];
+  }
+  function play() {
+    stop();
+    if (reduced.matches) return;
+    animations = bars.map(bar => bar.animate(
+      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: 1450, easing: 'cubic-bezier(.3,0,.18,1)' }
+    ));
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < .45) return;
+    observer.disconnect();
+    play();
+  }, { threshold: .45 });
+  observer.observe(chart);
+  replay.hidden = false;
+  replay.addEventListener('click', play);
+  reduced.addEventListener('change', stop);
+})();
