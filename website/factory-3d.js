@@ -30,7 +30,8 @@ function initializeFactory(host) {
   scene.background = null;
   renderer.setClearColor(0x000000, 0);
   const camera = new THREE.PerspectiveCamera(34, 1, .1, 60);
-  const target = new THREE.Vector3(0, .5, .1);
+  const inWorkflow = Boolean(host.closest('.cx-demo'));
+  const target = new THREE.Vector3(0, inWorkflow ? .14 : .5, .1);
   let azimuth = -.52, elevation = .43, distance = 10.8;
   function cameraPose() {
     camera.position.set(target.x + Math.sin(azimuth) * Math.cos(elevation) * distance,
@@ -372,8 +373,10 @@ function initializeFactory(host) {
   function resize() {
     const {width,height}=viewport.getBoundingClientRect();if(!width||!height)return;
     renderer.setSize(width,height,false);camera.aspect=width/height;
-    // Fit the complete cell on narrow screens rather than clipping the robots.
-    distance=Math.max(9.7,11.6/camera.aspect);camera.updateProjectionMatrix();render();
+    // Leave room for the workflow caption and rotation hint around the cell.
+    distance = inWorkflow ? Math.max(10.1, 13.4 / camera.aspect) : Math.max(9.7, 11.6 / camera.aspect);
+    camera.updateProjectionMatrix();
+    render();
   }
   play.addEventListener('click',()=>{paused=!paused;sync();});
   const renderInteraction=()=>{if(!running())render();};

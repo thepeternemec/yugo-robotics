@@ -171,20 +171,17 @@ dialog p {
     padding: 76px 28px;
   }
   .cx-demo {
-    gap: 26px;
+    margin-inline: 28px;
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  }
+  .cx-demo-rail button {
+    gap: 8px;
+    font-size: 15px;
   }
   .panel-top {
     font-size: 10px;
     padding-inline: 14px;
   }
-  .panel-foot {
-    font-size: 12px;
-    padding-inline: 14px;
-  }
-  #workflow-content {
-    padding: 14px;
-  }
-  .review-row,
   .cx-permission-row,
   .cx-stack-row,
   .cx-board-row {
@@ -220,31 +217,20 @@ dialog p {
 }
 @media (max-width: 900px) {
   .cx-demo {
-    grid-template-columns: 1fr 1fr;
-    margin: 42px 24px 0;
-    gap: 20px;
-  }
-  .cx-demo-rail {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-area: 1/1/2/-1;
+    margin: 42px 20px 0;
+    --inset: 22px;
   }
   .cx-demo-rail button {
-    justify-content: center;
-    gap: 7px;
-    min-height: 44px;
+    min-height: 60px;
+    font-size: 14px;
+    gap: 6px;
   }
-  .cx-demo-rail :is(small, .rail-hub, .tab-plus) {
-    display: none;
+  .workflow-details > div {
+    font-size: 14px;
   }
-  .workflow-panel,
-  .platform-sky {
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    min-height: 368px;
-  }
-  .factory-viewport {
-    min-height: 270px;
+  .workcell-caption,
+  .workcell-hint {
+    left: 18px;
   }
   .cx-integration-grid {
     grid-template-columns: 1fr 1fr;
@@ -329,36 +315,60 @@ dialog p {
     margin-top: 22px;
   }
   .cx-demo {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
     margin: 36px 16px 0;
-    align-items: stretch;
-    gap: 12px;
-  }
-  .platform-sky {
-    order: -2;
-  }
-  .cx-demo-rail {
-    order: -1;
+    --inset: clamp(18px, 5vw, 32px);
   }
   .cx-demo-rail button {
-    font-size: 14px;
-    padding: 7px 4px;
+    flex-direction: column;
+    font-size: clamp(11px, 3vw, 14px);
+    min-height: 68px;
     gap: 5px;
   }
-  .step-icon svg {
-    width: 16px;
-    height: 16px;
+  .cx-demo .step-icon {
+    width: 19px;
+    height: 19px;
   }
-  .platform-sky,
   .workflow-panel {
-    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding-block: 24px 10px;
   }
-  .factory-viewport {
-    height: clamp(270px, 72vw, 375px);
+  .workflow-caption,
+  .workcell-caption {
+    font-size: 11px;
   }
   #workflow-content {
-    min-height: 265px;
+    margin-block: 14px 18px;
+  }
+  #workflow-content h3 {
+    font-size: clamp(21px, 5.9vw, 26px);
+  }
+  .workflow-details,
+  .workflow-code,
+  .workflow-log {
+    margin-top: 16px;
+  }
+  .workflow-details > div {
+    padding-block: 10px;
+  }
+  .workflow-actions {
+    padding-top: 6px;
+  }
+  .platform-sky .factory-viewport {
+    height: clamp(304px, 82vw, 456px);
+    min-height: 0;
+  }
+  .workcell-caption {
+    top: 18px;
+  }
+  .workcell-hint {
+    bottom: 20px;
+    font-size: 12px;
+  }
+  .platform-sky .scene-play {
+    right: 12px;
+    bottom: 10px;
   }
   .cx-integration-grid,
   .application-use-cases,
@@ -507,7 +517,14 @@ dialog p {
   }
 }
 @media (max-width: 370px) {
-  .step-icon,
+  .cx-demo {
+    margin-inline: 10px;
+    --inset: 14px;
+  }
+  .workflow-details > div,
+  .workflow-actions > * {
+    font-size: 13px;
+  }
   .cx-dots {
     display: none;
   }

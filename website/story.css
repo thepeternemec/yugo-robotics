@@ -62,37 +62,279 @@ p {
 #platform .section-heading {
   padding-inline: 20px;
 }
+/* One tab strip and a stable workspace for the full assembly cycle. */
 .cx-demo {
+  --inset: clamp(24px, 3.2vw, 40px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(220px, 22vw, 280px) minmax(0, 1fr);
-  gap: clamp(28px, 5.5vw, 88px);
-  align-items: center;
-  margin: 62px auto 0;
-  isolation: isolate;
+  grid-template-columns: minmax(0, 43%) minmax(0, 1fr);
+  margin: 52px clamp(24px, 4vw, 48px) 0;
   text-align: left;
-  position: relative;
+  border: 1px solid #dfe2e9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 16px 52px #0f37810a, 0 3px 8px #0f378106;
 }
-.cx-demo:before,
-.cx-demo:after {
+.cx-demo-rail {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+.cx-demo-rail button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 68px;
+  font-size: 16px;
+  font-weight: 480;
+  letter-spacing: -0.02em;
+  color: #555965;
+  position: relative;
+  transition: color 180ms, background-color 180ms;
+}
+.cx-demo-rail button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform 230ms ease;
+}
+.cx-demo-rail button[aria-selected='false']:hover {
+  background: #f9fafc;
+  color: var(--ink);
+}
+.cx-demo-rail [aria-selected='true'] {
+  color: var(--blue);
+  background: #f4f7ff;
+}
+.cx-demo-rail [aria-selected='true']::after {
+  transform: scaleX(1);
+}
+.cx-demo :is([role='tab'], [role='tabpanel']):focus-visible {
+  outline-offset: -4px;
+}
+.cx-demo :where(svg:not(.scene-play svg)) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 18px;
+  height: 18px;
+}
+.cx-demo .step-icon {
+  width: 21px;
+  height: 21px;
+}
+.workflow-panel {
+  display: flex;
+  flex-direction: column;
+  padding: var(--inset) var(--inset) 20px;
+  border-right: 1px solid var(--line);
+}
+.workflow-caption,
+.workcell-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 12px/1.5 var(--mono);
+  text-transform: uppercase;
+  color: #595e6a;
+}
+#step-count {
+  color: var(--blue);
+}
+#panel-stage,
+.workcell-caption span {
+  border-left: 1px solid #d8dce4;
+  padding-left: 12px;
+}
+#workflow-content {
+  display: grid;
+  margin-block: 22px 24px;
+  flex: 1;
+}
+/* Stack the examples so switching steps never moves the controls or the model. */
+#workflow-content [data-stage] {
+  grid-area: 1 / 1;
+  min-width: 0;
+  animation: show-stage 250ms ease-out;
+}
+#workflow-content [aria-hidden='true'] {
+  visibility: hidden;
+  animation: none;
+}
+@keyframes show-stage {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#workflow-content h3 {
+  font-size: clamp(24px, 2.45vw, 31px);
+  line-height: 1.18;
+  font-weight: 450;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.workflow-details,
+.workflow-code,
+.workflow-log {
+  margin: 24px 0 0;
+}
+.workflow-details > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 12px;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+.workflow-details > div + div {
+  border-top: 1px solid #eceef2;
+}
+.workflow-details dt {
+  color: var(--text);
+}
+.workflow-details dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+}
+.workflow-code {
+  font-size: clamp(12px, 1.1vw, 14px);
+  line-height: 1.8;
+  letter-spacing: -0.03em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.workflow-code span {
+  color: var(--blue);
+}
+.workflow-log {
+  padding: 0;
+  list-style: none;
+}
+.workflow-log li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+  line-height: 1.95;
+}
+.workflow-log time {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  font: 12px var(--mono);
+  color: var(--text);
+}
+.workflow-log time::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.workflow-log li + li time::before {
+  content: '';
+  position: absolute;
+  right: 2.5px;
+  bottom: calc(50% + 3px);
+  height: 22px;
+  background: #ced8fb;
+  width: 1px;
+}
+.workflow-actions,
+.workflow-actions > *,
+.workcell-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+}
+.workflow-actions {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  color: var(--text);
+}
+.workflow-next {
+  color: var(--blue);
+  font-weight: 500;
+  min-height: 44px;
+}
+.workflow-next svg {
+  transition: transform 180ms;
+}
+.workflow-next:hover svg {
+  transform: translateX(3px);
+}
+.platform-sky {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+.platform-sky::before {
   content: '';
   position: absolute;
   inset: 0;
-  pointer-events: none;
   z-index: -1;
+  background: radial-gradient(circle, #c5d0e7 .8px, transparent 1px) center / 16px 16px;
+  mask-image: radial-gradient(ellipse, #000, #0006 70%, transparent);
 }
-.cx-demo:before {
-  background:
-    radial-gradient(ellipse 52% 47%, #6dbaff70, transparent 95%),
-    linear-gradient(170deg, transparent 40%, #dbf5ff 48%, transparent 55%);
+.workcell-caption,
+.workcell-hint {
+  position: absolute;
+  left: var(--inset);
+  pointer-events: none;
+  z-index: 1;
 }
-.cx-demo:after {
-  top: 50%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent 10%, #a1ceff 26%, var(--blue) 50%, #a1ceff 74%, transparent 90%);
+.workcell-caption {
+  top: var(--inset);
+  color: var(--ink);
 }
-.workflow-panel,
-.platform-sky,
-.cx-demo-rail,
+.workcell-caption span,
+.workcell-hint {
+  color: #606570;
+}
+.platform-visual.factory-scene {
+  display: grid;
+  margin: 0;
+}
+.platform-sky .factory-viewport {
+  height: 100%;
+  min-height: clamp(380px, 37vw, 464px);
+}
+.workcell-hint {
+  left: 24px;
+  bottom: 32px;
+  text-shadow: 0 0 4px white, 0 0 8px white;
+  font-size: 13px;
+}
+[data-render='fallback'] .workcell-hint {
+  display: none;
+}
+.platform-sky .scene-play {
+  display: grid;
+  place-items: center;
+  right: 24px;
+  bottom: 20px;
+}
+.scene-play svg {
+  fill: currentColor;
+}
+.scene-play:hover {
+  color: white;
+}
+
 .sample,
 .motion-chart,
 .cx-feature-window,
@@ -104,20 +346,6 @@ p {
   border-radius: 8px;
   box-shadow: var(--shadow);
   overflow: hidden;
-}
-.workflow-panel,
-.platform-sky {
-  display: flex;
-  flex-direction: column;
-  min-height: 410px;
-}
-.workflow-panel {
-  border-left: 0;
-  border-radius: 0 8px 8px 0;
-}
-.platform-sky {
-  border-right: 0;
-  border-radius: 8px 0 0 8px;
 }
 .panel-top,
 .cx-feature-window-top,
@@ -140,7 +368,6 @@ p {
 .cx-panel-top span:first-child {
   color: var(--ink);
 }
-.panel-foot,
 .fine,
 .cx-feature-caption,
 .cx-feature-note {
@@ -148,31 +375,6 @@ p {
   color: #68696b;
   line-height: 1.5;
 }
-.panel-foot {
-  padding: 13px 20px;
-  border-top: 1px solid var(--line);
-  margin-top: auto;
-}
-#workflow-content {
-  padding: 22px;
-  display: grid;
-  align-content: center;
-  flex: 1;
-}
-.instruction,
-.runtime-visual {
-  padding: 15px 16px;
-  border: 1px solid #dfe7fc;
-  background: #f6f9ff;
-  color: #203a8f;
-  border-radius: 6px;
-  letter-spacing: -0.015em;
-  font-size: 17px;
-}
-.review-list {
-  margin-top: 12px;
-}
-.review-row,
 .cx-feature-review > div,
 .cx-feature-runtime > div,
 .cx-permission-row,
@@ -187,7 +389,6 @@ p {
   letter-spacing: -0.013em;
   border-bottom: 1px solid #eee;
 }
-.review-row:last-child,
 .cx-feature-review > div:last-child,
 .cx-feature-runtime > div:last-child,
 .cx-permission-row:last-child,
@@ -195,7 +396,6 @@ p {
 .cx-board-row:last-child {
   border: 0;
 }
-.review-row > span,
 .cx-feature-window-body b,
 .cx-permission-row b,
 .cx-stack-row b,
@@ -207,59 +407,25 @@ p {
   text-transform: uppercase;
   text-align: right;
 }
-.runtime-visual,
 .cx-feature-skill {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.runtime-visual svg {
-  width: 42px;
-  height: 42px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-}
-.runtime-visual small,
 .cx-feature-skill small {
   display: block;
   color: var(--text);
   font-size: 13px;
 }
-.cx-demo-rail {
-  overflow: visible;
-  padding: 6px;
-  position: relative;
-  box-shadow:
-    0 6px 24px #0027920c,
-    0 2px 6px #0027920a;
-}
-.cx-demo-rail button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-align: left;
-  border-radius: 4px;
-  padding: 12px;
-  width: 100%;
-  transition: background 0.2s;
-}
-.cx-demo-rail button:hover,
 .cx-feature-tab:hover {
   background: #f8f8f9;
 }
-.cx-demo-rail button[aria-selected='true'] {
-  background: #eef4ff;
-  color: var(--blue);
-}
-.cx-demo-rail strong,
 .cx-feature-tab strong {
   display: block;
   font-weight: 520;
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
-.cx-demo-rail small,
 .cx-feature-tab small {
   display: block;
   color: var(--text);
@@ -267,58 +433,11 @@ p {
   margin-top: 3px;
   letter-spacing: -0.01em;
 }
-.step-icon svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.tab-plus,
 .cx-feature-plus {
   margin-left: auto;
   font: 18px var(--mono);
   color: #717171;
 }
-.rail-hub {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin: 12px -18px;
-  padding: 13px;
-  background: #fff;
-  border: 1px solid #d7dfff;
-  border-radius: 8px;
-  box-shadow:
-    0 3px 8px #2d57c612,
-    0 0 30px #4baaff4a;
-}
-.rail-hub .brand-mark {
-  color: var(--blue);
-}
-.platform-visual.factory-scene {
-  margin: 0;
-  flex: 1;
-  display: grid;
-}
-.factory-viewport {
-  height: 100%;
-  min-height: 312px;
-}
-.scene-play {
-  display: grid;
-  place-items: center;
-}
-.scene-play svg {
-  fill: currentColor;
-}
-.scene-play:hover {
-  color: white;
-}
-
 .cx-integration-grid,
 .application-use-cases,
 .origin-grid,
@@ -595,7 +714,6 @@ article:hover .sample {
   margin-left: auto;
 }
 .cx-feature-code,
-.code-block,
 .cx-terminal-body {
   font-size: clamp(11px, 1vw, 13px);
   line-height: 1.85;
@@ -603,8 +721,7 @@ article:hover .sample {
   overflow-wrap: anywhere;
   letter-spacing: -0.025em;
 }
-.cx-feature-code,
-.code-block {
+.cx-feature-code {
   padding: 12px;
   background: #f7f8fb;
   border-radius: 5px;

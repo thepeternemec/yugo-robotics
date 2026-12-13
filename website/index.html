@@ -22,12 +22,12 @@
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
     <link rel="stylesheet" href="/landing.css?v=unified-1" />
-    <link rel="stylesheet" href="/story.css?v=pricing-1" />
-    <link rel="stylesheet" href="/light.css?v=signals-2" />
-    <script src="/app.js?v=unified-1" defer></script>
+    <link rel="stylesheet" href="/story.css?v=workflow-1" />
+    <link rel="stylesheet" href="/light.css?v=workflow-1" />
+    <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=signals-2" defer></script>
     <script src="/hero-signal.js?v=signals-2" defer></script>
-    <script type="module" src="/factory-3d.js?v=yugo"></script>
+    <script type="module" src="/factory-3d.js?v=workflow-1"></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -69,7 +69,6 @@
         .cx-feature-tabs {
           display: none;
         }
-        .cx-demo,
         .cx-feature-split {
           grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
         }
@@ -275,97 +274,113 @@
             <a class="button" href="#build">See the policy <span>→</span></a>
           </div>
           <div class="cx-demo">
-            <div id="workflow-panel" role="tabpanel" aria-labelledby="tab-task" tabindex="0" class="workflow-panel">
-              <div class="panel-top"><span id="panel-stage">TASK INSTRUCTION</span><span>WORKFLOW DEMO</span></div>
-              <div id="workflow-content">
-                <div class="instruction">“Place the component in the fixture.”</div>
-                <div class="review-list">
-                  <div class="review-row">Parts and fixtures<span>From the cell</span></div>
-                  <div class="review-row">Completion condition<span>Operator-defined</span></div>
-                  <div class="review-row">Network boundary<span>On premises</span></div>
-                </div>
-              </div>
-              <p class="panel-foot">From task instruction to local execution</p>
-            </div>
-            <div class="cx-demo-rail" role="tablist" aria-orientation="vertical" aria-label="Explore the Yugo workflow">
-              <button id="tab-task" role="tab" aria-selected="true" aria-controls="workflow-panel" data-step="task">
-                <span class="step-icon" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24">
-                    <rect x="4" y="3" width="16" height="18" rx="2" />
-                    <path d="M8 8h8M8 12h6M8 16h4" /></svg></span
-                ><span><strong>Task</strong><small>Describe the outcome.</small></span
-                ><span class="tab-plus">−</span></button
-              ><button
-                id="tab-policy"
-                role="tab"
-                aria-selected="false"
-                aria-controls="workflow-panel"
-                data-step="policy"
-              >
-                <span class="step-icon" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4M13 5l-2 14" /></svg></span
-                ><span><strong>Policy</strong><small>Generate locally.</small></span
-                ><span class="tab-plus">+</span></button
-              ><button
-                id="tab-review"
-                role="tab"
-                aria-selected="false"
-                aria-controls="workflow-panel"
-                data-step="review"
-              >
-                <span class="step-icon" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24">
-                    <path d="m9 12 2 2 4-4M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" /></svg></span
-                ><span><strong>Review</strong><small>Approve before motion.</small></span
-                ><span class="tab-plus">+</span>
+            <div class="cx-demo-rail" role="tablist" aria-label="Explore the Yugo workflow">
+              <button id="tab-task" role="tab" data-step="task" aria-controls="workflow-panel" aria-selected="true">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5Z M14 3v5h5 M9 12h6 M9 16h4" /></svg>
+                Task
               </button>
-              <div class="rail-hub" aria-hidden="true">
-                <svg class="brand-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-                  /></svg
-                >Yugo
-              </div>
-              <button
-                id="tab-execute"
-                role="tab"
-                aria-selected="false"
-                aria-controls="workflow-panel"
-                data-step="execute"
-              >
-                <span class="step-icon" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24">
-                    <rect x="4" y="4" width="16" height="16" rx="2" />
-                    <path d="m10 8 6 4-6 4V8Z" /></svg></span
-                ><span><strong>Execute</strong><small>Run in the cell.</small></span
-                ><span class="tab-plus">+</span></button
-              ><button
-                id="tab-verify"
-                role="tab"
-                aria-selected="false"
-                aria-controls="workflow-panel"
-                data-step="verify"
-              >
-                <span class="step-icon" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="m8 12 3 3 5-6" /></svg></span
-                ><span><strong>Verify</strong><small>Check completion.</small></span
-                ><span class="tab-plus">+</span></button
-              ><button id="tab-log" role="tab" aria-selected="false" aria-controls="workflow-panel" data-step="log">
-                <span class="step-icon" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24">
-                    <path d="M5 5h14M5 12h14M5 19h9" />
-                    <circle cx="2.5" cy="5" r=".5" />
-                    <circle cx="2.5" cy="12" r=".5" />
-                    <circle cx="2.5" cy="19" r=".5" /></svg></span
-                ><span><strong>Log</strong><small>See what ran.</small></span
-                ><span class="tab-plus">+</span>
+              <button id="tab-policy" role="tab" data-step="policy" aria-controls="workflow-panel" aria-selected="false" tabindex="-1">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>
+                Policy
+              </button>
+              <button id="tab-review" role="tab" data-step="review" aria-controls="workflow-panel" aria-selected="false" tabindex="-1">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5c0 5.2-4 8.5-8 10.5C8 19.5 4 16.2 4 11V6Z M8.7 11.6l2.2 2.2 4.7-4.7" /></svg>
+                Review
+              </button>
+              <button id="tab-execute" role="tab" data-step="execute" aria-controls="workflow-panel" aria-selected="false" tabindex="-1">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m10 8 6 4-6 4Z" /></svg>
+                Execute
+              </button>
+              <button id="tab-verify" role="tab" data-step="verify" aria-controls="workflow-panel" aria-selected="false" tabindex="-1">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M7.5 12l3 3 6-6" /></svg>
+                Verify
+              </button>
+              <button id="tab-log" role="tab" data-step="log" aria-controls="workflow-panel" aria-selected="false" tabindex="-1">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h1m-1 7h1m-1 7h1" /></svg>
+                Logs
               </button>
             </div>
 
+            <div id="workflow-panel" role="tabpanel" aria-labelledby="tab-task" tabindex="0" class="workflow-panel">
+              <div class="workflow-caption">
+                <span id="step-count">01 / 06</span>
+                <span id="panel-stage">TASK INSTRUCTION</span>
+              </div>
+              <div id="workflow-content">
+                <div data-stage="task" data-title="TASK INSTRUCTION">
+                  <h3>“Place the component in the fixture. Then tighten the bolt.”</h3>
+                  <dl class="workflow-details">
+                    <div><dt>Source</dt><dd>Conveyor</dd></div>
+                    <div><dt>Destination</dt><dd>Fixture 01</dd></div>
+                    <div><dt>Final operation</dt><dd>Bolt tightening</dd></div>
+                  </dl>
+                </div>
+                <div data-stage="policy" data-title="ON-PREMISES POLICY" aria-hidden="true">
+                  <h3>Yugo turns the task into a sequence of robot skills.</h3>
+                  <pre class="workflow-code" aria-label="Example policy"><code><span>arm_1</span>.pick(component)
+<span>arm_1</span>.place(fixture)
+<span>arm_1</span>.retract()
+<span>arm_2</span>.tighten(bolt)
+<span>cell</span>.verify(placement, torque)</code></pre>
+                </div>
+                <div data-stage="review" data-title="REVIEW & VALIDATION" aria-hidden="true">
+                  <h3>The operator reviews the sequence before either arm moves.</h3>
+                  <dl class="workflow-details">
+                    <div><dt>Allowed skills</dt><dd>Check policy</dd></div>
+                    <div><dt>Arm clearance</dt><dd>Simulate motion</dd></div>
+                    <div><dt>Final release</dt><dd>Operator approval</dd></div>
+                  </dl>
+                </div>
+                <div data-stage="execute" data-title="LOCAL EXECUTION" aria-hidden="true">
+                  <h3>Both arms follow the approved policy on premises.</h3>
+                  <dl class="workflow-details">
+                    <div><dt>Arm 01</dt><dd>Place and retract</dd></div>
+                    <div><dt>Arm 02</dt><dd>Tighten the bolt</dd></div>
+                    <div><dt>Cloud processing</dt><dd>None</dd></div>
+                  </dl>
+                </div>
+                <div data-stage="verify" data-title="COMPLETION CHECK" aria-hidden="true">
+                  <h3>The cell checks the fit and the final torque.</h3>
+                  <dl class="workflow-details">
+                    <div><dt>Part seated</dt><dd>Confirmed</dd></div>
+                    <div><dt>Bolt torque</dt><dd>Within target</dd></div>
+                    <div><dt>Cycle result</dt><dd>Passed</dd></div>
+                  </dl>
+                </div>
+                <div data-stage="log" data-title="LOCAL RECORD" aria-hidden="true">
+                  <h3>The cell records each step locally.</h3>
+                  <ol class="workflow-log" aria-label="Example cycle log">
+                    <li><time>09:41:02</time>Task received</li>
+                    <li><time>09:41:03</time>Policy generated</li>
+                    <li><time>09:41:18</time>Operator approved</li>
+                    <li><time>09:41:24</time>Part placed</li>
+                    <li><time>09:41:26</time>Bolt tightened</li>
+                    <li><time>09:41:27</time>Cycle verified</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="workflow-actions">
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <path d="M9 9h6v6H9zM8 2v2m8-2v2M8 20v2m8-2v2M2 8h2m-2 8h2m16-8h2m-2 8h2" />
+                  </svg>
+                  On premises
+                </span>
+                <button type="button" class="workflow-next" hidden>
+                  <span>Next step</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+                </button>
+              </div>
+            </div>
+
             <div class="platform-sky">
-              <div class="panel-top"><span>Cell 01</span><span>3D simulation</span></div>
+              <div class="workcell-caption">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" />
+                </svg>
+                Cell 01 <span>3D simulation</span>
+              </div>
               <div class="platform-visual factory-scene" data-factory-scene data-render="fallback">
                 <div class="factory-viewport">
                   <img
@@ -389,10 +404,12 @@
                   >
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z" /></svg>
                   </button>
+                  <span class="workcell-hint" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 8C7 6 16 6 20 9c5 4-2 8-8 8S2 15 2 12M6 4 4 8l5 1" /></svg>
+                    Drag to rotate
+                  </span>
                 </div>
               </div>
-
-              <p class="panel-foot">Drag to rotate the workcell</p>
             </div>
           </div>
         </section>

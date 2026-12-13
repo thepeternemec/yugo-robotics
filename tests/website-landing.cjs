@@ -75,12 +75,18 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
       ['task','TASK INSTRUCTION'],['policy','ON-PREMISES POLICY'],['review','REVIEW & VALIDATION'],
       ['execute','LOCAL EXECUTION'],['verify','COMPLETION CHECK'],['log','LOCAL RECORD']
     ];
+    const workspace = page.locator('.cx-demo');
+    const height = await workspace.evaluate(el => el.offsetHeight);
     for (const [step, title] of workflow) {
       await page.locator(`[data-step="${step}"]`).click();
       assert.equal(await activeStep(page), step);
       assert.equal((await page.locator('#panel-stage').textContent()).trim(), title);
-      assert.ok((await page.locator('#workflow-content').innerText()).length > 10);
+      assert.equal(await page.locator('[data-stage]:visible').count(), 1);
+      assert.equal(await page.locator('[data-stage]:visible').getAttribute('data-stage'), step);
+      assert.equal(await workspace.evaluate(el => el.offsetHeight), height, 'Stable workflow height');
     }
+    await page.getByRole('button', { name: 'Start over', exact: true }).click();
+    assert.equal(await activeStep(page), 'task');
     await page.locator('#tab-task').focus();
     await page.keyboard.press('ArrowDown'); assert.equal(await activeStep(page), 'policy');
     await page.keyboard.press('End'); assert.equal(await activeStep(page), 'log');
@@ -142,10 +148,19 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
       await page.setViewportSize({width,height:1000});
       await page.waitForTimeout(120);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
+      const tabs = await page.locator('[data-step]').evaluateAll(items =>
+        items.map(tab => ({top: tab.offsetTop, fits: tab.scrollWidth <= tab.clientWidth && tab.clientHeight >= 44}))
+      );
+      assert.ok(tabs.every(tab => tab.top === tabs[0].top && tab.fits), `Single row of legible tabs at ${width}px`);
       for (const selector of ['[data-copy-code]','.platform-sky .scene-play']) {
         const box = await page.locator(selector).boundingBox();
         assert.ok(box.width >= 44 && box.height >= 40, `${selector} target at ${width}px`);
       }
+    }
+    await page.locator('#tab-task').click();
+    for (const [step] of workflow.slice(1)) {
+      await page.getByRole('button', { name: 'Next step', exact: true }).click();
+      assert.equal(await activeStep(page), step, 'Mobile step navigation');
     }
     const dots = await page.locator('#halftone').evaluate(canvas => {
       const ctx = canvas.getContext('2d');
