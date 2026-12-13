@@ -969,3 +969,56 @@ article:hover .sample {
 }
 
 .footer-grid a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+/* External model score, separate from the simulated motion comparison. */
+.model-result {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: clamp(18px, 3vw, 38px);
+  max-width: 880px;
+  margin: 48px auto 0;
+  border-block: 1px solid var(--line);
+  padding-block: 28px;
+}
+.model-score {
+  color: var(--blue);
+  font-size: 54px;
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.model-score span {
+  font-size: 25px;
+  letter-spacing: -.04em;
+}
+.model-text strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+.model-text span {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
+  margin-top: 6px;
+  text-wrap: pretty;
+}
+.model-link {
+  font: 13px var(--mono);
+  color: var(--blue);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.model-result:hover .model-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 680px) {
+  .model-result {
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+    margin-top: 30px;
+  }
+}

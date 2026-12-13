@@ -292,6 +292,10 @@ code {
 .cx-search-menu a:hover {
   background: var(--pale);
 }
+.nav-drop a[aria-current='page'] {
+  background: #f3f6ff;
+  color: var(--blue);
+}
 .nav-drop strong {
   font-weight: 550;
 }
@@ -411,6 +415,18 @@ h1 {
   line-height: 1.08;
   letter-spacing: -0.025em;
   font-weight: 400;
+}
+.hero-product {
+  max-width: min(570px, 62vw);
+  margin: 22px auto 0;
+  color: #d3d4d8;
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.45;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.hero-product + .hero-actions {
+  margin-top: 30px;
 }
 .hero-first,
 .hero-second {
@@ -680,12 +696,20 @@ h1 {
     margin: 0;
   }
   .hero {
-    height: clamp(706px, 100svh - 36px, 900px);
+    height: clamp(764px, 100svh - 36px, 900px);
     grid-template-rows: 1fr clamp(190px, 32.6svh, 290px);
   }
   .hero-composio-inner {
     align-self: end;
     padding: 0 0 30px;
+  }
+  .hero-product {
+    max-width: min(90%, 415px);
+    margin-top: 18px;
+    font-size: 15px;
+  }
+  .hero-product + .hero-actions {
+    margin-top: 22px;
   }
   .phone-break {
     display: block;

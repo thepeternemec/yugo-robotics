@@ -31,7 +31,8 @@ function initializeFactory(host) {
   renderer.setClearColor(0x000000, 0);
   const camera = new THREE.PerspectiveCamera(34, 1, .1, 60);
   const inWorkflow = Boolean(host.closest('.cx-demo'));
-  const target = new THREE.Vector3(0, inWorkflow ? .14 : .5, .1);
+  const darkStudio = host.hasAttribute('data-dark-studio');
+  const target = new THREE.Vector3(0, inWorkflow || darkStudio ? .14 : .5, .1);
   let azimuth = -.52, elevation = .43, distance = 10.8;
   function cameraPose() {
     camera.position.set(target.x + Math.sin(azimuth) * Math.cos(elevation) * distance,
@@ -75,6 +76,25 @@ function initializeFactory(host) {
     white:material('#e4e4e0',.2,.45), floor:material('#bfc0bb',.15,.79),
     black:material('#292c2c',.2,.6), part:material('#4c5050',.85,.25)
   };
+  // Cool studio lighting for the Technology hero. The workcell geometry is shared.
+  if (darkStudio) {
+    scene.environmentIntensity = .48;
+    key.color.set('#e5efff');
+    rim.color.set('#537bff');
+    rim.intensity = 6;
+    const bounce = new THREE.DirectionalLight('#547fff', 1.7);
+    bounce.position.set(-4, 1, -3);
+    scene.add(bounce);
+    M.shell.color.set('#e6ecff');
+    M.secondary.color.set('#a0b7f5');
+    M.floor.color.set('#101934');
+    M.floor.metalness = .5;
+    M.white.color.set('#3350cc');
+    M.part.color.set('#315aff');
+    M.part.emissive.set('#143bea');
+    M.edge.color.set('#46547a');
+    M.dark.color.set('#0c1123');
+  }
   const boxGeo = new THREE.BoxGeometry(1,1,1);
   const cylinderGeo = new THREE.CylinderGeometry(1,1,1,40);
   const boltGeo = new THREE.CylinderGeometry(1,1,1,6);
@@ -154,7 +174,7 @@ function initializeFactory(host) {
   box(scene,0,-.13,0,6.2,.26,4.7,M.floor);
   box(scene,0,-.28,0,6.06,.08,4.56,M.dark);
   const ground=mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.12}),scene,0,-.33,0);ground.rotation.x=-Math.PI/2;
-  const grid=new THREE.GridHelper(6,12,'#a0a39e','#b0b2ac');grid.position.y=.004;grid.scale.z=.76;grid.material.transparent=true;grid.material.opacity=.4;scene.add(grid);
+  const grid=new THREE.GridHelper(6,12,darkStudio ? '#688fff' : '#a0a39e',darkStudio ? '#4665c2' : '#b0b2ac');grid.position.y=.004;grid.scale.z=.76;grid.material.transparent=true;grid.material.opacity=.4;scene.add(grid);
   for(const z of [-2.17,2.17])box(scene,0,.012,z,5.88,.018,.055,M.white);
   for(const x of [-2.92,2.92])box(scene,x,.012,0,.055,.018,4.36,M.white);
   // Restrained black/white floor caution strip, not a live safety system.
@@ -374,7 +394,7 @@ function initializeFactory(host) {
     const {width,height}=viewport.getBoundingClientRect();if(!width||!height)return;
     renderer.setSize(width,height,false);camera.aspect=width/height;
     // Leave room for the workflow caption and rotation hint around the cell.
-    distance = inWorkflow ? Math.max(10.1, 13.4 / camera.aspect) : Math.max(9.7, 11.6 / camera.aspect);
+    distance = inWorkflow || darkStudio ? Math.max(10.1, 13.4 / camera.aspect) : Math.max(9.7, 11.6 / camera.aspect);
     camera.updateProjectionMatrix();
     render();
   }

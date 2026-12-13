@@ -10,7 +10,7 @@
     <title>Yugo Robotics — On-premises robot intelligence for industrial cells.</title>
     <meta
       name="description"
-      content="Yugo Robotics builds on-premises robot intelligence for industrial cells. Policy generation, processing, and execution stay inside the factory. Deploy Yugo on your existing robots."
+      content="Yugo runs industrial robots with Python code. Train for new tasks with GPT-6.3 Astra, build on Apple’s AMP1 research and run approved programs on premises."
     />
     <meta property="og:title" content="Yugo Robotics — On-premises robot intelligence." />
     <meta
@@ -21,13 +21,13 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
-    <link rel="stylesheet" href="/landing.css?v=unified-1" />
-    <link rel="stylesheet" href="/story.css?v=workflow-1" />
+    <link rel="stylesheet" href="/landing.css?v=python-1" />
+    <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=signals-2" defer></script>
     <script src="/hero-signal.js?v=signals-2" defer></script>
-    <script type="module" src="/factory-3d.js?v=workflow-1"></script>
+    <script type="module" src="/factory-3d.js?v=python-1"></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -74,105 +74,104 @@
         }
       </style></noscript
     >
-    <script src="/site.js?v=unified-1" defer></script>
+    <script src="/site.js?v=python-1" defer></script>
   </head>
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
     <!-- site-header:start -->
-    <a class="cx-announce" href="/#performance"
-      ><span class="cx-announce-label long-label">TEST</span>
-      <span><strong>4.3× faster motion</strong> vs. VLA · one simulated task</span>
-      <span class="explore"><span class="long-label">Explore </span>→</span></a
+<a class="cx-announce" href="/#performance"
+  ><span class="cx-announce-label long-label">SIMULATION</span>
+  <span><strong>4.3× faster motion</strong> vs. VLA · one simulated task</span>
+  <span class="explore"><span class="long-label">Explore </span>→</span></a
+>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Yugo Robotics home"
+      ><svg class="brand-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+        <path
+          d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
+        /></svg
+      >Yugo Robotics</a
     >
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/" aria-label="Yugo Robotics home"
-          ><svg class="brand-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
-            <path
-              d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-            /></svg
-          >Yugo Robotics</a
-        >
-        <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
-          <span></span>
-        </button>
-        <nav id="main-nav" aria-label="Main navigation">
-          <details class="nav-item">
-            <summary>Platform</summary>
-            <div class="nav-drop">
-              <a href="/#platform"
-                ><span><strong>Workcell demo</strong><small>Interactive cell demo</small></span></a
-              ><a href="/#cell"
-                ><span><strong>Your equipment</strong><small>Deployment inputs</small></span></a
-              ><a href="/#build"
-                ><span><strong>Build it in</strong><small>Readable policy</small></span></a
-              ><a href="/#technology"
-                ><span><strong>Architecture</strong><small>On-premises flow</small></span></a
-              >
-            </div>
-          </details>
-          <details class="nav-item">
-            <summary>Solutions</summary>
-            <div class="nav-drop">
-              <a href="/#applications"
-                ><span><strong>Applications</strong><small>Kitting · pick &amp; place · tending</small></span></a
-              ><a href="/#performance"
-                ><span><strong>Benchmark</strong><small>4.3× motion result</small></span></a
-              ><a href="/#controls"
-                ><span><strong>Controls</strong><small>Operator review</small></span></a
-              >
-            </div>
-          </details>
-          <details class="nav-item">
-            <summary>Resources</summary>
-            <div class="nav-drop">
-              <a href="/technology"
-                ><span><strong>Technology</strong><small>How Yugo works</small></span></a
-              ><a href="/#questions"
-                ><span><strong>Questions</strong><small>Deployment and architecture FAQ</small></span></a
-              ><a
-                href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><span><strong>Testing protocol</strong><small>Cell acceptance criteria</small></span></a
-              >
-            </div>
-          </details>
-          <a href="/technology">Technology</a><a href="/#pricing">Pricing</a>
-        </nav>
-        <div class="header-actions">
-          <button
-            class="cx-search-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="cx-search-menu"
-            aria-label="Search Yugo Robotics"
+    <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span>
+    </button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <details class="nav-item">
+        <summary>Platform</summary>
+        <div class="nav-drop">
+          <a href="/technology"
+            ><span><strong>Technology</strong><small>Python for industrial robots</small></span></a
+          ><a href="/#platform"
+            ><span><strong>Workcell demo</strong><small>Follow a two-arm assembly</small></span></a
+          ><a href="/#cell"
+            ><span><strong>Your equipment</strong><small>Deployment inputs</small></span></a
+          ><a href="/#build"
+            ><span><strong>Python example</strong><small>Inspect a robot program</small></span></a
+          ><a href="/#technology"
+            ><span><strong>Factory network</strong><small>On-premises execution</small></span></a
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m16 16 4 4" />
-            </svg></button
-          ><a class="header-login" href="/#questions">FAQ</a
-          ><a class="button header-cta" href="/#pilot">PLAN DEPLOYMENT</a>
         </div>
-        <div class="cx-search-menu" id="cx-search-menu" hidden>
-          <p class="cx-search-label">Quick search</p>
-          <input type="search" aria-label="Search sections" placeholder="Search Yugo Robotics" autocomplete="off" />
-          <p class="search-empty" hidden>No results. Try “robots” or “policy”.</p>
-          <a href="/#pricing">Pricing per robot <span>10</span></a>
-          <a href="/#platform">Platform demo <span>01</span></a
-          ><a href="/#performance">Motion benchmark <span>02</span></a
-          ><a href="/#controls">Deployment controls <span>03</span></a
-          ><a href="/#applications">Applications <span>04</span></a
-          ><a href="/#questions">Questions <span>05</span></a
-          ><a href="/#build">Policy code <span>06</span></a
-          ><a href="/technology">Technology <span>07</span></a
-          ><a href="/#pilot">Plan deployment <span>08</span></a
-          ><a href="/#technology">Factory network <span>09</span></a>
+      </details>
+      <details class="nav-item">
+        <summary>Solutions</summary>
+        <div class="nav-drop">
+          <a href="/#applications"
+            ><span><strong>Applications</strong><small>Kitting · pick &amp; place · tending</small></span></a
+          ><a href="/#performance"
+            ><span><strong>Benchmark</strong><small>4.3× motion result</small></span></a
+          ><a href="/#controls"
+            ><span><strong>Controls</strong><small>Operator review</small></span></a
+          >
         </div>
-      </div>
-    </header>
-    <!-- site-header:end -->
+      </details>
+      <details class="nav-item">
+        <summary>Resources</summary>
+        <div class="nav-drop">
+          <a href="/#questions"
+            ><span><strong>Questions</strong><small>Deployment and architecture FAQ</small></span></a
+          ><a
+            href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><span><strong>Testing protocol</strong><small>Cell acceptance criteria</small></span></a
+          >
+        </div>
+      </details>
+      <a href="/#pricing">Pricing</a>
+    </nav>
+    <div class="header-actions">
+      <button
+        class="cx-search-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="cx-search-menu"
+        aria-label="Search Yugo Robotics"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m16 16 4 4" />
+        </svg></button
+      ><a class="header-login" href="/#questions">FAQ</a><a class="button header-cta" href="/#pilot">PLAN DEPLOYMENT</a>
+    </div>
+    <div class="cx-search-menu" id="cx-search-menu" hidden>
+      <p class="cx-search-label">Quick search</p>
+      <input type="search" aria-label="Search sections" placeholder="Search Yugo Robotics" autocomplete="off" />
+      <p class="search-empty" hidden>No results. Try “robots” or “policy”.</p>
+      <a href="/#pricing">Pricing per robot <span>10</span></a>
+      <a href="/#platform">Platform demo <span>01</span></a
+      ><a href="/#performance">Motion benchmark <span>02</span></a
+      ><a href="/#controls">Deployment controls <span>03</span></a
+      ><a href="/#applications">Applications <span>04</span></a
+      ><a href="/#questions">Questions <span>05</span></a
+      ><a href="/#build">Policy code <span>06</span></a
+      ><a href="/technology">Technology <span>07</span></a
+      ><a href="/#pilot">Plan deployment <span>08</span></a
+      ><a href="/#technology">Factory network <span>09</span></a>
+    </div>
+  </div>
+</header>
+<!-- site-header:end -->
     <main id="main">
       <section class="hero hero-composio">
         <canvas class="hero-signal" id="hero-signal" aria-hidden="true"></canvas>
@@ -186,6 +185,7 @@
               <span class="hero-highlight">on premises</span></span
             >
           </h1>
+          <p class="hero-product">Yugo turns tasks into Python code for industrial robots. Your team reviews the code and runs it inside your factory.</p>
           <div class="hero-actions">
             <a class="button hero-primary" href="#platform">Explore the software</a
             ><button type="button" class="button hero-outline" data-open-brief>Plan deployment</button>
@@ -268,10 +268,9 @@
           <div class="section-heading">
             <h2>From one instruction to <em>robot motion</em></h2>
             <p>
-              Deploy Yugo on your existing robots. Turn tasks into inspectable policies, with generation, review, and
-              execution inside your factory.
+              Yugo builds on Apple’s AMP1 research and uses GPT-6.3 Astra for robot training. With the right tooling, the same robot can switch from kitting to assembly when you deploy a new Python program.
             </p>
-            <a class="button" href="#build">See the policy <span>→</span></a>
+            <a class="button" href="/technology">Explore the technology <span>→</span></a>
           </div>
           <div class="cx-demo">
             <div class="cx-demo-rail" role="tablist" aria-label="Explore the Yugo workflow">
@@ -667,7 +666,14 @@
               <div class="track"><i></i></div>
             </div>
           </div>
-          <p class="fine">Motion-time comparison against a VLA baseline on one simulated task.</p>
+          <p class="fine">Yugo simulation · Motion time only. Full cycle time depends on the workcell.</p>
+          <a class="model-result" href="/technology#training">
+            <span class="model-score">96<span>/100</span></span>
+            <span class="model-text"><strong>GPT-6.3 Astra leads AA-Robotics v0.1</strong>
+              <span>The model Yugo uses for training scored 17 points above GPT-6.2 Astra in the Artificial Analysis evaluation.</span>
+            </span>
+            <span class="model-link">See results <span aria-hidden="true">→</span></span>
+          </a>
         </section>
         <section class="cx-feature-section" id="technology" data-feature-section>
           <div class="section-heading">
@@ -864,11 +870,11 @@ skills.verify_placement(part, fixture)</code></pre>
         </section>
         <section id="build">
           <div class="section-heading">
-            <h2>A robot policy <em>you can read</em></h2>
-            <p>An example of how a task becomes code. Your team reviews the policy before the cell runs it.</p>
+            <h2>Robot programs <em>in Python</em></h2>
+            <p>A robot policy is a Python program that tells the robot what to do. Engineers can inspect the sequence and test it before an operator approves it.</p>
           </div>
 
-          <a class="button" href="/technology">Explore the technology <span>→</span></a>
+          <a class="button" href="/technology#runtime">Explore task examples <span>→</span></a>
           <div class="cx-build-scene">
             <div class="cx-terminal">
               <div class="cx-panel-top">
@@ -1093,92 +1099,87 @@ fixture = scene.find(<span class="cx-code-str">"fixture"</span>)
       </div>
     </main>
     <!-- site-footer:start -->
-    <footer class="site-footer light-sections">
-      <div class="footer-lead">
-        <a class="brand" href="/" aria-label="Yugo Robotics home"
-          ><svg class="brand-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
-            <path
-              d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-            /></svg
-          >Yugo Robotics</a
-        ><a href="#top">Back to top ↑</a>
-      </div>
-      <div class="footer-grid">
-        <div>
-          <h3>Platform</h3>
-          <a href="/#pricing">Pricing per robot</a> <a href="/#platform">Workcell demo</a
-          ><a href="/#build">Policy code</a><a href="/#technology">Architecture</a>
-        </div>
-        <div>
-          <h3>Solutions</h3>
-          <a href="/#applications">Applications</a><a href="/#cell">Cell equipment</a><a href="/#controls">Controls</a>
-        </div>
-        <div>
-          <h3>Technology</h3>
-          <a href="/technology">Technology</a><a href="/#performance">Benchmark</a
-          ><a href="/#build">Policy execution</a>
-        </div>
-        <div>
-          <h3>Resources</h3>
-          <a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a
-          ><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md"
-            >Testing protocol ↗</a
-          ><a href="/#questions">FAQ</a>
-        </div>
-        <div>
-          <h3>Deployment</h3>
-          <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a> <a href="/#pilot">Get started</a
-          ><button type="button" data-open-brief>Deployment brief</button>
-        </div>
-      </div>
-      <div class="legal"><span>Robot intelligence. On premises.</span><span>© 2026 Yugo Robotics</span></div>
-      <canvas id="halftone" aria-hidden="true"></canvas>
-    </footer>
-    <!-- site-footer:end -->
+<footer class="site-footer light-sections">
+  <div class="footer-lead">
+    <a class="brand" href="/" aria-label="Yugo Robotics home"
+      ><svg class="brand-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+        <path
+          d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
+        /></svg
+      >Yugo Robotics</a
+    ><a href="#top">Back to top ↑</a>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <h3>Platform</h3>
+      <a href="/#pricing">Pricing per robot</a> <a href="/#platform">Workcell demo</a><a href="/#build">Policy code</a
+      ><a href="/#technology">Architecture</a>
+    </div>
+    <div>
+      <h3>Solutions</h3>
+      <a href="/#applications">Applications</a><a href="/#cell">Cell equipment</a><a href="/#controls">Controls</a>
+    </div>
+    <div>
+      <h3>Technology</h3>
+      <a href="/technology">Technology</a><a href="/#performance">Benchmark</a><a href="/#build">Policy execution</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a
+      ><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md"
+        >Testing protocol ↗</a
+      ><a href="/#questions">FAQ</a>
+    </div>
+    <div>
+      <h3>Deployment</h3>
+      <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a> <a href="/#pilot">Get started</a
+      ><button type="button" data-open-brief>Deployment brief</button>
+    </div>
+  </div>
+  <div class="legal"><span>Robot intelligence. On premises.</span><span>© 2026 Yugo Robotics</span></div>
+  <canvas id="halftone" aria-hidden="true"></canvas>
+</footer>
+<!-- site-footer:end -->
     <!-- site-dialog:start -->
-    <dialog id="brief-dialog" class="light-sections" aria-labelledby="brief-title">
-      <div class="dialog-header">
-        <span class="eyebrow">A CONCRETE STARTING POINT</span
-        ><button class="close-dialog" aria-label="Close deployment brief">×</button>
-      </div>
-      <h2 id="brief-title">Plan your robot deployment.</h2>
-      <p>
-        Tell us about your robot and task. Prepare an email to
-        <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a>, then send it from your email app.
-      </p>
-      <form id="brief-form">
-        <label
-          >Your organization<input
-            name="organization"
-            autocomplete="organization"
-            required
-            placeholder="Company or team" /></label
-        ><label
-          >The task<textarea
-            name="task"
-            rows="3"
-            required
-            placeholder="e.g. Pick three components and place them in a kit tray"
-          ></textarea></label
-        ><label
-          >Robot and cell setup<input
-            name="setup"
-            required
-            placeholder="Robot, gripper, sensors, and constraints" /></label
-        ><label
-          >What would success look like?<textarea
-            name="success"
-            rows="2"
-            required
-            placeholder="Cycle time, quality, volume, recovery…"
-          ></textarea></label
-        ><label
-          >Working hours per robot<input name="hours" placeholder="e.g. 8 hours per shift, 2 shifts per day" /></label
-        ><button class="button blue" type="submit">Prepare deployment email</button
-        ><button class="button" type="button" data-download-brief>Download brief instead</button>
-        <p class="form-status" role="status"></p>
-      </form>
-    </dialog>
-    <!-- site-dialog:end -->
+<dialog id="brief-dialog" class="light-sections" aria-labelledby="brief-title">
+  <div class="dialog-header">
+    <span class="eyebrow">A CONCRETE STARTING POINT</span
+    ><button class="close-dialog" aria-label="Close deployment brief">×</button>
+  </div>
+  <h2 id="brief-title">Plan your robot deployment.</h2>
+  <p>
+    Tell us about your robot and task. Prepare an email to
+    <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a>, then send it from your email app.
+  </p>
+  <form id="brief-form">
+    <label
+      >Your organization<input
+        name="organization"
+        autocomplete="organization"
+        required
+        placeholder="Company or team" /></label
+    ><label
+      >The task<textarea
+        name="task"
+        rows="3"
+        required
+        placeholder="e.g. Pick three components and place them in a kit tray"
+      ></textarea></label
+    ><label
+      >Robot and cell setup<input name="setup" required placeholder="Robot, gripper, sensors, and constraints" /></label
+    ><label
+      >What would success look like?<textarea
+        name="success"
+        rows="2"
+        required
+        placeholder="Cycle time, quality, volume, recovery…"
+      ></textarea></label
+    ><label>Working hours per robot<input name="hours" placeholder="e.g. 8 hours per shift, 2 shifts per day" /></label
+    ><button class="button blue" type="submit">Prepare deployment email</button
+    ><button class="button" type="button" data-download-brief>Download brief instead</button>
+    <p class="form-status" role="status"></p>
+  </form>
+</dialog>
+<!-- site-dialog:end -->
   </body>
 </html>

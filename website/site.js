@@ -9,7 +9,7 @@
   const items = [...search.querySelectorAll('a')];
   const mobile = matchMedia('(max-width: 940px)');
   const route = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
-  nav.querySelectorAll(':scope > a').forEach((link) => {
+  nav.querySelectorAll('a[href]').forEach((link) => {
     if (!new URL(link.href).hash && new URL(link.href).pathname === route) link.setAttribute('aria-current', 'page');
   });
 

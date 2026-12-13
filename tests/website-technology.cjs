@@ -32,7 +32,20 @@ const server = http.createServer((request, response) => {
     await page.goto(pageUrl);
     await page.waitForTimeout(500);
     assert.equal(await page.title(), 'Technology — Yugo Robotics');
-    assert.ok((await page.locator('.tech-hero h1').innerText()).includes('inside your factory'));
+    assert.match(await page.locator('.tech-hero h1').innerText(), /Python for\s+industrial robots/);
+    await page.waitForSelector('.tech-studio[data-render="ready"]');
+    assert.match(await page.locator('#training').innerText(), /AMP1/);
+    assert.match(await page.locator('#training').innerText(), /GPT-6.3 Astra/);
+    assert.equal(await page.locator('#main-nav > a[href="/technology"]').count(), 0);
+    const platform = page.locator('#main-nav details').filter({ hasText: 'Platform' });
+    await platform.locator('summary').click();
+    assert.equal(await platform.locator('a[href="/technology"]').getAttribute('aria-current'), 'page');
+    await page.keyboard.press('Escape');
+    for (const [task, snippet] of [['kitting', 'verify_kit'], ['tending', 'ready_to_load'], ['assembly', 'tighten']]) {
+      await page.locator('[data-example="' + task + '"]').click();
+      assert.ok((await page.locator('#policy-code').innerText()).includes(snippet));
+      assert.equal(await page.locator('#example-file').innerText(), task + '.py');
+    }
     assert.equal(await page.locator('.tech-map-node').count(), 4);
     assert.equal(await page.locator('.tech-step').count(), 4);
     assert.equal(await page.locator('.tech-steps article').count(), 3);
@@ -54,6 +67,8 @@ const server = http.createServer((request, response) => {
     await page.locator('.menu-toggle').click();
     assert.equal(await page.locator('#main-nav').evaluate(el => el.classList.contains('open')), true);
     assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
+    await platform.locator('summary').click();
+    assert.ok(await platform.locator('a[href="/technology"]').isVisible());
     await page.locator('.menu-toggle').click();
     await page.evaluate(() => scrollTo(0, 600));
     await page.waitForTimeout(250);
@@ -74,6 +89,10 @@ const server = http.createServer((request, response) => {
     const homepage = await browser.newPage({viewport:{width:1440,height:1000}});
     await homepage.goto(url);
     assert.deepEqual(await chromeLinks(homepage), technologyLinks, 'Shared site navigation and footer');
+    await homepage.locator('#main-nav summary', {hasText:'Platform'}).click();
+    await homepage.locator('#main-nav a[href="/technology"]').click();
+    await homepage.waitForURL(/\/technology$/);
+    assert.equal(await homepage.title(), 'Technology — Yugo Robotics');
     await homepage.close();
     await page.setViewportSize({width:1440,height:1000});
     await page.locator('.cx-search-toggle').click();
@@ -91,6 +110,8 @@ const server = http.createServer((request, response) => {
     const fallback = await noJs.newPage();
     await fallback.goto(pageUrl);
     assert.equal(await fallback.locator('.tech-hero').count(), 1);
+    assert.equal(await fallback.locator('.factory-fallback').isVisible(), true);
+    assert.match(await fallback.locator('#policy-code').innerText(), /tighten/);
     assert.equal(await fallback.locator('.tech-step').count(), 4);
     assert.equal(await fallback.locator('.tech-faq details').count(), 4);
     await noJs.close();
