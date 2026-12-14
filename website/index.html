@@ -74,8 +74,8 @@
       </style></noscript
     >
     <script src="/site.js?v=inquiry-1" defer></script>
-    <link rel="stylesheet" href="/economics.css?v=2" />
-    <script defer src="/economics.js?v=2"></script>
+    <link rel="stylesheet" href="/economics.css?v=3" />
+    <script defer src="/economics.js?v=3"></script>
   </head>
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -589,11 +589,7 @@
             <span class="model-link">See results <span aria-hidden="true">→</span></span>
           </a>
         </section>
-        <section id="economics" aria-labelledby="economics-title">
-          <div class="section-heading">
-            <h2 id="economics-title">What does each <em>good part cost?</em></h2>
-            <p>Every hour spent integrating a robot, teaching a task or recovering from a stop affects the cost of the parts that pass inspection.</p>
-          </div>
+        <section id="economics" aria-label="Workcell benefits">
           <div class="economy-grid">
             <article>
               <div class="cell-art" aria-hidden="true">
@@ -623,29 +619,13 @@
               <p>Keep running locally during internet outages. Use on-site logs to find the cause of a stop and restart sooner.</p>
             </article>
             <article>
-              <a class="cell-art cost-link" href="#cost-model" aria-label="Edit shift costs and successful tasks">
-                <span class="cost-preview">€0.40</span>
-                <span class="cell-label"><span>04</span> Example shift <b>↘</b></span>
-              </a>
-              <h3>Cost per successful task</h3>
-              <p>See what each accepted result costs, including the time spent on retries. Adjust the shift figures below.</p>
-            </article>
-          </div>
-          <div class="unit-cost" id="cost-model">
-            <div class="cost-intro">
-              <h3>Calculate your cost</h3>
-              <p>Divide total shift cost by the number of tasks that pass inspection. Count each accepted part once, even if it takes two attempts.</p>
-              <small>Include labor, energy, software and the share of equipment, integration and training costs allocated to the shift.</small>
-            </div>
-            <div class="cost-model">
-              <div class="cost-caption">Example shift <span>Editable inputs</span></div>
-              <div class="cost-inputs">
-                <label>Shift cost (€)<input type="number" step="0.01" min="0" max="999999999" inputmode="decimal" value="480" id="shift-cost"></label>
-                <label>Successful tasks<input type="number" step="1" min="1" max="999999999" inputmode="numeric" value="1200" id="shift-tasks"></label>
+              <div class="cell-art cost-link" aria-label="Cost divided by accepted tasks">
+                <span class="cost-preview cost-formula">Cost<span>÷</span>Accepted tasks</span>
+                <span class="cell-label"><span>04</span> Measure each result</span>
               </div>
-              <div class="cost-answer"><output for="shift-cost shift-tasks" id="task-cost">€0.40</output><span>per successful task</span></div>
-              <small id="cost-hint">Illustrative inputs. Use your own shift data to estimate your cost.</small>
-            </div>
+              <h3>Cost per successful task</h3>
+              <p>Measure the total cost of each accepted result, including setup, software, labor and retries.</p>
+            </article>
           </div>
         </section>
         <section class="cx-feature-section" id="technology" data-feature-section>
