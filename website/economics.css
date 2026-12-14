@@ -1,13 +1,20 @@
 #economics .section-heading p { max-width: 640px; }
 .economy-grid, .unit-cost { display:grid; gap:24px; text-align:left; }
-.economy-grid { grid-template-columns:repeat(3,minmax(0,1fr)); margin:48px 0 40px; }
-.economy-art {
-  color:var(--blue);
+.economy-grid { grid-template-columns:repeat(4,minmax(0,1fr)); margin:48px 0 40px; }
+.cell-art {
+  position:relative;display:block;overflow:hidden;border-radius:9px;aspect-ratio:1.28;
+  background:radial-gradient(#d5dff5 1px,transparent 1px) center/14px 14px,linear-gradient(145deg,#fff,#edf3ff);
   border:1px solid #e0e6f4;
-  border-radius:9px;
-  background:radial-gradient(#d5dff5 .85px,transparent 1px) center / 14px 14px,linear-gradient(145deg,#fff,#edf3ff);
 }
-.economy-art svg { display:block; width:90%; height:auto; aspect-ratio:292/156; margin:auto; fill:none; stroke-linejoin:round; stroke-linecap:round; }
+.cell-render {position:absolute;width:86%;aspect-ratio:1.5;top:45%;left:50%;transform:translate(-50%,-50%);background-image:url('/assets/applications-cad.webp');background-size:300% 300%;filter:drop-shadow(0 6px 5px #182f581c)}
+.cell-label {position:absolute;inset:auto 6% 6%;display:flex;align-items:center;gap:10px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.02em;color:#384769}
+.cell-label span {color:var(--blue)}
+.cost-link {background:linear-gradient(140deg,#123bff,#0b16a3);color:white;border-color:transparent}
+.cost-link .cell-label,.cost-link .cell-label span {color:white}
+.cell-label b {margin-left:auto;font-size:17px}
+.cost-preview {position:absolute;inset:0 6% 10%;display:grid;align-content:center;font-size:clamp(35px,4vw,56px);font-weight:610;line-height:1;letter-spacing:-.05em;overflow-wrap:anywhere}
+.cost-preview.long {font-size:clamp(20px,2.1vw,28px)}
+#cost-model {scroll-margin-top:94px}
 #economics h3 { font-weight:610; font-size:clamp(20px,1.9vw,26px); line-height:1.16; }
 .economy-grid h3 { margin:22px 0 10px; }
 .economy-grid p, .unit-cost p { line-height:1.55; }
@@ -23,16 +30,15 @@
 .cost-answer { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; border-top:1px solid #ffffff36; padding:15px 0 10px; }
 .cost-answer output { font-size:clamp(34px,4vw,52px); font-weight:600; color:#9cb7ff; letter-spacing:-.04em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
 .cost-answer span { color:#e4e6ee; font-size:15px; }
-@media(max-width:800px){
- .economy-grid,.unit-cost {grid-template-columns:1fr;gap:28px}
- .economy-art svg {max-height:180px}
- .economy-grid h3 {margin-top:16px}
- .cost-inputs {gap:10px}
- .cost-inputs label {display:flex;flex-direction:column;justify-content:space-between}
-}
+@media(max-width:1060px) { .economy-grid {grid-template-columns:repeat(2,minmax(0,1fr))} .cost-preview {font-size:7vw} }
+@media(max-width:800px){.unit-cost {grid-template-columns:1fr;gap:28px}.cost-inputs {gap:10px}.cost-inputs label {display:flex;flex-direction:column;justify-content:space-between}}
+@media(max-width:590px){.economy-grid{grid-template-columns:1fr;gap:28px}.cost-preview{font-size:15vw}.economy-grid h3 {margin-top:16px}}
 @media(prefers-reduced-motion:no-preference){
- .economy-grid.is-visible .trace {stroke-dasharray:1; animation:draw-flow 1.65s cubic-bezier(.33,0,.2,1) backwards}
- .economy-grid article:nth-child(2) .trace {animation-delay:.15s}
- .economy-grid article:nth-child(3) .trace {animation-delay:.3s}
- @keyframes draw-flow {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+ .cell-scan {position:absolute;inset:0 auto 0 0;width:18%;background:linear-gradient(90deg,transparent,#244bfc26);border-right:1px solid #335dff;opacity:0}
+ .cell-art.reveal .cell-scan {animation:scan-cell 1.65s ease-in-out}
+ .cell-art.reveal .cell-render,.cost-link.reveal .cost-preview {animation:cell-enter .8s ease-out}
+ .cell-art:hover .cell-scan {animation:scan-again 1.4s ease-in-out}
+ @keyframes scan-cell {0%{transform:translateX(-100%)}20%,75%{opacity:1}100%{transform:translateX(560%)}}
+ @keyframes scan-again {0%{transform:translateX(-100%)}20%,75%{opacity:1}100%{transform:translateX(560%)}}
+ @keyframes cell-enter {from{opacity:0;translate:0 12px}}
 }
