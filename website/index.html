@@ -74,6 +74,8 @@
       </style></noscript
     >
     <script src="/site.js?v=inquiry-1" defer></script>
+    <link rel="stylesheet" href="/economics.css" />
+    <script defer src="/economics.js"></script>
   </head>
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -586,6 +588,57 @@
             </span>
             <span class="model-link">See results <span aria-hidden="true">→</span></span>
           </a>
+        </section>
+        <section id="economics" aria-labelledby="economics-title">
+          <div class="section-heading">
+            <h2 id="economics-title">What does each <em>good part cost?</em></h2>
+            <p>Every hour spent integrating a robot, teaching a task or recovering from a stop affects the cost of the parts that pass inspection.</p>
+          </div>
+          <div class="economy-grid">
+            <article>
+              <div class="economy-art"><svg viewBox="0 0 292 156" aria-hidden="true">
+  <path d="M30 22H80Q95 22 107 40L124 64Q134 78 151 78H261 M30 78H151 M30 134H80Q95 134 107 116L124 92Q134 78 151 78" stroke="#c8d4ff" stroke-width="3"/>
+  <path class="trace" pathLength="1" d="M30 22H80Q95 22 107 40L124 64Q134 78 151 78H261 M30 78H151 M30 134H80Q95 134 107 116L124 92Q134 78 151 78" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="30" cy="22" r="6" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="22" r="2" fill="currentColor"/><circle cx="30" cy="78" r="6" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="78" r="2" fill="currentColor"/><circle cx="30" cy="134" r="6" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="134" r="2" fill="currentColor"/><circle cx="151" cy="78" r="6" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="151" cy="78" r="2" fill="currentColor"/><circle cx="261" cy="78" r="6" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="261" cy="78" r="2" fill="currentColor"/>
+  </svg></div>
+              <h3>Lower integration costs</h3>
+              <p>Reuse compatible arms, controllers and tooling. Track the engineering hours and hardware changes needed to bring each cell online.</p>
+            </article>
+            <article>
+              <div class="economy-art"><svg viewBox="0 0 292 156" aria-hidden="true">
+  <path d="M25 121H70Q82 121 82 109V87Q82 75 94 75H151Q163 75 163 63V44Q163 32 175 32H265" stroke="#c8d4ff" stroke-width="3"/>
+  <path class="trace" pathLength="1" d="M25 121H70Q82 121 82 109V87Q82 75 94 75H151Q163 75 163 63V44Q163 32 175 32H265" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="25" cy="121" r="6" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="25" cy="121" r="2" fill="currentColor"/><circle cx="82" cy="94" r="6" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="82" cy="94" r="2" fill="currentColor"/><circle cx="163" cy="56" r="6" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="163" cy="56" r="2" fill="currentColor"/><circle cx="265" cy="32" r="6" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="265" cy="32" r="2" fill="currentColor"/>
+  </svg></div>
+              <h3>Faster task learning</h3>
+              <p>Start a new task with familiar skills like picking and placing. Adapt the Python program and measure time to the first approved cycle.</p>
+            </article>
+            <article>
+              <div class="economy-art"><svg viewBox="0 0 292 156" aria-hidden="true">
+  <path d="M16 83H56L66 59L77 98L90 30L105 119L119 83H156L166 59L177 98L190 30L205 119L219 83H275" stroke="#c8d4ff" stroke-width="3"/>
+  <path class="trace" pathLength="1" d="M16 83H56L66 59L77 98L90 30L105 119L119 83H156L166 59L177 98L190 30L205 119L219 83H275" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="16" cy="83" r="6" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="83" r="2" fill="currentColor"/><circle cx="275" cy="83" r="6" fill="white" stroke="currentColor" stroke-width="2"/><circle cx="275" cy="83" r="2" fill="currentColor"/>
+  </svg></div>
+              <h3>Higher uptime</h3>
+              <p>Run approved programs on premises, even when the internet drops. Local logs help operators trace a failed step and get the cell running again.</p>
+            </article>
+          </div>
+          <div class="unit-cost">
+            <div class="cost-intro">
+              <h3>Cost per successful task</h3>
+              <p>Divide total shift cost by the number of tasks that pass inspection. Count each accepted part once, even if it takes two attempts.</p>
+              <small>Include labor, energy, software and the share of equipment, integration and training costs allocated to the shift.</small>
+            </div>
+            <div class="cost-model">
+              <div class="cost-caption">Example shift <span>Editable inputs</span></div>
+              <div class="cost-inputs">
+                <label>Shift cost (€)<input type="number" step="0.01" min="0" max="999999999" inputmode="decimal" value="480" id="shift-cost"></label>
+                <label>Successful tasks<input type="number" step="1" min="1" max="999999999" inputmode="numeric" value="1200" id="shift-tasks"></label>
+              </div>
+              <div class="cost-answer"><output for="shift-cost shift-tasks" id="task-cost">€0.40</output><span>per successful task</span></div>
+              <small id="cost-hint">Illustrative inputs. Use your own shift data to estimate your cost.</small>
+            </div>
+          </div>
         </section>
         <section class="cx-feature-section" id="technology" data-feature-section>
           <div class="section-heading">

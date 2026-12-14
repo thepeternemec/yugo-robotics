@@ -1,0 +1,38 @@
+#economics .section-heading p { max-width: 640px; }
+.economy-grid, .unit-cost { display:grid; gap:24px; text-align:left; }
+.economy-grid { grid-template-columns:repeat(3,minmax(0,1fr)); margin:48px 0 40px; }
+.economy-art {
+  color:var(--blue);
+  border:1px solid #e0e6f4;
+  border-radius:9px;
+  background:radial-gradient(#d5dff5 .85px,transparent 1px) center / 14px 14px,linear-gradient(145deg,#fff,#edf3ff);
+}
+.economy-art svg { display:block; width:90%; height:auto; aspect-ratio:292/156; margin:auto; fill:none; stroke-linejoin:round; stroke-linecap:round; }
+#economics h3 { font-weight:610; font-size:clamp(20px,1.9vw,26px); line-height:1.16; }
+.economy-grid h3 { margin:22px 0 10px; }
+.economy-grid p, .unit-cost p { line-height:1.55; }
+.unit-cost { grid-template-columns:1fr 1.15fr; align-items:center; background:#101115; color:white; padding:clamp(24px,4vw,48px); border-radius:10px; gap:6%; }
+#economics .cost-intro h3 { font-size:clamp(27px,3vw,40px); }
+.unit-cost p { color:#e4e6ee; margin:16px 0; }
+.unit-cost small { display:block; color:#b3b7c3; line-height:1.5; font-size:13px; }
+.cost-caption { display:flex; justify-content:space-between; color:#b7c4ff; font:11px var(--mono); text-transform:uppercase; }
+.cost-inputs { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+.cost-inputs label { min-width:0; font-size:14px; }
+.cost-inputs input { width:100%; min-width:0; display:block; color:white; background:#1b1d24; border:1px solid #454853; border-radius:5px; font-size:20px; padding:10px; margin-top:8px; }
+.cost-inputs input:focus-visible { outline:2px solid #90abff; }
+.cost-answer { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; border-top:1px solid #ffffff36; padding:15px 0 10px; }
+.cost-answer output { font-size:clamp(34px,4vw,52px); font-weight:600; color:#9cb7ff; letter-spacing:-.04em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.cost-answer span { color:#e4e6ee; font-size:15px; }
+@media(max-width:800px){
+ .economy-grid,.unit-cost {grid-template-columns:1fr;gap:28px}
+ .economy-art svg {max-height:180px}
+ .economy-grid h3 {margin-top:16px}
+ .cost-inputs {gap:10px}
+ .cost-inputs label {display:flex;flex-direction:column;justify-content:space-between}
+}
+@media(prefers-reduced-motion:no-preference){
+ .economy-grid.is-visible .trace {stroke-dasharray:1; animation:draw-flow 1.65s cubic-bezier(.33,0,.2,1) backwards}
+ .economy-grid article:nth-child(2) .trace {animation-delay:.15s}
+ .economy-grid article:nth-child(3) .trace {animation-delay:.3s}
+ @keyframes draw-flow {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+}
