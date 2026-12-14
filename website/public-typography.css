@@ -1,0 +1,53 @@
+/* Match the landing page's public type scale after page-specific styles. */
+body.landing-page:is(.technology-page, .benchmarks-page) main {
+  --type-h1: clamp(40px, 5.25vw, 70px);
+  --type-h2: clamp(32px, 4.35vw, 56px);
+  --type-h3: clamp(19px, 2.1vw, 28px);
+  font-family: Geist, Helvetica, Arial, sans-serif;
+}
+body.landing-page:is(.technology-page, .benchmarks-page) main h1 {
+  font-family: inherit;
+  font-size: var(--type-h1);
+  font-weight: 590;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+body.landing-page:is(.technology-page, .benchmarks-page) main h2 {
+  font-family: inherit;
+  font-size: var(--type-h2);
+  font-weight: 610;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+body.landing-page:is(.technology-page, .benchmarks-page) main h3 {
+  font-family: inherit;
+  font-size: var(--type-h3);
+  font-weight: 610;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+.technology-page main .tech-lead, .benchmarks-page .bench-intro > p:not(.b-attribution) {
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.45;
+  letter-spacing: -.015em;
+}
+.technology-page main .tech-copy > p:not(.tech-label, .tech-lead),
+.technology-page main .section-heading > p,
+.benchmarks-page .bench section > div > p:not(.b-context),
+.benchmarks-page .bench aside > p {
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -.012em;
+}
+@media (max-width: 680px) {
+  body.landing-page:is(.technology-page, .benchmarks-page) main { --type-h1: min(11.25vw, 54px); }
+  .technology-page main .tech-lead, .benchmarks-page .bench-intro > p:not(.b-attribution) { font-size: 15px; }
+}
+@media (max-width: 740px) {
+  body.landing-page:is(.technology-page, .benchmarks-page) main { --type-h3: clamp(21px, 6.1vw, 27px); }
+  .technology-page main .tech-copy > p:not(.tech-label, .tech-lead),
+  .technology-page main .section-heading > p,
+  .benchmarks-page .bench section > div > p:not(.b-context),
+  .benchmarks-page .bench aside > p { font-size: 16px; }
+}
