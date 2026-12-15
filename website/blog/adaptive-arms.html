@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Who will investors back as robots get smarter? — Yugo Robotics</title>
+    <title>Why VLAs are losing ground — Yugo Robotics</title>
     <meta
       name="description"
-      content="GPT-6.3 Astra scored 96 on AA-Robotics. If every startup can use the same model, what makes one robotics team worth backing over another?"
+      content="GPT-6.3 Astra and Apple’s AMP1 are changing the economics of robotics. Can a small team writing code for a factory outpace a lab training its own model?"
     />
     <meta name="theme-color" content="#0f0f0f" />
     <link rel="canonical" href="https://yugo-robotics.vercel.app/blog/adaptive-arms" />
@@ -93,34 +93,33 @@
 </header>
 <!-- site-header:end -->
 
-    <main id="main" class="journal-shell"><aside class="journal-sidebar" aria-label="Blog navigation"><a class="journal-label" href="/blog">YUGO / JOURNAL</a><p>Ideas from the factory floor.</p><nav aria-label="Blog sections"><a href="/blog">All articles <span>01</span></a><a href="/blog/adaptive-arms" aria-current="page">Robotics talent <span>↗</span></a></nav><div class="journal-toc"><span>IN THIS ARTICLE</span><a href="#shift">Eight weeks ago</a><a href="#astra">What Astra changes</a><a href="#night">The 2 a.m. test</a><a href="#scale">The second factory</a><a href="#talent">My bet on the next few quarters</a></div><div class="journal-side-bottom"><span>For factories and labs.</span><a href="/technology">Explore the technology →</a></div></aside><article class="journal-article"><a class="journal-back" href="/blog">← All articles</a><div class="journal-meta"><span>Opinion</span><time datetime="2026-12-15">15 December 2026</time><span>3 min read</span></div><h1>Who will investors back <em>as robots get smarter?</em></h1><p class="journal-deck">GPT-6.3 Astra scored 96 on AA-Robotics. If every startup can use the same model, what makes one robotics team worth backing over another?</p><figure class="journal-photo"><img src="/assets/flexible-cell.webp" width="1680" height="945" alt="Two black I2RT YAM arms assembling a metal housing and insert in a Yugo simulation" decoding="async" /><figcaption>Yugo assembly simulation using <a href="/assets/yam-license.txt">I2RT YAM geometry</a>. Hardware demos are coming soon.</figcaption></figure><div class="journal-prose">
-<section id="shift"><h2>Eight weeks ago</h2>
-<p>Eight weeks ago, it seemed like every robotics investor wanted time with a professor. The question behind those meetings was easy to understand. Who was closest to teaching a robot a new task without programming every move by hand?</p>
-<p>Today, I’d use one of those meetings to talk to the person who commissioned the last ten machines on a factory floor. I’d ask which installation went wrong, what it cost, and what they changed before the next one.</p>
-<p>My bet is that the bottleneck is moving from teaching the first robot to keeping a fleet productive.</p>
+    <main id="main" class="journal-shell"><aside class="journal-sidebar" aria-label="Blog navigation"><a class="journal-label" href="/blog">YUGO / JOURNAL</a><p>Ideas from the factory floor.</p><nav aria-label="Blog sections"><a href="/blog">All articles <span>01</span></a><a href="/blog/adaptive-arms" aria-current="page">VLAs and code <span>↗</span></a></nav><div class="journal-toc"><span>IN THIS ARTICLE</span><a href="#hammer">Leave the hammer behind</a><a href="#code">A decade of learning to move</a><a href="#results">The November and December results</a><a href="#clock">The factory runs on a clock</a><a href="#fleet">What a small team can own</a></div><div class="journal-side-bottom"><span>For factories and labs.</span><a href="/technology">Explore the technology →</a></div></aside><article class="journal-article"><a class="journal-back" href="/blog">← All articles</a><div class="journal-meta"><span>Opinion</span><time datetime="2026-12-15">15 December 2026</time><span>3 min read</span></div><h1>Why VLAs are <em>losing ground</em></h1><p class="journal-deck">GPT-6.3 Astra and Apple’s AMP1 are changing the economics of robotics. Can a small team writing code for a factory outpace a lab training its own model?</p><figure class="journal-photo"><img src="/assets/flexible-cell.webp" width="1680" height="945" alt="Two black I2RT YAM arms assembling a metal housing and insert in a Yugo simulation" decoding="async" /><figcaption>Yugo assembly simulation using <a href="/assets/yam-license.txt">I2RT YAM geometry</a>. Hardware demos are coming soon.</figcaption></figure><div class="journal-prose">
+<section id="hammer"><h2>Leave the hammer behind</h2>
+<p>Ask a robot to put a cube and a banana in a bowl. In <a href="https://arxiv.org/html/2611.09892v1#S2.T1">Apple’s real-world trials</a>, both the π0.5 vision-language-action model and Apple’s AMP1 got it right nine times out of nine.</p>
+<p>Now ask the robot to move every tool into the bin on the right, except the hammer. π0.5 succeeded three times out of nine. AMP1 got all nine.</p>
+<p>That word “except” matters on a factory floor. Load every housing except the ones flagged for inspection. Fit a seal to every valve except the export variant. A customer can change the rule overnight. How much work should it take to teach the robot?</p>
 </section>
-<section id="astra"><h2>What Astra changes</h2>
-<p>Artificial Analysis <a href="https://x.com/ArtificialAnlys/status/2131542968603668871">reported a score of 96</a> for GPT-6.3 Astra on AA-Robotics v0.1. On the same benchmark, <a href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics">GPT-6.2 Astra scored 79</a>. That 17-point jump made me reconsider how long a lead in model performance can last.</p>
-<p>At Yugo, we use Astra during training to develop and evaluate Python programs for our robotic cells. Engineers review and test those programs. The approved sequence runs on the factory’s own equipment.</p>
-<p>I’m increasingly willing to bet that many teams will have access to enough intelligence to solve the same industrial task. That’s a narrower claim than saying robotics is solved. It changes what I’d look for in a founding team.</p>
+<section id="code"><h2>A decade of learning to move</h2>
+<p>Robotics labs have spent a decade learning to turn camera images directly into movement, from <a href="https://jmlr.org/papers/v17/15-522.html">early work in 2016</a> to vision-language-action models (VLAs) like <a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/">RT-2 in 2023</a>. A VLA takes an instruction and a view of the scene and predicts the robot’s next actions. The bet was that enough demonstrations would teach the model to handle new tasks too.</p>
+<p>The weakness shows up when the arm can grasp every tool but picks the wrong one. With an end-to-end VLA, the rule for choosing a tool lives in the same model that learned how to pick it up. An engineer can try a clearer instruction or collect more examples, but there’s no obvious line of code to fix.</p>
+<p><a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1</a> gives a frontier model a different job. It writes Python that calls the robot’s perception and motion tools, checks what happened and revises the plan. Researchers call this approach <em>code as policy</em>.</p>
+<p>Think about the hammer. In code, you can inspect which tools the program selected before the arm moves. If the rule changes, you can edit that decision and test it against yesterday’s orders. The robot can keep the same grasping skill.</p>
 </section>
-<section id="night"><h2>The 2 a.m. test</h2>
-<p>Take the <a href="/#platform">assembly sequence we simulate at Yugo</a>. One arm loads a housing while the other picks up an insert. A gauge checks that the insert sits flush. If it sits too high, the line pauses.</p>
-<p>Now imagine the cell stops at 2 a.m. on a Friday. If nobody can investigate until the 6 a.m. shift, the factory loses four hours of planned production. The robot made exactly the right decision.</p>
-<p>Who can tell whether the insert was out of tolerance, the fixture shifted or the gauge needs service? Does the local technician have a spare? Can the next shift trace which parts passed before the stop?</p>
-<p>A benchmark score can’t tell a plant manager how long that interruption will last. The team’s choices about sensors, spare parts and service coverage can.</p>
+<section id="results"><h2>The November and December results</h2>
+<p>In November, <a href="https://arxiv.org/html/2611.09892v1">Apple reported</a> that AMP1 with Gemini 4 Argon succeeded in <strong>85.6%</strong> of simulated RoboLab-120 trials without task-specific training. The leading VLA, BiMind v0.5, reached <strong>49.2%</strong>. AMP1 had extra sensor information. Even with only color images, a separate AMP1 run using Opus 5.5 reached 75.8%.</p>
+<p>Then came GPT-6.3 Astra. On <a href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics">AA-Robotics</a>, Artificial Analysis reported a score of <strong>79</strong> for GPT-6.2 Astra on November 17 and <strong>96</strong> for GPT-6.3 Astra on December 11. That’s a 17-point jump in 24 days. This comparison tracks two generations of Astra. Apple used other models in its AMP1 experiments.</p>
+<p>Together, those results explain why we think specialist labs face a harder race. A small team building on a frontier model can try the next release against its hardest unsolved tasks the day it arrives. A lab training its own general-purpose VLA has to decide whether its next round of data collection will buy an advantage that lasts.</p>
 </section>
-<section id="scale"><h2>The second factory</h2>
-<p>A founder can spend a week at the first plant getting a cell to work. By the tenth installation, that same week competes with nine other customers for the founder’s attention.</p>
-<p>This is where distribution, supply chain and maintenance start to shape the product. A local integrator may already know three plants with the same bottleneck. A sourcing engineer can spot the custom component that would delay all three installations. A field technician can tell the design team which assembly takes two hours to replace because nobody left room for a wrench.</p>
-<p>Give those people a say in the first design and the economics of every subsequent installation can change.</p>
+<section id="clock"><h2>The factory runs on a clock</h2>
+<p>There’s a catch in the hammer experiment. AMP1 averaged 403 seconds per successful run. It spent 301 of them reasoning. Apple also let AMP1 recover from controller errors that ended the other systems’ attempts. And on <a href="https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/">RoboDojo’s November 23 leaderboard</a>, the best VLA still edged out the best agent under that test’s rules.</p>
+<p>For Yugo, the most interesting question is how much of that reasoning we can do once and reuse across a fleet.</p>
 </section>
-<section id="talent"><h2>My bet on the next few quarters</h2>
-<p>I expect early-stage investors to put more weight on teams that pair robotics researchers with people who have shipped machines, built distribution channels and owned uptime in the field. I’d want one of those people in the room when the founders choose their first application.</p>
-<p>Eight weeks from now, I’ll revisit that bet. For now, the numbers I’d ask a team to bring to a second meeting are the days it took to commission each cell, accepted parts per hour and time to recover from a stop.</p>
-<p><strong>Could the eleventh customer get up and running without a founder on the factory floor?</strong></p>
+<section id="fleet"><h2>What a small team can own</h2>
+<p>Imagine a supplier changes the seal on a valve. We want a model like GPT-6.3 Astra to help an engineer adapt the assembly code. The engineer can test the revision against known failures, check it on hardware and approve it for compatible cells. Each cell would then run the approved skill on premises, checking the fit on every cycle.</p>
+<p>Our bet is that the strongest robotics spinouts will own the tests that frontier labs can’t run. A model developer can benchmark thousands of simulated grasps. The team on the line knows which seal looks seated from above but leaks under pressure. Every new model has to pass that test before it earns a place on the line.</p>
+<p><strong>If a customer changes the part on Friday, how many cells can run the new job on Monday?</strong></p>
 </section>
-<div class="journal-author"><span class="author-mark">Y</span><div><strong>Yugo Robotics</strong><p>Flexible cells for lights-out production.</p></div></div><div class="journal-cta"><h2>What stops your line?</h2><p>Tell us about the interruption that costs your team the most production time.</p><button class="button blue" data-open-brief>Plan deployment ↗</button><a href="/#platform">Explore the simulation →</a></div></div></article></main>
+<div class="journal-author"><span class="author-mark">Y</span><div><strong>Yugo Robotics</strong><p>Flexible cells for lights-out production.</p></div></div><div class="journal-cta"><h2>What changes between batches?</h2><p>Tell us which parts vary and how your team checks the fit.</p><button class="button blue" data-open-brief>Plan deployment ↗</button><a href="/#platform">Explore the simulation →</a></div></div></article></main>
 
 
     <!-- site-footer:start -->
