@@ -1,94 +1,184 @@
-# Yugo Robotics
+<p align="center">
+  <img src="website/assets/favicon-mono.svg" alt="Yugo Robotics" width="72" height="72">
+</p>
 
-**Deploy intelligent software on your existing robots. Entirely on premises.**
+<h1 align="center">Yugo Robotics</h1>
 
-Yugo Robotics brings task-driven intelligence to the equipment already on your
-factory floor. Connect your robot, gripper, sensors, and fixtures. Describe the
-task, review the policy, and run approved behavior inside your factory network.
+<p align="center"><strong>Flexible robotic cells for lights-out production.</strong></p>
 
-Production images, instructions, robot state, and policy processing stay on
-premises. Approved policies execute locally without live model calls in the
-motion loop.
+<p align="center">
+  <a href="https://yugorobotics.com"><img src="https://img.shields.io/badge/Website-yugorobotics.com-132fff?style=flat-square" alt="Website"></a>
+  <a href="https://yugorobotics.com/technology"><img src="https://img.shields.io/badge/Technology-Robot%20cells-171717?style=flat-square" alt="Technology"></a>
+  <a href="https://yugorobotics.com/benchmarks"><img src="https://img.shields.io/badge/Benchmarks-AMP1%20foundation-171717?style=flat-square" alt="Benchmarks"></a>
+  <a href="https://yugorobotics.com/#pilot"><img src="https://img.shields.io/badge/Status-Hardware%20demos%20coming%20soon-132fff?style=flat-square" alt="Hardware demos coming soon"></a>
+  <a href="docs/yugo/industrial-validation.md"><img src="https://img.shields.io/badge/Deployment-On%20premises-171717?style=flat-square" alt="On premises"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-See%20LICENSE-525252?style=flat-square" alt="License"></a>
+</p>
 
-[Website](https://yugo-robotics.vercel.app/) ·
-[Technology](https://yugo-robotics.vercel.app/technology) ·
-[Plan deployment](https://yugo-robotics.vercel.app/#pilot)
+<p align="center">
+  <img src="website/assets/flexible-cell.webp" alt="Two I2RT YAM arms in the Yugo flexible robotic cell simulation" width="760">
+</p>
+<p align="center"><sub>Reference cell simulation · hardware demos coming soon · <a href="https://yugorobotics.com">yugorobotics.com</a></sub></p>
 
-## Software for your workcell
+**Yugo Robotics builds flexible robotic cells for lights-out production.** Each cell combines I2RT YAM arms, tooling, sensors, part supply, local compute and on-premises software to run loading, assembly and inspection as one continuous process.
 
-- **Connect existing equipment.** Configure the robot controller, tooling,
-  sensors, fixtures, and machine signals for your production task.
-- **Turn instructions into policies.** Generate inspectable code against a
-  defined skill interface and the cell’s operating constraints.
-- **Review before motion.** Inspect, test, and approve the policy before
-  releasing it to the robot.
-- **Execute on premises.** Keep production data and policy processing on the
-  factory network, with approved execution independent of cloud inference.
-- **Expand across tasks.** Add related parts and workflows through the cell’s
-  skill interface and approved policies.
+Hardware demos are coming soon. The workcell on [yugorobotics.com](https://yugorobotics.com) is an interactive simulation; the 4.3× motion-time result is a separate measurement from one simulated task.
 
-## Industrial applications
+[Website](https://yugorobotics.com) · [Technology](https://yugorobotics.com/technology) · [Benchmarks](https://yugorobotics.com/benchmarks) · [Blog](https://yugorobotics.com/blog) · [Contact](mailto:contact@yugorobotics.com)
 
-| Application | Workflow | Deployment criteria |
+## Contents
+
+- [What we are building](#what-we-are-building)
+- [Inside a Yugo cell](#inside-a-yugo-cell)
+- [Software](#software)
+- [Applications](#applications)
+- [Deployment path](#deployment-path)
+- [Status and evidence](#status-and-evidence)
+- [Technology](#technology)
+- [Research foundation](#research-foundation)
+- [Repository guide](#repository-guide)
+- [Research quickstart](#research-quickstart)
+- [Contact](#contact)
+- [License and notices](#license-and-notices)
+
+## What we are building
+
+Yugo is designed to deploy as a complete cell, including the robot arms and local software. A reference cell uses two I2RT YAM arms: one arm loads a housing while the other prepares an insert. The arms hand off shared work, and the line advances only after an in-line gauge verifies that the insert sits flush. If the check fails, the cell holds the assembly for review.
+
+The first cell establishes the process. The next cell can reuse the software, tooling specifications and quality checks, with each installation verified on site.
+
+Lights-out operation needs its own sensing and lighting, a reliable parts supply and a way to call for help. **Hardware demos are coming soon.** You can add a Yugo station alongside existing machines without modifying their robot arms.
+
+## Inside a Yugo cell
+
+- **Two I2RT YAM arms.** Reference six-axis hardware, with independent tasks executed in parallel and shared work coordinated through the cell program.
+- **Tooling, fixtures and gauges.** Grippers, fixtures and in-line checks sized to the part and the assembly.
+- **Sensing and lighting.** Cameras, RGB-D observations, robot telemetry and machine signals for the cell's own perception.
+- **Local compute.** The policy runtime and cell software run on the factory network.
+- **Skill API.** A bounded interface exposing the operations the cell can perform, such as picking, placing and fitting.
+- **Operator review.** Engineers inspect the policy; an operator approves it for the defined task and cell before motion.
+- **Line control.** The line advances only after the fit check passes; a failed check holds the part for review and recovery.
+- **Part supply and assistance.** A reliable parts supply and a defined way to call for help are part of the cell's operating plan.
+
+The reference cell uses I2RT YAM v1 arm and gripper geometry. The model adaptation and its MIT licence are in [`website/assets/yam-license.txt`](website/assets/yam-license.txt).
+
+## Software
+
+A **policy** is the Python program that coordinates a task. It finds parts, calls the cell's available skills, checks machine signals and verifies the result. Engineers inspect the sequence; an operator releases it. The example below is from the cell simulation:
+
+```python
+with cell.parallel():
+    left.load(housing)
+    right.pick(insert)
+left.retract()
+right.fit(insert)
+right.retract()
+if gauge.seated():
+    line.advance()
+else:
+    cell.hold()
+```
+
+The example shows task logic, not a fixed robot API. Engineers configure the underlying robot commands, camera calibration, tooling, fixtures and checks for each installation. Cell interlocks, emergency stops and the robot controller remain part of the equipment's control system.
+
+Approved programs execute locally. GPT-6.3 Astra is used during training and policy development; it is not called live between every robot movement. No policy processing runs in the cloud, and no cloud call sits in the motion loop.
+
+## Applications
+
+| Workflow | What the cell does | What we plan to measure |
 | --- | --- | --- |
-| Kitting | Place known components into assigned tray slots | Part selection, placement tolerance, missing parts, and shifted trays |
-| Pick and place | Move parts between defined source and destination zones | Grasp success, position variation, occlusion, and occupied destinations |
-| Machine tending | Load a known fixture using defined machine signals | Seating quality, interlocks, missing signals, and recovery |
+| Assembly | Load a housing, fit an insert and verify the seating | Fit and seat quality, cycle time, failed-fit handling |
+| Kitting | Fill tray slots with the correct parts and verify the kit | Part selection, placement tolerance, kit completeness |
+| Pick and place | Move parts between defined stations | Grasp success, position variation, occupied destinations |
+| Machine tending | Load blanks into machine fixtures using cell signals | Seating quality, machine signals, recovery |
+| Inspection | Run an in-line gauge or fit check and hold failures | Accepted parts per hour, stoppages, interventions |
+| Line control | Advance the line only when the required checks pass | Handoffs, stoppages, operator intervention |
 
-Each deployment is configured for the robot, tooling, task, and controls on your
-floor. Agree on cycle-time, quality, and recovery targets for that installation.
+These are target workflows for the first cells, not completed customer deployments. Hardware demos are coming soon.
 
-## Deployment
+## Deployment path
 
-1. **Assess the cell.** Identify the robot, tooling, sensing, parts, task, and
-   production targets.
-2. **Configure the software.** Connect local compute, robot interfaces, allowed
-   skills, and operator review.
-3. **Validate and release.** Check nominal behavior, task variations, recovery,
-   and acceptance criteria before execution.
-4. **Expand.** Extend approved workflows to related parts, tasks, and cells.
+1. **Plan the cell.** Describe the workspace, task, parts, needed output and cycle-time and quality targets. Contact us to discuss the deployment.
+2. **Configure the cell.** Match I2RT arms, grippers, fixtures, gauges, sensors, local compute and allowed skills to the task.
+3. **Validate.** Test nominal behavior, part variations, clearances, bad fits and recovery in simulation and on site. An operator approves the task program before motion.
+4. **Replicate.** Reuse the software, tooling specifications and quality checks, then calibrate and verify each new station and handoff.
 
-Yugo’s pricing is a custom subscription per robot, covering task training and
-agreed working hours. Integration and support are scoped for the installation. Start with your equipment and production goals through the
-[deployment page](https://yugo-robotics.vercel.app/#pilot).
+**Do I need to own a robot?** No. Yugo is designed to deploy as a complete cell, including the robot arms and local software. A Yugo station can also sit alongside existing machines without modifying their robot arms.
+
+**Do operators need to code?** No. Operators describe the task and review the program. The engineering team configures the robot interfaces, skills and cell constraints.
+
+[Plan a deployment](https://yugorobotics.com/#pilot) or email [contact@yugorobotics.com](mailto:contact@yugorobotics.com).
+
+## Status and evidence
+
+| Area | Current status |
+| --- | --- |
+| Simulation | Interactive cell on yugorobotics.com; illustrates the workflow |
+| Hardware | Demos coming soon; hardware speed and accuracy still need testing |
+| Motion benchmark | 4.3× faster motion vs. VLA on one simulated task |
+| Training model | GPT-6.3 Astra; external 96/100 result on AA-Robotics v0.1 |
+| Deployment | Policy generation, processing, review and execution on premises |
+
+**Motion-time result.** The founder-reported 4.3× result compares motion time with a VLA baseline on one simulated task. It is not attributed to Apple. It measures motion alone, not cell throughput, and has not been validated on hardware. Hardware speed and accuracy still need testing.
+
+**Training model.** We use GPT-6.3 Astra in the robot-training workflow to develop and evaluate Python policies. Distinct from factory execution, the model is not in the motion loop. Artificial Analysis reported 96/100 on AA-Robotics v0.1 for GPT-6.3 Astra on December 11, 2026, 17 points above GPT-6.2 Astra. That is an external model evaluation, not a Yugo cell result. See the [Artificial Analysis announcement](https://x.com/ArtificialAnlys/status/2131542968603668871) and [AA-Robotics leaderboard](https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics).
+
+**On-premises boundary.** Images, instructions, robot state and policies stay on the factory network. Generation, processing, review and execution operate without cloud processing. Cell safety—interlocks, emergency stops and the robot controller—remains part of the equipment control system.
 
 ## Technology
 
-### Robot training with GPT-6.3 Astra
+Yugo coordinates I2RT arms with a local Python program. Independent tasks run in parallel; shared work waits for clearance; the line advances only after a check passes.
 
-We use OpenAI’s **GPT-6.3 Astra** in our robot-training workflow to develop and
-evaluate task policies. GPT-assisted training and policy development are
-separate from factory execution. Approved robot policies run locally without
-live GPT calls in the motion loop.
+1. **Input** — task instruction and cell state: instructions, RGB-D observations, robot telemetry and machine signals.
+2. **Policy** — a Python program that turns scene perception into planning and motion commands against the cell's allowed skills.
+3. **Check** — review and preview: operator approval, operating limits, collisions and tooling checks before release.
+4. **Execute** — the local controller executes timed waypoints and gripper or tool commands, then observes, verifies, logs and repeats.
 
-Artificial Analysis reported **96 on AA-Robotics v0.1** for GPT-6.3 Astra on
-December 11, 2026, the highest score it had measured on that benchmark at the
-time. The result is attributed in the
-[Artificial Analysis announcement](https://x.com/ArtificialAnlys/status/2131542968603668871)
-and recorded on the
-[AA-Robotics leaderboard](https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics).
-This is an external model evaluation, distinct from Yugo’s deployment results.
+The Python policy calls configured skills; skills call the robot controller; sensors and checks verify the result. GPT-6.3 Astra can assist training and policy development, but approved production programs run locally without live model calls.
 
-### Research foundation and industrial software
+Read more at [yugorobotics.com/technology](https://yugorobotics.com/technology).
 
-Yugo commercializes ideas from Apple’s **On Agentic Manipulation Policies
-(AMP1)** research. The research uses models to write and run Python for sensing,
-perception, and robot motion. Yugo’s industrial software connects inspectable
-policies to cell integration, operator review, and approved local execution.
+## Research foundation
 
-Read the [Apple AMP1 research](https://apple-aiml-research.github.io/ml-amp/) and
-the [preserved upstream README](README-AMP1.md) for the original implementation,
-setup commands, and citation. Yugo Robotics is independent of Apple, with no
-affiliation or endorsement.
+Yugo commercializes the code-based approach demonstrated by Apple's **On Agentic Manipulation Policies (AMP1)** research. AMP1 shows a model writing and executing Python to access sensing, perception and motion tools, inspecting outcomes and choosing what to observe next. Yugo combines that approach with equipment integration, local generation, operator review, execution records and a complete cell.
 
-### Motion-time result
+The upstream implementation is preserved in this repository. See the [Apple AMP1 research](https://apple-aiml-research.github.io/ml-amp/), the [preserved upstream README](README-AMP1.md), and [`CITATION.cff`](CITATION.cff). **Yugo Robotics is independent of Apple, with no affiliation or endorsement.** The 4.3× result is Yugo's founder-reported motion-time result, not an Apple result.
 
-Yugo’s **founder-reported 4.3× motion-time advantage** compares against a VLA
-baseline on one simulated task. It is separate from the external model
-benchmark above. Complete cycle time, quality, and recovery are measured for
-each task and cell.
+### AMP1 benchmark foundation
 
-### Developer resources
+Five benchmarks from Apple's AMP1 and AMP1+ research guide the proposed hardware tests for Yugo skills. The scores below are from Apple's research, not Yugo cell results. Each is paired with a proposed hardware test on [yugorobotics.com/benchmarks](https://yugorobotics.com/benchmarks).
+
+| Benchmark | Apple AMP1 / AMP1+ | Proposed Yugo hardware test |
+| --- | --- | --- |
+| RoboLab-120 | 85.6% | Planned |
+| LIBERO-PRO | 95.2% | Planned |
+| robosuite | 100% | Planned |
+| BEHAVIOR-1K | 96% | Planned |
+| RoboDojo | 84.1% | Planned |
+
+The benchmarks and simulators are not part of this repository; install them under their own licences as described in the [upstream quickstart](docs/quickstart.md) and [`ACKNOWLEDGEMENTS`](ACKNOWLEDGEMENTS).
+
+## Repository guide
+
+| Area | Contents |
+| --- | --- |
+| [`src/amp/`](src/amp/) | Preserved AMP1 research implementation: policy generation, perception, motion and evaluation code |
+| [`docs/`](docs/) | Upstream quickstart, model configuration, evaluation and simulator guides |
+| [`docs/yugo/`](docs/yugo/) | Industrial validation plan, go-to-market notes and technical roadmap |
+| [`website/`](website/) | Public site for yugorobotics.com, benchmarks, blog, interactive cell and browser pitch |
+| [`website-source/partials/`](website-source/partials/) | Shared header, footer and deployment-dialog partials for the site |
+| [`tests/`](tests/) | Browser regression checks for the public site and pitch |
+| [`README-AMP1.md`](README-AMP1.md) | Preserved upstream research README, setup and evaluation commands |
+| [`CITATION.cff`](CITATION.cff) | Citation for the upstream AMP1 paper |
+| [`ACKNOWLEDGEMENTS`](ACKNOWLEDGEMENTS) | Third-party notices for the AMP1 research implementation |
+| [`website/assets/yam-license.txt`](website/assets/yam-license.txt) | I2RT YAM model licence and adaptation notice |
+
+This repository contains both the public Yugo website and the preserved AMP1 research implementation. The research code is not the production cell controller; the website's interactive cell is a visualization, not a validated robot simulation or live telemetry. The production robot runtime and cell controls remain part of a deployment.
+
+## Research quickstart
+
+The AMP1 research implementation requires Linux, NVIDIA GPUs and configured model endpoints. Choose model configuration and data flows that fit your deployment. See:
 
 - [Quickstart](docs/quickstart.md)
 - [Model configuration](docs/models.md)
@@ -96,26 +186,25 @@ each task and cell.
 - [Cell acceptance and on-premises verification](docs/yugo/industrial-validation.md)
 - [Technical roadmap](docs/yugo/research-roadmap.md)
 
-The included implementation uses Linux, NVIDIA GPUs, and configured model
-endpoints. Choose model configuration and data flows appropriate to your
-deployment. Factory data stays within the on-premises production boundary.
+For the public site, serve the static website directory:
 
-## Repository guide
+```bash
+python3 -m http.server 4173 --directory website
+```
 
-| Area | Contents |
-| --- | --- |
-| [Robot software](src/amp/) | Policy generation, perception, motion, and evaluation code |
-| [Documentation](docs/) | Setup, model configuration, and evaluation guides |
-| [Industrial integration](docs/yugo/) | Task requirements, acceptance criteria, and deployment planning |
-| [Website](website/README.md) | Public website, interactive workcell, and browser pitch |
+Then open `http://localhost:4173/`. The public site is normally served at [yugorobotics.com](https://yugorobotics.com).
 
-For the public website, follow the
-[local development and deployment guide](website/README.md).
-Vercel hosts the website and browser pitch. Robot-policy execution runs in the
-factory deployment.
+## Contact
 
-## License
+Tell us which operation limits your output and how many parts you need per shift. Hardware demos are coming soon.
 
-The original [license](LICENSE) and
-[third-party acknowledgements](ACKNOWLEDGEMENTS) remain in this repository.
-Refer to those notices for the terms covering the included code and dependencies.
+- Email: [contact@yugorobotics.com](mailto:contact@yugorobotics.com)
+- [Plan a deployment](https://yugorobotics.com/#pilot)
+- [Request a demo](mailto:contact@yugorobotics.com?subject=Yugo%20arm%20demo%20request)
+- [GitHub issues](https://github.com/thepeternemec/yugo-robotics/issues)
+
+## License and notices
+
+The original upstream [licence](LICENSE) and [acknowledgements](ACKNOWLEDGEMENTS) remain in this repository and govern the included AMP1 research code and its dependencies. The I2RT YAM model assets are covered by their own MIT licence in [`website/assets/yam-license.txt`](website/assets/yam-license.txt). Website fonts and Three.js retain their included licence notices.
+
+Yugo Robotics is an independent company. Apple does not endorse or operate Yugo.
