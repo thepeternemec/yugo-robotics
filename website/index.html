@@ -36,7 +36,6 @@
     <script src="/story.js?v=speed-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=1" />
     <script src="/hero-signal.js?v=line-1" defer></script>
-    <script src="/shifts.js?v=1" defer></script>
     <script type="module" src="/factory-3d.js?v=line-1"></script>
     <noscript
       ><style>
@@ -133,7 +132,7 @@
           <p class="hero-product">Yugo brings loading, assembly and inspection into one flexible cell. Two arms work in parallel to produce more good parts per shift.</p>
           <div class="hero-actions">
             <a class="button hero-primary" href="#platform">See simulation</a
-            ><a class="button hero-outline" href="#productivity">Lights-out production</a>
+            ><a class="button hero-outline" href="#applications">Lights-out production</a>
           </div>
         </div>
         <div class="cx-logo-cloud">
@@ -358,40 +357,6 @@
           <p class="model-credit">Illustrative cycle · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
         </section>
 
-        <section id="productivity" aria-labelledby="shift-title">
-          <div id="pricing" class="shift-copy">
-            <div class="overline"><i></i> Production capacity</div>
-            <h2 id="shift-title">More hours.<br><em>Same footprint.</em></h2>
-            <p>After the day shift, the same cell could keep assembling and inspecting parts overnight. Explore how the schedule changes when you add a second or third shift.</p>
-            <div class="shift-selector" role="group" aria-label="Compare eight-hour shifts per day" hidden>
-              <button type="button" data-shifts="1" aria-pressed="false">1 shift</button>
-              <button type="button" data-shifts="2" aria-pressed="false">2 shifts</button>
-              <button type="button" data-shifts="3" aria-pressed="true">3 shifts</button>
-            </div>
-            <p class="shift-summary" aria-live="polite" aria-atomic="true"><strong data-gain>+16 hours</strong> <span data-context>per day vs. one shift</span></p>
-            <a class="line-link" href="#pilot">Discuss your production line <span>↗</span></a>
-          </div>
-          <figure class="shift-figure">
-            <div class="shift-face" aria-hidden="true">
-              <svg viewBox="0 0 480 480" focusable="false">
-                <defs>
-                  <radialGradient id="arc-light"><stop offset="60%" stop-color="#4168ff" stop-opacity="0"/><stop offset="83%" stop-color="#214aff" stop-opacity=".2"/><stop offset="100%" stop-color="#345aff" stop-opacity="0"/></radialGradient>
-                </defs>
-                <circle cx="240" cy="240" r="220" fill="url(#arc-light)"/>
-                <circle cx="240" cy="240" r="204" fill="none" stroke="#64718a" stroke-dasharray="1 5"/>
-                <g data-ring></g>
-                <circle cx="240" cy="240" r="129" stroke="#3b455d" stroke-width=".8" fill="none"/>
-                <g data-indicator><circle cx="435" cy="240" r="11" fill="#6ea5ff" opacity=".22"/><circle cx="435" cy="240" r="4" fill="white"/></g>
-                <g class="clock-labels" text-anchor="middle" dominant-baseline="central">
-                  <text x="240" y="16">00:00</text><text x="468" y="240">06:00</text>
-                  <text x="240" y="465">12:00</text><text x="12" y="240">18:00</text>
-                </g>
-              </svg>
-              <div class="clock-center"><span><strong data-hours>24</strong> h</span>Scheduled / day</div>
-            </div>
-            <figcaption>Illustrative schedule · Actual output depends on cycle time, uptime and yield.</figcaption>
-          </figure>
-        </section>
         <section id="applications">
           <div class="section-heading">
             <h2>One cycle, <em>three operations.</em></h2>
