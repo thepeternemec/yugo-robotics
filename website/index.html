@@ -7,13 +7,11 @@
     <link rel="canonical" href="https://yugo-robotics.vercel.app/" />
     <meta property="og:url" content="https://yugo-robotics.vercel.app/" />
     <meta property="og:site_name" content="Yugo Robotics" />
-    <title>Yugo Robotics — On-premises robot intelligence for industrial cells.</title>
-    <meta name="description" content="Give your industrial robots new skills with Yugo. Deploy on the equipment you own, keep production on premises and expand to new tasks." />
-    <meta property="og:title" content="Yugo Robotics — On-premises robot intelligence." />
-    <meta
-      property="og:description"
-      content="Industrial robot intelligence that stays inside your factory. Deploy Yugo on your existing robots."
-    />
+    <title>Yugo Robotics — Robot arm fleets for factories and labs</title>
+    <meta name="description" content="Yugo is building affordable robot arms for fast deployment across factories and labs. Start with one task and scale to a fleet. Demos coming soon." />
+    <meta property="og:title" content="Yugo Robotics — Robot arm fleets for factories and labs" />
+    <meta property="og:description" content="One arm, many tasks. Yugo is designing fleets for round-the-clock operation on premises. Demos coming soon." />
+    <meta property="og:image" content="https://yugo-robotics.vercel.app/assets/yugo-fleet.webp" />
     <link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -23,10 +21,16 @@
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
     <link rel="stylesheet" href="/technology.css?v=inquiry-1" />
     <link rel="stylesheet" href="/assembly.css?v=white-1" />
+    <style>
+      .fleet-render { margin:clamp(28px,4vw,48px) clamp(16px,4vw,48px) clamp(48px,7vw,92px); }
+      .fleet-render img { display:block; width:100%; height:auto; border-radius:12px; }
+      .fleet-render figcaption { margin-top:12px; color:#595d68; font:12px/1.5 "JetBrains Mono",monospace; text-transform:uppercase; text-align:left; }
+      @media(max-width:680px){.landing-page .hero h1{font-size:min(9.4vw,48px)}}
+    </style>
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=speed-1" defer></script>
     <script src="/hero-signal.js?v=signals-2" defer></script>
-    <script type="module" src="/factory-3d.js?v=white-1"></script>
+    <script type="module" src="/factory-3d.js?v=fleet-1"></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -111,18 +115,18 @@
         <canvas class="hero-signal" id="hero-signal" aria-hidden="true"></canvas>
         <div class="hero-composio-inner">
           <h1
-            aria-label="Deploy Yugo on your robots to pick parts, pack kits, load fixtures and tighten bolts on premises"
+            aria-label="Yugo robot arms designed to pick parts, pack kits, load fixtures and tighten bolts around the clock"
           >
-            <span class="hero-first">Deploy Yugo <br class="phone-break" />on your robots</span>
+            <span class="hero-first">Yugo robot arms</span>
             <span class="hero-second"
-              ><span>to</span> <span data-hero-rotator>pick parts</span>
-              <span class="hero-highlight">on premises</span></span
+              ><span>built to</span> <span data-hero-rotator>pick parts</span>
+              <span class="hero-highlight">24/7</span></span
             >
           </h1>
-          <p class="hero-product">Move faster between points. Place parts precisely. Yugo runs on your factory network, with checks for position and torque.</p>
+          <p class="hero-product">We’re building affordable robot arms for factories and labs. Deploy one quickly, teach it new tasks and scale to a fleet.</p>
           <div class="hero-actions">
-            <a class="button hero-primary" href="#platform">Explore the software</a
-            ><button type="button" class="button hero-outline" data-open-brief>Plan deployment</button>
+            <a class="button hero-primary" href="#platform">Meet the fleet</a
+            ><a class="button hero-outline" href="#pilot">Demos coming soon</a>
           </div>
         </div>
         <div class="cx-logo-cloud">
@@ -200,11 +204,18 @@
       <div class="light-sections">
         <section id="platform" class="platform">
           <div class="section-heading">
-            <h2>Intelligence Layer for <em>Industrial Robots</em></h2>
+            <h2>One arm. Many tasks. <em>One fleet.</em></h2>
             <p>
-              Yugo is the intelligence layer for industrial robots. Our vendor-agnostic platform works across robot brands, replacing rigid point-to-point programming with deployable robot skills for high-mix and unstructured production environments.
-            </p>
+              We’re building our own arms and software together. Teach one arm to pack a kit or move a sample tray, then reuse the skill on the next arm after checking its setup.</p>
             <a class="button" href="/technology">Explore the technology <span>→</span></a>
+          </div>
+          <figure class="fleet-render">
+            <img src="/assets/yugo-fleet.webp" width="1672" height="941" alt="Concept render of four Yugo arms handling machined parts at adjacent workstations" decoding="async" />
+            <figcaption>Yugo arm fleet · Concept render</figcaption>
+          </figure>
+          <div class="section-heading">
+            <h2>Two arms, <em>one assembly.</em></h2>
+            <p>In this simulation, one arm places a bracket and another tightens the bolt. Follow the Python steps as the pair work together on premises.</p>
           </div>
           <div class="cx-demo python-demo">
             <div class="cx-demo-rail" role="tablist" aria-label="Explore the Yugo workflow">
@@ -343,8 +354,8 @@
         </section>
         <section id="cell">
           <div class="section-heading">
-            <h2>Built around <em>your workcell</em></h2>
-            <p>Start with the robots and equipment on your floor. <a href="#pilot">Plan deployment</a></p>
+            <h2>Inside a <em>Yugo workstation</em></h2>
+            <p>One arm design, paired with the right tools and sensors for each job.</p>
           </div>
           <div class="cx-integration-grid">
             <div class="cx-integration">
@@ -360,7 +371,7 @@
                   <path d="M4 20h16M6 20V9h12v11M9 9V5h6v4M9 13h6M9 16h6" /></svg
               ></span>
               <h3>Six-axis arm</h3>
-              <p>The robot already in your cell.</p>
+              <p>Our compact Yugo arm.</p>
             </div>
             <div class="cx-integration">
               <span class="cx-integration-icon"
@@ -443,8 +454,8 @@
         </section>
         <section id="applications">
           <div class="section-heading">
-            <h2>Industrial <em>applications</em></h2>
-            <p>Select a task to see how to check the result, from part alignment to torque.</p>
+            <h2>Factory and lab <em>applications</em></h2>
+            <p>Explore the tasks we’re designing for, from sorting parts to loading sample trays. Select an example to see what the arm would check.</p>
           </div>
           <div class="application-use-cases">
             <article>
@@ -501,7 +512,7 @@
                   style="--x: 50%; --y: 50%" alt="A robot positioning a part above a metal fixture" /></span>
               </div>
               <h3><span aria-hidden="true">05</span>Pick &amp; place</h3>
-              <p>Transfer parts from a feeder to a fixture as their starting position varies.</p>
+              <p>Move parts into fixtures or transfer sample racks between lab stations.</p>
               <details>
                 <summary aria-label="Validation protocol for Pick &amp; place"></summary>
                 <p>Measure first-attempt grasp success and final position. Check the response when the destination is occupied.</p>
@@ -561,7 +572,7 @@
         <section id="performance" class="performance">
           <div class="section-heading">
             <h2><em>4.3× faster</em> robot motion</h2>
-            <p>On one simulated task, Yugo completed the same motion in less than a quarter of the time taken by a vision-language-action (VLA) model.</p>
+            <p>On one simulated task, Yugo’s Python program completed the same motion in less than a quarter of the time taken by a vision-language-action (VLA) model.</p>
           </div>
           <div class="motion-chart" id="motion-chart">
             <div class="panel-top">
@@ -578,7 +589,7 @@
               <div class="track"><i></i></div>
             </div>
           </div>
-          <p class="fine">Motion only. Full cycle time and placement accuracy depend on your robot, tooling and task.</p>
+          <p class="fine">This research result measures motion alone. Yugo hardware speed and accuracy still need testing.</p>
           <a class="model-result" href="/technology#training">
             <span class="model-score">96<span>/100</span></span>
             <span class="model-text"><strong>GPT-6.3 Astra leads AA-Robotics v0.1</strong>
@@ -789,11 +800,9 @@ skills.verify_placement(part, fixture)</code></pre>
         </section>
         <section id="origin">
           <div class="section-heading">
-            <h2>Robot software. <em>Ready for your floor.</em></h2>
+            <h2>From one station <em>to a fleet.</em></h2>
             <p>
-              Bring Yugo to the equipment you already operate. Connect the cell, define the task, and deploy on
-              premises.
-            </p>
+              We’re designing the arm and software together so teams can set up the first station quickly and reuse what works.</p>
           </div>
           <div class="origin-grid">
             <article>
@@ -808,9 +817,9 @@ skills.verify_placement(part, fixture)</code></pre>
               >
                 <path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3" />
               </svg>
-              <h3>Connect your cell</h3>
-              <p>Integrate Yugo with the robot, gripper, sensors, and fixtures on your floor.</p>
-              <a href="#cell">Your equipment →</a>
+              <h3>Set up one arm</h3>
+              <p>Match a Yugo arm and gripper to the parts, fixtures and available space.</p>
+              <a href="#cell">Yugo hardware →</a>
             </article>
             <article>
               <svg
@@ -840,57 +849,51 @@ skills.verify_placement(part, fixture)</code></pre>
               >
                 <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M7 12l5-5 5 5-5 5z" />
               </svg>
-              <h3>Deploy locally</h3>
-              <p>Review the policy and run it inside your factory network. Keep your data on premises.</p>
-              <a href="#pilot">Plan deployment →</a>
+              <h3>Add another arm</h3>
+              <p>Copy the skill to another Yugo arm, calibrate it for that station and verify the result locally.</p>
+              <a href="#pilot">Request a demo →</a>
             </article>
           </div>
         </section>
         <section id="pricing">
           <div class="section-heading">
-            <h2>One robot. <em>One subscription.</em></h2>
-            <p>Task training and working hours, priced around the robots and workflows you deploy.</p>
+            <h2>What should a <em>robot arm cost?</em></h2>
+            <p>Our goal is to price one Yugo arm below one employee’s annual salary.</p>
           </div>
           <div class="pricing-plan">
             <div class="pricing-head">
               <div>
-                <span class="pricing-label">PER-ROBOT SUBSCRIPTION</span>
-                <h3>Custom pricing</h3>
+                <span class="pricing-label">TARGET HARDWARE PRICE</span>
+                <h3>10–20% of a comparable industrial arm’s price</h3>
               </div>
-              <a class="button" href="#pilot">Plan deployment <span>→</span></a>
+              <a class="button" href="#pilot">Request a demo <span>→</span></a>
             </div>
             <div class="pricing-components">
               <div>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8-4 4 4 4m6-8 4 4-4 4M13 5l-2 14" /></svg>
-                <h3>Training for your tasks</h3>
-                <p>Develop and validate policies for your robot, tooling, parts, and production goals.</p>
+                <h3>Faster setup</h3>
+                <p>A standard arm and reusable skills could reduce the number of steps we need to repeat at each station.</p>
               </div>
               <div>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="8" />
                   <path d="M12 8v4l3 2" />
                 </svg>
-                <h3>Working hours per robot</h3>
+                <h3>Lights-out operation</h3>
                 <p>
-                  Subscribe to the agreed operating hours your production schedule needs. Execution stays on premises.
-                </p>
+                  We’re designing for 24/7 shifts, even with the room lights off. Each task needs testing for sensing, part supply and recovery before unattended use.</p>
               </div>
             </div>
             <p class="pricing-note">
-              Your quote is scoped to the robot, task complexity, training requirements, and working hours. Integration
-              and support are defined for your installation.
-            </p>
+              These are design targets. Final pricing, tooling costs and operating hours will depend on the application. Demos are coming soon.</p>
           </div>
         </section>
         <section id="questions">
           <h2>Frequently asked questions</h2>
           <div class="faq-list">
             <details>
-              <summary>How do we deploy Yugo?</summary>
-              <p>
-                Start with your robot, tooling, sensors, and target task. Define the cell’s skill interface, connect
-                local compute, and review and validate the policy before releasing it to the robot.
-              </p>
+              <summary>When can I see a Yugo arm in action?</summary>
+              <p>Hardware demos are coming soon. The interactive workcell above is a simulation. <a href="#pilot">Request a demo</a> and tell us what task you’d like to see.</p>
             </details>
             <details>
               <summary>Does anything go to the cloud?</summary>
@@ -907,11 +910,8 @@ skills.verify_placement(part, fixture)</code></pre>
               </p>
             </details>
             <details>
-              <summary>Does Yugo replace the robot?</summary>
-              <p>
-                Yugo is the software layer for your robot. Deployment is configured around your arm, tooling, sensors,
-                and production task.
-              </p>
+              <summary>Do I need to own a robot?</summary>
+              <p>No. We’re building our own arms and the software that runs them. You can add a Yugo station alongside existing machines without modifying their robot arms.</p>
             </details>
             <details>
               <summary>Who approves the robot policy?</summary>
@@ -921,11 +921,8 @@ skills.verify_placement(part, fixture)</code></pre>
               </p>
             </details>
             <details>
-              <summary>Does Yugo work with my robot?</summary>
-              <p>
-                Compatibility is assessed against your robot controller, tooling, sensors, and task. These define the
-                integration and skill interface for your deployment.
-              </p>
+              <summary>Can the same arm handle different jobs?</summary>
+              <p>That’s the design goal. Switching from sorting parts to moving sample racks may require a different gripper, a new fixture and a fresh check of the program.</p>
             </details>
             <details>
               <summary>Do operators need to code?</summary>
@@ -944,7 +941,7 @@ skills.verify_placement(part, fixture)</code></pre>
             <details>
               <summary>How do we plan our deployment?</summary>
               <p>
-                Prepare your robot and cell setup, the task you want to automate, and the cycle-time and quality targets
+                Describe your workspace, the task you want to automate, and the cycle-time and quality targets
                 you want to achieve. Share these requirements with
                 <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a> to discuss your deployment.
               </p>
@@ -953,13 +950,11 @@ skills.verify_placement(part, fixture)</code></pre>
         </section>
         <section id="pilot" class="cx-final">
           <div class="cx-final-inner">
-            <h2>Deploy Yugo.<br /><em>Put your robots to work.</em></h2>
+            <h2>Demos <em>coming soon.</em></h2>
             <p>
-              Bring intelligent robot software to your factory. Start with your equipment, your task, and your
-              production goals.
-            </p>
+              What should a Yugo arm do in your factory or lab? Tell us about the task you’d like to see.</p>
             <div class="hero-actions">
-              <button class="button" data-open-brief>Contact deployment team <span>→</span></button
+              <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20arm%20demo%20request">Request a demo <span>→</span></a
               ><a class="button" href="#platform">See it work</a>
             </div>
           </div>
@@ -982,7 +977,7 @@ skills.verify_placement(part, fixture)</code></pre>
     <div><h3>Resources</h3><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
     <div><h3>Contact</h3><button type="button" data-open-contact>Contact us</button><button type="button" data-open-brief>Plan deployment</button></div>
   </div>
-  <div class="legal"><span>Robot intelligence. On premises.</span><span>© 2026 Yugo Robotics</span></div>
+  <div class="legal"><span>Robot arms for factories and labs.</span><span>© 2026 Yugo Robotics</span></div>
   <canvas id="halftone" aria-hidden="true"></canvas>
 </footer>
 <!-- site-footer:end -->
@@ -1007,13 +1002,13 @@ skills.verify_placement(part, fixture)</code></pre>
 <button type="submit" class="button blue">Send message <span aria-hidden="true">↗</span></button>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form></section>
-<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us about your robots, process and goals so we can scope the right deployment.</p><form id="brief-form" data-inquiry="deployment">
+<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us where you’d use Yugo arms and what a successful run looks like.</p><form id="brief-form" data-inquiry="deployment">
 <div class="inquiry-fields">
 <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
 <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
 <label>Company<input name="organization" autocomplete="organization" required maxlength="180"></label>
-<label>Number of robots<input type="number" name="robots" min="1" max="100000" required></label>
-<label>Robot model and tooling<input name="setup" required maxlength="500" placeholder="Arm, gripper, sensors and controller"></label>
+<label>Number of Yugo arms<input type="number" name="robots" min="1" max="100000" required></label>
+<label>Workspace and tooling<input name="setup" required maxlength="500" placeholder="Lab bench, parts tray, machine or fixture"></label>
 <label>Location<input name="location" required maxlength="180" placeholder="Country and factory"></label>
 <label>Deployment timeline<select name="timeline" required><option value="">Select a timeline</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Exploring options</option></select></label>
 <label>Working hours per robot<input name="hours" required maxlength="180" placeholder="8 hours per shift, 2 shifts per day"></label>

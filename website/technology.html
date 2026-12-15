@@ -6,7 +6,7 @@
     <title>Technology — Yugo Robotics</title>
     <meta
       name="description"
-      content="Yugo turns tasks into Python programs for industrial robots. Explore GPT-6.3 Astra training, Apple’s AMP1 research, and on-premises execution."
+      content="How Yugo is building programmable robot arms for factories and labs. Explore GPT-6.3 Astra training, Apple’s AMP1 research, and on-premises execution."
     />
     <meta name="theme-color" content="#0f0f0f" />
     <link rel="canonical" href="https://yugo-robotics.vercel.app/technology" />
@@ -99,7 +99,7 @@
           <div class="tech-copy">
             <p class="tech-label">Yugo technology</p>
             <h1 id="tech-title">From a task to<br /><span class="hero-highlight">robot execution.</span></h1>
-            <p class="tech-lead">Yugo is software for programming and operating industrial robots with Python. Explore how task reasoning, cell interfaces and local execution work together.</p>
+            <p class="tech-lead">We’re building Yugo arms and their software together. A task becomes a Python program that engineers can inspect, test and adapt for the next arm in the fleet.</p>
             <div class="assembly-code">
               <div class="code-top">
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
@@ -306,14 +306,14 @@ cell.verify_assembly(fixture)</code></template>
         <section id="deploy" class="tech-deploy">
           <div class="section-heading">
             <p class="tech-label">Industrial deployment</p>
-            <h2>Start with the robots <em>you own.</em></h2>
-            <p>Deployment starts with the controller model, tooling, camera setup, machine interfaces and production target. We agree on what success means before releasing a task.</p>
+            <h2>One task. <em>Multiple Yugo arms.</em></h2>
+            <p>Our goal is fast deployment across factory and lab stations. A shared arm design lets us reuse the program while checking each station’s tools, geometry and operating conditions.</p>
           </div>
           <div class="tech-steps">
             <article>
               <span>01</span>
               <h3>Connect the cell</h3>
-              <p>Confirm controller compatibility and command access. Configure the gripper, camera calibration, fixture coordinates, machine signals and on-site compute.</p>
+              <p>Fit a Yugo arm with the right tool for the job. Calibrate the camera and register the positions of fixtures, trays and machines.</p>
             </article>
             <article>
               <span>02</span>
@@ -353,8 +353,8 @@ cell.verify_assembly(fixture)</code></template>
         </section>
         <section class="cx-final tech-final">
           <div class="cx-final-inner">
-            <h2>What should your robot <em>do next?</em></h2>
-            <p>Tell us about your robot, your tooling and the task you want to automate.</p>
+            <h2>What should a Yugo arm <em>do next?</em></h2>
+            <p>Hardware demos are coming soon. Tell us which factory or lab task you’d like to see.</p>
             <div class="hero-actions">
               <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">→</span></button>
               <a class="button" href="/#pricing">Pricing per robot</a>
@@ -380,7 +380,7 @@ cell.verify_assembly(fixture)</code></template>
     <div><h3>Resources</h3><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
     <div><h3>Contact</h3><button type="button" data-open-contact>Contact us</button><button type="button" data-open-brief>Plan deployment</button></div>
   </div>
-  <div class="legal"><span>Robot intelligence. On premises.</span><span>© 2026 Yugo Robotics</span></div>
+  <div class="legal"><span>Robot arms for factories and labs.</span><span>© 2026 Yugo Robotics</span></div>
   <canvas id="halftone" aria-hidden="true"></canvas>
 </footer>
 <!-- site-footer:end -->
@@ -407,13 +407,13 @@ cell.verify_assembly(fixture)</code></template>
 <button type="submit" class="button blue">Send message <span aria-hidden="true">↗</span></button>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form></section>
-<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us about your robots, process and goals so we can scope the right deployment.</p><form id="brief-form" data-inquiry="deployment">
+<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us where you’d use Yugo arms and what a successful run looks like.</p><form id="brief-form" data-inquiry="deployment">
 <div class="inquiry-fields">
 <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
 <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
 <label>Company<input name="organization" autocomplete="organization" required maxlength="180"></label>
-<label>Number of robots<input type="number" name="robots" min="1" max="100000" required></label>
-<label>Robot model and tooling<input name="setup" required maxlength="500" placeholder="Arm, gripper, sensors and controller"></label>
+<label>Number of Yugo arms<input type="number" name="robots" min="1" max="100000" required></label>
+<label>Workspace and tooling<input name="setup" required maxlength="500" placeholder="Lab bench, parts tray, machine or fixture"></label>
 <label>Location<input name="location" required maxlength="180" placeholder="Country and factory"></label>
 <label>Deployment timeline<select name="timeline" required><option value="">Select a timeline</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Exploring options</option></select></label>
 <label>Working hours per robot<input name="hours" required maxlength="180" placeholder="8 hours per shift, 2 shifts per day"></label>

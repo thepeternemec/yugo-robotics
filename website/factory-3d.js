@@ -113,6 +113,8 @@ function initializeFactory(host) {
     M.part.color.set('#284dff');
     M.part.metalness = .36;
   }
+  // Shared graphite housings and illuminated collars on both Yugo arms.
+  const collar = new THREE.MeshBasicMaterial({color:'#259bff'});
   const boxGeo = new THREE.BoxGeometry(1,1,1);
   const cylinderGeo = new THREE.CylinderGeometry(1,1,1,40);
   const boltGeo = new THREE.CylinderGeometry(1,1,1,6);
@@ -180,12 +182,12 @@ function initializeFactory(host) {
   function joint(parent,x,y,radius,depth,mat) {
     cylinder(parent,x,y,0,radius,depth,mat,'z');
     cylinder(parent,x,y,depth/2+.018,radius*.84,.045,M.rubber,'z');
-    cylinder(parent,x,y,depth/2+.05,radius*.72,.065,M.steel,'z');
+    cylinder(parent,x,y,depth/2+.05,radius*.72,.065,M.dark,'z');
     cylinder(parent,x,y,depth/2+.092,radius*.47,.028,M.dark,'z');
-    cylinder(parent,x,y,depth/2+.11,radius*.26,.022,M.edge,'z');
+    cylinder(parent,x,y,depth/2+.11,radius*.26,.022,M.dark,'z');
     bolts(parent,x,y,depth/2+.092,radius*.59,8,.023);
     cylinder(parent,x,y,-depth/2-.1,radius*.73,.23,M.dark,'z');
-    cylinder(parent,x,y,-depth/2-.225,radius*.6,.035,mat,'z');
+    cylinder(parent,x,y,-depth/2-.225,radius*.6,.035,M.dark,'z');
   }
 
   // Raised production-cell deck, expansion joints, base plates and fasteners.
@@ -208,9 +210,10 @@ function initializeFactory(host) {
       cylinder(base,bx,.125,bz,.058,.018,M.steel);
       const b=mesh(boltGeo,M.dark,base,bx,.14,bz);b.scale.set(.036,.025,.036);
     }
-    cylinder(base,0,.26,0,.29,.34,shell,'y',.35);
+    cylinder(base,0,.26,0,.29,.34,M.dark,'y',.35);
     cylinder(base,0,.44,0,.31,.07,M.rubber);
-    cylinder(base,0,.49,0,.305,.045,M.steel);
+    cylinder(base,0,.49,0,.305,.045,M.dark);
+    cylinder(base,0,.47,0,.312,.019,collar);
     const waist=group(base,0,.52,0);
     cylinder(waist,0,.08,0,.27,.16,shell);
     box(waist,-.1,.22,0,.32,.39,.45,shell);
@@ -224,7 +227,8 @@ function initializeFactory(host) {
     label(lower,'6 AXIS',.28,.07,.62,0,.19,[0,0,0],true);
     const wrist=group(lower,1.32,0,0);joint(wrist,0,0,.15,.26,shell);
     const tool=group(wrist);
-    cylinder(tool,0,-.13,0,.12,.19,M.steel);
+    cylinder(tool,0,-.13,0,.12,.19,M.dark);
+    cylinder(tool,0,-.157,0,.123,.018,collar);
     cylinder(tool,0,-.23,0,.13,.045,M.dark);
     bolts(tool,0,-.256,0,.09,6,.016,'y');
     box(tool,0,-.29,0,.34,.095,.2,M.edge);
@@ -251,7 +255,7 @@ function initializeFactory(host) {
     return {base,pose,tool};
   }
   const primary=robot(-1.35,-.25,1,M.shell,'YUGO / 06');
-  const secondary=robot(1.65,-1.10,.78,M.secondary,'YUGO / 02');
+  const secondary=robot(1.65,-1.10,.78,M.shell,'YUGO / 02');
 
   // Roller conveyor, with machined end caps, drive motor and bolted support frame.
   const conveyor=group(scene,-.45,0,1.35);
