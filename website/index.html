@@ -11,7 +11,7 @@
     <meta name="description" content="Yugo is building robotic cells that coordinate assembly, inspection and material flow on premises. Explore how a cell can keep production moving between shifts. Demos coming soon." />
     <meta property="og:title" content="Yugo Robotics — Flexible robotic cells for lights-out production" />
     <meta property="og:description" content="Two arms, one production cell. Designed for lights-out assembly and inspection on premises. Demos coming soon." />
-    <meta property="og:image" content="https://yugo-robotics.vercel.app/assets/night-line.webp" />
+    <meta property="og:image" content="https://yugo-robotics.vercel.app/assets/flexible-cell.webp" />
     <link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -30,10 +30,12 @@
       #platform .night .studio-caption,#platform .night .studio-phases b {color:#eef2ff}
       #platform .night .studio-caption {padding:0 12px 12px}
       #platform .trial button[hidden] {display:none}
+      @media(max-width:680px){.landing-page .hero h1{font-size:min(9.4vw,48px)}}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=speed-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=1" />
+    <script src="/hero-signal.js?v=line-1" defer></script>
     <script src="/shifts.js?v=1" defer></script>
     <script type="module" src="/factory-3d.js?v=line-1"></script>
     <noscript
@@ -116,21 +118,26 @@
 </header>
 <!-- site-header:end -->
     <main id="main">
-      <section class="hero line-hero" aria-labelledby="line-title">
-        <div class="line-stage">
-          <img class="line-photo" src="/assets/night-line.webp" alt="Concept render of paired robot arms on a factory line at night" width="1923" height="818" fetchpriority="high" />
-          <div class="line-inner">
-            <div class="overline"><i></i> Lights-out manufacturing</div>
-            <h1 id="line-title">One cell.<br>Three shifts.</h1>
-            <p>Yugo is building robotic cells that load, assemble and inspect parts around the clock. Two arms, coordinated on your factory floor.</p>
-            <div class="line-actions">
-              <a class="button" href="#platform"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.8v12.4L14 8z"/></svg>Explore the simulation</a>
-              <a class="line-link" href="#productivity">Compare shifts <span>↓</span></a>
-            </div>
+      <section class="hero hero-composio">
+        <canvas class="hero-signal" id="hero-signal" aria-hidden="true"></canvas>
+        <div class="hero-composio-inner">
+          <h1
+            aria-label="One robotic cell designed for assembly and inspection around the clock"
+          >
+            <span class="hero-first">One robotic cell</span>
+            <span class="hero-second"
+              ><span>built to</span> <span data-hero-rotator>assemble</span>
+              <span class="hero-highlight">24/7</span></span
+            >
+          </h1>
+          <p class="hero-product">Yugo brings loading, assembly and inspection into one flexible cell. Two arms work in parallel to produce more good parts per shift.</p>
+          <div class="hero-actions">
+            <a class="button hero-primary" href="#platform">See simulation</a
+            ><a class="button hero-outline" href="#productivity">Lights-out production</a>
           </div>
-          <div class="concept-credit">Concept render</div>
         </div>
         <div class="cx-logo-cloud">
+          <a href="#applications" class="cx-logo-cloud-label">Built for <span aria-hidden="true">→</span></a>
           <div class="capability-track">
             <div class="cx-logo-cloud-row">
               <a href="#applications">
