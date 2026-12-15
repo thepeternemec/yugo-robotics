@@ -38,7 +38,19 @@
 @media(max-width:800px){.bench section{grid-template-columns:1fr;gap:30px}.bench nav{grid-template-columns:repeat(2,1fr)}.bench nav a:last-child{grid-column:1/-1}.b-key small{margin:0}.bench figcaption{gap:4px}.bench nav a{padding:10px}.bench li{font-size:14px}}
 
 .bench-intro .b-attribution {font-size:13px;line-height:1.55;color:#aaa;margin:22px auto 0;max-width:740px}
-.bench .b-context {font-size:15px;border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
-.b-context strong {display:block;font:12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--blue);margin-bottom:8px}
 .b-actions {display:flex;justify-content:center;align-items:center;gap:24px;margin:28px 0 8px;flex-wrap:wrap}
 .bench .b-actions a {margin:0}
+
+.bench .b-context {margin-top:24px;padding:18px 20px;background:#f5f7ff;border-left:2px solid var(--blue)}
+.b-context strong {display:flex;align-items:center;gap:8px;font:12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--blue)}
+.b-context svg {flex:none}
+.bench .b-context p {font-size:15px;margin:10px 0}
+.bench .b-context small {margin-top:0;font-size:12px;color:#434f6d}
+
+@media (prefers-reduced-motion:no-preference) {
+  .bench .animate-bars i::before {transform-origin:left;transform:scaleX(0)}
+  .bench .animate-bars.in-view i::before {
+    animation:score-fill .85s cubic-bezier(.22,.75,.22,1) calc(var(--row,0) * 55ms) both;
+  }
+}
+@keyframes score-fill {from {transform:scaleX(0)} to {transform:scaleX(1)}}
