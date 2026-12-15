@@ -8,7 +8,7 @@
     <meta property="og:url" content="https://yugo-robotics.vercel.app/" />
     <meta property="og:site_name" content="Yugo Robotics" />
     <title>Yugo Robotics — Flexible robotic cells for lights-out production</title>
-    <meta name="description" content="Yugo is building robotic cells that coordinate assembly, inspection and material flow on premises. Explore our 24/7 operating target and payback example. Demos coming soon." />
+    <meta name="description" content="Yugo is building robotic cells that coordinate assembly, inspection and material flow on premises. Explore how a cell can keep production moving between shifts. Demos coming soon." />
     <meta property="og:title" content="Yugo Robotics — Flexible robotic cells for lights-out production" />
     <meta property="og:description" content="Two arms, one production cell. Designed for lights-out assembly and inspection on premises. Demos coming soon." />
     <meta property="og:image" content="https://yugo-robotics.vercel.app/assets/flexible-cell.webp" />
@@ -34,20 +34,8 @@
       #platform .night .studio-caption {padding:0 12px 12px}
       #platform .trial button[hidden] {display:none}
       #pricing {scroll-margin-top:64px}
-      .cell-cost {display:grid;grid-template-columns:1.2fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;margin:40px auto 20px;max-width:980px}
-      .cell-cost>div {padding:clamp(22px,3.8vw,48px)}
-      .cell-cost small {font:12px/1.5 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.025em}
-      .cost-comparison p {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 9px;font-size:clamp(15px,1.4vw,18px)}
-      .cost-comparison strong {font-variant-numeric:tabular-nums;color:var(--ink)}
-      .cost-bar {height:13px;background:#1a1b20}
-      .cost-blue {background:linear-gradient(to right,var(--blue) 33.3333%,#e8ebfa 33.3333%)}
-      .cost-comparison .difference {border-top:1px solid var(--line);padding-top:18px;margin-bottom:0}
-      .difference strong {color:var(--blue)}
-      .payback {display:flex;flex-direction:column;justify-content:center;background:#10131a;color:white}
-      .payback strong {display:block;font-size:clamp(46px,5.3vw,72px);line-height:1.08;letter-spacing:-.055em;font-weight:560;margin:22px 0 14px}
-      .payback p {color:#ccd4e6;line-height:1.5}
-      .cost-note {font-size:14px;line-height:1.55;max-width:810px;margin:auto;text-wrap:pretty}
-      @media(max-width:740px){.cell-cost{grid-template-columns:1fr}}
+      #productivity {scroll-margin-top:82px}
+      #pricing .section-heading p {max-width:620px}
       @media(max-width:680px){.landing-page .hero h1{font-size:min(9.4vw,48px)}}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
@@ -146,10 +134,10 @@
               <span class="hero-highlight">24/7</span></span
             >
           </h1>
-          <p class="hero-product">Yugo is building flexible cells that take on one operator’s workload across multiple tasks. Our goal is higher output, even with the lights off, at one-third of the annual labor cost.</p>
+          <p class="hero-product">Yugo brings loading, assembly and inspection into one flexible cell. Two arms work in parallel to produce more good parts per shift.</p>
           <div class="hero-actions">
             <a class="button hero-primary" href="#platform">See simulation</a
-            ><a class="button hero-outline" href="#pricing">See the economics</a>
+            ><a class="button hero-outline" href="#productivity">Lights-out production</a>
           </div>
         </div>
         <div class="cx-logo-cloud">
@@ -368,26 +356,12 @@
           </div>
           <div class="trial"><span data-status role="status"></span><button type="button" data-trial hidden>Simulate a bad fit</button><button type="button" data-night aria-pressed="false" hidden>Turn room lights off</button></div>
         </section>
-        <section id="pricing" aria-labelledby="economics-title">
+        <section id="pricing" aria-labelledby="productivity">
           <div class="section-heading">
-            <h2 id="economics-title">Can one cell run on <em>⅓ of one salary?</em></h2>
-            <p>Our target is a cell that takes on one operator’s recurring workload. Here’s what that could mean for a European factory paying €48,000 in gross salary per year.</p>
+            <h2 id="productivity">More good parts <em>by morning.</em></h2>
+            <p>Your team stages the parts and approves the run before heading home. Yugo is designed to keep assembling and checking each unit through the night, pausing for review if a fit fails.</p>
+            <a class="button" href="#pilot">Plan a lights-out shift <span>→</span></a>
           </div>
-          <div class="cell-cost">
-            <div class="cost-comparison">
-              <small>Annual cost comparison · Example</small>
-              <p>One gross salary <strong>€48,000</strong></p><div class="cost-bar"></div>
-              <p>Target cell running cost <strong>€16,000</strong></p><div class="cost-bar cost-blue"></div>
-              <p class="difference">Annual savings <strong>€32,000</strong></p>
-            </div>
-            <div class="payback">
-              <small>Illustrative simple payback</small>
-              <strong>1.2 years</strong>
-              <p>€38,400 upfront ÷ €32,000 saved per year</p>
-            </div>
-          </div>
-          <p class="cost-note">This example assumes the full salary cost is avoided and €16,000 covers annual operation, including energy, maintenance and oversight. €38,400 is the installed cost that would achieve this payback, not a quoted price. The calculation gives no credit for extra output.</p>
-          <a class="button" href="#pilot">Discuss your production line →</a>
         </section>
         <section id="cell">
           <div class="section-heading">
@@ -491,8 +465,8 @@
         </section>
         <section id="applications">
           <div class="section-heading">
-            <h2>More output <em>from the same station.</em></h2>
-            <p>Running independent steps together can shorten a cycle. Extending production beyond staffed shifts could add more hours. Both gains need to be measured on the line.</p>
+            <h2>Where the cell <em>saves time.</em></h2>
+            <p>The second arm picks up the insert while the first loads the housing. The fit check happens right at the fixture, saving a trip to a separate inspection station.</p>
           </div>
           <div class="application-use-cases">
             <article>
@@ -744,7 +718,7 @@ if not gauge.seated():
           <div class="section-heading">
             <h2>From one station <em>to a fleet.</em></h2>
             <p>
-              Start with one operator’s sequence of tasks. Once a cell meets its quality and output targets, reuse the program at the next station.</p>
+              Start with the bottleneck on your line. Once a cell meets its quality and output targets, reuse the program at the next station.</p>
           </div>
           <div class="origin-grid">
             <article>
@@ -861,7 +835,7 @@ if not gauge.seated():
           <div class="cx-final-inner">
             <h2>Demos <em>coming soon.</em></h2>
             <p>
-              Which tasks occupy one operator’s shift? Share the sequence, current output and operating hours so we can assess the fit for a Yugo cell.</p>
+              Where does your line slow down? Tell us how many good parts you make per shift and how many you need.</p>
             <div class="hero-actions">
               <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20arm%20demo%20request">Request a demo <span>→</span></a
               ><a class="button" href="#platform">See it work</a>
