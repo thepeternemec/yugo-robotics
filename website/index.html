@@ -11,7 +11,7 @@
     <meta name="description" content="Yugo is building robotic cells that coordinate assembly, inspection and material flow on premises. Explore how a cell can keep production moving between shifts. Demos coming soon." />
     <meta property="og:title" content="Yugo Robotics — Flexible robotic cells for lights-out production" />
     <meta property="og:description" content="Two arms, one production cell. Designed for lights-out assembly and inspection on premises. Demos coming soon." />
-    <meta property="og:image" content="https://yugo-robotics.vercel.app/assets/flexible-cell.webp" />
+    <meta property="og:image" content="https://yugo-robotics.vercel.app/assets/night-line.webp" />
     <link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -23,9 +23,6 @@
     <link rel="stylesheet" href="/assembly.css?v=line-1" />
     <style>
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
-      #platform .trial {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;margin:20px auto 0;padding-inline:12px;font-size:14px}
-      #platform .trial button {color:#1437c5;padding:10px 15px;border:1px solid #c8d3fb;background:#f6f8ff;border-radius:6px;cursor:pointer}
-      #platform .trial button:hover {background:#e8edff}
       #platform .trial:has([data-night][hidden]) {display:none}
       #platform:has(.fit-held) [data-status],.fit-held [data-held] {color:#af2f14}
       #applications .operation-photo {display:block;width:100%;height:auto;border-radius:9px}
@@ -33,14 +30,11 @@
       #platform .night .studio-caption,#platform .night .studio-phases b {color:#eef2ff}
       #platform .night .studio-caption {padding:0 12px 12px}
       #platform .trial button[hidden] {display:none}
-      #pricing {scroll-margin-top:64px}
-      #productivity {scroll-margin-top:82px}
-      #pricing .section-heading p {max-width:620px}
-      @media(max-width:680px){.landing-page .hero h1{font-size:min(9.4vw,48px)}}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=speed-1" defer></script>
-    <script src="/hero-signal.js?v=line-1" defer></script>
+    <link rel="stylesheet" href="/production.css?v=1" />
+    <script src="/shifts.js?v=1" defer></script>
     <script type="module" src="/factory-3d.js?v=line-1"></script>
     <noscript
       ><style>
@@ -122,26 +116,21 @@
 </header>
 <!-- site-header:end -->
     <main id="main">
-      <section class="hero hero-composio">
-        <canvas class="hero-signal" id="hero-signal" aria-hidden="true"></canvas>
-        <div class="hero-composio-inner">
-          <h1
-            aria-label="One robotic cell designed for assembly and inspection around the clock"
-          >
-            <span class="hero-first">One robotic cell</span>
-            <span class="hero-second"
-              ><span>built to</span> <span data-hero-rotator>assemble</span>
-              <span class="hero-highlight">24/7</span></span
-            >
-          </h1>
-          <p class="hero-product">Yugo brings loading, assembly and inspection into one flexible cell. Two arms work in parallel to produce more good parts per shift.</p>
-          <div class="hero-actions">
-            <a class="button hero-primary" href="#platform">See simulation</a
-            ><a class="button hero-outline" href="#productivity">Lights-out production</a>
+      <section class="hero line-hero" aria-labelledby="line-title">
+        <div class="line-stage">
+          <img class="line-photo" src="/assets/night-line.webp" alt="Concept render of paired robot arms on a factory line at night" width="1923" height="818" fetchpriority="high" />
+          <div class="line-inner">
+            <div class="overline"><i></i> Lights-out manufacturing</div>
+            <h1 id="line-title">One cell.<br>Three shifts.</h1>
+            <p>Yugo is building robotic cells that load, assemble and inspect parts around the clock. Two arms, coordinated on your factory floor.</p>
+            <div class="line-actions">
+              <a class="button" href="#platform"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1.8v12.4L14 8z"/></svg>Explore the simulation</a>
+              <a class="line-link" href="#productivity">Compare shifts <span>↓</span></a>
+            </div>
           </div>
+          <div class="concept-credit">Concept render</div>
         </div>
         <div class="cx-logo-cloud">
-          <a href="#applications" class="cx-logo-cloud-label">Built for <span aria-hidden="true">→</span></a>
           <div class="capability-track">
             <div class="cx-logo-cloud-row">
               <a href="#applications">
@@ -213,11 +202,11 @@
         </div>
       </section>
       <div class="light-sections">
-        <section id="platform" class="platform" style="scroll-margin-top:54px">
+        <section id="platform" class="platform">
           <div class="section-heading">
+            <div class="overline"><i></i> Interactive simulation</div>
             <h2>Two arms. <em>One continuous line.</em></h2>
-            <p>While one arm loads a housing, the other picks up an insert. They share the fixture in sequence. A gauge checks the fit before the line advances. Try a bad fit to see how the cell responds.</p>
-            <p class="model-credit">Yugo simulation · <a href="/assets/yam-license.txt">I2RT YAM arm models</a> · Illustrative cycle</p>
+            <p>One arm loads a housing while the other prepares an insert. Watch the handoff, then simulate a bad fit to see how the line responds.</p>
           </div>
           <div class="cx-demo python-demo">
             <div class="cx-demo-rail" role="tablist" aria-label="Explore the Yugo workflow">
@@ -353,19 +342,76 @@
                 </div>
               </div>
             </div>
+            <div class="trial">
+              <span data-status role="status"></span>
+              <button type="button" data-trial hidden>Simulate a bad fit</button>
+              <button type="button" data-night aria-pressed="false" hidden>Turn room lights off</button>
+            </div>
           </div>
-          <div class="trial"><span data-status role="status"></span><button type="button" data-trial hidden>Simulate a bad fit</button><button type="button" data-night aria-pressed="false" hidden>Turn room lights off</button></div>
+          <p class="model-credit">Illustrative cycle · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
         </section>
-        <section id="pricing" aria-labelledby="productivity">
-          <div class="section-heading">
-            <h2 id="productivity">More good parts <em>by morning.</em></h2>
-            <p>Your team stages the parts and approves the run before heading home. Yugo is designed to keep assembling and checking each unit through the night, pausing for review if a fit fails.</p>
-            <a class="button" href="#pilot">Plan a lights-out shift <span>→</span></a>
+
+        <section id="productivity" aria-labelledby="shift-title">
+          <div id="pricing" class="shift-copy">
+            <div class="overline"><i></i> Production capacity</div>
+            <h2 id="shift-title">More hours.<br><em>Same footprint.</em></h2>
+            <p>After the day shift, the same cell could keep assembling and inspecting parts overnight. Explore how the schedule changes when you add a second or third shift.</p>
+            <div class="shift-selector" role="group" aria-label="Compare eight-hour shifts per day" hidden>
+              <button type="button" data-shifts="1" aria-pressed="false">1 shift</button>
+              <button type="button" data-shifts="2" aria-pressed="false">2 shifts</button>
+              <button type="button" data-shifts="3" aria-pressed="true">3 shifts</button>
+            </div>
+            <p class="shift-summary" aria-live="polite" aria-atomic="true"><strong data-gain>+16 hours</strong> <span data-context>per day vs. one shift</span></p>
+            <a class="line-link" href="#pilot">Discuss your production line <span>↗</span></a>
           </div>
+          <figure class="shift-figure">
+            <div class="shift-face" aria-hidden="true">
+              <svg viewBox="0 0 480 480" focusable="false">
+                <defs>
+                  <radialGradient id="arc-light"><stop offset="60%" stop-color="#4168ff" stop-opacity="0"/><stop offset="83%" stop-color="#214aff" stop-opacity=".2"/><stop offset="100%" stop-color="#345aff" stop-opacity="0"/></radialGradient>
+                </defs>
+                <circle cx="240" cy="240" r="220" fill="url(#arc-light)"/>
+                <circle cx="240" cy="240" r="204" fill="none" stroke="#64718a" stroke-dasharray="1 5"/>
+                <g data-ring></g>
+                <circle cx="240" cy="240" r="129" stroke="#3b455d" stroke-width=".8" fill="none"/>
+                <g data-indicator><circle cx="435" cy="240" r="11" fill="#6ea5ff" opacity=".22"/><circle cx="435" cy="240" r="4" fill="white"/></g>
+                <g class="clock-labels" text-anchor="middle" dominant-baseline="central">
+                  <text x="240" y="16">00:00</text><text x="468" y="240">06:00</text>
+                  <text x="240" y="465">12:00</text><text x="12" y="240">18:00</text>
+                </g>
+              </svg>
+              <div class="clock-center"><span><strong data-hours>24</strong> h</span>Scheduled / day</div>
+            </div>
+            <figcaption>Illustrative schedule · Actual output depends on cycle time, uptime and yield.</figcaption>
+          </figure>
+        </section>
+        <section id="applications">
+          <div class="section-heading">
+            <h2>One cycle, <em>three operations.</em></h2>
+            <p>Tap an operation to see how we plan to measure performance.</p>
+          </div>
+          <div class="application-use-cases">
+            <article>
+              <img class="operation-photo" src="/assets/operation-1.webp" width="780" height="520" alt="Parallel loading in the simulated cell" loading="lazy" />
+              <h3><span aria-hidden="true">01</span>Parallel loading</h3>
+              <p>Both arms prepare parts at once. The second arm is ready as soon as the first clears the fixture.</p><details><summary aria-label="More about parallel loading"></summary><p>Compare full cycle time against the same operations performed one after another.</p></details>
+            </article>
+            <article>
+              <img class="operation-photo" src="/assets/operation-2.webp" width="780" height="520" alt="Coordinated assembly in the simulated cell" loading="lazy" />
+              <h3><span aria-hidden="true">02</span>Coordinated assembly</h3>
+              <p>One arm aligns the housing. The second seats the insert in the same fixture.</p><details><summary aria-label="More about coordinated assembly"></summary><p>For a new product, teams can reuse shared motions and test the grip, alignment and tooling for the new geometry.</p></details>
+            </article>
+            <article>
+              <img class="operation-photo" src="/assets/operation-3.webp" width="780" height="520" alt="In-line inspection in the simulated cell" loading="lazy" />
+              <h3><span aria-hidden="true">03</span>In-line inspection</h3>
+              <p>The cell checks the fit and pauses a failed assembly for review.</p><details><summary aria-label="More about in-line inspection"></summary><p>For lights-out shifts, track accepted parts per hour, stoppages and how often a person needs to intervene.</p></details>
+            </article>
+          </div>
+          <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">→</span></button>
         </section>
         <section id="cell">
           <div class="section-heading">
-            <h2>Inside a <em>Yugo workstation</em></h2>
+            <h2>Inside the <em>cell.</em></h2>
             <p>Yugo coordinates I2RT robot arms, tooling, sensors and on-site software as one cell. For lights-out operation, the cell needs its own sensing and lighting, a reliable parts supply and a way to call for help.</p>
           </div>
           <div class="cx-integration-grid">
@@ -462,30 +508,6 @@
               <p>A bounded interface for motion.</p>
             </div>
           </div>
-        </section>
-        <section id="applications">
-          <div class="section-heading">
-            <h2>Where the cell <em>saves time.</em></h2>
-            <p>The second arm picks up the insert while the first loads the housing. The fit check happens right at the fixture, saving a trip to a separate inspection station.</p>
-          </div>
-          <div class="application-use-cases">
-            <article>
-              <img class="operation-photo" src="/assets/operation-1.webp" width="780" height="520" alt="Parallel loading in the simulated cell" loading="lazy" />
-              <h3><span aria-hidden="true">01</span>Parallel loading</h3>
-              <p>Both arms prepare parts at once. The second arm is ready as soon as the first clears the fixture.</p><details><summary aria-label="More about parallel loading"></summary><p>Compare full cycle time against the same operations performed one after another.</p></details>
-            </article>
-            <article>
-              <img class="operation-photo" src="/assets/operation-2.webp" width="780" height="520" alt="Coordinated assembly in the simulated cell" loading="lazy" />
-              <h3><span aria-hidden="true">02</span>Coordinated assembly</h3>
-              <p>One arm aligns the housing. The second seats the insert in the same fixture.</p><details><summary aria-label="More about coordinated assembly"></summary><p>For a new product, teams can reuse shared motions and test the grip, alignment and tooling for the new geometry.</p></details>
-            </article>
-            <article>
-              <img class="operation-photo" src="/assets/operation-3.webp" width="780" height="520" alt="In-line inspection in the simulated cell" loading="lazy" />
-              <h3><span aria-hidden="true">03</span>In-line inspection</h3>
-              <p>The cell checks the fit and pauses a failed assembly for review.</p><details><summary aria-label="More about in-line inspection"></summary><p>For lights-out shifts, track accepted parts per hour, stoppages and how often a person needs to intervene.</p></details>
-            </article>
-          </div>
-          <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">→</span></button>
         </section>
         <section id="performance" class="performance">
           <div class="section-heading">
@@ -670,55 +692,11 @@ if not gauge.seated():
             </div>
           </div>
         </section>
-        <section id="controls">
-          <div class="section-heading">
-            <h2>Your cell, <em>your rules</em></h2>
-            <p>Define who can approve a task and which actions the robot can take. Keep a local record of each run.</p>
-          </div>
-
-          <div class="cx-shared-panel cx-security-section">
-            <div class="cx-permission">
-              <div class="cx-panel-top">Operator review</div>
-              <p>Example approval process</p>
-              <div class="cx-permission-row">Allowed skills<b>Checked</b></div>
-              <div class="cx-permission-row">Cell constraints<b>Reviewed</b></div>
-              <div class="cx-permission-row">Release policy<b>Approval required</b></div>
-            </div>
-            <div class="cx-security-meter">
-              <svg viewBox="0 0 120 120" aria-hidden="true">
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="52"
-                  stroke="currentColor"
-                  stroke-width="8"
-                  fill="none"
-                  stroke-dasharray="2.1 2.45"
-                />
-              </svg>
-              <strong>100%</strong><span>On premises</span>
-            </div>
-            <div class="cx-permission">
-              <div class="cx-panel-top">Local activity log</div>
-              <p>Example sequence</p>
-              <div class="cx-permission-row">policy.generated<b>09:41:03</b></div>
-              <div class="cx-permission-row">operator.approved<b>09:41:18</b></div>
-              <div class="cx-permission-row">skill.place<b>09:41:24</b></div>
-            </div>
-          </div>
-        </section>
-        <section id="build">
-          <div class="section-heading">
-            <h2>Your team stays <em>in control.</em></h2>
-            <p>See what the robot will do, approve the task and run it inside your factory. The software stays close to the people and equipment that make production work.</p>
-            <a class="button" href="/technology">How Yugo works <span aria-hidden="true">→</span></a>
-          </div>
-        </section>
         <section id="origin">
           <div class="section-heading">
             <h2>From one station <em>to a fleet.</em></h2>
             <p>
-              Start with the bottleneck on your line. Once a cell meets its quality and output targets, reuse the program at the next station.</p>
+              The first cell establishes the process. The next one can reuse the software, tooling specifications and quality checks, with each installation verified on site.</p>
           </div>
           <div class="origin-grid">
             <article>
@@ -833,12 +811,12 @@ if not gauge.seated():
         </section>
         <section id="pilot" class="cx-final">
           <div class="cx-final-inner">
-            <h2>Demos <em>coming soon.</em></h2>
+            <h2>Bring us <em>your bottleneck.</em></h2>
             <p>
-              Where does your line slow down? Tell us how many good parts you make per shift and how many you need.</p>
+              Hardware demos are coming soon. Tell us which operation limits your output and how many parts you need per shift.</p>
             <div class="hero-actions">
               <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20arm%20demo%20request">Request a demo <span>→</span></a
-              ><a class="button" href="#platform">See it work</a>
+              ><a class="button" href="#platform">View simulation</a>
             </div>
           </div>
         </section>
