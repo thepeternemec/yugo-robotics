@@ -15,8 +15,8 @@
     <link rel="stylesheet" href="/landing.css?v=nav-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
-    <link rel="stylesheet" href="/technology.css?v=runtime-map" />
-    <link rel="stylesheet" href="/assembly.css?v=sync-1" />
+    <link rel="stylesheet" href="/technology.css?v=cartons-1" />
+    <link rel="stylesheet" href="/assembly.css?v=cartons-1" />
     <script src="/technology.js?v=sync-1" defer></script>
     <noscript
       ><style>
@@ -99,20 +99,21 @@
           <div class="tech-copy">
             <p class="tech-label">Yugo technology</p>
             <h1 id="tech-title">From a task to<br /><span class="hero-highlight">robot execution.</span></h1>
-            <p class="tech-lead">We’re building Yugo arms and their software together. A task becomes a Python program that engineers can inspect, test and adapt for the next arm in the fleet.</p>
+            <p class="tech-lead">Our first packaging simulation turns an order into a local Python check. One arm presents a carton to a reader. The second moves it only if the simulated code matches.</p>
             <div class="assembly-code">
               <div class="code-top">
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>carton.py</span>
                 Example policy
               </div>
-              <pre aria-label="Example assembly policy in Python"><code><span class="py-var">part</span> = scene.find(<span class="py-string">"bracket"</span>)
-<span class="py-var">fixture</span> = cell.fixture(<span class="py-string">1</span>)
-
-<span class="op-pick">arm_1.pick(part)</span>
-<span class="op-place">arm_1.place(fixture)</span>
+              <pre aria-label="Illustrative carton check in Python"><code><span class="op-pick">arm_1.pick(infeed)</span>
+<span class="op-place">arm_1.place(reader)</span>
 <span class="op-clear">arm_1.retract()</span>
-<span class="op-tighten">arm_2.tighten(fixture.bolt)</span>
-<span class="op-check">cell.verify_assembly(fixture)</span></code></pre>
+<span class="op-scan">code = reader.scan()</span>
+<span class="op-hold">if code != order.code:
+    cell.hold()</span>
+else:
+<span class="op-collect">    arm_2.pick(reader)</span>
+<span class="op-pack">    arm_2.place(outfeed)</span></code></pre>
             </div>
           </div>
           <div class="runtime-map" aria-label="Yugo runtime architecture">
@@ -149,8 +150,8 @@
             <p>A policy is the Python program that coordinates a task. It finds parts, calls the cell’s available skills, checks machine signals and verifies the result. Engineers can inspect the sequence before an operator releases it.</p>
             <p>These examples show the task logic. Engineers configure the underlying robot commands, camera calibration, tooling and checks for each installation.</p>
             <div class="example-picker" role="group" aria-label="Choose a Python example">
-              <button type="button" data-example="assembly" aria-pressed="false" aria-controls="example-view">
-                <span>01</span><span>Assembly<small>Place the part, then tighten its bolt.</small></span><span aria-hidden="true">→</span>
+              <button type="button" data-example="carton" aria-pressed="false" aria-controls="example-view">
+                <span>01</span><span>Carton check<small>Transfer only a matching carton.</small></span><span aria-hidden="true">→</span>
               </button>
               <button type="button" data-example="kitting" aria-pressed="true" aria-controls="example-view">
                 <span>02</span><span>Kitting<small>Fill each tray slot with the right part.</small></span><span aria-hidden="true">→</span>
@@ -176,14 +177,15 @@
     cell.verify_placement(slot)
 
 cell.verify_kit(tray)</code></pre>
-            <template id="example-assembly"><code><span class="py-var">part</span> = scene.find(<span class="py-string">"bracket"</span>)
-<span class="py-var">fixture</span> = cell.fixture(<span class="py-string">1</span>)
-
-arm_1.pick(part)
-arm_1.place(fixture)
-arm_1.retract()
-arm_2.tighten(fixture.bolt)
-cell.verify_assembly(fixture)</code></template>
+            <template id="example-carton"><code><span class="op-pick">arm_1.pick(infeed)</span>
+<span class="op-place">arm_1.place(reader)</span>
+<span class="op-clear">arm_1.retract()</span>
+<span class="op-scan">code = reader.scan()</span>
+<span class="op-hold">if code != order.code:
+    cell.hold()</span>
+else:
+<span class="op-collect">    arm_2.pick(reader)</span>
+<span class="op-pack">    arm_2.place(outfeed)</span></code></template>
             <template id="example-tending"><code><span class="py-var">blank</span> = scene.find(<span class="py-string">"blank"</span>)
 <span class="py-var">fixture</span> = machine.fixture
 

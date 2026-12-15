@@ -7,11 +7,11 @@
     <link rel="canonical" href="https://yugo-robotics.vercel.app/" />
     <meta property="og:url" content="https://yugo-robotics.vercel.app/" />
     <meta property="og:site_name" content="Yugo Robotics" />
-    <title>Yugo Robotics — Robot arm fleets for factories and labs</title>
-    <meta name="description" content="Yugo is building affordable robot arms for fast deployment across factories and labs. Start with one task and scale to a fleet. Demos coming soon." />
-    <meta property="og:title" content="Yugo Robotics — Robot arm fleets for factories and labs" />
+    <title>Yugo Robotics — Robot arms for pharmaceutical packaging</title>
+    <meta name="description" content="Explore Yugo’s pharmaceutical packaging simulation. Two arms check sealed cartons against an order before transfer. Demos coming soon." />
+    <meta property="og:title" content="Yugo Robotics — Robot arms for pharmaceutical packaging" />
     <meta property="og:description" content="One arm, many tasks. Yugo is designing fleets for round-the-clock operation on premises. Demos coming soon." />
-    <meta property="og:image" content="https://yugo-robotics.vercel.app/assets/yugo-fleet.webp" />
+    <meta property="og:image" content="https://yugo-robotics.vercel.app/assets/packaging-cell.webp" />
     <link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -19,18 +19,22 @@
     <link rel="stylesheet" href="/landing.css?v=nav-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
-    <link rel="stylesheet" href="/technology.css?v=inquiry-1" />
-    <link rel="stylesheet" href="/assembly.css?v=white-1" />
+    <link rel="stylesheet" href="/technology.css?v=cartons-1" />
+    <link rel="stylesheet" href="/assembly.css?v=cartons-1" />
     <style>
-      .fleet-render { margin:clamp(28px,4vw,48px) clamp(16px,4vw,48px) clamp(48px,7vw,92px); }
-      .fleet-render img { display:block; width:100%; height:auto; border-radius:12px; }
-      .fleet-render figcaption { margin-top:12px; color:#595d68; font:12px/1.5 "JetBrains Mono",monospace; text-transform:uppercase; text-align:left; }
+      #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
+      #platform .trial {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;margin:20px auto 0;padding-inline:12px;font-size:14px}
+      #platform .trial button {color:#1437c5;padding:10px 15px;border:1px solid #c8d3fb;background:#f6f8ff;border-radius:6px;cursor:pointer}
+      #platform .trial button:hover {background:#e8edff}
+      #platform .trial:has(button[hidden]) {display:none}
+      #platform:has(.carton-held) [data-status],.carton-held [data-held] {color:#af2f14}
+      #applications .carton-photo {display:block;width:100%;height:auto;border-radius:9px}
       @media(max-width:680px){.landing-page .hero h1{font-size:min(9.4vw,48px)}}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=speed-1" defer></script>
-    <script src="/hero-signal.js?v=signals-2" defer></script>
-    <script type="module" src="/factory-3d.js?v=fleet-1"></script>
+    <script src="/hero-signal.js?v=cartons-1" defer></script>
+    <script type="module" src="/factory-3d.js?v=cartons-1"></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -115,17 +119,17 @@
         <canvas class="hero-signal" id="hero-signal" aria-hidden="true"></canvas>
         <div class="hero-composio-inner">
           <h1
-            aria-label="Yugo robot arms designed to pick parts, pack kits, load fixtures and tighten bolts around the clock"
+            aria-label="Yugo robot arms for round-the-clock pharmaceutical carton handling"
           >
             <span class="hero-first">Yugo robot arms</span>
             <span class="hero-second"
-              ><span>built to</span> <span data-hero-rotator>pick parts</span>
+              ><span>built to</span> <span data-hero-rotator>lift cartons</span>
               <span class="hero-highlight">24/7</span></span
             >
           </h1>
-          <p class="hero-product">We’re building affordable robot arms for factories and labs. Deploy one quickly, teach it new tasks and scale to a fleet.</p>
+          <p class="hero-product">We’re building affordable robot fleets for pharmaceutical packaging. Our first simulation checks the code on a sealed carton before it moves down the line.</p>
           <div class="hero-actions">
-            <a class="button hero-primary" href="#platform">Meet the fleet</a
+            <a class="button hero-primary" href="#platform">See simulation</a
             ><a class="button hero-outline" href="#pilot">Demos coming soon</a>
           </div>
         </div>
@@ -137,7 +141,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M2 7 12 2l10 5-10 5zM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5v4" />
                 </svg>
-                <span>Kitting</span>
+                <span>Packaging</span>
               </a>
               <a href="#applications">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -149,19 +153,19 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
                 </svg>
-                <span>Assembly</span>
+                <span>Carton handling</span>
               </a>
               <a href="#applications">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M2 3h20v18H2zM5 6h10v11H5zM10 6v5m-2 0h4m-5 4h6M18 7h1m-1 4h1" />
                 </svg>
-                <span>Machine tending</span>
+                <span>Code checks</span>
               </a>
               <a href="#applications">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 2l9 5v10l-9 5-9-5V7zM12 7l4.4 2.5v5L12 17l-4.4-2.5v-5z" />
                 </svg>
-                <span>Fastening</span>
+                <span>Order matching</span>
               </a>
               <a href="#cell">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -202,20 +206,11 @@
         </div>
       </section>
       <div class="light-sections">
-        <section id="platform" class="platform">
+        <section id="platform" class="platform" style="scroll-margin-top:54px">
           <div class="section-heading">
-            <h2>One arm. Many tasks. <em>One fleet.</em></h2>
-            <p>
-              We’re building our own arms and software together. Teach one arm to pack a kit or move a sample tray, then reuse the skill on the next arm after checking its setup.</p>
-            <a class="button" href="/technology">Explore the technology <span>→</span></a>
-          </div>
-          <figure class="fleet-render">
-            <img src="/assets/yugo-fleet.webp" width="1672" height="941" alt="Concept render of four Yugo arms handling machined parts at adjacent workstations" decoding="async" />
-            <figcaption>Yugo arm fleet · Concept render</figcaption>
-          </figure>
-          <div class="section-heading">
-            <h2>Two arms, <em>one assembly.</em></h2>
-            <p>In this simulation, one arm places a bracket and another tightens the bolt. Follow the Python steps as the pair work together on premises.</p>
+            <h2>One carton. <em>Two arms.</em></h2>
+            <p>One arm sets a sealed carton on the reader. If its code matches the order, the other arm moves it to the outbound belt. A mismatch pauses the handoff.</p>
+            <p class="model-credit">Yugo simulation · <a href="/assets/yam-license.txt">I2RT YAM arm models</a> · Simulated scan</p>
           </div>
           <div class="cx-demo python-demo">
             <div class="cx-demo-rail" role="tablist" aria-label="Explore the Yugo workflow">
@@ -252,7 +247,7 @@
               </div>
               <div id="workflow-content">
                 <div data-stage="task" data-title="TASK INSTRUCTION">
-                  <h3>“Place the component in the fixture. Then tighten the bolt.”</h3>
+                  <h3>“Transfer only cartons marked A01.”</h3>
                 </div>
                 <div data-stage="policy" data-title="ON-PREMISES POLICY" aria-hidden="true">
                   <h3>Yugo writes a Python program using this cell’s skills.</h3>
@@ -269,11 +264,11 @@
                   <h3>Both arms follow the approved policy on premises.</h3>
                 </div>
                 <div data-stage="verify" data-title="COMPLETION CHECK" aria-hidden="true">
-                  <h3>The cell checks the fit and the final torque.</h3>
+                  <h3>The reader compares the carton code with the order.</h3>
                   <dl class="workflow-details">
-                    <div><dt>Part seated</dt><dd>Confirmed</dd></div>
-                    <div><dt>Bolt torque</dt><dd>Within target</dd></div>
-                    <div><dt>Cycle result</dt><dd>Passed</dd></div>
+                    <div><dt>Order code</dt><dd>A01</dd></div>
+                    <div><dt>Carton code</dt><dd data-held="B02">A01</dd></div>
+                    <div><dt>Result</dt><dd data-held="Held for review">Transferred</dd></div>
                   </dl>
                 </div>
                 <div data-stage="log" data-title="LOCAL RECORD" aria-hidden="true">
@@ -282,24 +277,25 @@
                     <li><time>09:41:02</time>Task received</li>
                     <li><time>09:41:03</time>Policy generated</li>
                     <li><time>09:41:18</time>Operator approved</li>
-                    <li><time>09:41:24</time>Part placed</li>
-                    <li><time>09:41:26</time>Bolt tightened</li>
-                    <li><time>09:41:27</time>Cycle verified</li>
+                    <li><time>09:41:24</time>Carton on reader</li>
+                    <li><time>09:41:26</time><span data-held="Code mismatch">Code matched</span></li>
+                    <li><time>09:41:27</time><span data-held="Transfer paused">Carton transferred</span></li>
                   </ol>
                 </div>
                 <div class="assembly-code">
                   <div class="code-top">
-                    <span><svg viewBox="0 0 24 24" role="presentation"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
+                    <span><svg viewBox="0 0 24 24" role="presentation"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>carton.py</span>
                     Example policy
                   </div>
-                  <pre aria-label="Example assembly policy in Python"><code><span class="py-var">part</span> = scene.find(<span class="py-string">"bracket"</span>)
-<span class="py-var">fixture</span> = cell.fixture(<span class="py-string">1</span>)
-
-<span class="op-pick">arm_1.pick(part)</span>
-<span class="op-place">arm_1.place(fixture)</span>
+                  <pre aria-label="Illustrative carton check in Python"><code><span class="op-pick">arm_1.pick(infeed)</span>
+<span class="op-place">arm_1.place(reader)</span>
 <span class="op-clear">arm_1.retract()</span>
-<span class="op-tighten">arm_2.tighten(fixture.bolt)</span>
-<span class="op-check">cell.verify_assembly(fixture)</span></code></pre>
+<span class="op-scan">code = reader.scan()</span>
+<span class="op-hold">if code != order.code:
+    cell.hold()</span>
+else:
+<span class="op-collect">    arm_2.pick(reader)</span>
+<span class="op-pack">    arm_2.place(outfeed)</span></code></pre>
                 </div>
               </div>
               <div class="workflow-actions">
@@ -322,15 +318,15 @@
                 <div class="factory-viewport">
                   <img
                     class="factory-fallback assembly-still"
-                    src="/assets/factory-workcell.png"
-                    alt="Two industrial robot arms in a factory workcell with a roller conveyor and precision fixture"
-                    width="1344"
-                    height="880"
+                    src="/assets/packaging-cell.webp"
+                    alt="Two black I2RT YAM arms demonstrating a sealed carton transfer"
+                    width="1680"
+                    height="945"
                   /><canvas
                     class="factory-canvas"
                     tabindex="0"
                     role="img"
-                    aria-label="Interactive 3D workcell. One robot places a part in the fixture and the second tightens its bolt. Drag to rotate, or use arrow keys. Press Home to reset the view."
+                    aria-label="Interactive 3D workcell. One arm places a sealed carton on the reader. A second arm transfers it after a simulated code match. Drag to rotate, or use arrow keys. Press Home to reset the view."
                   ></canvas
                   ><button
                     type="button"
@@ -344,18 +340,19 @@
                 </div>
                 <div class="studio-caption">
                   <span>Cell 01 <i>/</i> 3D simulation</span>
-                  <span class="studio-phases" aria-label="Pick, place, then tighten">
-                    <b>Pick</b><i>→</i><b>Place</b><i>→</i><b>Tighten</b>
+                  <span class="studio-phases" aria-label="Pick, scan, then transfer">
+                    <b>Pick</b><i>→</i><b>Scan</b><i>→</i><b>Transfer</b>
                   </span>
                 </div>
               </div>
             </div>
           </div>
+          <div class="trial"><span data-status role="status"></span><button type="button" data-trial hidden>Test a mismatched code</button></div>
         </section>
         <section id="cell">
           <div class="section-heading">
             <h2>Inside a <em>Yugo workstation</em></h2>
-            <p>One arm design, paired with the right tools and sensors for each job.</p>
+            <p>We’re building our own arms and software. This simulation uses I2RT reference hardware to explore the workflow before Yugo hardware demos.</p>
           </div>
           <div class="cx-integration-grid">
             <div class="cx-integration">
@@ -454,117 +451,27 @@
         </section>
         <section id="applications">
           <div class="section-heading">
-            <h2>Factory and lab <em>applications</em></h2>
-            <p>Explore the tasks we’re designing for, from sorting parts to loading sample trays. Select an example to see what the arm would check.</p>
+            <h2>Inside the <em>carton check</em></h2>
+            <p>Our first focus is secondary packaging. Both arms handle the sealed outer carton throughout the cycle.</p>
           </div>
           <div class="application-use-cases">
             <article>
-              <div class="application-render">
-                <span><img loading="lazy" decoding="async" width="1536" height="1024" src="/assets/application-tools.webp"
-                  style="--x: 16.6667%; --y: 16.6667%" alt="A welding torch joining steel plates" /></span>
-              </div>
-              <h3><span aria-hidden="true">01</span>Welding</h3>
-              <p>Follow a defined seam across a clamped assembly.</p>
-              <details>
-                <summary aria-label="Validation protocol for Welding"></summary>
-                <p>Compare the weld path with the joint drawing. Inspect bead continuity and record any rework against the approved weld criteria.</p>
-              </details>
+              <img class="carton-photo" src="/assets/carton-1.webp" width="780" height="520" alt="Pick stage in the 3D carton simulation" loading="lazy" />
+              <h3><span aria-hidden="true">01</span>Pick</h3>
+              <p>One arm lifts a sealed carton from the infeed belt.</p>
+              <details><summary aria-label="Show pick checks"></summary><p>Check that a carton is present. If the infeed is empty, the arm should wait.</p></details>
             </article>
             <article>
-              <div class="application-render">
-                <span><img loading="lazy" decoding="async" width="1536" height="1024" src="/assets/application-tools.webp"
-                  style="--x: 50%; --y: 16.6667%" alt="A laser head cutting a circular profile in sheet metal" /></span>
-              </div>
-              <h3><span aria-hidden="true">02</span>Laser cutting</h3>
-              <p>Cut a programmed profile from sheet stock.</p>
-              <details>
-                <summary aria-label="Validation protocol for Laser cutting"></summary>
-                <p>Measure the finished profile against the drawing. Inspect edge quality and repeat the check across the batch.</p>
-              </details>
+              <img class="carton-photo" src="/assets/carton-2.webp" width="780" height="520" alt="Check stage in the 3D carton simulation" loading="lazy" />
+              <h3><span aria-hidden="true">02</span>Check</h3>
+              <p>The reader compares the simulated carton code with the order.</p>
+              <details><summary aria-label="Show check checks"></summary><p>Try the mismatch option above. The example changes the code from A01 to B02 and holds the carton for review.</p></details>
             </article>
             <article>
-              <div class="application-render">
-                <span><img loading="lazy" decoding="async" width="1536" height="1024" src="/assets/application-tools.webp"
-                  style="--x: 83.3333%; --y: 16.6667%" alt="A spray gun coating a curved blue panel" /></span>
-              </div>
-              <h3><span aria-hidden="true">03</span>Painting</h3>
-              <p>Coat contoured panels with a repeatable spray path.</p>
-              <details>
-                <summary aria-label="Validation protocol for Painting"></summary>
-                <p>Measure coating thickness at agreed points. Check corners and edges for thin spots, runs and uneven coverage.</p>
-              </details>
-            </article>
-            <article>
-              <div class="application-render">
-                <span><img loading="lazy" decoding="async" width="1536" height="1024" src="/assets/application-tools.webp"
-                  style="--x: 16.6667%; --y: 50%" alt="A gripper fitting a bearing into a parts tray" /></span>
-              </div>
-              <h3><span aria-hidden="true">04</span>Kitting</h3>
-              <p>Collect the right components for each kit and fill the assigned slots.</p>
-              <details>
-                <summary aria-label="Validation protocol for Kitting"></summary>
-                <p>Compare each tray with its parts list. Test a missing component and confirm the cell flags an incomplete kit.</p>
-              </details>
-            </article>
-            <article>
-              <div class="application-render">
-                <span><img loading="lazy" decoding="async" width="1536" height="1024" src="/assets/application-tools.webp"
-                  style="--x: 50%; --y: 50%" alt="A robot positioning a part above a metal fixture" /></span>
-              </div>
-              <h3><span aria-hidden="true">05</span>Pick &amp; place</h3>
-              <p>Move parts into fixtures or transfer sample racks between lab stations.</p>
-              <details>
-                <summary aria-label="Validation protocol for Pick &amp; place"></summary>
-                <p>Measure first-attempt grasp success and final position. Check the response when the destination is occupied.</p>
-              </details>
-            </article>
-            <article>
-              <div class="application-render">
-                <span><img loading="lazy" decoding="async" width="1536" height="1024" src="/assets/application-tools.webp"
-                  style="--x: 83.3333%; --y: 50%" alt="A robot loading a cylindrical workpiece into a lathe" /></span>
-              </div>
-              <h3><span aria-hidden="true">06</span>Machine tending</h3>
-              <p>Load and unload a machine in response to its cycle signals.</p>
-              <details>
-                <summary aria-label="Validation protocol for Machine tending"></summary>
-                <p>Verify seating and measure time between cycles. Test the response to a missing ready signal or an occupied chuck.</p>
-              </details>
-            </article>
-            <article>
-              <div class="application-render">
-                <span><img loading="lazy" decoding="async" width="1536" height="1024" src="/assets/application-tools.webp"
-                  style="--x: 16.6667%; --y: 83.3333%" alt="A robotic driver engaging a bolt on an aluminum part" /></span>
-              </div>
-              <h3><span aria-hidden="true">07</span>Fastening</h3>
-              <p>Tighten fasteners in sequence after the part is seated.</p>
-              <details>
-                <summary aria-label="Validation protocol for Fastening"></summary>
-                <p>Compare each recorded torque with the job specification. Test how the cell flags a missing fastener or an incomplete cycle.</p>
-              </details>
-            </article>
-            <article>
-              <div class="application-render">
-                <span><img loading="lazy" decoding="async" width="1536" height="1024" src="/assets/application-tools.webp"
-                  style="--x: 50%; --y: 83.3333%" alt="A vision sensor scanning a metal gear" /></span>
-              </div>
-              <h3><span aria-hidden="true">08</span>Visual inspection</h3>
-              <p>Move a camera across a part to inspect features from several angles.</p>
-              <details>
-                <summary aria-label="Validation protocol for Visual inspection"></summary>
-                <p>Run known good and defective samples. Record missed defects and false rejects under the expected lighting conditions.</p>
-              </details>
-            </article>
-            <article>
-              <div class="application-render">
-                <span><img loading="lazy" decoding="async" width="1536" height="1024" src="/assets/application-tools.webp"
-                  style="--x: 83.3333%; --y: 83.3333%" alt="A vacuum gripper stacking cartons on a pallet" /></span>
-              </div>
-              <h3><span aria-hidden="true">09</span>Palletizing</h3>
-              <p>Stack cartons in a defined pattern for each pallet layer.</p>
-              <details>
-                <summary aria-label="Validation protocol for Palletizing"></summary>
-                <p>Check carton count, alignment and overhang. Test a missing carton and confirm the layer matches the stacking plan.</p>
-              </details>
+              <img class="carton-photo" src="/assets/carton-3.webp" width="780" height="520" alt="Transfer stage in the 3D carton simulation" loading="lazy" />
+              <h3><span aria-hidden="true">03</span>Transfer</h3>
+              <p>The second arm moves a matching carton to the outbound belt.</p>
+              <details><summary aria-label="Show transfer checks"></summary><p>Check the destination before transfer. A blocked belt should leave the carton at the reader.</p></details>
             </article>
           </div>
           <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">→</span></button>
@@ -589,7 +496,7 @@
               <div class="track"><i></i></div>
             </div>
           </div>
-          <p class="fine">This research result measures motion alone. Yugo hardware speed and accuracy still need testing.</p>
+          <p class="fine">This separate simulation measures motion alone. It does not measure carton throughput. Yugo hardware speed and accuracy still need testing.</p>
           <a class="model-result" href="/technology#training">
             <span class="model-score">96<span>/100</span></span>
             <span class="model-text"><strong>GPT-6.3 Astra leads AA-Robotics v0.1</strong>
@@ -688,10 +595,9 @@
                       <span class="cx-feature-status">READY</span>
                     </div>
                     <pre class="cx-feature-code"><code><span class="cx-code-muted"># local policy · cell 01</span>
-part = scene.find("component")
-fixture = scene.find("fixture")
-skills.place(part, fixture.slot(1))
-skills.verify_placement(part, fixture)</code></pre>
+code = reader.scan()
+if code != order.code:
+    cell.hold()</code></pre>
                     <div class="cx-feature-checks">
                       <span><b>✓</b> Skill API checks</span><span><b>✓</b> Cell constraints</span
                       ><span><b>○</b> Operator approval</span>
@@ -952,7 +858,7 @@ skills.verify_placement(part, fixture)</code></pre>
           <div class="cx-final-inner">
             <h2>Demos <em>coming soon.</em></h2>
             <p>
-              What should a Yugo arm do in your factory or lab? Tell us about the task you’d like to see.</p>
+              Tell us about your packaging line, the cartons you handle and the checks you’d like to see.</p>
             <div class="hero-actions">
               <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20arm%20demo%20request">Request a demo <span>→</span></a
               ><a class="button" href="#platform">See it work</a>

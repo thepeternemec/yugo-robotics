@@ -147,9 +147,9 @@
   font-weight: 400;
   transition: color .12s, text-shadow .12s;
 }
-[data-phase='pick'] .studio-phases b:first-child,
-:is([data-phase='place'], [data-phase='clear']) .studio-phases b:nth-child(3),
-:is([data-phase='engage'], [data-phase='tighten'], [data-phase='return']) .studio-phases b:last-child {
+:is([data-phase='pick'],[data-phase='place']) .studio-phases b:first-child,
+:is([data-phase='clear'], [data-phase='scan'], [data-phase='hold']) .studio-phases b:nth-child(3),
+:is([data-phase='collect'], [data-phase='pack'], [data-phase='return']) .studio-phases b:last-child {
   color: #8dffed;
   text-shadow: 0 0 12px #00f1ff66;
 }

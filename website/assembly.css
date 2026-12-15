@@ -31,8 +31,11 @@
   .python-demo:has([data-render='ready'][data-phase='pick']) .op-pick,
   .python-demo:has([data-render='ready'][data-phase='place']) .op-place,
   .python-demo:has([data-render='ready'][data-phase='clear']) .op-clear,
-  .python-demo:has([data-render='ready'][data-phase='engage'], [data-render='ready'][data-phase='tighten']) .op-tighten,
-  .python-demo:has([data-render='ready'][data-phase='return']) .op-check {
+  .python-demo:has([data-phase='scan']) .op-scan,
+  .python-demo:has([data-phase='hold']) .op-hold,
+  .python-demo:has([data-phase='collect']) .op-collect,
+  .python-demo:has([data-phase='pack']) .op-pack,
+  .python-demo:has([data-phase='return']) .op-pack {
     background: var(--active-fill, #183541);
     color: var(--active-ink, #8dffed);
     box-shadow: inset 2px 0 var(--active-edge, #8dffed);
@@ -83,9 +86,9 @@
 .cx-demo .tech-studio::before { opacity: .46; inset: -6%; }
 .cx-demo .studio-caption { color: #5b6275; }
 .cx-demo .studio-phases b { text-shadow: none; }
-.cx-demo [data-phase='pick'] .studio-phases b:first-child,
-.cx-demo :is([data-phase='place'], [data-phase='clear']) .studio-phases b:nth-child(3),
-.cx-demo :is([data-phase='engage'], [data-phase='tighten'], [data-phase='return']) .studio-phases b:last-child {
+.cx-demo :is([data-phase='pick'],[data-phase='place']) .studio-phases b:first-child,
+.cx-demo :is([data-phase='clear'], [data-phase='scan'], [data-phase='hold']) .studio-phases b:nth-child(3),
+.cx-demo :is([data-phase='collect'], [data-phase='pack'], [data-phase='return']) .studio-phases b:last-child {
   color: var(--blue);
   text-shadow: none;
 }
@@ -158,4 +161,9 @@
   .python-demo .assembly-code .code-top > span { gap: 8px; font-size: 12px; }
   .python-demo .assembly-code .code-top svg { width: 18px; height: 18px; }
   .python-demo .studio-caption, .python-demo .studio-phases { gap: 4px; font-size: clamp(9px, 2.45vw, 11px); }
+}
+
+@media (max-width:740px) {
+  #platform .python-demo .platform-sky { grid-row:2; padding-block:8px; }
+  #platform .python-demo .workflow-panel { grid-row:3; padding-block:10px 14px; }
 }
