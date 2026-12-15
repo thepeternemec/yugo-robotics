@@ -16,15 +16,15 @@
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
     <link rel="stylesheet" href="/landing.css?v=nav-1" />
-    <link rel="stylesheet" href="/technology.css?v=cartons-1" />
-    <link rel="stylesheet" href="/assembly.css?v=cartons-1" />
+    <link rel="stylesheet" href="/technology.css?v=line-1" />
+    <link rel="stylesheet" href="/assembly.css?v=line-1" />
     <link rel="stylesheet" href="/pitch/workcell.css?v=sync-1" />
     <link rel="stylesheet" href="/pitch/pitch-deck.css?v=studio-1" />
     <script>
       document.documentElement.classList.remove('no-js');
     </script>
-    <script src="/pitch/pitch.js?v=cartons-1" defer></script>
-    <script type="module" src="/factory-3d.js?v=cartons-1"></script>
+    <script src="/pitch/pitch.js?v=line-1" defer></script>
+    <script type="module" src="/factory-3d.js?v=line-1"></script>
   </head>
   <body class="pitch-page technology-page deck-dark">
     <a class="skip" href="#presentation">Skip to presentation</a>
@@ -65,24 +65,24 @@
         <div class="tech-hero-inner">
           <div class="tech-copy p-hero-copy">
             <p class="tech-label">Yugo Robotics</p>
-            <h1>Robot fleets for<br /><span class="hero-highlight">pharma packaging</span></h1>
-            <p class="tech-lead">We’re building affordable arms for round-the-clock packaging. Our first simulation checks sealed cartons before transfer. Yugo hardware demos are coming soon.</p>
+            <h1>One flexible cell.<br /><span class="hero-highlight">Multiple tasks.</span></h1>
+            <p class="tech-lead">Yugo coordinates I2RT arms for assembly and inspection on premises. Our target is one operator’s workload at one-third of the annual running cost, with 24/7 lights-out capability.</p>
           </div>
           <div class="studio-slot">
-            <img class="studio-still" src="/assets/packaging-cell.webp" width="1680" height="945" alt="Yugo carton simulation with two black I2RT YAM arms and a code reader" decoding="async" />
+            <img class="studio-still" src="/assets/flexible-cell.webp" width="1680" height="945" alt="Two black I2RT YAM arms assembling a metal housing and insert in a Yugo simulation" decoding="async" />
             <div class="tech-studio factory-scene" data-dark-studio data-factory-scene data-render="fallback">
               <div class="factory-viewport">
                 <img
                   class="factory-fallback"
-                  src="/assets/packaging-cell.webp"
-                  alt="Two black I2RT YAM arms demonstrating a sealed carton transfer"
+                  src="/assets/flexible-cell.webp"
+                  alt="Two black I2RT YAM arms assembling a housing and insert"
                   width="1317"
                   height="968"
                 /><canvas
                   class="factory-canvas"
                   tabindex="0"
                   role="img"
-                  aria-label="Interactive 3D workcell. One arm places a sealed carton on the reader. A second arm transfers it after a simulated code match. Drag to rotate, or use arrow keys. Press Home to reset the view."
+                  aria-label="Interactive 3D workcell. Two arms stage components in parallel, assemble them and wait for an inspection before advancing the line. Drag to rotate, or use arrow keys. Press Home to reset the view."
                 ></canvas
                 ><button
                   type="button"
@@ -96,8 +96,8 @@
               </div>
               <div class="studio-caption">
                 <span><a href="/assets/yam-license.txt">I2RT YAM</a> · Simulation</span>
-                <span class="studio-phases" aria-label="Pick, scan, then transfer">
-                  <b>Pick</b><i>→</i><b>Scan</b><i>→</i><b>Transfer</b>
+                <span class="studio-phases" aria-label="Load, assemble, then inspect">
+                  <b>Load</b><i>→</i><b>Fit</b><i>→</i><b>Inspect</b>
                 </span>
               </div>
             </div>
@@ -114,22 +114,22 @@
         <div class="tech-split">
           <div class="tech-copy">
             <p class="tech-label">Changeovers</p>
-            <h2>What changes with <em>a new carton?</em></h2>
-            <p>A new carton format can change the grip width, where the reader sees the code and which code the order requires.</p>
+            <h2>What changes with <em>a new product?</em></h2>
+            <p>When a housing changes size, both arms need a new sequence. The grip, fixture position and fit check all have to agree.</p>
             <p>With Yugo, engineers can reuse the robot connections and edit the job in Python. They test the revised sequence before production resumes.</p>
           </div>
           <dl class="detail-list">
             <div>
               <dt><svg class="p-ic" aria-hidden="true"><use href="#i-cube" /></svg>Grasp</dt>
-              <dd>Check that the gripper can hold the wider carton.</dd>
+              <dd>Check that the gripper can hold the wider housing.</dd>
             </div>
             <div>
               <dt><svg class="p-ic" aria-hidden="true"><use href="#i-pick-place" /></svg>Placement</dt>
-              <dd>Position the code inside the reader’s field of view.</dd>
+              <dd>Align the insert with the bore after the first arm clears the fixture.</dd>
             </div>
             <div>
               <dt><svg class="p-ic" aria-hidden="true"><use href="#i-target" /></svg>Verification</dt>
-              <dd>Match the carton to the order before the second arm moves.</dd>
+              <dd>Check the fit before releasing the assembly.</dd>
             </div>
           </dl>
         </div>
@@ -219,74 +219,65 @@
           <div class="tech-copy">
             <p class="tech-label">Python in motion</p>
             <h2>One job, <em>two robots</em></h2>
-            <p class="tech-lead">The first arm presents a sealed carton. A mismatched code pauses the handoff. Try both outcomes in the <a href="/#platform">interactive simulation →</a></p>
+            <p class="tech-lead">The arms prepare components in parallel, then share a fixture. A raised insert stops the cycle. Test it in the <a href="/#platform">interactive simulation →</a></p>
             <div class="assembly-code">
               <div class="code-top">
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code" /></svg>carton.py</span>
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code" /></svg>assembly.py</span>
                 Example policy
               </div>
-              <pre aria-label="Illustrative carton check in Python"><code><span class="op-pick">arm_1.pick(infeed)</span>
-<span class="op-place">arm_1.place(reader)</span>
-<span class="op-clear">arm_1.retract()</span>
-<span class="op-scan">code = reader.scan()</span>
-<span class="op-hold">if code != order.code:
-    cell.hold()</span>
-else:
-<span class="op-collect">    arm_2.pick(reader)</span>
-<span class="op-pack">    arm_2.place(outfeed)</span></code></pre>
+              <pre aria-label="Illustrative two-arm assembly sequence in Python"><code><span class="op-pick">with cell.parallel():</span>
+<span class="op-place">    left.load(housing)</span>
+<span class="op-place">    right.pick(insert)</span>
+<span class="op-clear">left.retract()</span>
+<span class="op-fit">right.fit(insert)</span>
+<span class="op-retract">right.retract()</span>
+<span class="op-scan">if gauge.seated():</span>
+<span class="op-release">    line.advance()</span>
+<span class="op-hold">else: cell.hold()</span></code></pre>
             </div>
           </div>
           <div class="studio-slot">
-            <img class="studio-still" src="/assets/packaging-cell.webp" width="1680" height="945" alt="Yugo carton simulation with two black I2RT YAM arms and a code reader" decoding="async" />
+            <img class="studio-still" src="/assets/flexible-cell.webp" width="1680" height="945" alt="Two black I2RT YAM arms assembling a metal housing and insert in a Yugo simulation" decoding="async" />
           </div>
         </div>
       </article>
 
-      <article class="slide" id="beachhead" aria-label="Slide 7 of 11: Packaging workflow" hidden>
+      <article class="slide" id="beachhead" aria-label="Slide 7 of 11: Assembly workflow" hidden>
         <div>
           <div class="deck-intro">
-            <p class="tech-label">Packaging workflow</p>
-            <h2>One sealed carton. <em>Three checks.</em></h2>
-            <p>Here’s what we want to verify before moving from simulation to a packaging line.</p>
+            <p class="tech-label">Assembly workflow</p>
+            <h2>One cell. <em>Three operations.</em></h2>
+            <p>Overlapping tasks and adding unattended hours could increase output. We’ll measure accepted assemblies per hour and operator interventions.</p>
           </div>
           <div class="tech-steps use-cases">
             <article>
-              <div class="p-use-preview"><img src="/assets/carton-1.webp" alt="" width="780" height="520" /></div>
-              <h3>Pick</h3><p>Is the carton in position for the first arm?</p>
+              <div class="p-use-preview"><img src="/assets/operation-1.webp" alt="" width="780" height="520" /></div>
+              <h3>Load</h3><p>Stage both parts in parallel.</p>
             </article>
             <article>
-              <div class="p-use-preview"><img src="/assets/carton-2.webp" alt="" width="780" height="520" /></div>
-              <h3>Scan</h3><p>Does the carton code match the order?</p>
+              <div class="p-use-preview"><img src="/assets/operation-2.webp" alt="" width="780" height="520" /></div>
+              <h3>Assemble</h3><p>Fit the insert into the housing.</p>
             </article>
             <article>
-              <div class="p-use-preview"><img src="/assets/carton-3.webp" alt="" width="780" height="520" /></div>
-              <h3>Transfer</h3><p>Is the outbound position clear for the second arm?</p>
+              <div class="p-use-preview"><img src="/assets/operation-3.webp" alt="" width="780" height="520" /></div>
+              <h3>Inspect</h3><p>Advance only if the insert sits flush.</p>
             </article>
           </div>
         </div>
       </article>
 
-      <article class="slide" id="model" aria-label="Slide 8 of 11: Pricing per robot" hidden>
+      <article class="slide" id="model" aria-label="Slide 8 of 11: Cell economics" hidden>
         <div class="tech-split">
           <div class="tech-copy">
-            <p class="tech-label">Business model</p>
-            <h2>An affordable <em>first arm</em></h2>
-            <p>We’re targeting 10–20% of the price of a comparable industrial arm, below one employee’s annual salary. Final prices are still to come.</p>
-            <p><a href="/#pricing">See pricing targets →</a></p>
+            <p class="tech-label">Illustrative European factory</p>
+            <h2>Target payback<br><em>1.2 years</em></h2>
+            <p>€38,400 installed ÷ €32,000 annual savings. This scenario assumes the cell offsets one full gross salary and assigns no value to extra output.</p>
+            <p><a href="/#pricing">See assumptions →</a></p>
           </div>
           <dl class="detail-list">
-            <div>
-              <dt><svg class="p-ic" aria-hidden="true"><use href="#i-code" /></svg>Task training</dt>
-              <dd>We develop and test the program for your parts, tooling and quality requirements.</dd>
-            </div>
-            <div>
-              <dt><svg class="p-ic" aria-hidden="true"><use href="#i-clock" /></svg>Working hours</dt>
-              <dd>We’re designing for lights-out shifts with local sensing and execution.</dd>
-            </div>
-            <div>
-              <dt><svg class="p-ic" aria-hidden="true"><use href="#i-layers" /></svg>Expansion</dt>
-              <dd>Reuse the task on another Yugo arm and verify it at the new station.</dd>
-            </div>
+            <div><dt>€48,000 / year</dt><dd>One operator’s assumed gross salary.</dd></div>
+            <div><dt>€16,000 / year</dt><dd>Target running cost including power, maintenance and oversight.</dd></div>
+            <div><dt>€32,000 / year</dt><dd>Illustrative difference before the upfront investment.</dd></div>
           </dl>
         </div>
       </article>
@@ -296,14 +287,14 @@ else:
           <div class="deck-intro">
             <p class="tech-label">Cell integration</p>
             <h2>What carries over to <em>the next job?</em></h2>
-            <p>When the next carton format arrives, engineers can reuse the connections to existing equipment and focus on the steps that change.</p>
+            <p>When the next housing design arrives, engineers can reuse the connections to existing equipment and focus on the steps that change.</p>
           </div>
           <table class="reuse-table">
             <thead><tr><th scope="col">In the cell</th><th scope="col">What the team can reuse</th><th scope="col">What the team checks again</th></tr></thead>
             <tbody>
               <tr><th scope="row">Robot and tools</th><td>Controller connections and gripper commands</td><td>Grip width, reach and clearance for the new part</td></tr>
-              <tr><th scope="row">Python program</th><td>Skills for picking, placing and scanning</td><td>Placement coordinates, code position and task sequence</td></tr>
-              <tr><th scope="row">Quality control</th><td>Local records and the operator approval process</td><td>Placement tolerance, code match and recovery after a fault</td></tr>
+              <tr><th scope="row">Python program</th><td>Skills for picking, assembly and inspection</td><td>Placement coordinates, insert position and task sequence</td></tr>
+              <tr><th scope="row">Quality control</th><td>Local records and the operator approval process</td><td>Placement tolerance, seating depth and recovery after a fault</td></tr>
             </tbody>
           </table>
         </div>
@@ -340,7 +331,7 @@ else:
         <div class="tech-hero-inner">
           <div class="tech-copy">
             <p class="tech-label">Yugo Robotics</p>
-            <h2>What should a Yugo arm <em>do next?</em></h2>
+            <h2>What should a Yugo cell <em>do next?</em></h2>
             <p class="tech-lead">Demos are coming soon. Tell us what task you’d like to see in your factory or lab.</p>
             <div class="hero-actions">
               <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20Robotics%20deployment">Plan deployment <span aria-hidden="true">→</span></a>
@@ -349,7 +340,7 @@ else:
             <a class="contact" href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a>
           </div>
           <div class="studio-slot">
-            <img class="studio-still" src="/assets/packaging-cell.webp" width="1680" height="945" alt="Yugo carton simulation with two black I2RT YAM arms and a code reader" decoding="async" />
+            <img class="studio-still" src="/assets/flexible-cell.webp" width="1680" height="945" alt="Two black I2RT YAM arms assembling a metal housing and insert in a Yugo simulation" decoding="async" />
           </div>
         </div>
       </article>
@@ -362,8 +353,8 @@ else:
       ><a href="#approach" data-go="3"><span>04</span>On-premises execution</a
       ><a href="#foundation" data-go="4"><span>05</span>Technology</a
       ><a href="#product" data-go="5"><span>06</span>Python in motion</a
-      ><a href="#beachhead" data-go="6"><span>07</span>Packaging workflow</a
-      ><a href="#model" data-go="7"><span>08</span>Pricing per robot</a
+      ><a href="#beachhead" data-go="6"><span>07</span>Assembly workflow</a
+      ><a href="#model" data-go="7"><span>08</span>Cell economics</a
       ><a href="#advantage" data-go="8"><span>09</span>Cell integration</a
       ><a href="#milestones" data-go="9"><span>10</span>Deployment plan</a
       ><a href="#next" data-go="10"><span>11</span>Build with us</a>

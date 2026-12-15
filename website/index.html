@@ -7,11 +7,11 @@
     <link rel="canonical" href="https://yugo-robotics.vercel.app/" />
     <meta property="og:url" content="https://yugo-robotics.vercel.app/" />
     <meta property="og:site_name" content="Yugo Robotics" />
-    <title>Yugo Robotics — Robot arms for pharmaceutical packaging</title>
-    <meta name="description" content="Explore Yugo’s pharmaceutical packaging simulation. Two arms check sealed cartons against an order before transfer. Demos coming soon." />
-    <meta property="og:title" content="Yugo Robotics — Robot arms for pharmaceutical packaging" />
-    <meta property="og:description" content="One arm, many tasks. Yugo is designing fleets for round-the-clock operation on premises. Demos coming soon." />
-    <meta property="og:image" content="https://yugo-robotics.vercel.app/assets/packaging-cell.webp" />
+    <title>Yugo Robotics — Flexible robotic cells for lights-out production</title>
+    <meta name="description" content="Yugo is building robotic cells that coordinate assembly, inspection and material flow on premises. Explore our 24/7 operating target and payback example. Demos coming soon." />
+    <meta property="og:title" content="Yugo Robotics — Flexible robotic cells for lights-out production" />
+    <meta property="og:description" content="Two arms, one production cell. Designed for lights-out assembly and inspection on premises. Demos coming soon." />
+    <meta property="og:image" content="https://yugo-robotics.vercel.app/assets/flexible-cell.webp" />
     <link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -19,22 +19,41 @@
     <link rel="stylesheet" href="/landing.css?v=nav-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
-    <link rel="stylesheet" href="/technology.css?v=cartons-1" />
-    <link rel="stylesheet" href="/assembly.css?v=cartons-1" />
+    <link rel="stylesheet" href="/technology.css?v=line-1" />
+    <link rel="stylesheet" href="/assembly.css?v=line-1" />
     <style>
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
       #platform .trial {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;margin:20px auto 0;padding-inline:12px;font-size:14px}
       #platform .trial button {color:#1437c5;padding:10px 15px;border:1px solid #c8d3fb;background:#f6f8ff;border-radius:6px;cursor:pointer}
       #platform .trial button:hover {background:#e8edff}
-      #platform .trial:has(button[hidden]) {display:none}
-      #platform:has(.carton-held) [data-status],.carton-held [data-held] {color:#af2f14}
-      #applications .carton-photo {display:block;width:100%;height:auto;border-radius:9px}
+      #platform .trial:has([data-night][hidden]) {display:none}
+      #platform:has(.fit-held) [data-status],.fit-held [data-held] {color:#af2f14}
+      #applications .operation-photo {display:block;width:100%;height:auto;border-radius:9px}
+      #platform .tech-studio.night {background:radial-gradient(ellipse at center,#353c49,#0e121b);border-radius:12px}
+      #platform .night .studio-caption,#platform .night .studio-phases b {color:#eef2ff}
+      #platform .night .studio-caption {padding:0 12px 12px}
+      #platform .trial button[hidden] {display:none}
+      #pricing {scroll-margin-top:64px}
+      .cell-cost {display:grid;grid-template-columns:1.2fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;margin:40px auto 20px;max-width:980px}
+      .cell-cost>div {padding:clamp(22px,3.8vw,48px)}
+      .cell-cost small {font:12px/1.5 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.025em}
+      .cost-comparison p {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 9px;font-size:clamp(15px,1.4vw,18px)}
+      .cost-comparison strong {font-variant-numeric:tabular-nums;color:var(--ink)}
+      .cost-bar {height:13px;background:#1a1b20}
+      .cost-blue {background:linear-gradient(to right,var(--blue) 33.3333%,#e8ebfa 33.3333%)}
+      .cost-comparison .difference {border-top:1px solid var(--line);padding-top:18px;margin-bottom:0}
+      .difference strong {color:var(--blue)}
+      .payback {display:flex;flex-direction:column;justify-content:center;background:#10131a;color:white}
+      .payback strong {display:block;font-size:clamp(46px,5.3vw,72px);line-height:1.08;letter-spacing:-.055em;font-weight:560;margin:22px 0 14px}
+      .payback p {color:#ccd4e6;line-height:1.5}
+      .cost-note {font-size:14px;line-height:1.55;max-width:810px;margin:auto;text-wrap:pretty}
+      @media(max-width:740px){.cell-cost{grid-template-columns:1fr}}
       @media(max-width:680px){.landing-page .hero h1{font-size:min(9.4vw,48px)}}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=speed-1" defer></script>
-    <script src="/hero-signal.js?v=cartons-1" defer></script>
-    <script type="module" src="/factory-3d.js?v=cartons-1"></script>
+    <script src="/hero-signal.js?v=line-1" defer></script>
+    <script type="module" src="/factory-3d.js?v=line-1"></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -119,18 +138,18 @@
         <canvas class="hero-signal" id="hero-signal" aria-hidden="true"></canvas>
         <div class="hero-composio-inner">
           <h1
-            aria-label="Yugo robot arms for round-the-clock pharmaceutical carton handling"
+            aria-label="One robotic cell designed for assembly and inspection around the clock"
           >
-            <span class="hero-first">Yugo robot arms</span>
+            <span class="hero-first">One robotic cell</span>
             <span class="hero-second"
-              ><span>built to</span> <span data-hero-rotator>lift cartons</span>
+              ><span>built to</span> <span data-hero-rotator>assemble</span>
               <span class="hero-highlight">24/7</span></span
             >
           </h1>
-          <p class="hero-product">We’re building affordable robot fleets for pharmaceutical packaging. Our first simulation checks the code on a sealed carton before it moves down the line.</p>
+          <p class="hero-product">Yugo is building flexible cells that take on one operator’s workload across multiple tasks. Our goal is higher output, even with the lights off, at one-third of the annual labor cost.</p>
           <div class="hero-actions">
             <a class="button hero-primary" href="#platform">See simulation</a
-            ><a class="button hero-outline" href="#pilot">Demos coming soon</a>
+            ><a class="button hero-outline" href="#pricing">See the economics</a>
           </div>
         </div>
         <div class="cx-logo-cloud">
@@ -141,7 +160,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M2 7 12 2l10 5-10 5zM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5v4" />
                 </svg>
-                <span>Packaging</span>
+                <span>Assembly</span>
               </a>
               <a href="#applications">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -153,19 +172,19 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
                 </svg>
-                <span>Carton handling</span>
+                <span>Machine tending</span>
               </a>
               <a href="#applications">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M2 3h20v18H2zM5 6h10v11H5zM10 6v5m-2 0h4m-5 4h6M18 7h1m-1 4h1" />
                 </svg>
-                <span>Code checks</span>
+                <span>Inspection</span>
               </a>
               <a href="#applications">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 2l9 5v10l-9 5-9-5V7zM12 7l4.4 2.5v5L12 17l-4.4-2.5v-5z" />
                 </svg>
-                <span>Order matching</span>
+                <span>Line control</span>
               </a>
               <a href="#cell">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -208,9 +227,9 @@
       <div class="light-sections">
         <section id="platform" class="platform" style="scroll-margin-top:54px">
           <div class="section-heading">
-            <h2>One carton. <em>Two arms.</em></h2>
-            <p>One arm sets a sealed carton on the reader. If its code matches the order, the other arm moves it to the outbound belt. A mismatch pauses the handoff.</p>
-            <p class="model-credit">Yugo simulation · <a href="/assets/yam-license.txt">I2RT YAM arm models</a> · Simulated scan</p>
+            <h2>Two arms. <em>One continuous line.</em></h2>
+            <p>While one arm loads a housing, the other picks up an insert. They share the fixture in sequence. A gauge checks the fit before the line advances. Try a bad fit to see how the cell responds.</p>
+            <p class="model-credit">Yugo simulation · <a href="/assets/yam-license.txt">I2RT YAM arm models</a> · Illustrative cycle</p>
           </div>
           <div class="cx-demo python-demo">
             <div class="cx-demo-rail" role="tablist" aria-label="Explore the Yugo workflow">
@@ -247,7 +266,7 @@
               </div>
               <div id="workflow-content">
                 <div data-stage="task" data-title="TASK INSTRUCTION">
-                  <h3>“Transfer only cartons marked A01.”</h3>
+                  <h3>“Fit the insert and release the assembly only if it sits flush.”</h3>
                 </div>
                 <div data-stage="policy" data-title="ON-PREMISES POLICY" aria-hidden="true">
                   <h3>Yugo writes a Python program using this cell’s skills.</h3>
@@ -264,11 +283,11 @@
                   <h3>Both arms follow the approved policy on premises.</h3>
                 </div>
                 <div data-stage="verify" data-title="COMPLETION CHECK" aria-hidden="true">
-                  <h3>The reader compares the carton code with the order.</h3>
+                  <h3>The gauge checks whether the insert sits flush.</h3>
                   <dl class="workflow-details">
-                    <div><dt>Order code</dt><dd>A01</dd></div>
-                    <div><dt>Carton code</dt><dd data-held="B02">A01</dd></div>
-                    <div><dt>Result</dt><dd data-held="Held for review">Transferred</dd></div>
+                    <div><dt>Housing</dt><dd>Located</dd></div>
+                    <div><dt>Insert</dt><dd data-held="Raised">Seated</dd></div>
+                    <div><dt>Result</dt><dd data-held="Held for review">Released</dd></div>
                   </dl>
                 </div>
                 <div data-stage="log" data-title="LOCAL RECORD" aria-hidden="true">
@@ -277,25 +296,25 @@
                     <li><time>09:41:02</time>Task received</li>
                     <li><time>09:41:03</time>Policy generated</li>
                     <li><time>09:41:18</time>Operator approved</li>
-                    <li><time>09:41:24</time>Carton on reader</li>
-                    <li><time>09:41:26</time><span data-held="Code mismatch">Code matched</span></li>
-                    <li><time>09:41:27</time><span data-held="Transfer paused">Carton transferred</span></li>
+                    <li><time>09:41:24</time>Insert fitted</li>
+                    <li><time>09:41:26</time><span data-held="Fit failed">Fit verified</span></li>
+                    <li><time>09:41:27</time><span data-held="Line paused">Assembly released</span></li>
                   </ol>
                 </div>
                 <div class="assembly-code">
                   <div class="code-top">
-                    <span><svg viewBox="0 0 24 24" role="presentation"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>carton.py</span>
+                    <span><svg viewBox="0 0 24 24" role="presentation"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
                     Example policy
                   </div>
-                  <pre aria-label="Illustrative carton check in Python"><code><span class="op-pick">arm_1.pick(infeed)</span>
-<span class="op-place">arm_1.place(reader)</span>
-<span class="op-clear">arm_1.retract()</span>
-<span class="op-scan">code = reader.scan()</span>
-<span class="op-hold">if code != order.code:
-    cell.hold()</span>
-else:
-<span class="op-collect">    arm_2.pick(reader)</span>
-<span class="op-pack">    arm_2.place(outfeed)</span></code></pre>
+                  <pre aria-label="Illustrative two-arm assembly sequence in Python"><code><span class="op-pick">with cell.parallel():</span>
+<span class="op-place">    left.load(housing)</span>
+<span class="op-place">    right.pick(insert)</span>
+<span class="op-clear">left.retract()</span>
+<span class="op-fit">right.fit(insert)</span>
+<span class="op-retract">right.retract()</span>
+<span class="op-scan">if gauge.seated():</span>
+<span class="op-release">    line.advance()</span>
+<span class="op-hold">else: cell.hold()</span></code></pre>
                 </div>
               </div>
               <div class="workflow-actions">
@@ -318,15 +337,15 @@ else:
                 <div class="factory-viewport">
                   <img
                     class="factory-fallback assembly-still"
-                    src="/assets/packaging-cell.webp"
-                    alt="Two black I2RT YAM arms demonstrating a sealed carton transfer"
+                    src="/assets/flexible-cell.webp"
+                    alt="Two black I2RT YAM arms assembling a housing and insert"
                     width="1680"
                     height="945"
                   /><canvas
                     class="factory-canvas"
                     tabindex="0"
                     role="img"
-                    aria-label="Interactive 3D workcell. One arm places a sealed carton on the reader. A second arm transfers it after a simulated code match. Drag to rotate, or use arrow keys. Press Home to reset the view."
+                    aria-label="Interactive 3D workcell. Two arms stage components in parallel, assemble them and wait for an inspection before advancing the line. Drag to rotate, or use arrow keys. Press Home to reset the view."
                   ></canvas
                   ><button
                     type="button"
@@ -340,19 +359,40 @@ else:
                 </div>
                 <div class="studio-caption">
                   <span>Cell 01 <i>/</i> 3D simulation</span>
-                  <span class="studio-phases" aria-label="Pick, scan, then transfer">
-                    <b>Pick</b><i>→</i><b>Scan</b><i>→</i><b>Transfer</b>
+                  <span class="studio-phases" aria-label="Load, assemble, then inspect">
+                    <b>Load</b><i>→</i><b>Fit</b><i>→</i><b>Inspect</b>
                   </span>
                 </div>
               </div>
             </div>
           </div>
-          <div class="trial"><span data-status role="status"></span><button type="button" data-trial hidden>Test a mismatched code</button></div>
+          <div class="trial"><span data-status role="status"></span><button type="button" data-trial hidden>Simulate a bad fit</button><button type="button" data-night aria-pressed="false" hidden>Turn room lights off</button></div>
+        </section>
+        <section id="pricing" aria-labelledby="economics-title">
+          <div class="section-heading">
+            <h2 id="economics-title">Can one cell run on <em>⅓ of one salary?</em></h2>
+            <p>Our target is a cell that takes on one operator’s recurring workload. Here’s what that could mean for a European factory paying €48,000 in gross salary per year.</p>
+          </div>
+          <div class="cell-cost">
+            <div class="cost-comparison">
+              <small>Annual cost comparison · Example</small>
+              <p>One gross salary <strong>€48,000</strong></p><div class="cost-bar"></div>
+              <p>Target cell running cost <strong>€16,000</strong></p><div class="cost-bar cost-blue"></div>
+              <p class="difference">Annual savings <strong>€32,000</strong></p>
+            </div>
+            <div class="payback">
+              <small>Illustrative simple payback</small>
+              <strong>1.2 years</strong>
+              <p>€38,400 upfront ÷ €32,000 saved per year</p>
+            </div>
+          </div>
+          <p class="cost-note">This example assumes the full salary cost is avoided and €16,000 covers annual operation, including energy, maintenance and oversight. €38,400 is the installed cost that would achieve this payback, not a quoted price. The calculation gives no credit for extra output.</p>
+          <a class="button" href="#pilot">Discuss your production line →</a>
         </section>
         <section id="cell">
           <div class="section-heading">
             <h2>Inside a <em>Yugo workstation</em></h2>
-            <p>We’re building our own arms and software. This simulation uses I2RT reference hardware to explore the workflow before Yugo hardware demos.</p>
+            <p>Yugo coordinates I2RT robot arms, tooling, sensors and on-site software as one cell. For lights-out operation, the cell needs its own sensing and lighting, a reliable parts supply and a way to call for help.</p>
           </div>
           <div class="cx-integration-grid">
             <div class="cx-integration">
@@ -368,7 +408,7 @@ else:
                   <path d="M4 20h16M6 20V9h12v11M9 9V5h6v4M9 13h6M9 16h6" /></svg
               ></span>
               <h3>Six-axis arm</h3>
-              <p>Our compact Yugo arm.</p>
+              <p>I2RT YAM reference hardware.</p>
             </div>
             <div class="cx-integration">
               <span class="cx-integration-icon"
@@ -451,27 +491,24 @@ else:
         </section>
         <section id="applications">
           <div class="section-heading">
-            <h2>Inside the <em>carton check</em></h2>
-            <p>Our first focus is secondary packaging. Both arms handle the sealed outer carton throughout the cycle.</p>
+            <h2>More output <em>from the same station.</em></h2>
+            <p>Running independent steps together can shorten a cycle. Extending production beyond staffed shifts could add more hours. Both gains need to be measured on the line.</p>
           </div>
           <div class="application-use-cases">
             <article>
-              <img class="carton-photo" src="/assets/carton-1.webp" width="780" height="520" alt="Pick stage in the 3D carton simulation" loading="lazy" />
-              <h3><span aria-hidden="true">01</span>Pick</h3>
-              <p>One arm lifts a sealed carton from the infeed belt.</p>
-              <details><summary aria-label="Show pick checks"></summary><p>Check that a carton is present. If the infeed is empty, the arm should wait.</p></details>
+              <img class="operation-photo" src="/assets/operation-1.webp" width="780" height="520" alt="Parallel loading in the simulated cell" loading="lazy" />
+              <h3><span aria-hidden="true">01</span>Parallel loading</h3>
+              <p>Both arms prepare parts at once. The second arm is ready as soon as the first clears the fixture.</p><details><summary aria-label="More about parallel loading"></summary><p>Compare full cycle time against the same operations performed one after another.</p></details>
             </article>
             <article>
-              <img class="carton-photo" src="/assets/carton-2.webp" width="780" height="520" alt="Check stage in the 3D carton simulation" loading="lazy" />
-              <h3><span aria-hidden="true">02</span>Check</h3>
-              <p>The reader compares the simulated carton code with the order.</p>
-              <details><summary aria-label="Show check checks"></summary><p>Try the mismatch option above. The example changes the code from A01 to B02 and holds the carton for review.</p></details>
+              <img class="operation-photo" src="/assets/operation-2.webp" width="780" height="520" alt="Coordinated assembly in the simulated cell" loading="lazy" />
+              <h3><span aria-hidden="true">02</span>Coordinated assembly</h3>
+              <p>One arm aligns the housing. The second seats the insert in the same fixture.</p><details><summary aria-label="More about coordinated assembly"></summary><p>For a new product, teams can reuse shared motions and test the grip, alignment and tooling for the new geometry.</p></details>
             </article>
             <article>
-              <img class="carton-photo" src="/assets/carton-3.webp" width="780" height="520" alt="Transfer stage in the 3D carton simulation" loading="lazy" />
-              <h3><span aria-hidden="true">03</span>Transfer</h3>
-              <p>The second arm moves a matching carton to the outbound belt.</p>
-              <details><summary aria-label="Show transfer checks"></summary><p>Check the destination before transfer. A blocked belt should leave the carton at the reader.</p></details>
+              <img class="operation-photo" src="/assets/operation-3.webp" width="780" height="520" alt="In-line inspection in the simulated cell" loading="lazy" />
+              <h3><span aria-hidden="true">03</span>In-line inspection</h3>
+              <p>The cell checks the fit and pauses a failed assembly for review.</p><details><summary aria-label="More about in-line inspection"></summary><p>For lights-out shifts, track accepted parts per hour, stoppages and how often a person needs to intervene.</p></details>
             </article>
           </div>
           <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">→</span></button>
@@ -496,7 +533,7 @@ else:
               <div class="track"><i></i></div>
             </div>
           </div>
-          <p class="fine">This separate simulation measures motion alone. It does not measure carton throughput. Yugo hardware speed and accuracy still need testing.</p>
+          <p class="fine">This separate simulation measures motion alone. It does not measure cell throughput. Yugo hardware speed and accuracy still need testing.</p>
           <a class="model-result" href="/technology#training">
             <span class="model-score">96<span>/100</span></span>
             <span class="model-text"><strong>GPT-6.3 Astra leads AA-Robotics v0.1</strong>
@@ -595,8 +632,7 @@ else:
                       <span class="cx-feature-status">READY</span>
                     </div>
                     <pre class="cx-feature-code"><code><span class="cx-code-muted"># local policy · cell 01</span>
-code = reader.scan()
-if code != order.code:
+if not gauge.seated():
     cell.hold()</code></pre>
                     <div class="cx-feature-checks">
                       <span><b>✓</b> Skill API checks</span><span><b>✓</b> Cell constraints</span
@@ -708,7 +744,7 @@ if code != order.code:
           <div class="section-heading">
             <h2>From one station <em>to a fleet.</em></h2>
             <p>
-              We’re designing the arm and software together so teams can set up the first station quickly and reuse what works.</p>
+              Start with one operator’s sequence of tasks. Once a cell meets its quality and output targets, reuse the program at the next station.</p>
           </div>
           <div class="origin-grid">
             <article>
@@ -723,9 +759,9 @@ if code != order.code:
               >
                 <path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3" />
               </svg>
-              <h3>Set up one arm</h3>
-              <p>Match a Yugo arm and gripper to the parts, fixtures and available space.</p>
-              <a href="#cell">Yugo hardware →</a>
+              <h3>Configure the cell</h3>
+              <p>Match I2RT arms, grippers and gauges to the parts, fixtures and available space.</p>
+              <a href="#cell">Cell hardware →</a>
             </article>
             <article>
               <svg
@@ -755,50 +791,17 @@ if code != order.code:
               >
                 <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M7 12l5-5 5 5-5 5z" />
               </svg>
-              <h3>Add another arm</h3>
-              <p>Copy the skill to another Yugo arm, calibrate it for that station and verify the result locally.</p>
+              <h3>Replicate the cell</h3>
+              <p>Calibrate the next station and verify each handoff before running the full sequence.</p>
               <a href="#pilot">Request a demo →</a>
             </article>
-          </div>
-        </section>
-        <section id="pricing">
-          <div class="section-heading">
-            <h2>What should a <em>robot arm cost?</em></h2>
-            <p>Our goal is to price one Yugo arm below one employee’s annual salary.</p>
-          </div>
-          <div class="pricing-plan">
-            <div class="pricing-head">
-              <div>
-                <span class="pricing-label">TARGET HARDWARE PRICE</span>
-                <h3>10–20% of a comparable industrial arm’s price</h3>
-              </div>
-              <a class="button" href="#pilot">Request a demo <span>→</span></a>
-            </div>
-            <div class="pricing-components">
-              <div>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 8-4 4 4 4m6-8 4 4-4 4M13 5l-2 14" /></svg>
-                <h3>Faster setup</h3>
-                <p>A standard arm and reusable skills could reduce the number of steps we need to repeat at each station.</p>
-              </div>
-              <div>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="8" />
-                  <path d="M12 8v4l3 2" />
-                </svg>
-                <h3>Lights-out operation</h3>
-                <p>
-                  We’re designing for 24/7 shifts, even with the room lights off. Each task needs testing for sensing, part supply and recovery before unattended use.</p>
-              </div>
-            </div>
-            <p class="pricing-note">
-              These are design targets. Final pricing, tooling costs and operating hours will depend on the application. Demos are coming soon.</p>
           </div>
         </section>
         <section id="questions">
           <h2>Frequently asked questions</h2>
           <div class="faq-list">
             <details>
-              <summary>When can I see a Yugo arm in action?</summary>
+              <summary>When can I see a Yugo cell in action?</summary>
               <p>Hardware demos are coming soon. The interactive workcell above is a simulation. <a href="#pilot">Request a demo</a> and tell us what task you’d like to see.</p>
             </details>
             <details>
@@ -817,7 +820,7 @@ if code != order.code:
             </details>
             <details>
               <summary>Do I need to own a robot?</summary>
-              <p>No. We’re building our own arms and the software that runs them. You can add a Yugo station alongside existing machines without modifying their robot arms.</p>
+              <p>No. Yugo is designed to deploy as a complete cell, including the robot arms and local software. You can add a Yugo station alongside existing machines without modifying their robot arms.</p>
             </details>
             <details>
               <summary>Who approves the robot policy?</summary>
@@ -858,7 +861,7 @@ if code != order.code:
           <div class="cx-final-inner">
             <h2>Demos <em>coming soon.</em></h2>
             <p>
-              Tell us about your packaging line, the cartons you handle and the checks you’d like to see.</p>
+              Which tasks occupy one operator’s shift? Share the sequence, current output and operating hours so we can assess the fit for a Yugo cell.</p>
             <div class="hero-actions">
               <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20arm%20demo%20request">Request a demo <span>→</span></a
               ><a class="button" href="#platform">See it work</a>
@@ -883,7 +886,7 @@ if code != order.code:
     <div><h3>Resources</h3><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
     <div><h3>Contact</h3><button type="button" data-open-contact>Contact us</button><button type="button" data-open-brief>Plan deployment</button></div>
   </div>
-  <div class="legal"><span>Robot arms for factories and labs.</span><span>© 2026 Yugo Robotics</span></div>
+  <div class="legal"><span>Flexible cells for lights-out production.</span><span>© 2026 Yugo Robotics</span></div>
   <canvas id="halftone" aria-hidden="true"></canvas>
 </footer>
 <!-- site-footer:end -->
@@ -908,12 +911,12 @@ if code != order.code:
 <button type="submit" class="button blue">Send message <span aria-hidden="true">↗</span></button>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form></section>
-<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us where you’d use Yugo arms and what a successful run looks like.</p><form id="brief-form" data-inquiry="deployment">
+<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us where you’d use a Yugo cell and what a successful run looks like.</p><form id="brief-form" data-inquiry="deployment">
 <div class="inquiry-fields">
 <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
 <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
 <label>Company<input name="organization" autocomplete="organization" required maxlength="180"></label>
-<label>Number of Yugo arms<input type="number" name="robots" min="1" max="100000" required></label>
+<label>Number of robot arms<input type="number" name="robots" min="1" max="100000" required></label>
 <label>Workspace and tooling<input name="setup" required maxlength="500" placeholder="Lab bench, parts tray, machine or fixture"></label>
 <label>Location<input name="location" required maxlength="180" placeholder="Country and factory"></label>
 <label>Deployment timeline<select name="timeline" required><option value="">Select a timeline</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Exploring options</option></select></label>

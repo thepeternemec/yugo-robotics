@@ -33,9 +33,9 @@
   .python-demo:has([data-render='ready'][data-phase='clear']) .op-clear,
   .python-demo:has([data-phase='scan']) .op-scan,
   .python-demo:has([data-phase='hold']) .op-hold,
-  .python-demo:has([data-phase='collect']) .op-collect,
-  .python-demo:has([data-phase='pack']) .op-pack,
-  .python-demo:has([data-phase='return']) .op-pack {
+  .python-demo:has([data-phase='fit']) .op-fit,
+  .python-demo:has([data-phase='retract']) .op-retract,
+  .python-demo:has([data-phase='release']) .op-release {
     background: var(--active-fill, #183541);
     color: var(--active-ink, #8dffed);
     box-shadow: inset 2px 0 var(--active-edge, #8dffed);
@@ -87,8 +87,8 @@
 .cx-demo .studio-caption { color: #5b6275; }
 .cx-demo .studio-phases b { text-shadow: none; }
 .cx-demo :is([data-phase='pick'],[data-phase='place']) .studio-phases b:first-child,
-.cx-demo :is([data-phase='clear'], [data-phase='scan'], [data-phase='hold']) .studio-phases b:nth-child(3),
-.cx-demo :is([data-phase='collect'], [data-phase='pack'], [data-phase='return']) .studio-phases b:last-child {
+.cx-demo :is([data-phase='clear'], [data-phase='fit'], [data-phase='retract']) .studio-phases b:nth-child(3),
+.cx-demo :is([data-phase='scan'], [data-phase='hold'], [data-phase='release']) .studio-phases b:last-child {
   color: var(--blue);
   text-shadow: none;
 }

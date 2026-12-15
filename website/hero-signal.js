@@ -5,7 +5,7 @@
   const ctx = canvas.getContext('2d');
   const host = canvas.closest('.hero, .p-hero-slide');
   const rotator = document.querySelector('[data-hero-rotator]');
-  const words = [rotator?.textContent, 'check codes', 'sort cartons'];
+  const words = [rotator?.textContent, 'inspect', 'multitask'];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 680px)');
   const clamp = (x) => Math.max(0, Math.min(1, x));

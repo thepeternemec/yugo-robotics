@@ -1,4 +1,4 @@
-/* Yugo packaging simulation. I2RT YAM v1 model © I2RT Robotics, MIT license in assets/yam-license.txt. Geometry and timing are illustrative, not robot telemetry. */
+/* Yugo assembly simulation. I2RT YAM v1 model © I2RT Robotics, MIT license in assets/yam-license.txt. Geometry and timing are illustrative, not robot telemetry. */
 import * as THREE from './assets/three.module.min.js';
 
 const host = document.querySelector('[data-factory-scene]');
@@ -127,7 +127,7 @@ function initializeFactory(host,buffer) {
       return mesh(parent,geometry[i],i===2||i===3?graphite:carbon,-x,i<2?0:i<4?-1.135:-1.735);
     });
     const l=2.64,m=Math.hypot(2.45,.6),bias=Math.atan2(.6,2.45);
-    // Two-link inverse kinematics. Keep the tool vertical and the parallel jaws aligned across the carton.
+    // Two-link inverse kinematics. Keep the tool vertical and the parallel jaws aligned across the workpiece.
     return (p,open)=>{
       const dx=p.x-root.position.x,dz=p.z-root.position.z;
       const r=Math.hypot(dx,dz)-.2,h=p.y+2.436-1.135;
@@ -167,31 +167,52 @@ function initializeFactory(host,buffer) {
     box(track,side*1.25,.84,0,1.02,.08,1.06,graphite);
     for(const z of [-.49,.49])box(track,side*1.25,.527,z,1.02,.56,.076,edge);
     box(track,side*1.25,.888,0,.65,.012,.09,indicator);
-    const tag=plateText(side<0?'01  INFEED':'03  PACK',1.28,.205,'white','#191b20');
+    const tag=plateText(side<0?'01  HOUSING':'02  INSERT',1.28,.205,'white','#191b20');
     track.add(tag);tag.position.set(0,.134,.55);
   }
-  // Optical reader, shielded inspection bed and status strip.
-  box(table,0,.13,.88,1.72,.26,1.19,graphite);
-  box(table,0,.275,.88,1.65,.03,1.12,edge);
-  box(table,0,.3,.88,1.31,.026,.81,carbon);
-  box(table,0,.14,1.481,1.32,.048,.015,indicator);
-  box(table,0,.51,.28,1.18,.46,.24,graphite);
-  box(table,0,.52,.408,.9,.16,.023,carbon);
-  const light=new THREE.MeshBasicMaterial({color:'#3c89ff'});
-  box(table,0,.53,.425,.77,.033,.02,light);
-  const sweep=box(scene,0,.84,.88,.015,.006,.48,light);
-  const barcode=new THREE.Group();
-  for(let i=0;i<18;i++)box(barcode,.12+i*.02,.251,0,i%3?.006:.014,.004,.26,carbon);
-  function carton(){
-    const g=group(scene);
-    box(g,0,0,0,1.04,.5,.48,white);
-    box(g,-.34,0,0,.155,.503,.485,blue);
-    box(g,-.025,.06,.242,.34,.052,.006,graphite);
-    box(g,-.025,-.03,.242,.34,.02,.006,edge);
-    box(g,-.07,-.09,.242,.25,.02,.006,edge);
-    g.add(barcode.clone());return g;
+  // The center belt carries accepted assemblies out through the inspection hood.
+  box(table,0,.135,-.46,1.8,.27,3.98,graphite);
+  box(table,0,.29,-.46,1.44,.046,3.98,carbon);
+  for(const x of [-.82,.82]){
+    box(table,x,.29,-.46,.17,.1,3.98,plate);
+    box(table,x,.78,-1.69,.13,1.05,1.52,graphite);
+    box(table,x,.56,.88,.13,.5,.44,graphite);
+    box(table,x,.724,.88,.14,.032,.37,indicator);
   }
-  const item=carton(),spare=carton(),incoming=carton(),outgoing=carton();
+  box(table,0,1.33,-1.69,1.8,.13,1.52,edge);
+  box(table,0,1.335,-.925,1.65,.045,.02,indicator);
+  const title=plateText('03  INSPECT',1.22,.19,'white','#191b20');
+  table.add(title);title.position.set(0,.14,1.54);
+  const light=new THREE.MeshBasicMaterial({color:'#3c89ff'});
+  const sweep=box(scene,0,.93,.88,1.42,.012,.026,light);
+  const alloy=material('#bdc9da',.77,.25);
+  function lathe(g,radius,inner,y,h,finish){
+    const points=[[inner,y],[radius-.015,y],[radius,y+.014],[radius,y+h-.014],[radius-.014,y+h],[inner,y+h],[inner,y]];
+    mesh(g,new THREE.LatheGeometry(points.map(([x,z])=>new THREE.Vector2(x,z)),48),finish);
+  }
+  function housing(){
+    const g=group(scene);
+    const shape=new THREE.Shape();
+    const corners=[[-.45,-.24],[.45,-.24],[.52,-.17],[.52,.17],[.45,.24],[-.45,.24],[-.52,.17],[-.52,-.17]];
+    corners.forEach(([x,z],i)=>i?shape.lineTo(x,z):shape.moveTo(x,z));shape.closePath();
+    for(const x of [-.365,0,.365]){
+      const hole=new THREE.Path();hole.absarc(x,0,x===0?.146:.056,0,Math.PI*2,true);shape.holes.push(hole);
+    }
+    const body=new THREE.ExtrudeGeometry(shape,{depth:.292,bevelSegments:2,bevelSize:.014,bevelThickness:.014});
+    mesh(g,body,alloy,0,.014,0).rotation.x=-pi/2;
+    for(const x of [-.365,.365])box(g,x,.153,.255,.145,.05,.009,graphite);
+    lathe(g,.216,.145,.32,.045,edge);return g;
+  }
+  function insert(){
+    const g=group(scene);
+    lathe(g,.133,.085,0,.154,alloy);
+    lathe(g,.24,.085,.154,.228,blue);
+    lathe(g,.188,.085,.382,.04,alloy);
+    return g;
+  }
+  const base=housing(),bushing=insert();
+  const magazines=[base.clone(),base.clone(),bushing.clone(),bushing.clone()];
+  scene.add(...magazines);
   // Batch repeated hardware while leaving the moving links independent.
   table.updateMatrixWorld(true);
   const batches=new Map();
@@ -209,16 +230,17 @@ function initializeFactory(host,buffer) {
   const floor=mesh(scene,new THREE.PlaneGeometry(90,90),new THREE.ShadowMaterial({opacity:.16}),0,-.43,0);
   floor.rotation.x=-pi/2;floor.castShadow=false;
   const smooth=t=>t*t*(3-2*t);
+  // Both arms stage parts in parallel. Only one tool can occupy the center fixture.
   const steps=[
-    [0,-2.05,1.32,1.09,1],[.07,-2.05,.53,1.09,1],[.1,-2.05,.53,1.09,0],
-    [.16,-2.05,1.42,1.09,0],[.28,0,1.42,.88,0],[.34,0,.603,.88,0],[.37,0,.603,.88,1],
-    [.42,0,1.42,.88,1],[.54,-2.05,1.32,1.09,1],[1,-2.05,1.32,1.09,1]
+    [0,-2.05,1.32,1.09,1],[.065,-2.05,.44,1.09,1],[.1,-2.05,.44,1.09,0],
+    [.16,-2.05,1.39,1.09,0],[.265,0,1.39,.88,0],[.315,0,.513,.88,0],
+    [.34,0,.513,.88,1],[.39,0,1.38,.88,1],[.49,-2.05,1.32,1.09,1],[1,-2.05,1.32,1.09,1]
   ];
   const transfer=[
-    [0,2.05,1.32,1.09,1],[.54,2.05,1.32,1.09,1],[.615,0,1.42,.88,1],
-    [.65,0,.603,.88,1],[.68,0,.603,.88,0],[.73,0,1.42,.88,0],
-    [.83,2.05,1.42,1.09,0],[.875,2.05,.53,1.09,0],[.9,2.05,.53,1.09,1],
-    [.96,2.05,1.32,1.09,1],[1,2.05,1.32,1.09,1]
+    [0,2.05,1.32,1.09,1],[.14,2.05,1.32,1.09,1],[.22,2.05,.523,1.09,1],
+    [.25,2.05,.523,1.09,0],[.34,2.05,1.35,1.09,0],[.425,2,1.35,1.09,0],
+    [.545,0,1.4,.88,0],[.615,0,.807,.88,0],[.65,0,.807,.88,1],
+    [.71,0,1.44,.88,1],[.83,2.05,1.32,1.09,1],[1,2.05,1.32,1.09,1]
   ];
   const p=new THREE.Vector3(),q=new THREE.Vector3();
   function move(path,t,point,pose){
@@ -226,28 +248,44 @@ function initializeFactory(host,buffer) {
     const k=smooth((t-a[0])/(b[0]-a[0])),mix=j=>a[j]+(b[j]-a[j])*k;
     point.set(mix(1),mix(2),mix(3));pose(point,mix(4));
   }
+  const night=document.querySelector('[data-night]');
+  if(night){
+    night.hidden=false;
+    night.addEventListener('click',()=>{
+      const dim=night.getAttribute('aria-pressed')!=='true';
+      night.setAttribute('aria-pressed',String(dim));
+      night.textContent=dim?'Turn room lights on':'Turn room lights off';
+      host.classList.toggle('night',dim);
+      key.intensity=dim ? .48:3;
+      rim.intensity=dim?5:3.2;
+      scene.environmentIntensity=dim ? .14:.46;
+      render();
+    });
+  }
   const trial=document.querySelector('[data-trial]'), status=document.querySelector('[data-status]');
   const changes=host.closest('.cx-demo');
   let mismatch=false,held=false;
   function drawPose(t){
-    const simulatedCode=mismatch?'B02':'A01';
-    if(t>=.54 && simulatedCode!=='A01'){
-      t=.54;
-      held=true;
-    }
+    const stop=.845;
+    if(mismatch&&t>=stop){t=stop;held=true;}
     move(steps,t,p,left);move(transfer,t,q,right);
-    const feed=smooth(THREE.MathUtils.clamp((t-.93)/.07,0,1))*1.28;
-    incoming.position.set(-3.33+feed,.49,1.09);outgoing.position.set(3.33+feed,.49,1.09);
-    spare.position.set(-4.61+feed,.49,1.09);
-    if(t<.1)item.position.set(-2.05,.49,1.09);
-    else if(t<.34)item.position.copy(p);
-    else if(t<.68)item.position.set(0,.563,.88);
-    else if(t<.875)item.position.copy(q);
-    else item.position.set(2.05+feed,.49,1.09);
-    if((t>=.1&&t<.34)||(t>=.68&&t<.875))item.position.y-=.04;
-    sweep.visible=t>.42&&t<.54;sweep.position.x=-.5+(t-.42)/.12;sweep.position.y=.822;
-    indicator.color.set(held?'#f04123':t>.54&&t<.88?'#00ce96':'#337eff');
-    const phase=held?'hold':t<.1?'pick':t<.37?'place':t<.42?'clear':t<.54?'scan':t<.68?'collect':t<.9?'pack':'return';
+    const ramp=(a,b)=>smooth(THREE.MathUtils.clamp((t-a)/(b-a),0,1));
+    const feed=ramp(.72,.93)*1.28;
+    magazines.forEach((g,i)=>g.position.set((i<2?-1:1)*(3.33+(i%2)*1.28-feed),.24,1.09));
+    const belt=.88-2.67*ramp(.85,1);
+    if(t<.1)base.position.set(-2.05,.24,1.09);
+    else if(t<.315)base.position.copy(p).y-=.2;
+    else base.position.set(0,.313,belt);
+    if(t<.25)bushing.position.set(2.05,.24,1.09);
+    else if(t<.615)bushing.position.copy(q).y-=.283;
+    else bushing.position.set(0,.524,belt);
+    // A simulated seating fault leaves the flange proud of the housing.
+    const gap=mismatch ? .12*ramp(.55,.615):0;
+    bushing.position.y+=gap;
+    if(gap)move(transfer,t,q,(v,o)=>{v.y+=gap*(1-ramp(.65,.71));right(v,o)});
+    sweep.visible=t>.733&&t<stop;sweep.position.z=.58+.6*ramp(.733,stop);sweep.position.y=.956+gap;
+    indicator.color.set(held?'#ff3e1a':t>=stop?'#00ce96':'#337eff');
+    const phase=held?'hold':t<.14?'pick':t<.34?'place':t<.43?'clear':t<.65?'fit':t<.733?'retract':t<stop?'scan':'release';
     if(host.dataset.phase!==phase)host.dataset.phase=phase;
     host.style.setProperty('--cycle-progress',(100*t).toFixed(2)+'%');
   }
@@ -269,19 +307,19 @@ function initializeFactory(host,buffer) {
     play.disabled=motionReduced||lost||held;
     if(trial){
       trial.hidden=motionReduced||lost;
-      trial.textContent=mismatch?'Reset simulation':'Test a mismatched code';
-      status.textContent=held?'Code mismatch · Carton held':mismatch?'Testing mismatch…':'Expected code · A01';
-      changes.classList.toggle('carton-held',held);
+      trial.textContent=mismatch?'Reset simulation':'Simulate a bad fit';
+      status.textContent=held?'Fit failed · Line paused':mismatch?'Simulating a raised insert…':'Automatic cycle';
+      changes.classList.toggle('fit-held',held);
       for(const field of changes.querySelectorAll('[data-held]')){
         field.dataset.original??=field.textContent;
         field.textContent=held?field.dataset.held:field.dataset.original;
       }
     }
     play.setAttribute('aria-pressed',String(!paused&&!motionReduced&&!lost&&!held));
-    play.setAttribute('aria-label',held?'Carton held for review':lost?'3D animation unavailable':motionReduced?'Animation disabled by reduced motion preference':paused?'Play workcell animation':'Pause workcell animation');
+    play.setAttribute('aria-label',held?'Assembly held for review':lost?'3D animation unavailable':motionReduced?'Animation disabled by reduced motion preference':paused?'Play workcell animation':'Pause workcell animation');
     play.innerHTML=paused||motionReduced||lost?playIcon:pauseIcon;
     host.classList.toggle('motion-running',running());host.closest('.hero')?.classList.toggle('motion-paused',!running());
-    if(motionReduced) {elapsed=0;drawPose(held ? .54 : .235);}
+    if(motionReduced) {elapsed=0;drawPose(held ? .845 : .545);}
     render();if(running())request=requestAnimationFrame(tick);
   }
   function resize() {
@@ -293,7 +331,7 @@ function initializeFactory(host,buffer) {
     render();
   }
   trial?.addEventListener('click',()=>{
-    mismatch=!mismatch;held=false;item.children[1].material=mismatch?edge:blue;elapsed=0;paused=false;
+    mismatch=!mismatch;held=false;elapsed=0;paused=false;
     drawPose(0);sync();
   });
   play.addEventListener('click',()=>{paused=!paused;sync();});

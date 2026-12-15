@@ -15,8 +15,8 @@
     <link rel="stylesheet" href="/landing.css?v=nav-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
-    <link rel="stylesheet" href="/technology.css?v=cartons-1" />
-    <link rel="stylesheet" href="/assembly.css?v=cartons-1" />
+    <link rel="stylesheet" href="/technology.css?v=line-1" />
+    <link rel="stylesheet" href="/assembly.css?v=line-1" />
     <link rel="stylesheet" href="/blog.css?v=photo-1" />
     <noscript
       ><style>
@@ -93,7 +93,7 @@
 </header>
 <!-- site-header:end -->
 
-    <main id="main" class="journal-shell"><aside class="journal-sidebar" aria-label="Blog navigation"><a class="journal-label" href="/blog">YUGO / JOURNAL</a><p>Ideas from the factory floor.</p><nav aria-label="Blog sections"><a href="/blog" aria-current="page">All articles <span>01</span></a><a href="/blog/adaptive-arms">Adaptive arms <span>↗</span></a></nav><div class="journal-side-bottom"><span>For factories and labs.</span><a href="/technology">Explore the technology →</a></div></aside><div class="journal-index"><span class="journal-label">THINKING / BUILDING / DEPLOYING</span><h1>From the<br><em>factory floor.</em></h1><p class="journal-deck">Notes on building affordable robot arms for factories and labs.</p><a class="journal-feature" href="/blog/adaptive-arms"><figure class="journal-photo"><img src="/assets/packaging-cell.webp" width="1680" height="945" alt="Yugo carton simulation with two black I2RT YAM arms and a code reader" decoding="async" /></figure><div class="journal-feature-copy"><div class="journal-meta"><span>Company perspective</span><time datetime="2026-12-14">14 December 2026</time><span>2 min read</span></div><h2>Why we’re building <em>our own robot arms</em></h2><p>A factory may need a second pair of hands for kitting. A lab may need one for the night shift. Both should be able to start with a single affordable arm.</p><span class="journal-read">Read the story <span aria-hidden="true">↗</span></span></div></a></div></main>
+    <main id="main" class="journal-shell"><aside class="journal-sidebar" aria-label="Blog navigation"><a class="journal-label" href="/blog">YUGO / JOURNAL</a><p>Ideas from the factory floor.</p><nav aria-label="Blog sections"><a href="/blog" aria-current="page">All articles <span>01</span></a><a href="/blog/adaptive-arms">Adaptive arms <span>↗</span></a></nav><div class="journal-side-bottom"><span>For factories and labs.</span><a href="/technology">Explore the technology →</a></div></aside><div class="journal-index"><span class="journal-label">THINKING / BUILDING / DEPLOYING</span><h1>From the<br><em>factory floor.</em></h1><p class="journal-deck">Notes on building affordable robot arms for factories and labs.</p><a class="journal-feature" href="/blog/adaptive-arms"><figure class="journal-photo"><img src="/assets/flexible-cell.webp" width="1680" height="945" alt="Two black I2RT YAM arms assembling a metal housing and insert in a Yugo simulation" decoding="async" /></figure><div class="journal-feature-copy"><div class="journal-meta"><span>Company perspective</span><time datetime="2026-12-14">14 December 2026</time><span>2 min read</span></div><h2>Why we’re building <em>flexible robotic cells</em></h2><p>A factory may need a second pair of hands for kitting. A lab may need one for the night shift. Both should be able to start with a single affordable arm.</p><span class="journal-read">Read the story <span aria-hidden="true">↗</span></span></div></a></div></main>
 
 
     <!-- site-footer:start -->
@@ -112,7 +112,7 @@
     <div><h3>Resources</h3><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
     <div><h3>Contact</h3><button type="button" data-open-contact>Contact us</button><button type="button" data-open-brief>Plan deployment</button></div>
   </div>
-  <div class="legal"><span>Robot arms for factories and labs.</span><span>© 2026 Yugo Robotics</span></div>
+  <div class="legal"><span>Flexible cells for lights-out production.</span><span>© 2026 Yugo Robotics</span></div>
   <canvas id="halftone" aria-hidden="true"></canvas>
 </footer>
 <!-- site-footer:end -->
@@ -139,12 +139,12 @@
 <button type="submit" class="button blue">Send message <span aria-hidden="true">↗</span></button>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form></section>
-<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us where you’d use Yugo arms and what a successful run looks like.</p><form id="brief-form" data-inquiry="deployment">
+<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us where you’d use a Yugo cell and what a successful run looks like.</p><form id="brief-form" data-inquiry="deployment">
 <div class="inquiry-fields">
 <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
 <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
 <label>Company<input name="organization" autocomplete="organization" required maxlength="180"></label>
-<label>Number of Yugo arms<input type="number" name="robots" min="1" max="100000" required></label>
+<label>Number of robot arms<input type="number" name="robots" min="1" max="100000" required></label>
 <label>Workspace and tooling<input name="setup" required maxlength="500" placeholder="Lab bench, parts tray, machine or fixture"></label>
 <label>Location<input name="location" required maxlength="180" placeholder="Country and factory"></label>
 <label>Deployment timeline<select name="timeline" required><option value="">Select a timeline</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Exploring options</option></select></label>

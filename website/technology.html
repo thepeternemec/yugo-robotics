@@ -15,8 +15,8 @@
     <link rel="stylesheet" href="/landing.css?v=nav-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
-    <link rel="stylesheet" href="/technology.css?v=cartons-1" />
-    <link rel="stylesheet" href="/assembly.css?v=cartons-1" />
+    <link rel="stylesheet" href="/technology.css?v=line-1" />
+    <link rel="stylesheet" href="/assembly.css?v=line-1" />
     <script src="/technology.js?v=sync-1" defer></script>
     <noscript
       ><style>
@@ -99,21 +99,21 @@
           <div class="tech-copy">
             <p class="tech-label">Yugo technology</p>
             <h1 id="tech-title">From a task to<br /><span class="hero-highlight">robot execution.</span></h1>
-            <p class="tech-lead">Our first packaging simulation turns an order into a local Python check. One arm presents a carton to a reader. The second moves it only if the simulated code matches.</p>
+            <p class="tech-lead">Yugo coordinates I2RT arms with a local Python program. Independent tasks run in parallel. Shared work waits for clearance, and the line advances only after the fit check passes.</p>
             <div class="assembly-code">
               <div class="code-top">
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>carton.py</span>
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
                 Example policy
               </div>
-              <pre aria-label="Illustrative carton check in Python"><code><span class="op-pick">arm_1.pick(infeed)</span>
-<span class="op-place">arm_1.place(reader)</span>
-<span class="op-clear">arm_1.retract()</span>
-<span class="op-scan">code = reader.scan()</span>
-<span class="op-hold">if code != order.code:
-    cell.hold()</span>
-else:
-<span class="op-collect">    arm_2.pick(reader)</span>
-<span class="op-pack">    arm_2.place(outfeed)</span></code></pre>
+              <pre aria-label="Illustrative two-arm assembly sequence in Python"><code><span class="op-pick">with cell.parallel():</span>
+<span class="op-place">    left.load(housing)</span>
+<span class="op-place">    right.pick(insert)</span>
+<span class="op-clear">left.retract()</span>
+<span class="op-fit">right.fit(insert)</span>
+<span class="op-retract">right.retract()</span>
+<span class="op-scan">if gauge.seated():</span>
+<span class="op-release">    line.advance()</span>
+<span class="op-hold">else: cell.hold()</span></code></pre>
             </div>
           </div>
           <div class="runtime-map" aria-label="Yugo runtime architecture">
@@ -150,8 +150,8 @@ else:
             <p>A policy is the Python program that coordinates a task. It finds parts, calls the cell’s available skills, checks machine signals and verifies the result. Engineers can inspect the sequence before an operator releases it.</p>
             <p>These examples show the task logic. Engineers configure the underlying robot commands, camera calibration, tooling and checks for each installation.</p>
             <div class="example-picker" role="group" aria-label="Choose a Python example">
-              <button type="button" data-example="carton" aria-pressed="false" aria-controls="example-view">
-                <span>01</span><span>Carton check<small>Transfer only a matching carton.</small></span><span aria-hidden="true">→</span>
+              <button type="button" data-example="assembly" aria-pressed="false" aria-controls="example-view">
+                <span>01</span><span>Assembly<small>Fit an insert and verify seating.</small></span><span aria-hidden="true">→</span>
               </button>
               <button type="button" data-example="kitting" aria-pressed="true" aria-controls="example-view">
                 <span>02</span><span>Kitting<small>Fill each tray slot with the right part.</small></span><span aria-hidden="true">→</span>
@@ -177,15 +177,15 @@ else:
     cell.verify_placement(slot)
 
 cell.verify_kit(tray)</code></pre>
-            <template id="example-carton"><code><span class="op-pick">arm_1.pick(infeed)</span>
-<span class="op-place">arm_1.place(reader)</span>
-<span class="op-clear">arm_1.retract()</span>
-<span class="op-scan">code = reader.scan()</span>
-<span class="op-hold">if code != order.code:
-    cell.hold()</span>
-else:
-<span class="op-collect">    arm_2.pick(reader)</span>
-<span class="op-pack">    arm_2.place(outfeed)</span></code></template>
+            <template id="example-assembly"><code><span class="op-pick">with cell.parallel():</span>
+<span class="op-place">    left.load(housing)</span>
+<span class="op-place">    right.pick(insert)</span>
+<span class="op-clear">left.retract()</span>
+<span class="op-fit">right.fit(insert)</span>
+<span class="op-retract">right.retract()</span>
+<span class="op-scan">if gauge.seated():</span>
+<span class="op-release">    line.advance()</span>
+<span class="op-hold">else: cell.hold()</span></code></template>
             <template id="example-tending"><code><span class="py-var">blank</span> = scene.find(<span class="py-string">"blank"</span>)
 <span class="py-var">fixture</span> = machine.fixture
 
@@ -308,14 +308,14 @@ else:
         <section id="deploy" class="tech-deploy">
           <div class="section-heading">
             <p class="tech-label">Industrial deployment</p>
-            <h2>One task. <em>Multiple Yugo arms.</em></h2>
+            <h2>Multiple tasks. <em>One local controller.</em></h2>
             <p>Our goal is fast deployment across factory and lab stations. A shared arm design lets us reuse the program while checking each station’s tools, geometry and operating conditions.</p>
           </div>
           <div class="tech-steps">
             <article>
               <span>01</span>
               <h3>Connect the cell</h3>
-              <p>Fit a Yugo arm with the right tool for the job. Calibrate the camera and register the positions of fixtures, trays and machines.</p>
+              <p>Fit each I2RT arm with the right tool for the job. Calibrate the camera and register the positions of fixtures, trays and machines.</p>
             </article>
             <article>
               <span>02</span>
@@ -355,7 +355,7 @@ else:
         </section>
         <section class="cx-final tech-final">
           <div class="cx-final-inner">
-            <h2>What should a Yugo arm <em>do next?</em></h2>
+            <h2>What should a Yugo cell <em>do next?</em></h2>
             <p>Hardware demos are coming soon. Tell us which factory or lab task you’d like to see.</p>
             <div class="hero-actions">
               <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">→</span></button>
@@ -382,7 +382,7 @@ else:
     <div><h3>Resources</h3><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
     <div><h3>Contact</h3><button type="button" data-open-contact>Contact us</button><button type="button" data-open-brief>Plan deployment</button></div>
   </div>
-  <div class="legal"><span>Robot arms for factories and labs.</span><span>© 2026 Yugo Robotics</span></div>
+  <div class="legal"><span>Flexible cells for lights-out production.</span><span>© 2026 Yugo Robotics</span></div>
   <canvas id="halftone" aria-hidden="true"></canvas>
 </footer>
 <!-- site-footer:end -->
@@ -409,12 +409,12 @@ else:
 <button type="submit" class="button blue">Send message <span aria-hidden="true">↗</span></button>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form></section>
-<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us where you’d use Yugo arms and what a successful run looks like.</p><form id="brief-form" data-inquiry="deployment">
+<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us where you’d use a Yugo cell and what a successful run looks like.</p><form id="brief-form" data-inquiry="deployment">
 <div class="inquiry-fields">
 <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
 <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
 <label>Company<input name="organization" autocomplete="organization" required maxlength="180"></label>
-<label>Number of Yugo arms<input type="number" name="robots" min="1" max="100000" required></label>
+<label>Number of robot arms<input type="number" name="robots" min="1" max="100000" required></label>
 <label>Workspace and tooling<input name="setup" required maxlength="500" placeholder="Lab bench, parts tray, machine or fixture"></label>
 <label>Location<input name="location" required maxlength="180" placeholder="Country and factory"></label>
 <label>Deployment timeline<select name="timeline" required><option value="">Select a timeline</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Exploring options</option></select></label>
