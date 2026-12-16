@@ -187,15 +187,19 @@
       const nodes = items.length ? [...items] : [target];
       nodes.forEach((node, i) => {
         const animation = node.animate([
-          {opacity:.25, transform:'translateY(22px)'},
-          {opacity:1, transform:'translateY(0)'}
-        ], {duration:680, delay:Math.min(i * 70, 210), easing:'cubic-bezier(.16,1,.3,1)'});
+          {opacity:0, transform:'translateY(38px) scale(.985)'},
+          {opacity:1, transform:'translateY(0) scale(1)'}
+        ], {duration:900, delay:Math.min(i * 80, 240), easing:'cubic-bezier(.16,1,.3,1)'});
         active.add(animation);
         animation.finished.then(() => active.delete(animation), () => active.delete(animation));
       });
     });
   }, {threshold:.06, rootMargin:'0px 0px -24px 0px'});
-  document.querySelectorAll('main .light-sections > section').forEach(section => {
+  const sections = new Set([
+    ...document.querySelectorAll('main .light-sections > section'),
+    ...document.querySelectorAll('main > section:not(.hero)')
+  ]);
+  sections.forEach(section => {
     if (section.getBoundingClientRect().top > innerHeight * .9) observer.observe(section);
   });
   reduced.addEventListener('change', () => {
