@@ -9,6 +9,7 @@ const speakerNotes = {
   model: 'This example assumes €48,000 of annual process costs can be avoided. Confirm the baseline and ongoing cell costs with the customer. Additional output is excluded. The implied installation cost is not a quote.',
   advantage: 'Revisit the wider housing. The team can retain the interface to compatible equipment as the job changes. Each new job still needs its own acceptance tests. Ask how many product variants share this cell.',
   milestones: 'Agree on who owns the baseline, the tests and the release decision. Compare the entire cycle under comparable conditions, including faults and recovery. Confirm acceptance on the customer’s equipment.',
+  founders: 'Peter brings product experience from Bloomberg Media and NewsAPI.ai. Rok builds AI systems and open-source tools for coordinating robots.',
   next: 'For a deployment discussion, ask for the robot model, tooling, production task and target cycle time. For an investment conversation, discuss how a first installation can expand to additional jobs, operating hours and robots. Contact Yugo at contact@yugorobotics.com.',
 };
 const slides = Array.from(document.querySelectorAll('.slide'));

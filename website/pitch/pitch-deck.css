@@ -511,3 +511,13 @@
   .slide:first-child::after { content: none; }
   .slide *, .slide *::after { animation: none !important; transition: none !important; }
 }
+
+#founders {padding-block:3dvh}
+#founders h2 {text-align:center}
+#founders .company-people {padding:0;margin:clamp(20px,4dvh,46px) auto 0;gap:clamp(24px,5vw,70px);max-width:980px}
+#founders article {gap:18px}
+#founders .portrait {width:min(100%,36dvh);align-self:center}
+#founders h3 {margin:4px 0 10px;font-size:clamp(26px,2.4vw,36px)}
+#founders p {margin:0;font-size:clamp(16px,1.3vw,20px);line-height:1.45}
+#founders article>div {align-items:center;text-align:center}
+@media(max-width:740px){#founders .company-people{gap:38px;max-width:440px}}
