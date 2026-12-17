@@ -19,8 +19,13 @@
 .company-link:hover {text-decoration:underline}
 .company-people article {display:flex;flex-direction:column;gap:28px}
 .company-people article>div {display:flex;flex:1;align-items:start;flex-direction:column}
-.company-people img {display:block;background:#d8dfe1;width:100%;height:auto;aspect-ratio:1.18;object-fit:cover;object-position:50% 24%;border-radius:8px}
-.company-people h2 {margin:10px 0 18px}
+.founders {border-top:1px solid var(--line);scroll-margin-top:78px}
+.founders>h2 {padding:var(--gutter) var(--gutter) 0}
+.company-people .portrait {position:relative;margin:0;aspect-ratio:1.18;overflow:hidden;border-radius:8px;background:#e1e2e3}
+.company-people img {position:absolute;display:block;width:100%;height:auto;top:-4%;filter:grayscale(1)}
+.company-people article:first-child img {clip-path:url(#peter-outline);left:2%}
+.company-people article:last-child img {filter:grayscale(1) contrast(1.13)}
+.company-people h3 {font-size:clamp(30px,3vw,42px);line-height:1.1;letter-spacing:-.04em;font-weight:610;margin:10px 0 18px}
 .company-people p {margin-bottom:18px}
 .company-people .company-link {margin-top:auto}
 .company-actions {padding:38px var(--gutter);display:flex;align-items:center;gap:32px;background:#f6f8ff;border-block:1px solid var(--line);flex-wrap:wrap}
