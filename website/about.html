@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
     <link rel="stylesheet" href="/technology.css?v=line-1" />
     <link rel="stylesheet" href="/assembly.css?v=line-1" />
-    <link rel="stylesheet" href="/company.css?v=founders" />
+    <link rel="stylesheet" href="/company.css?v=mission" />
     <noscript
       ><style>
         .menu-toggle,
@@ -94,19 +94,78 @@
 
     <main id="main" class="company">
     <header class="company-intro">
-      <div><span class="company-kicker">About Yugo Robotics</span><h1>One cell.<br><em>Many jobs.</em></h1></div>
-      <p>We’re building affordable robot cells that factories and labs can put to work quickly, then adapt when the next batch calls for a different task.</p>
+      <div class="mission-copy">
+        <span class="company-kicker">About Yugo Robotics</span>
+        <h1>One cell.<br><em>Many jobs.</em></h1>
+        <p>We’re building compact robot cells for factories and labs where the work changes from one batch to the next.</p>
+        <a href="#mission" class="mission-down">Our mission <span aria-hidden="true">↓</span></a>
+      </div>
+      <svg class="mission-mark" viewBox="0 0 480 396" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="field" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".95" fill="#6573aa" opacity=".53"/></pattern>
+          <pattern id="ribs" width="5" height="6" patternUnits="userSpaceOnUse"><rect width="2.7" height="6" fill="white"/></pattern>
+          <linearGradient id="y-light" x2=".95" y2=".64"><stop stop-color="#a7dbff"/><stop offset=".37" stop-color="#456cff"/><stop offset=".72" stop-color="#1742ff"/><stop offset="1" stop-color="#241be9"/></linearGradient>
+          <linearGradient id="pulse"><stop stop-color="#62ffe1" stop-opacity="0"/><stop offset=".65" stop-color="#6fffdc"/><stop offset="1" stop-color="#efffff" stop-opacity="0"/></linearGradient>
+          <mask id="y-ribs"><rect width="480" height="396" fill="url(#ribs)"/></mask>
+          <path id="y-silhouette" d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z" transform="translate(103 40) scale(10.7)"/>
+          <clipPath id="y-window"><use href="#y-silhouette"/></clipPath>
+        </defs>
+        <path fill="url(#field)" d="M0 0H480V396H0Z"/>
+        <g fill="none" stroke="#90a5fc" stroke-width="1"><path d="M18 45V18H45M435 18H462V45M18 351V378H45M435 378H462V351"/></g>
+        <g fill="none" stroke="#3054f8" stroke-width=".08">
+          <use href="#y-silhouette" y="24" opacity=".25"/><use href="#y-silhouette" y="16" opacity=".48"/><use href="#y-silhouette" y="8"/>
+        </g>
+        <use href="#y-silhouette" fill="#101c6a"/>
+        <g clip-path="url(#y-window)" mask="url(#y-ribs)">
+          <rect width="480" height="396" fill="url(#y-light)"/>
+          <path class="mission-sweep" d="M-145 0H-20L-120 396H-245Z" fill="url(#pulse)"/>
+        </g>
+      </svg>
     </header>
-    <figure class="company-cell">
-      <img src="/assets/flexible-cell.webp" width="1680" height="945" alt="Two black robot arms working together at a Yugo assembly station" fetchpriority="high">
-      <figcaption>Assembly simulation · <a href="/assets/yam-license.txt">I2RT YAM arms ↗</a></figcaption>
-    </figure>
+    <section id="mission" class="mission-statement">
+      <span class="company-kicker">Our mission</span>
+      <h2>Make automation affordable <em>even for a batch of ten.</em></h2>
+      <div class="mission-columns">
+        <p>A small order can take longer to set up than to produce. A new component arrives, the fixture moves a few millimeters, and an engineer has to teach the robot the job again. For a short run, it can be quicker to do the work by hand.</p>
+        <p>We started Yugo to change that calculation. We’re pairing two compact arms with software that lets a team reuse the parts of a job it has already taught. Our goal is to make the next order easier to take on, whatever its size.</p>
+      </div>
+    </section>
+    <section class="mission-example" aria-labelledby="example-title">
+      <span class="company-kicker">Inside a changeover</span>
+      <h2 id="example-title">A new seal. <em>The same cell.</em></h2>
+      <p>Imagine a valve maker switching to a smaller seal. Here’s how we’re designing a Yugo cell to handle the change.</p>
+      <ol class="mission-steps">
+        <li>
+          <svg viewBox="0 0 300 145" aria-hidden="true">
+            <g stroke-dasharray="3 5"><path d="M24 72H276M87 18V126M213 18V126"/></g>
+            <g class="part-line"><circle cx="87" cy="72" r="44"/><circle cx="87" cy="72" r="30"/></g>
+            <g class="part-blue"><circle cx="213" cy="72" r="32"/><circle cx="213" cy="72" r="18"/><path d="M142 72H166M159 65L166 72L159 79"/></g>
+          </svg>
+          <h3>Keep the grip</h3><p>The first arm still holds the same valve housing. Its grip and position can stay the same.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 300 145" aria-hidden="true">
+            <path d="M94 42V105M206 42V105M150 14V129" stroke-dasharray="3 5"/>
+            <g class="part-line"><ellipse cx="150" cy="92" rx="68" ry="20"/><ellipse cx="150" cy="92" rx="44" ry="12"/><path d="M82 92V106A68 20 0 0 0 218 106V92"/></g>
+            <g class="part-blue seat"><ellipse cx="150" cy="40" rx="55" ry="16"/><ellipse cx="150" cy="40" rx="42" ry="11"/><path d="M95 40V48A55 16 0 0 0 205 48V40"/></g>
+          </svg>
+          <h3>Adapt the fit</h3><p>An engineer updates the second arm’s placement skill for the new diameter and tests it on sample parts.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 300 145" aria-hidden="true">
+            <path d="M55 72H245M150 9V136" stroke-dasharray="3 5"/>
+            <g class="part-line"><circle cx="150" cy="72" r="48"/><circle cx="150" cy="72" r="33"/></g>
+            <g class="part-blue"><path d="M85 35V19H101M199 19H215V35M85 109V125H101M199 125H215V109M137 72L146 81L164 62"/><path class="inspect" d="M76 25H224"/></g>
+          </svg>
+          <h3>Check each valve</h3><p>The team defines what a good fit looks like. The cell checks each assembly and flags a raised edge for review.</p>
+        </li>
+      </ol>
+    </section>
     <section class="company-story">
-      <h2>Why we started <em>Yugo</em></h2>
-      <div><p>A production run might last a week. If programming a robot takes just as long, the next order can arrive before the first part comes off the line.</p>
-      <p>We’re building a cell around two compact arms and reusable Python skills. Take a valve assembly. One arm steadies the housing while the other fits a seal. If a new order calls for a different seal, the team can adapt the fitting step and test it against the new part.</p>
-      <p>Once approved, the cell runs the skill on site. Our goal is to let teams extend production overnight and share proven skills across a fleet of cells.</p>
-      <a class="company-link" href="#founders">Meet the team ↓</a></div>
+      <div><span class="company-kicker">Our direction</span><h2>From one station<br>to <em>a fleet.</em></h2></div>
+      <div><p>We want a skill developed at one station to give the next a head start. A team could bring an approved Python program to a compatible cell, check it against the local tooling and put it to work.</p>
+      <p>Each cell runs its own instructions and keeps production records on site. That local control is central to our goal of running approved jobs overnight, with the lights off.</p>
+      <a class="company-link" href="/technology">Explore the technology →</a></div>
     </section>
     <section id="founders" class="founders" aria-labelledby="founders-title">
       <h2 id="founders-title">Meet the <em>co-founders.</em></h2>
@@ -130,7 +189,7 @@
       </article>
     </section>
     </section>
-    <div class="company-actions"><button type="button" class="button blue" data-open-contact>Contact us ↗</button><a class="company-link" href="/technology">Explore the technology →</a></div>
+    <div class="company-actions"><h2>What changes between <em>your batches?</em></h2><button type="button" class="button blue" data-open-contact>Talk to us ↗</button></div>
   </main>
 
 

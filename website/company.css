@@ -1,7 +1,7 @@
 .company {--gutter:clamp(22px,5vw,76px);max-width:var(--max);margin:auto;border-inline:1px solid var(--line)}
 .company-intro,.company-story,.company-people {display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);padding:var(--gutter)}
-.company-intro {align-items:end;background:#101010;color:white;padding-top:clamp(120px,11vw,160px);box-shadow:0 0 0 100vmax #101010;clip-path:inset(0 -100vmax)}
-.company-kicker,.company-cell figcaption {font:13px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+.company-intro {align-items:center;background:#101010;color:white;padding-top:clamp(112px,9vw,140px);box-shadow:0 0 0 100vmax #101010;clip-path:inset(0 -100vmax)}
+.company-kicker {font:13px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
 .company-intro .company-kicker {color:#b4c3ff}
 .company h1,.company h2 {text-transform:none;font-weight:620;letter-spacing:-.05em;line-height:1.04}
 .company h1 {font-size:clamp(44px,6vw,82px);margin-top:24px}
@@ -10,10 +10,7 @@
 .company p {font-size:clamp(17px,1.35vw,19px);line-height:1.55;color:#515151;letter-spacing:-.015em}
 .company-intro p {font-size:clamp(18px,1.65vw,24px);color:#dadada;max-width:460px}
 .company h2 {font-size:clamp(34px,3.8vw,52px)}
-.company-cell {margin:0;border-bottom:1px solid var(--line)}
-.company-cell img {display:block;width:100%;height:auto;object-fit:contain}
-.company-cell figcaption {padding:16px var(--gutter);color:#595959;font-size:12px}
-.company-cell a:hover,.company-people p a {color:var(--blue);text-decoration:underline}
+.company-people p a {color:var(--blue);text-decoration:underline}
 .company-story p+p {margin-top:18px}
 .company-link {display:inline-flex;color:var(--blue);align-items:center;margin-top:24px;font-weight:550;min-height:42px}
 .company-link:hover {text-decoration:underline}
@@ -35,4 +32,61 @@
  .company-intro {padding-top:110px}
  .company-people {gap:46px}
  .company-actions {gap:16px}
+}
+
+.company {--section:clamp(54px,7vw,100px)}
+.company .company-intro p {margin-top:24px;text-wrap:pretty}
+.mission-mark {height:auto;display:block;width:100%;background:radial-gradient(ellipse,#0e227b66,transparent 71%)}
+.mission-down {display:inline-flex;align-items:center;gap:14px;font:13px var(--mono);letter-spacing:.04em;text-transform:uppercase;margin-top:26px}
+.mission-down span {font:22px Geist;color:#8195ff;transition:transform .2s}
+.mission-down:hover span {transform:translateY(4px)}
+.company .company-kicker {display:block}
+body.company-page main :is(h1,h2,h3) {text-transform:none!important}
+#mission {scroll-margin-top:60px}
+.mission-statement,.mission-example,.company .company-story {padding:var(--section) var(--gutter)}
+.mission-statement h2,.mission-example h2,.company-story h2 {margin-top:24px}
+.mission-statement h2 {max-width:920px;font-size:clamp(39px,5.6vw,78px);text-wrap:balance}
+.mission-columns {display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);margin-top:40px}
+.mission-example {background:#f5f7ff;border-block:1px solid #dfe5ff}
+.mission-example>p {max-width:640px;margin-top:18px}
+.mission-steps {display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin:44px 0 0;list-style:none;gap:clamp(24px,4vw,60px)}
+.mission-steps svg {height:auto;width:100%;fill:none;stroke:#acb8dc;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;display:block;background:radial-gradient(#d5dfff .8px,transparent 1px) center/14px 14px}
+.part-line {stroke:#5f6d8b;stroke-width:1.6}
+.part-blue {stroke:var(--blue);stroke-width:2.2}
+.mission-steps h3 {margin:28px 0 10px;font-size:clamp(23px,2.1vw,30px);letter-spacing:-.04em;font-weight:600}
+.mission-steps p,.company .company-people p {font-size:clamp(16px,1.25vw,18px)}
+.company .company-people {padding-top:44px}
+.company .company-people article {display:grid;grid-template-columns:minmax(112px,36%) 1fr;gap:22px;align-items:start}
+.company .company-people .portrait {aspect-ratio:1.01}
+.company .company-people img {top:0}
+.company .company-people h3 {font-size:clamp(26px,2.35vw,34px);margin:7px 0 14px}
+.company .company-people p {margin-bottom:10px}
+.company .company-people a {text-underline-offset:3px}
+.company .company-actions {justify-content:space-between;padding-block:var(--section)}
+.company .company-actions h2 {max-width:670px;text-wrap:balance}
+@media(min-width:741px) and (max-width:1050px) {
+ .company .company-people article {grid-template-columns:1fr}
+ .company .company-people .portrait {width:170px}
+}
+@media(max-width:740px) {
+ .company .company-intro {padding-top:104px}
+ .mission-mark {max-width:355px;justify-self:center}
+ .mission-columns,.mission-steps {grid-template-columns:1fr;gap:20px;margin-top:28px}
+ .mission-steps {gap:36px}
+ .mission-steps svg {height:140px}
+ .mission-steps h3 {margin-top:16px}
+ .company .company-people {padding-top:30px}
+ .company .company-people article {grid-template-columns:min(32%,145px) 1fr;gap:16px}
+}
+@media(max-width:450px) {
+ .company .company-people article {display:block}
+ .company .company-people .portrait {width:120px;margin-bottom:20px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .mission-sweep {animation:signal 5.5s cubic-bezier(.58,.05,.86,.54) infinite}
+ .seat {animation:seat-ring 4.5s ease-in-out infinite}
+ .inspect {animation:inspect-fit 4.5s ease-in-out infinite}
+ @keyframes signal {0%{transform:translateX(0)}70%,100%{transform:translateX(760px)}}
+ @keyframes seat-ring {0%,15%,95%,100%{transform:translateY(0)}46%,74%{transform:translateY(46px)}}
+ @keyframes inspect-fit {0%,44%,100%{opacity:0;transform:translateY(0)}50%{opacity:1}78%{opacity:1;transform:translateY(95px)}85%{opacity:0;transform:translateY(95px)}}
 }
