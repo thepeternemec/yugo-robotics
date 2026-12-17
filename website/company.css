@@ -1,0 +1,33 @@
+.company {--gutter:clamp(22px,5vw,76px);max-width:var(--max);margin:auto;border-inline:1px solid var(--line)}
+.company-intro,.company-story,.company-people {display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);padding:var(--gutter)}
+.company-intro {align-items:end;background:#101010;color:white;padding-top:clamp(120px,11vw,160px);box-shadow:0 0 0 100vmax #101010;clip-path:inset(0 -100vmax)}
+.company-kicker,.company-cell figcaption {font:13px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+.company-intro .company-kicker {color:#b4c3ff}
+.company h1,.company h2 {text-transform:none;font-weight:620;letter-spacing:-.05em;line-height:1.04}
+.company h1 {font-size:clamp(44px,6vw,82px);margin-top:24px}
+.company em {font-style:normal;color:var(--blue)}
+.company h1 em {background:#111ce0;color:white;padding:0 .12em}
+.company p {font-size:clamp(17px,1.35vw,19px);line-height:1.55;color:#515151;letter-spacing:-.015em}
+.company-intro p {font-size:clamp(18px,1.65vw,24px);color:#dadada;max-width:460px}
+.company h2 {font-size:clamp(34px,3.8vw,52px)}
+.company-cell {margin:0;border-bottom:1px solid var(--line)}
+.company-cell img {display:block;width:100%;height:auto;object-fit:contain}
+.company-cell figcaption {padding:16px var(--gutter);color:#595959;font-size:12px}
+.company-cell a:hover,.company-people p a {color:var(--blue);text-decoration:underline}
+.company-story p+p {margin-top:18px}
+.company-link {display:inline-flex;color:var(--blue);align-items:center;margin-top:24px;font-weight:550;min-height:42px}
+.company-link:hover {text-decoration:underline}
+.company-people article {display:flex;flex-direction:column;gap:28px}
+.company-people article>div {display:flex;flex:1;align-items:start;flex-direction:column}
+.company-people img {display:block;background:#d8dfe1;width:100%;height:auto;aspect-ratio:1.18;object-fit:cover;object-position:50% 24%;border-radius:8px}
+.company-people h2 {margin:10px 0 18px}
+.company-people p {margin-bottom:18px}
+.company-people .company-link {margin-top:auto}
+.company-actions {padding:38px var(--gutter);display:flex;align-items:center;gap:32px;background:#f6f8ff;border-block:1px solid var(--line);flex-wrap:wrap}
+.company-actions .company-link {margin:0}
+@media(max-width:740px){
+ .company-intro,.company-story,.company-people {grid-template-columns:1fr;gap:26px;padding-block:42px}
+ .company-intro {padding-top:110px}
+ .company-people {gap:46px}
+ .company-actions {gap:16px}
+}
