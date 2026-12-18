@@ -178,12 +178,37 @@
   if (!('IntersectionObserver' in window)) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const active = new Set();
+  const landing = location.pathname === '/' || location.pathname === '/index.html';
+  function reveal(node, delay = 0, distance = 22) {
+    if (reduced.matches || !node.animate) return;
+    const animation = node.animate([
+      {opacity:0, transform:'translateY(' + distance + 'px)'},
+      {opacity:1, transform:'translateY(0)'}
+    ], {duration:760, delay, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
+    active.add(animation);
+    animation.finished.then(() => active.delete(animation), () => active.delete(animation));
+  }
+  if (landing) {
+    document.querySelectorAll('.hero-first, .hero-second, .hero-product, .hero-composio-inner .hero-actions, .cx-logo-cloud-label')
+      .forEach((node, i) => reveal(node, i * 95));
+  }
   const observer = new IntersectionObserver(entries => {
     entries.forEach(({target, isIntersecting}) => {
       if (!isIntersecting) return;
       observer.unobserve(target);
       if (reduced.matches) return;
       const items = target.querySelectorAll(':scope > .section-heading, :scope > .tech-copy, :scope > .tech-code-card, :scope > .rank-chart, :scope > .motion-plot, :scope > .foundation-detail, :scope > .tech-steps, :scope > .tech-flow, :scope > .cx-demo, :scope > .origin-grid, :scope > .application-use-cases, :scope > .architecture-flow');
+      const cards = landing ? target.querySelectorAll(':scope > .application-use-cases > article, :scope > .cx-integration-grid > .cx-integration, :scope > .origin-grid > article') : [];
+      if (landing && cards.length) {
+        const heading = target.querySelector(':scope > .section-heading');
+        if (heading) reveal(heading);
+        cards.forEach((card, i) => reveal(card, 100 + Math.min(i * 80, 320), 30));
+        return;
+      }
+      if (landing && target.matches('.cx-final')) {
+        target.querySelectorAll('.cx-final-inner > *').forEach((node, i) => reveal(node, i * 100));
+        return;
+      }
       const nodes = items.length ? [...items] : [target];
       nodes.forEach((node, i) => {
         const animation = node.animate([
