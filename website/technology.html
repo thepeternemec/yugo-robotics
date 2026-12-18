@@ -6,7 +6,7 @@
     <title>Technology — Yugo Robotics</title>
     <meta
       name="description"
-      content="How Yugo is building programmable robot arms for factories and labs. Explore GPT-6.3 Astra training, Apple’s AMP1 research, and on-premises execution."
+      content="How Yugo uses frontier AI to develop Python skills for existing robotic arms, with local testing, operator approval and on-premises execution."
     />
     <meta name="theme-color" content="#0f0f0f" />
     <link rel="canonical" href="https://yugo-robotics.vercel.app/technology" />
@@ -98,8 +98,8 @@
         <div class="tech-hero-inner python-demo">
           <div class="tech-copy">
             <p class="tech-label">Yugo technology</p>
-            <h1 id="tech-title">From a task to<br /><span class="hero-highlight">robot execution.</span></h1>
-            <p class="tech-lead">Yugo works with robotic arms from different brands, so you can use the robots you already own. A local Python program coordinates their tasks through each robot’s controller, with execution entirely on premises.</p>
+            <h1 id="tech-title">From frontier AI<br /><span class="hero-highlight">to the factory.</span></h1>
+            <p class="tech-lead">Yugo turns a task your team describes into Python code your robots can run. We connect arms from different brands through their controllers. Your team reviews, tests and runs each program entirely on premises.</p>
             <div class="assembly-code">
               <div class="code-top">
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
@@ -201,15 +201,15 @@ cell.verify_kit(tray)</code></pre>
         <section id="training" class="tech-split">
           <div class="tech-copy">
             <p class="tech-label">Robot training</p>
-            <h2>Where GPT-6.3 Astra<br /><em>fits in</em></h2>
-            <p>We use <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra ↗</a> during robot training to develop and evaluate Python policies. A task description, scene context and the skills available to the robot define what a candidate program can do.</p>
-            <p>Engineers inspect the program, test the sequence and revise it when a grasp, placement or recovery fails. This training workflow produces task code for review. It does not put a live Astra call between every robot movement.</p>
-            <p>The 96/100 result is an external model evaluation on AA-Robotics v0.1. It measures Astra’s performance on that benchmark. Production cycle time and quality are measured separately on your cell.</p>
+            <h2>How better models<br /><em>reach your line</em></h2>
+            <p>We use <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra ↗</a> during training to develop and evaluate robot programs. We also track models such as <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Claude Mythos 5.2 ↗</a>, which Anthropic offers through restricted access programs.</p>
+            <p>When a new model becomes available to us, the question is whether it can improve a specific job. Can a revised pick sequence handle a shifted tray? Does it recover from a missed grasp without slowing down the cycle?</p>
+            <p>Engineers compare the new program with the approved version, check it on the cell and ask an operator to sign off. The factory controls the rollout. A model update alone never changes robot motion.</p>
           </div>
           <figure class="rank-chart">
             <figcaption class="plot-caption">AA-Robotics v0.1 <span>Model score / 100</span></figcaption>
             <div class="rank-number">96<span>/100</span></div>
-            <p>GPT-6.3 Astra ranked first, 17 points ahead of GPT-6.2 Astra.</p>
+            <p>Astra scored 17 points above GPT-6.2 Astra on this external model test. We measure cycle time and quality separately on each cell.</p>
             <div class="rank-rows">
               <div><span>GPT-6.3 Astra</span><b>96</b><i style="--score: 96%"></i></div>
               <div><span>GPT-6.2 Astra</span><b>79</b><i style="--score: 79%"></i></div>
@@ -287,8 +287,8 @@ cell.verify_kit(tray)</code></pre>
           <div class="tech-copy">
             <p class="tech-label">Motion benchmark</p>
             <h2><em>4.3× faster</em> <br />robot motion</h2>
-            <p>Once approved, a Python policy runs directly on factory hardware. The robot can move without waiting for a model to decide each action.</p>
-            <p>In Yugo’s simulation of one task, the robot completed the motion in 23.3% of the time a vision-language-action (VLA) model took. Full cycle time depends on the equipment and process at your site.</p>
+            <p>For an approved task, Python code replaces live predictions from a vision-language-action (VLA) model. The program reads sensors, calls the controller and checks the result locally. It can repeat the cycle without asking a model to predict the next move.</p>
+            <p>In Yugo’s simulation of one task, the robot completed the motion in 23.3% of the time the VLA model took. Full cycle time depends on the equipment and process at your site.</p>
           </div>
           <figure class="motion-plot">
             <figcaption class="plot-caption">Motion time <span>Lower is faster</span></figcaption>

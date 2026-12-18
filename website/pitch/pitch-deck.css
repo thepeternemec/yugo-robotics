@@ -521,3 +521,25 @@
 #founders p {margin:0;font-size:clamp(16px,1.3vw,20px);line-height:1.45}
 #founders article>div {align-items:center;text-align:center}
 @media(max-width:740px){#founders .company-people{gap:38px;max-width:440px}}
+
+.revenue-layout {display:grid;grid-template-columns:1fr 1.07fr;align-items:center;gap:5vw}
+.revenue-chart {margin:0;padding:clamp(22px,2.4vw,36px);background:#f6f8ff;border:1px solid #dfe5ff;border-radius:12px}
+.revenue-chart figcaption,.rev-row>div:first-child,.rev-key,.rev-total {display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.revenue-chart figcaption,.rev-total {font:13px/1.5 var(--mono);text-transform:uppercase}
+.revenue-chart figcaption span,.rev-row span {margin-left:auto;color:#535d71}
+.rev-key {font-size:14px;margin-top:18px}
+.rev-key span:before {display:inline-block;content:"";width:10px;height:10px;margin-right:6px;background:var(--blue)}
+.rev-key span+span:before,.rev-track b {background:#91abff}
+.rev-row {margin-top:clamp(16px,3vh,28px);font-size:16px}
+.rev-row strong {font-size:1.26em;font-weight:600;letter-spacing:-.03em}
+.rev-row span {font:13px var(--mono)}
+.rev-track {display:flex;height:14px;background:#e6eaf5;margin-top:7px;overflow:hidden;border-radius:2px}
+.rev-track i {background:var(--blue)}
+.rev-total {margin-top:26px;padding-top:18px;border-top:1px solid #d7dded;display:block}
+.rev-total strong {display:block;color:#193cd7;font:550 clamp(16px,1.35vw,22px)/1.4 Geist,sans-serif;letter-spacing:-.025em;text-transform:none}
+#revenue .revenue-chart p {font-size:13px;line-height:1.45;margin:12px 0 0;color:#555f72}
+@media screen and (max-width:900px){.revenue-layout {grid-template-columns:1fr}.rev-row>div:first-child{gap:6px}.rev-row span{font-size:12px}.revenue-chart{padding:18px}}
+@media screen and (prefers-reduced-motion:no-preference){
+ #revenue:not([hidden]) .rev-track>* {transform-origin:left;animation:rev-draw .7s ease-out both}
+ @keyframes rev-draw {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}

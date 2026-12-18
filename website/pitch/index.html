@@ -9,7 +9,7 @@
     <title>Yugo Robotics — Company pitch</title>
     <meta
       name="description"
-      content="Yugo is building affordable, fast-to-deploy robot arm fleets for factories and labs. Hardware demos are coming soon."
+      content="Yugo turns frontier AI into on-premises robot skills. Explore the software, deployment model and an illustrative three-year revenue scenario."
     />
     <link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
@@ -20,11 +20,11 @@
     <link rel="stylesheet" href="/assembly.css?v=line-1" />
     <link rel="stylesheet" href="/pitch/workcell.css?v=sync-1" />
     <link rel="stylesheet" href="/company.css?v=founders" />
-    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=founders" />
+    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=frontier-1" />
     <script>
       document.documentElement.classList.remove('no-js');
     </script>
-    <script src="/pitch/pitch.js?v=founders" defer></script>
+    <script src="/pitch/pitch.js?v=frontier-1" defer></script>
     <script type="module" src="/factory-3d.js?v=line-1"></script>
   </head>
   <body class="pitch-page technology-page deck-dark">
@@ -62,12 +62,12 @@
       <a href="/">Website</a>
     </header>
     <main id="presentation" tabindex="-1" class="pitch-stage" aria-label="Yugo Robotics pitch presentation">
-      <article class="slide tech-hero" id="vision" aria-label="Slide 1 of 12: The vision">
+      <article class="slide tech-hero" id="vision" aria-label="Slide 1 of 13: The vision">
         <div class="tech-hero-inner">
           <div class="tech-copy p-hero-copy">
             <p class="tech-label">Yugo Robotics</p>
-            <h1>One flexible cell.<br /><span class="hero-highlight">Multiple tasks.</span></h1>
-            <p class="tech-lead">Use your existing robotic arms. Yugo works across different brands to coordinate loading, assembly and inspection, with execution entirely on premises.</p>
+            <h1>Frontier AI for<br /><span class="hero-highlight">factory robots.</span></h1>
+            <p class="tech-lead">Yugo turns work instructions into Python skills for the robots factories already own. We connect arms across brands and run approved programs entirely on premises.</p>
           </div>
           <div class="studio-slot">
             <img class="studio-still" src="/assets/flexible-cell.webp" width="1680" height="945" alt="Two black I2RT YAM arms assembling a metal housing and insert in a Yugo simulation" decoding="async" />
@@ -111,13 +111,13 @@
         </div>
       </article>
 
-      <article class="slide" id="problem" aria-label="Slide 2 of 12: Changeovers" hidden>
+      <article class="slide" id="problem" aria-label="Slide 2 of 13: Changeovers" hidden>
         <div class="tech-split">
           <div class="tech-copy">
             <p class="tech-label">Changeovers</p>
-            <h2>What changes with <em>a new product?</em></h2>
-            <p>When a housing changes size, both arms need a new sequence. The grip, fixture position and fit check all have to agree.</p>
-            <p>With Yugo, engineers can reuse the robot connections and edit the job in Python. They test the revised sequence before production resumes.</p>
+            <h2>Why pay to teach <em>the same job twice?</em></h2>
+            <p>A bigger housing can mean hours of work for an engineer. The grip, fixture position and fit check all change, even when most of the job stays the same.</p>
+            <p>With Yugo, an engineer can edit the grip and fit checks in Python, then validate the cycle without retraining a vision-language-action (VLA) model.</p>
           </div>
           <dl class="detail-list">
             <div>
@@ -136,13 +136,13 @@
         </div>
       </article>
 
-      <article class="slide" id="performance" aria-label="Slide 3 of 12: Motion benchmark" hidden>
+      <article class="slide" id="performance" aria-label="Slide 3 of 13: Motion benchmark" hidden>
         <div class="tech-split">
           <div class="tech-copy">
             <p class="tech-label">Motion benchmark</p>
             <h2><em>4.3× faster</em> robot motion</h2>
             <p>On one simulated task, Yugo’s Python program completed the motion in 23.3% of the time a vision-language-action (VLA) model took.</p>
-            <p>The robot runs approved code locally without waiting for a model to choose each move. To measure factory throughput, we time the full cycle on your equipment.</p>
+            <p>For a repeatable job, approved code replaces live VLA predictions in the control loop. The commercial test is how many good parts the cell produces per hour.</p>
           </div>
           <figure class="motion-plot">
             <figcaption class="plot-caption">Motion time <span>Lower is faster</span></figcaption>
@@ -160,7 +160,7 @@
         </div>
       </article>
 
-      <article class="slide" id="approach" aria-label="Slide 4 of 12: On-premises execution" hidden>
+      <article class="slide" id="approach" aria-label="Slide 4 of 13: On-premises execution" hidden>
         <div class="tech-process">
           <div class="deck-intro">
             <p class="tech-label">Factory network</p>
@@ -192,19 +192,19 @@
         </div>
       </article>
 
-      <article class="slide" id="foundation" aria-label="Slide 5 of 12: Technology" hidden>
+      <article class="slide" id="foundation" aria-label="Slide 5 of 13: Technology" hidden>
         <div class="tech-split">
           <div class="tech-copy">
             <p class="tech-label">Technology</p>
-            <h2>How robots learn <em>new tasks</em></h2>
-            <p>Yugo builds on <a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1 research ↗</a>. It showed how an AI model can write Python to observe a scene, move a robot and check the result.</p>
-            <p>We use <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra ↗</a> during robot training to develop and evaluate task programs, called policies.</p>
-            <p>Yugo connects the policy to factory equipment. Once an operator approves it, the robot runs the Python code on site without calling Astra.</p>
+            <h2>Better models.<br><em>Reusable skills.</em></h2>
+            <p>We use <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> to develop robot programs and track new releases such as <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Claude Mythos 5.2</a>, which has restricted access.</p>
+            <p>Building on <a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1 research</a>, Yugo connects generated Python to robot controllers. Each deployment adds reusable skills, equipment integrations and tests for real failure cases.</p>
+            <p>We can evaluate a new model against those tests. The customer approves each change before it runs on site.</p>
           </div>
           <figure class="rank-chart">
             <figcaption class="plot-caption">AA-Robotics v0.1 <span>Model score / 100</span></figcaption>
             <div class="rank-number">96<span>/100</span></div>
-            <p>GPT-6.3 Astra led the benchmark by 17 points.</p>
+            <p>External model evaluation · December 2026</p>
             <div class="rank-rows">
               <div><span>GPT-6.3 Astra</span><b>96</b><i style="--score: 96%"></i></div>
               <div><span>GPT-6.2 Astra</span><b>79</b><i style="--score: 79%"></i></div>
@@ -215,7 +215,7 @@
         </div>
       </article>
 
-      <article class="slide tech-hero python-demo" id="product" aria-label="Slide 6 of 12: Python in motion" hidden>
+      <article class="slide tech-hero python-demo" id="product" aria-label="Slide 6 of 13: Python in motion" hidden>
         <div class="tech-hero-inner">
           <div class="tech-copy">
             <p class="tech-label">Python in motion</p>
@@ -243,7 +243,7 @@
         </div>
       </article>
 
-      <article class="slide" id="beachhead" aria-label="Slide 7 of 12: Assembly workflow" hidden>
+      <article class="slide" id="beachhead" aria-label="Slide 7 of 13: Assembly workflow" hidden>
         <div>
           <div class="deck-intro">
             <p class="tech-label">Assembly workflow</p>
@@ -267,7 +267,7 @@
         </div>
       </article>
 
-      <article class="slide" id="model" aria-label="Slide 8 of 12: Cell economics" hidden>
+      <article class="slide" id="model" aria-label="Slide 8 of 13: Cell economics" hidden>
         <div class="tech-split">
           <div class="tech-copy">
             <p class="tech-label">Illustrative European factory</p>
@@ -283,12 +283,32 @@
         </div>
       </article>
 
-      <article class="slide" id="advantage" aria-label="Slide 9 of 12: Cell integration" hidden>
+      <article class="slide" id="revenue" aria-label="Slide 9 of 13: Three-year revenue" hidden>
+        <div class="revenue-layout">
+          <div class="tech-copy">
+            <p class="tech-label">Illustrative scenario · Three years</p>
+            <h2><em>€1.90M</em> in three‑year revenue</h2>
+            <p>We charge for initial training, then a subscription based on working hours. One successful job can lead to more paid robots at the same plant.</p>
+            <p>This example assumes <strong>€2,000</strong> for training and <strong>€400 a month</strong> per active robot at a fixed level of working hours. Actual pricing is custom.</p>
+          </div>
+          <figure class="revenue-chart">
+            <figcaption>Annual revenue <span>Year-end fleet</span></figcaption>
+            <div class="rev-key"><span>Subscriptions</span><span>Training</span></div>
+            <div class="rev-row"><div>Year 1 <strong>€88K</strong><span>20 robots</span></div><div class="rev-track"><i style="width:3.5294%"></i><b style="width:2.9412%"></b></div></div>
+            <div class="rev-row"><div>Year 2 <strong>€448K</strong><span>100 robots</span></div><div class="rev-track"><i style="width:21.1765%"></i><b style="width:11.7647%"></b></div></div>
+            <div class="rev-row"><div>Year 3 <strong>€1.36M</strong><span>300 robots</span></div><div class="rev-track"><i style="width:70.5882%"></i><b style="width:29.4118%"></b></div></div>
+            <div class="rev-total">Three-year revenue <strong>€1.296M subscriptions + €600K training</strong></div>
+            <p>Assumes 20, 80 and 200 new robots activated midyear, with no churn. Hypothetical gross revenue before costs. No orders or contracts are implied.</p>
+          </figure>
+        </div>
+      </article>
+
+      <article class="slide" id="advantage" aria-label="Slide 10 of 13: Cell integration" hidden>
         <div>
           <div class="deck-intro">
             <p class="tech-label">Cell integration</p>
-            <h2>What carries over to <em>the next job?</em></h2>
-            <p>Yugo connects robotic arms from different brands through their controllers. Keep your existing robots and tooling, then adapt reusable Python skills as the job changes.</p>
+            <h2>What makes the <em>next deployment easier?</em></h2>
+            <p>Reusing controller connections, skills and tests can reduce engineering hours on the next robot. To measure that advantage, we’ll track setup time and support hours per deployment.</p>
           </div>
           <table class="reuse-table">
             <thead><tr><th scope="col">In the cell</th><th scope="col">What the team can reuse</th><th scope="col">What the team checks again</th></tr></thead>
@@ -301,7 +321,7 @@
         </div>
       </article>
 
-      <article class="slide" id="milestones" aria-label="Slide 10 of 12: Deployment plan" hidden>
+      <article class="slide" id="milestones" aria-label="Slide 11 of 13: Deployment plan" hidden>
         <div class="tech-deploy">
           <div class="deck-intro">
             <p class="tech-label">Deployment plan</p>
@@ -328,7 +348,7 @@
         </div>
       </article>
 
-      <article class="slide" id="founders" aria-label="Slide 11 of 12: Co-founders" hidden>
+      <article class="slide" id="founders" aria-label="Slide 12 of 13: Co-founders" hidden>
         <div>
       <h2 id="founders-title">Meet the <em>co-founders.</em></h2>
       <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
@@ -352,14 +372,14 @@
     </section>
     </div>
       </article>
-      <article class="slide tech-hero" id="next" aria-label="Slide 12 of 12: Build with us" hidden>
+      <article class="slide tech-hero" id="next" aria-label="Slide 13 of 13: Build with us" hidden>
         <div class="tech-hero-inner">
           <div class="tech-copy">
             <p class="tech-label">Yugo Robotics</p>
-            <h2>What should a Yugo cell <em>do next?</em></h2>
-            <p class="tech-lead">Demos are coming soon. Tell us what task you’d like to see in your factory or lab.</p>
+            <h2>Help us bring Yugo <em>to the next line.</em></h2>
+            <p class="tech-lead">We’re looking for manufacturing partners with recurring changeovers and investors who can help us reach more plants. Hardware demos are coming soon.</p>
             <div class="hero-actions">
-              <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20Robotics%20deployment">Plan deployment <span aria-hidden="true">→</span></a>
+              <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20Robotics%20deployment">Contact Yugo <span aria-hidden="true">→</span></a>
               <a class="button hero-outline" href="/technology">Technology</a>
             </div>
             <a class="contact" href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a>
@@ -380,10 +400,11 @@
       ><a href="#product" data-go="5"><span>06</span>Python in motion</a
       ><a href="#beachhead" data-go="6"><span>07</span>Assembly workflow</a
       ><a href="#model" data-go="7"><span>08</span>Cell economics</a
-      ><a href="#advantage" data-go="8"><span>09</span>Cell integration</a
-      ><a href="#milestones" data-go="9"><span>10</span>Deployment plan</a
-      ><a href="#founders" data-go="10"><span>11</span>Co-founders</a
-      ><a href="#next" data-go="11"><span>12</span>Build with us</a>
+      ><a href="#revenue" data-go="8"><span>09</span>Three-year revenue</a
+      ><a href="#advantage" data-go="9"><span>10</span>Cell integration</a
+      ><a href="#milestones" data-go="10"><span>11</span>Deployment plan</a
+      ><a href="#founders" data-go="11"><span>12</span>Co-founders</a
+      ><a href="#next" data-go="12"><span>13</span>Build with us</a>
     </aside>
     <aside id="deck-notes" class="deck-notes" hidden>
       <span class="micro">SPEAKER NOTES</span>
@@ -391,7 +412,7 @@
     </aside>
     <footer class="deck-footer">
       <div class="slide-progress-track" aria-hidden="true"><div class="slide-progress"></div></div>
-      <span class="deck-counter" aria-live="polite">01 / 12</span><span class="deck-title" aria-live="polite">The vision</span>
+      <span class="deck-counter" aria-live="polite">01 / 13</span><span class="deck-title" aria-live="polite">The vision</span>
       <div class="deck-controls">
         <span class="key-hint">Use left / right keys to navigate</span><button class="fullscreen-toggle">Present</button
         ><button class="prev-slide" aria-label="Previous slide" disabled>Previous</button
