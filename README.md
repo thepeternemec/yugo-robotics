@@ -21,7 +21,7 @@
 </p>
 <p align="center"><sub>Reference cell simulation · hardware demos coming soon · <a href="https://yugorobotics.com">yugorobotics.com</a></sub></p>
 
-**Yugo Robotics builds flexible robotic cells for lights-out production.** Each cell combines I2RT YAM arms, tooling, sensors, part supply, local compute and on-premises software to run loading, assembly and inspection as one continuous process.
+**Yugo Robotics works with robotic arms from different brands, so clients can use the robots they already own.** Yugo connects robotic arms, tooling and sensors through local Python programs to coordinate loading, assembly and inspection. **Execution stays entirely on premises.**
 
 Hardware demos are coming soon. The workcell on [yugorobotics.com](https://yugorobotics.com) is an interactive simulation; the 4.3× motion-time result is a separate measurement from one simulated task.
 
@@ -44,15 +44,15 @@ Hardware demos are coming soon. The workcell on [yugorobotics.com](https://yugor
 
 ## What we are building
 
-Yugo is designed to deploy as a complete cell, including the robot arms and local software. A reference cell uses two I2RT YAM arms: one arm loads a housing while the other prepares an insert. The arms hand off shared work, and the line advances only after an in-line gauge verifies that the insert sits flush. If the check fails, the cell holds the assembly for review.
+Yugo integrates with existing robotic arms through controller interfaces configured for each robot model and its tooling. Clients can connect arms from different brands or deploy a complete cell with local software. Our simulation illustrates a two-arm workflow: one arm loads a housing while the other prepares an insert. The arms hand off shared work, and the line advances only after an in-line gauge verifies that the insert sits flush. If the check fails, the cell holds the assembly for review.
 
 The first cell establishes the process. The next cell can reuse the software, tooling specifications and quality checks, with each installation verified on site.
 
-Lights-out operation needs its own sensing and lighting, a reliable parts supply and a way to call for help. **Hardware demos are coming soon.** You can add a Yugo station alongside existing machines without modifying their robot arms.
+Lights-out operation needs its own sensing and lighting, a reliable parts supply and a way to call for help. **Hardware demos are coming soon.** Each installation is configured and tested with the client’s robots, tooling and task.
 
 ## Inside a Yugo cell
 
-- **Two I2RT YAM arms.** Reference six-axis hardware, with independent tasks executed in parallel and shared work coordinated through the cell program.
+- **Robotic arms from different brands.** Use existing robots through configured controller interfaces, with independent tasks executed in parallel and shared work coordinated through the cell program.
 - **Tooling, fixtures and gauges.** Grippers, fixtures and in-line checks sized to the part and the assembly.
 - **Sensing and lighting.** Cameras, RGB-D observations, robot telemetry and machine signals for the cell's own perception.
 - **Local compute.** The policy runtime and cell software run on the factory network.
@@ -82,7 +82,7 @@ else:
 
 The example shows task logic, not a fixed robot API. Engineers configure the underlying robot commands, camera calibration, tooling, fixtures and checks for each installation. Cell interlocks, emergency stops and the robot controller remain part of the equipment's control system.
 
-Approved programs execute locally. GPT-6.3 Astra is used during training and policy development; it is not called live between every robot movement. No policy processing runs in the cloud, and no cloud call sits in the motion loop.
+**Approved programs execute entirely on premises.** GPT-6.3 Astra is used during training and policy development. Production runs the approved Python program locally, with no cloud processing or cloud calls in the motion loop.
 
 ## Applications
 
@@ -100,11 +100,11 @@ These are target workflows for the first cells, not completed customer deploymen
 ## Deployment path
 
 1. **Plan the cell.** Describe the workspace, task, parts, needed output and cycle-time and quality targets. Contact us to discuss the deployment.
-2. **Configure the cell.** Match I2RT arms, grippers, fixtures, gauges, sensors, local compute and allowed skills to the task.
+2. **Configure the cell.** Connect the client’s existing robotic arms through their controller interfaces. Configure grippers, fixtures, gauges, sensors, local compute and allowed skills for the task.
 3. **Validate.** Test nominal behavior, part variations, clearances, bad fits and recovery in simulation and on site. An operator approves the task program before motion.
 4. **Replicate.** Reuse the software, tooling specifications and quality checks, then calibrate and verify each new station and handoff.
 
-**Do I need to own a robot?** No. Yugo is designed to deploy as a complete cell, including the robot arms and local software. A Yugo station can also sit alongside existing machines without modifying their robot arms.
+**Can I use my existing robots?** Yes. Yugo works with robotic arms from different brands through integration with their controllers and tooling. Share your robot models and task so we can scope the connection. We can also help you deploy a complete cell.
 
 **Do operators need to code?** No. Operators describe the task and review the program. The engineering team configures the robot interfaces, skills and cell constraints.
 
@@ -128,7 +128,7 @@ These are target workflows for the first cells, not completed customer deploymen
 
 ## Technology
 
-Yugo coordinates I2RT arms with a local Python program. Independent tasks run in parallel; shared work waits for clearance; the line advances only after a check passes.
+Yugo coordinates robotic arms from different brands with a local Python program. Clients can retain their existing robots and tooling, with each controller interface configured for the installation. Independent tasks run in parallel, shared work waits for clearance, and the line advances only after a check passes.
 
 1. **Input** — task instruction and cell state: instructions, RGB-D observations, robot telemetry and machine signals.
 2. **Policy** — a Python program that turns scene perception into planning and motion commands against the cell's allowed skills.
