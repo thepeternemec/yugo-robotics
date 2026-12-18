@@ -99,7 +99,7 @@
           <div class="tech-copy">
             <p class="tech-label">Yugo technology</p>
             <h1 id="tech-title">From a task to<br /><span class="hero-highlight">robot execution.</span></h1>
-            <p class="tech-lead">Yugo coordinates robotic arms with a local Python program. The platform is designed to work with arms from different manufacturers. Independent tasks run in parallel. Shared work waits for clearance, and the line advances only after the fit check passes.</p>
+            <p class="tech-lead">Yugo works with robotic arms from different brands, so you can use the robots you already own. A local Python program coordinates their tasks through each robot’s controller, with execution entirely on premises.</p>
             <div class="assembly-code">
               <div class="code-top">
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
@@ -223,7 +223,7 @@ cell.verify_kit(tray)</code></pre>
           <div class="section-heading">
             <p class="tech-label">Software architecture</p>
             <h2>What sits between<br /> <em>Python and your robot?</em></h2>
-            <p>A task program calls skills configured for the cell. The robot controller carries out motion within the equipment’s operating limits.</p>
+            <p>Yugo connects reusable Python skills to each robotic arm through its controller interface. The connection is configured for your robot model and tooling, so the same task approach can be used across different brands. Each controller carries out motion within the equipment’s operating limits.</p>
           </div>
           <div class="tech-steps architecture-steps">
             <article><span>01 / CONTEXT</span><h3>Observe the cell</h3><p>Camera observations, robot state, fixture locations and machine signals give the program context. Calibration connects what the camera sees to coordinates the robot can use.</p></article>
@@ -315,7 +315,7 @@ cell.verify_kit(tray)</code></pre>
             <article>
               <span>01</span>
               <h3>Connect the cell</h3>
-              <p>Fit each robotic arm with the right tool for the job. Calibrate the camera and register the positions of fixtures, trays and machines.</p>
+              <p>Start with your existing robotic arms. Connect their controllers to Yugo, configure the tooling and calibrate the cameras and fixture positions.</p>
             </article>
             <article>
               <span>02</span>
