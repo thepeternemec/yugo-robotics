@@ -1,17 +1,17 @@
 const speakerNotes = {
-  vision: 'Yugo turns frontier model improvements into tested programs for existing robots. Our business model combines task training with a software subscription based on working hours. The customer controls updates and runs approved skills on premises.',
-  problem: 'Ask how the team handles changeovers today. In this example a wider housing affects both robots. A tooling change may still be necessary, even if the controller interface stays the same.',
-  performance: 'Yugo compared robot motion time with a VLA baseline on one simulated task. Taking the baseline as 100%, dividing by 4.3 gives 23.3% after rounding. Waiting for parts, machine time and inspection can all limit output. The animation illustrates the task sequence and does not reproduce the benchmark.',
-  approach: 'Ask which data must stay within the plant. Production policy generation, processing, review, execution and logging take place on the factory network. Robot motion does not depend on an internet connection.',
-  foundation: 'We use Astra in training. Mythos 5.2 is an example of a frontier release we follow. Access is restricted. We build controller integrations and task tests so customers can adopt new capabilities after validation without relying on live model inference.',
-  product: 'Follow the highlighted lines as the first arm retracts and the second moves into position. Pause or rotate the simulation for discussion. This illustrative Python example assumes the cell interfaces are already configured. In production, engineers test each program and operators approve it before release.',
-  beachhead: 'Ask which task repeats most frequently and where operators intervene. Pick a measurable result such as a complete kit, correct placement or a seated blank. Agree on the response to an exception.',
-  model: 'Ask how the plant handles a changeover today. Compare setup work, good parts per shift and operating costs using the customer’s own process data.',
-  revenue: 'Explain how training and software subscriptions work. Pricing depends on the task, equipment and agreed working hours. Customers can extend the deployment after validating a job.',
-  advantage: 'A client can keep existing robotic arms, including equipment from different brands. Yugo integrates through each controller interface. Reuse tested skills where compatible, then validate the tooling and task on each installation. Execution stays on premises.',
-  milestones: 'Agree on who owns the baseline, the tests and the release decision. Compare the entire cycle under comparable conditions, including faults and recovery. Confirm acceptance on the customer’s equipment.',
-  founders: 'Peter brings product experience from Bloomberg Media and NewsAPI.ai. Rok builds AI systems and open-source tools for coordinating robots.',
-  next: 'For a deployment discussion, ask for the robot model, tooling, production task and target cycle time. For an investment conversation, discuss how a first installation can expand to additional jobs, operating hours and robots. Contact Yugo at contact@yugorobotics.com.',
+  vision: "Yugo helps manufacturers use the arms they already own for more jobs. We have one pilot in progress. The motion comparison comes from a separate simulation. Our business combines task training with software subscriptions.",
+  problem: "Imagine a recurring order for a slightly wider housing. Much of the original program still applies. The hard part is changing the grip and the target without losing confidence in the rest of the sequence.",
+  foundation: "We use GPT-6.3 Astra during training. We follow Claude Mythos 5.2 as an example of a frontier release. The score is an external evaluation of Astra. For each new model we want to rerun known failure cases and review changes before any factory release.",
+  product: "Follow the highlighted lines as the first arm retracts and the second moves into position. Pause or rotate the simulation for discussion. This illustrative Python example assumes the cell interfaces are already configured. In production, engineers test each program and operators approve it before release.",
+  approach: "Separate development from production. The plant keeps instructions, images and logs on its own network. An approved local program can run without a live call to a frontier model. The plant decides when to update it.",
+  performance: "Compare only the motion in one simulation. The VLA took 4.3 units of time for each unit taken by the Python program. The previous animation illustrates a sequence. It is separate from the benchmark. Real output also depends on parts supply, equipment, inspection and stops.",
+  milestones: "One pilot is in progress. The measures on this slide are proposed for validation. We plan to compare like-for-like runs, account for stops and review failures with the plant team before discussing expansion.",
+  beachhead: "Our proposed entry market is European component plants with small batches and recurring variants. The assembly example illustrates the type of task we target. The plant manager owns the production decision and engineers qualify the work.",
+  revenue: "We quote task training and recurring software per robot. Hours are agreed with the customer. A new task can involve additional training on an existing arm. A new robot adds another subscription.",
+  model: "Our proposed sales path begins with direct work at one site. Compare the cost of producing an accepted part under both processes. After acceptance we can offer a subscription and then approach integrators who already support similar cells.",
+  advantage: "We aim to reduce integration effort as the controller library, skills and failure tests grow. Each installation still needs testing with its own tools, clearances and quality requirements. Customer data stays at the plant.",
+  founders: "Peter has taken an enterprise product from customer requirements through delivery. Rok builds AI systems and tools for coordinating robots. Together they cover the customer workflow and the engineering needed to put it into production.",
+  next: "Ask investors for introductions to European component manufacturers running frequent changeovers and to the integrators who support them. The near-term objective is to document pilot results, secure a commercial deployment and reduce setup effort on the next cell.",
 };
 const slides = Array.from(document.querySelectorAll('.slide'));
 const studio = document.querySelector('[data-factory-scene]');
@@ -28,7 +28,7 @@ function closeOverview() {
 function showSlide(index, updateHash = true) {
   current = Math.max(0, Math.min(slides.length - 1, index));
   const active = slides[current];
-  document.body.classList.toggle('deck-dark', active.classList.contains('tech-hero'));
+  document.body.classList.toggle('deck-dark', active.matches('.tech-hero, #milestones'));
   // Keep the same WebGL context, camera and play state across the three studio views.
   const slot = active.querySelector('.studio-slot');
   if (slot && studio.parentElement !== slot) slot.append(studio);
@@ -73,6 +73,11 @@ overviewToggle.addEventListener('click', () => {
 document.querySelector('.notes-toggle').addEventListener('click', (e) => {
   notes.hidden = !notes.hidden;
   e.currentTarget.setAttribute('aria-pressed', String(!notes.hidden));
+});
+const deckTitle = document.title;
+window.addEventListener('beforeprint', () => { document.title = deckTitle; });
+window.addEventListener('afterprint', () => {
+  document.title = 'Yugo Robotics — ' + document.querySelector('.deck-title').textContent;
 });
 document.querySelector('.print-deck').addEventListener('click', () => window.print());
 const fullButton = document.querySelector('.fullscreen-toggle');
