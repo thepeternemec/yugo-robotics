@@ -35,9 +35,9 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.goto(url);
     await page.waitForSelector('[data-render="ready"]', {timeout:30000});
     assert.equal(await activeStep(page), 'task');
-    assert.equal(await page.locator('#hero-signal').count(), 1);
+    assert.equal(await page.locator('.hero-cell .factory-canvas').count(), 1);
     assert.equal(await page.locator('[data-hero-rotator]').count(), 1);
-    assert.ok((await page.locator('.hero-composio h1').innerText()).includes('on premises'));
+    assert.ok((await page.locator('.hero-composio .hero-product').innerText()).includes('on premises'));
     assert.equal(await page.locator('.hero-highlight').isVisible(), true);
     assert.ok(await page.locator('.light-sections').count() >= 2);
     assert.equal(await page.locator('.platform-sky .factory-scene').count(), 1);
@@ -53,18 +53,9 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.locator('[data-feature-tab="policy"]').click();
     assert.equal(await page.locator('[data-feature-panel="policy"]').isVisible(), true);
     await page.waitForTimeout(600);
-    const signal = await page.evaluate(() => {
-      const canvas = document.querySelector('#hero-signal');
-      const context = canvas.getContext('2d');
-      const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
-      let painted = 0;
-      for (let i = 3; i < data.length; i += 404) if (data[i] > 0) painted++;
-      return { width: canvas.width, height: canvas.height, painted };
-    });
-    assert.ok(signal.width > 0 && signal.height > 0 && signal.painted > 10, 'hero animation should paint the canvas');
-
     assert.match(await page.locator('.cx-announce').innerText(), /4.3× faster motion.*one simulated task/);
     await page.locator('h1').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('.hero-cell').factorySnapshot().elapsed > 200);
     const first = await page.locator('[data-hero-rotator]').innerText();
     await page.waitForFunction(text => document.querySelector('[data-hero-rotator]').innerText !== text, first, {timeout: 6000});
     await page.locator('#applications').scrollIntoViewIfNeeded();
@@ -196,8 +187,8 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     const noJs = await browser.newContext({viewport:{width:390,height:900}, javaScriptEnabled:false});
     const fallback = await noJs.newPage();
     await fallback.goto(url);
-    assert.equal(await fallback.locator('[data-factory-scene]').getAttribute('data-render'), 'fallback');
-    assert.equal(await fallback.locator('.factory-fallback').evaluate(el => el.complete && el.naturalWidth > 0), true);
+    assert.equal(await fallback.locator('.hero-cell').getAttribute('data-render'), 'fallback');
+    assert.equal(await fallback.locator('.hero .factory-fallback').evaluate(el => el.complete && el.naturalWidth > 0), true);
     assert.equal(await fallback.locator('#main-nav').evaluate(el => getComputedStyle(el).display), 'flex');
     assert.equal(await fallback.locator('.menu-toggle').evaluate(el => getComputedStyle(el).display), 'none');
     assert.match(await fallback.locator('#workflow-content').innerText(), /Place the component in the fixture/);

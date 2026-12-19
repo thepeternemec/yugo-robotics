@@ -1,16 +1,31 @@
 /* Yugo assembly simulation. I2RT YAM v1 model © I2RT Robotics, MIT license in assets/yam-license.txt. Geometry and timing are illustrative, not robot telemetry. */
 import * as THREE from './assets/three.module.min.js';
 
-const host = document.querySelector('[data-factory-scene]');
-if (host) {
+// Fetch the mesh once. Defer the second renderer until the workflow is near the viewport.
+const cells = document.querySelectorAll('[data-factory-scene]');
+if (cells.length) {
   try {
-    const response=await fetch(new URL('./assets/yam-v1.bin',import.meta.url));
-    if(!response.ok)throw Error('Missing YAM model');
-    initializeFactory(host,await response.arrayBuffer());
-  }
-  catch (error) {
-    host.dataset.render = 'fallback';
-    console.warn('The 3D workcell is unavailable; showing the static illustration.', error);
+    const response = await fetch(new URL('./assets/yam-v1.bin', import.meta.url));
+    if (!response.ok) throw Error('Missing YAM model');
+    const model = await response.arrayBuffer();
+    const mount = host => {
+      try {
+        initializeFactory(host, model);
+      } catch (error) {
+        host.dataset.render = 'fallback';
+        console.warn('Using the static workcell.', error);
+      }
+    };
+    const nearby = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        nearby.unobserve(entry.target);
+        mount(entry.target);
+      }
+    }, {rootMargin:'240px 0px'});
+    cells.forEach(host => host.hasAttribute('data-lazy-cell') ? nearby.observe(host) : mount(host));
+  } catch (error) {
+    console.warn('Using the static workcell.', error);
   }
 }
 
@@ -285,7 +300,8 @@ function initializeFactory(host,buffer) {
     const k=smooth((t-a[0])/(b[0]-a[0])),mix=j=>a[j]+(b[j]-a[j])*k;
     point.set(mix(1),mix(2),mix(3));pose(point,mix(4));
   }
-  const night=document.querySelector('[data-night]');
+  const changes=host.closest('.cx-demo');
+  const night=changes?.querySelector('[data-night]');
   if(night){
     night.hidden=false;
     night.addEventListener('click',()=>{
@@ -299,8 +315,7 @@ function initializeFactory(host,buffer) {
       render();
     });
   }
-  const trial=document.querySelector('[data-trial]'), status=document.querySelector('[data-status]');
-  const changes=host.closest('.cx-demo');
+  const trial=changes?.querySelector('[data-trial]'), status=changes?.querySelector('[data-status]');
   let mismatch=false,held=false;
   function drawPose(t){
     const stop=.845;

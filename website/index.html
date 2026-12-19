@@ -58,7 +58,7 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
-    <link rel="stylesheet" href="/landing.css?v=type-1" />
+    <link rel="stylesheet" href="/landing.css?v=hero-cell-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
     <link rel="stylesheet" href="/technology.css?v=line-1" />
@@ -70,13 +70,12 @@
       #applications .operation-photo {display:block;width:100%;height:auto;border-radius:9px}
       #platform .tech-studio.night {background:#10141a;border-radius:12px}
       #platform .trial button[hidden] {display:none}
-      @media(max-width:680px){.landing-page .hero h1{font-size:min(9.4vw,48px)}}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=landing-motion-3" defer></script>
     <link rel="stylesheet" href="/production.css?v=1" />
-    <script src="/hero-signal.js?v=line-1" defer></script>
-    <script type="module" src="/factory-3d.js?v=studio-2"></script>
+    <script src="/hero-signal.js?v=hero-cell-1" defer></script>
+    <script type="module" src="/factory-3d.js?v=hero-cell-1"></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -158,21 +157,26 @@
 <!-- site-header:end -->
     <main id="main">
       <section class="hero hero-composio">
-        <canvas class="hero-signal" id="hero-signal" aria-hidden="true"></canvas>
-        <div class="hero-composio-inner">
-          <h1
-            aria-label="One robotic cell designed for assembly and inspection around the clock"
-          >
-            <span class="hero-first">One robotic cell</span>
-            <span class="hero-second"
-              ><span>built to</span> <span data-hero-rotator>assemble</span>
-              <span class="hero-highlight">24/7</span></span
-            >
-          </h1>
-          <p class="hero-product">Teach your existing robots new tasks quickly. Yugo turns work instructions into reusable skills for robotic arms across brands. Every approved task runs entirely on premises.</p>
-          <div class="hero-actions">
-            <a class="button hero-primary" href="#platform">See simulation</a
-            ><a class="button hero-outline" href="#applications">Lights-out production</a>
+        <div class="hero-stage">
+          <div class="hero-composio-inner">
+            <h1 aria-label="Teach robots to assemble, inspect and fit parts. Fast.">
+              <span class="hero-first">Teach robots to</span>
+              <span class="hero-second"><span class="hero-highlight" data-hero-rotator>assemble.</span> <span>Fast.</span></span>
+            </h1>
+            <p class="hero-product">Adapt your existing robots to new tasks quickly. Yugo works across brands and runs <strong>entirely on premises</strong>. No cloud required.</p>
+            <div class="hero-actions">
+              <a class="button hero-primary" href="#platform">See how it works</a>
+              <button type="button" class="button hero-outline" data-open-brief>Plan deployment</button>
+            </div>
+          </div>
+          <div class="tech-studio factory-scene hero-cell" data-factory-scene data-render="fallback">
+            <div class="factory-viewport">
+              <img class="factory-fallback" src="/assets/cell-clear.webp" width="1632" height="1200"
+                alt="Two robotic arms fitting an insert into a housing" fetchpriority="high" />
+              <canvas class="factory-canvas" tabindex="0" role="img"
+                aria-label="3D assembly simulation. Drag or use arrow keys to rotate the two robotic arms. Press Home to reset the view."></canvas>
+              <button type="button" class="scene-play" aria-label="3D animation unavailable" aria-pressed="false" disabled></button>
+            </div>
           </div>
         </div>
         <div class="cx-logo-cloud">
@@ -356,7 +360,7 @@
             </div>
 
             <div class="platform-sky">
-              <div class="tech-studio factory-scene" data-factory-scene data-render="fallback">
+              <div class="tech-studio factory-scene" data-factory-scene data-lazy-cell data-render="fallback">
                 <div class="factory-viewport">
                   <img
                     class="factory-fallback assembly-still"
