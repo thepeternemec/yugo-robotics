@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="290" viewBox="0 0 1040 290" role="img" aria-labelledby="title description">
+  <title id="title">AA-Robotics v0.1 scores reported by Artificial Analysis</title>
+  <desc id="description">GPT-6.3 Astra scored 96 out of 100. GPT-6.2 Astra scored 79. Both are model evaluations external to Yugo.</desc>
+  <rect x="1" y="1" width="1038" height="288" rx="16" stroke="#d8dfeb" fill="#f8faff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#10182d">
+    <text x="36" y="52" font-weight="bold" font-size="28">AA-Robotics v0.1</text>
+    <text x="1004" y="50" text-anchor="end" fill="#415174" font-family="monospace" font-size="19">ARTIFICIAL ANALYSIS  /  DEC 2026</text>
+    <g stroke="#d8dfeb"><path d="M268 80v145M400 80v145M532 80v145M664 80v145M796 80v145M928 80v145"/></g>
+    <g font-size="24">
+      <text x="36" y="128" font-weight="bold" fill="#1539d0">GPT-6.3 Astra</text>
+      <text x="36" y="202">GPT-6.2 Astra</text>
+      <g stroke-width="10" stroke-linecap="round">
+        <path stroke="#e1e6f4" d="M268 119h660M268 193h660"/>
+        <path stroke="#234aff" d="M268 119h633.6"/>
+        <path stroke="#8794ad" d="M268 193h521.4"/>
+      </g>
+      <g stroke="white" stroke-width="3">
+        <circle cx="901.6" cy="119" r="12" fill="#234aff"/>
+        <circle cx="789.4" cy="193" r="12" fill="#8794ad"/>
+      </g>
+      <text x="961" y="128" fill="#1539d0" font-weight="bold">96</text>
+      <text x="961" y="202" font-weight="bold">79</text>
+    </g>
+    <g fill="#54617b" font-size="19" text-anchor="middle" font-family="monospace">
+      <text x="268" y="258">0</text><text x="400" y="258">20</text><text x="532" y="258">40</text>
+      <text x="664" y="258">60</text><text x="796" y="258">80</text><text x="928" y="258">100</text>
+    </g>
+  </g>
+</svg>

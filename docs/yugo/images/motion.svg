@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="290" viewBox="0 0 1040 290" role="img" aria-labelledby="title description">
+  <title id="title">Relative robot motion speed in one Yugo simulation</title>
+  <desc id="description">The Yugo Python program ran at 4.3 times the motion speed of a vision-language-action baseline. This comparison excludes other parts of the production cycle.</desc>
+  <defs>
+    <linearGradient id="blue"><stop stop-color="#1035ef"/><stop offset="1" stop-color="#476aff"/></linearGradient>
+    <pattern id="stripes" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0v6" stroke="#fff" opacity=".35" stroke-width="2"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="1038" height="288" rx="16" stroke="#d8dfeb" fill="#f8faff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#10182d">
+    <text x="36" y="52" font-weight="bold" font-size="28">Relative motion speed</text>
+    <text x="1004" y="50" text-anchor="end" fill="#415174" font-family="monospace" font-size="19">YUGO  /  SIMULATION</text>
+    <g stroke="#d8dfeb">
+      <path d="M268 80v145M400 80v145M532 80v145M664 80v145M796 80v145M928 80v145"/>
+    </g>
+    <g font-size="24">
+      <text x="36" y="128" font-weight="bold" fill="#1539d0">Yugo Python</text>
+      <text x="36" y="202">VLA baseline</text>
+      <rect x="268" y="99" width="567.6" height="40" rx="4" fill="url(#blue)"/>
+      <rect x="268" y="99" width="567.6" height="40" rx="4" fill="url(#stripes)"/>
+      <rect x="268" y="173" width="132" height="40" rx="4" fill="#8794ad"/>
+      <text x="855" y="128" fill="#1539d0" font-weight="bold">4.3×</text>
+      <text x="419" y="202" font-weight="bold">1×</text>
+    </g>
+    <g fill="#54617b" font-size="19" text-anchor="middle" font-family="monospace">
+      <text x="268" y="258">0</text><text x="400" y="258">1×</text><text x="532" y="258">2×</text>
+      <text x="664" y="258">3×</text><text x="796" y="258">4×</text><text x="928" y="258">5×</text>
+    </g>
+  </g>
+</svg>

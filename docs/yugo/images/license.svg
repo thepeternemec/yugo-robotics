@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="113" height="26" viewBox="0 0 113 26" role="img" aria-label="License · View">
+  <rect width="113" height="26" rx="4" fill="#171b27"/>
+  <path d="M65 0h44q4 0 4 4v18q0 4-4 4H65Z" fill="#244bfa"/>
+  <g fill="#fff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12">
+    <text x="32.5" y="17">License</text>
+    <text x="89" y="17" font-weight="bold">View</text>
+  </g>
+</svg>

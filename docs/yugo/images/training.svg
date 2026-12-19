@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="26" viewBox="0 0 168 26" role="img" aria-label="Training · GPT-6.3 Astra">
+  <rect width="168" height="26" rx="4" fill="#171b27"/>
+  <path d="M66 0h98q4 0 4 4v18q0 4-4 4H66Z" fill="#244bfa"/>
+  <g fill="#fff" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12">
+    <text x="33" y="17">Training</text>
+    <text x="117" y="17" font-weight="bold">GPT-6.3 Astra</text>
+  </g>
+</svg>
