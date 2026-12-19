@@ -33,10 +33,13 @@ const server = http.createServer((request, response) => {
     page.on('request', request => requests.push(request.url()));
     await page.goto(url + 'pitch/');
     await page.waitForSelector('[data-render="ready"]', {timeout:30000});
-    assert.equal(await page.locator('.slide').count(), 13);
+    assert.equal(await page.locator('.slide:not(.appendix)').count(), 9);
+    assert.equal(await page.locator('.slide.appendix').count(), 4);
+    assert.deepEqual(await page.locator('.slide:not(.appendix)').evaluateAll(slides => slides.map(s => s.id)),
+      ['vision','problem','solution','product','performance','milestones','revenue','founders','next']);
     assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 13');
-    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'The vision');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 09');
+    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Mission');
     assert.equal(await page.locator('.deck-overview a').count(), 13);
     assert.match(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
     assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '610');
@@ -48,7 +51,7 @@ const server = http.createServer((request, response) => {
     assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The shared 3D studio draws the workcell');
     assert.equal(await page.locator('.slide:has-text("AMP1")').count(), 1);
     assert.match(await page.locator('#foundation').innerText(), /AMP1/);
-    assert.match(await page.locator('#performance').innerText(), /4\.3× faster motion in simulation/i);
+    assert.match(await page.locator('#performance').innerText(), /4\.3×\s*Faster motion than a VLA model/i);
     assert.match(await page.locator('#milestones').innerText(), /One pilot in progress/i);
     assert.match(await page.locator('#revenue').innerText(), /working hours agreed for each robot/i);
     assert.deepEqual(await page.locator('#founders .portrait img').evaluateAll(imgs => imgs.map(i => i.alt)), ['Peter Nemec', 'Rok Benko']);
@@ -63,23 +66,23 @@ const server = http.createServer((request, response) => {
       await page.evaluate(() => document.getAnimations().forEach(animation => {
         if (animation.effect.getTiming().iterations !== Infinity) animation.finish();
       }));
-      assert.equal((await page.locator('.deck-counter').textContent()).trim(), String(index + 1).padStart(2, '0') + ' / 13');
+      assert.equal((await page.locator('.deck-counter').textContent()).trim(), index < 9 ? String(index + 1).padStart(2, '0') + ' / 09' : 'A' + (index - 8) + ' / 04');
       assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
       const slide = page.locator('.slide:not([hidden])');
       const fit = await slide.evaluate(el => ({scroll:el.scrollHeight, client:el.clientHeight, overflow:el.scrollHeight - el.clientHeight}));
       assert.ok(fit.overflow <= 4, `Slide ${index + 1} overflows by ${fit.overflow}px`);
       await slide.screenshot({path:path.join(artifacts, `slide-${index + 1}.png`)});
     }
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '13 / 13');
-    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Investor invitation');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A4 / 04');
+    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Sales strategy');
     await page.keyboard.press('Home');
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 13');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 09');
 
     // Overview, notes, and 3D controls.
     await page.locator('.overview-toggle').click();
     assert.equal(await page.locator('#deck-overview').isVisible(), true);
     await page.locator('#deck-overview a[href="#product"]').click();
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '04 / 13');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '04 / 09');
     assert.equal(await page.locator('#deck-overview').isVisible(), false);
     await page.locator('.notes-toggle').click();
     assert.ok((await page.locator('#notes-content').innerText()).length > 20);
@@ -88,11 +91,15 @@ const server = http.createServer((request, response) => {
     await page.waitForFunction(() => document.querySelector('#product .tech-studio').factorySnapshot().running);
     await play.click();
     assert.ok(await studio.evaluate(el => el.factorySnapshot().paused));
+    assert.ok(await page.locator('#product .cycle-readout').isVisible());
+    await page.locator('#product summary').click();
+    assert.ok(await page.locator('#product .assembly-code').isVisible());
     const highlight = await page.locator('#product').evaluate(el => {
       const phase = el.querySelector('.tech-studio').dataset.phase;
       return getComputedStyle(el.querySelector('.op-' + phase)).color;
     });
     assert.equal(highlight, 'rgb(141, 255, 237)');
+    await page.locator('#product summary').click();
     await play.click();
     await page.locator('#product canvas').focus();
     await page.keyboard.press('ArrowLeft');
@@ -106,13 +113,15 @@ const server = http.createServer((request, response) => {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(() => document.querySelector('.scene-play').disabled);
     await page.emulateMedia({reducedMotion:'no-preference'});
-    for (const id of ['performance', 'milestones', 'approach']) {
-      await page.locator('#vision .tech-stats a[href="#' + id + '"]').click();
-      assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), id);
-      await page.keyboard.press('Home');
-    }
+    await page.locator('#vision .pilot-link').click();
+    assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'milestones');
+    await page.keyboard.press('End');
+    assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'next');
+    await page.getByRole('button', {name:'Appendix'}).click();
+    assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'foundation');
+    await page.keyboard.press('Home');
     for (let i=0; i<3; i++) {
-      assert.equal(await page.locator('#beachhead .p-use-preview img').nth(i).getAttribute('src'), '/assets/operation-' + (i + 1) + '.webp');
+      assert.equal(await page.locator('#solution .p-use-preview img').nth(i).getAttribute('src'), '/assets/operation-' + (i + 1) + '.webp');
     }
 
     // Fit every slide on a standard laptop and allow vertical scrolling on phones.
@@ -144,7 +153,7 @@ const server = http.createServer((request, response) => {
       for (let n=0; n<13; n++) {
         if (n) await page.keyboard.press('ArrowRight');
         const fit = await page.locator('.slide:not([hidden])').evaluate(el => el.scrollWidth - el.clientWidth);
-        if (width === 390 && [0,2,3,6,8,11].includes(n)) {
+        if (width === 390 && n < 9) {
           await page.waitForTimeout(420);
           await page.screenshot({path:path.join(artifacts, 'mobile-' + (n+1) + '.png')});
         }
@@ -159,7 +168,7 @@ const server = http.createServer((request, response) => {
 
     await page.setViewportSize({width:1280,height:720});
     await page.emulateMedia({media:'print'});
-    assert.equal(await page.locator('.slide:visible').count(), 13);
+    assert.equal(await page.locator('.slide:visible').count(), 9);
     assert.equal(await page.locator('.deck-footer').isVisible(), false);
     const clipped = await page.locator('.slide').evaluateAll(slides =>
       slides.filter(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1).map(el => el.id));
@@ -168,12 +177,12 @@ const server = http.createServer((request, response) => {
     assert.ok(await page.locator('#next .closing-mark').isVisible());
     assert.ok(await page.locator('.part-study svg').evaluate(svg => svg.clientHeight > 160));
     const pdf = await page.pdf({preferCSSPageSize:true, printBackground:true, path:path.join(artifacts,'pitch.pdf')});
-    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 13);
+    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 9);
     await page.emulateMedia({media:'screen'});
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: 13-slide navigation, slide fit at 1440×900, overview, notes, 3D control, responsive widths, mobile slide, and no remote runtime dependencies.');
+    console.log('PASS: 9 main slides, 4 appendix slides, navigation, slide fit at 1440×900, overview, notes, 3D control, responsive widths, mobile slide, and no remote runtime dependencies.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

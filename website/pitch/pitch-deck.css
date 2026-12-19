@@ -98,7 +98,7 @@
 .slide-progress {
   height: 100%;
   background: var(--blue);
-  width: calc(100% / 13);
+  width: calc(100% / 9);
   transition: width 0.2s;
 }
 .deck-counter {
@@ -248,10 +248,6 @@
   background-color: var(--night);
   padding-block: 20px;
 }
-.slide .tech-stats {
-  margin-block: clamp(16px, 3.2dvh, 46px) 0;
-  padding-block: clamp(20px, 3.6dvh, 44px) clamp(6px, 1.8dvh, 28px);
-}
 .slide .tech-hero-inner { margin-block: auto; }
 .slide .hero-highlight { background: #0007cd; }
 .slide h2, .slide h3 {
@@ -278,7 +274,6 @@
 }
 .slide .tech-copy > p:not(.tech-label) { margin-top: 20px; }
 .slide .tech-copy { min-width: 0; }
-.slide .tech-stats a { min-width: 0; }
 .slide .tech-label { margin-bottom: 18px; }
 .slide .deck-intro { text-align: center; }
 .deck-intro .tech-label { justify-content: center; }
@@ -345,7 +340,7 @@
 }
 .reuse-table tbody th { color: var(--ink); font-weight: 500; }
 .rank-chart > p { text-wrap: balance; }
-.slide .rank-rows, .slide .time-row { font-size: clamp(16px, 1.35vw, 20px); }
+.slide .rank-rows { font-size: clamp(16px, 1.35vw, 20px); }
 .slide .hero-actions {
   display: flex;
   gap: 12px;
@@ -374,7 +369,6 @@
   .slide .tech-label { margin-bottom: 12px; }
   .slide h2 { font-size: clamp(38px, 3.8vw, 52px); }
   .slide .tech-copy > p:not(.tech-label), .deck-intro > p:last-child { margin-top: 14px; }
-  .slide .tech-stats { margin-top: 14px; padding-block: 20px 8px; }
   .slide .rank-chart { padding: 26px; }
   .slide .rank-number, .slide .rank-rows, .slide .chart-source { margin-top: 16px; }
   .slide .rank-rows { gap: 12px; }
@@ -386,8 +380,6 @@
 @media (max-width: 1100px) {
   .pitch-header, .deck-footer { gap: 10px; padding-inline: 20px; }
   .deck-label { display: none; }
-  .slide .tech-stats a { gap: 8px; }
-  .slide .tech-stats a + a { padding-inline-start: 22px; }
   .slide .tech-flow { gap: 22px; }
   .slide .tech-step h3 { margin: 10px 0 6px; }
   .slide .tech-flow .tech-step p { font-size: 15px; }
@@ -400,10 +392,6 @@
   .slide .tech-steps, .slide .tech-flow, .reuse-table { margin-top: 28px; }
   .slide .tech-steps article { padding-top: 18px; }
   .slide .use-cases article { padding-top: 0; }
-  .slide .tech-stats { padding-bottom: 0; }
-  .slide .tech-stats a { gap: 12px; }
-  .slide .tech-stats span { line-height: 1.3; }
-  .slide .tech-stats span small { margin-top: 3px; }
   .slide .tech-hero-inner { gap: 28px; }
   .slide .tech-lead { max-width: 34em; }
   .slide .tech-flow { padding: 22px; }
@@ -416,9 +404,6 @@
   .pitch-header .notes-toggle, .pitch-header > a:not(.brand), .deck-title, .deck-controls .fullscreen-toggle { display: none; }
   .pitch-header, .deck-footer { padding-inline: 16px; }
   .deck-controls button, .pitch-header .overview-toggle { padding-inline: 12px; }
-  .slide .tech-stats { margin-top: 20px; padding-top: 0; }
-  .slide .tech-stats a, .slide .tech-stats a + a { padding: 12px 0; }
-  .slide .tech-stats strong { min-width: 33%; }
   .slide .tech-lead { font-size: 16px; }
   .slide .tech-label { margin-bottom: 14px; }
   .slide .tech-copy > p:not(.tech-label), .deck-intro > p:last-child { margin-top: 14px; }
@@ -446,8 +431,6 @@
 @media screen and (max-width: 680px) {
   #vision, #product { padding-block: 18px; }
   #vision .tech-hero-inner, #product .tech-hero-inner { gap: 12px; }
-  #vision .tech-stats { margin-top: 12px; }
-  #vision .tech-stats a { padding-block: 9px; }
   #product .tech-label { margin-bottom: 8px; }
   #product .tech-lead { margin-top: 10px; }
   #product .tech-code-card { margin-top: 14px; }
@@ -483,15 +466,11 @@
   .slide .tech-copy { text-align: left; }
   .slide .tech-copy .tech-label, .slide .hero-actions { justify-content: flex-start; }
   .slide .tech-lead, .slide .tech-split > * { width: 100%; margin-inline: 0; }
-  .slide .tech-stats { grid-template-columns: repeat(3, 1fr); gap: 0; }
-  .slide .tech-stats a { flex-direction: row; align-items: center; gap: 16px; }
-  .slide .tech-stats a + a { border-left: 1px solid #ffffff26; }
   .slide .tech-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   .slide .tech-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .slide .tech-step { display: block; }
   .slide .tech-step .tech-map-node span, .slide .tech-step:not(:last-child) .tech-map-node::after { display: block; }
   .slide .tech-flow, .slide .tech-steps, .slide .reuse-table { margin-top: 32px; }
-  .slide .tech-stats { margin-top: 12px; padding: 28px 0 0; }
   .slide .rank-chart { padding: 30px; }
   .slide .rank-rows, .slide .rank-number, .slide .chart-source { margin-top: 18px; }
   .slide h1 { font-size: 64px; }
@@ -523,11 +502,6 @@
 .slide .tech-copy .tech-lead a { color: #a7bcff; white-space: nowrap; }
 .slide .tech-copy p a, .slide .chart-source a { text-underline-offset: .15em; }
 .slide .deck-intro > p:last-child { max-width: 46em; }
-.slide .tech-stats strong { font-weight: 540; }
-.slide .tech-stats a:first-child strong { color: #a4bbff; }
-.slide .tech-stats span { font-weight: 550; }
-.slide .tech-stats span small { font-weight: 400; }
-.slide .tech-stats a:hover span { color: #a7bcff; }
 .pitch-header .brand-mark { color: #2f51ff; }
 .slide .plot-caption { gap: 12px; }
 .slide .rank-chart, .slide .motion-plot, .part-study {
@@ -537,13 +511,6 @@
   border-radius: 12px;
   box-shadow: none;
 }
-.slide .time-track { background: #e2e8f4; }
-.slide .time-track::after { display: none; }
-.slide .time-track i {
-  background-image: repeating-linear-gradient(90deg, transparent 0 6px, #f5f7fc 6px 8px);
-}
-.slide .time-row b { font-size: 1.05em; }
-.slide .time-row:has(.yugo) { color: var(--blue); font-weight: 580; }
 .slide .rank-rows i { height: 12px; }
 .slide .rank-number { font-weight: 570; }
 .slide .chart-source { border-top-color: #d7dfea; color: #505968; }
@@ -654,7 +621,7 @@
 #founders .company-link { margin-top: 10px; font-size: 15px; }
 #next .tech-copy h2 { text-wrap: pretty; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .slide:not([hidden]) :is(.time-track i, .rank-rows i) {
+  .slide:not([hidden]) .rank-rows i {
     animation: draw-bar .75s .2s cubic-bezier(.15,.7,.25,1) both;
     transform-origin: left;
   }
@@ -675,7 +642,6 @@
   #milestones h2 em { display: inline; }
 }
 @media screen and (max-width: 600px) {
-  .slide .tech-stats a:first-child strong { font-size: 31px; }
   .part-checks { font-size: 12px; }
   .part-checks span::before { content: none; }
   .part-study svg { margin-bottom: 18px; }
@@ -700,4 +666,102 @@
   .slide .studio-slot { position: relative; }
   .slide .studio-still { border-radius: 12px; }
   .slide .studio-slot:has(.studio-still)::after { content: 'Assembly simulation'; color: #b7c8ff; display: block; font: 12px var(--mono); margin-top: 10px; text-transform: uppercase; }
+}
+
+.deck-overview h3 { margin: 24px 0 12px; font: 12px var(--mono); color: var(--text); text-transform: uppercase; }
+.slide .pilot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 22px;
+  color: #daedff;
+  font: 14px var(--mono);
+  text-transform: uppercase;
+}
+.pilot-link::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #75eedc;
+  box-shadow: 0 0 0 4px #75eedc1c;
+  margin-left: 4px;
+}
+.pilot-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+#vision .tech-lead { font-size: clamp(18px, 1.65vw, 24px); }
+#product .cycle-readout {
+  text-align: left;
+  border-top: 1px solid #ffffff24;
+  margin: clamp(20px, 4dvh, 36px) 0 10px;
+}
+.cycle-readout > div {
+  padding: clamp(12px, 2dvh, 20px) 12px;
+  font-size: clamp(16px, 1.32vw, 20px);
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  color: #d3d5df;
+  border-bottom: 1px solid #ffffff24;
+}
+.cycle-readout span { font: 13px var(--mono); color: #9ab2ff; }
+#product:has([data-phase='pick'], [data-phase='place']) .step-load,
+#product:has([data-phase='clear'], [data-phase='fit'], [data-phase='retract']) .step-fit,
+#product:has([data-phase='scan'], [data-phase='release'], [data-phase='hold']) .step-inspect {
+  color: #a3ffef;
+  background: #143033;
+  box-shadow: inset 2px 0 #8dffed;
+}
+.source-view summary {
+  font: 13px/1.5 var(--mono);
+  text-transform: uppercase;
+  color: #b7c8ff;
+  cursor: pointer;
+  padding: 10px 0;
+}
+.source-view .assembly-code { margin-top: 0; }
+.source-view[open] summary { margin-top: 12px; }
+.source-view .assembly-code pre { line-height: 1.48; }
+#product:has(.source-view[open]) .cycle-readout { display: none; }
+.speed-result {
+  font-size: clamp(90px, 9.5vw, 142px);
+  font-weight: 610;
+  letter-spacing: -.075em;
+  color: var(--blue);
+  line-height: 1;
+  margin-block: clamp(20px, 3.8dvh, 42px) 12px;
+}
+#performance h3 { margin-bottom: 12px; }
+@media screen and (max-width: 680px) {
+  #vision .tech-lead { font-size: 17px; }
+  .slide:not(.tech-hero, .appendix) { padding-block: 22px; }
+  #solution .use-cases article {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    gap: 4px 14px;
+    align-items: start;
+  }
+  #solution .p-use-preview { grid-row: 1 / 3; align-self: center; padding: 3px; }
+  #solution .p-use-preview img { height: auto; }
+  #solution .use-cases h3 { align-self: end; margin: 0; font-size: 19px; }
+  #solution .use-cases p, #revenue .commercial-path p { margin: 0; font-size: 15px; line-height: 1.4; }
+  #revenue .commercial-path { margin-top: 20px; }
+  #revenue .commercial-path article { padding: 16px 14px 16px 64px; }
+  #revenue .commercial-path .p-ic { left: 15px; top: 16px; width: 32px; height: 32px; }
+  #revenue .commercial-path h3 { font-size: 19px; margin-bottom: 4px; }
+  #founders .company-people { margin-top: 20px; gap: 20px; }
+  #founders .company-people article { gap: 10px 16px; padding-top: 16px; }
+  #founders .portrait { aspect-ratio: 1; }
+  #performance .speed-result { font-size: 74px; }
+  #performance .motion-plot { padding: 20px; }
+  .slide .pilot-link { margin: 10px 0; font-size: 12px; }
+  #product .cycle-readout { margin: 16px 0 0; }
+  .cycle-readout > div { gap: 10px; padding: 10px; font-size: 15px; }
+  .deck-controls button { padding-inline: 9px; }
+}
+@media print {
+  .pitch-page .slide.appendix, .source-view, .pilot-link span { display: none !important; }
+  .pitch-page .slide#next { break-after: auto; }
+  #product:has(.source-view[open]) .cycle-readout { display: block; }
+  #product .cycle-readout > div { color: white; background: none; box-shadow: none; }
 }
