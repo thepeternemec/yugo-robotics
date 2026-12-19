@@ -58,9 +58,10 @@ assert 'Disallow: /pitch' in robots
 assert 'noindex' in Page(ROOT / 'pitch/index.html').values('meta', 'content', name='robots')
 redirects = json.loads((ROOT / 'vercel.json').read_text())['redirects']
 for host in (OLD, "celeris-robotics.vercel.app", 'www.yugorobotics.com'):
-    assert any(r.get('has') == [{'type': 'host', 'value': host}]
-               and r['source'] == '/:path*' and r['destination'] == HOME + ':path*'
-               and r['permanent'] for r in redirects), host
+    for route in ('', ':path*'):
+        assert any(r.get('has') == [{'type': 'host', 'value': host}]
+                   and r['source'] == '/' + route and r['destination'] == HOME + route
+                   and r['permanent'] for r in redirects), (host, route)
 
 titles, descriptions, linked = set(), set(), set()
 for url, page in pages.items():
