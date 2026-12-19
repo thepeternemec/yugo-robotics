@@ -1,5 +1,5 @@
 const speakerNotes = {
-  vision: "Yugo makes it easier for factories to teach new jobs to the robots they already own. We have one pilot in progress.",
+  vision: "Yugo helps factories teach new tasks to their existing robots quickly. Teams adapt proven skills to different parts and robot brands, and every job runs entirely on premises. We have one pilot in progress.",
   problem: "Imagine a customer places a small order for a slightly wider housing. The robot can still do the work, but setting up the new job takes engineering time. That can make hand assembly the faster choice.",
   solution: "The team keeps the assembly sequence and the fit check. It changes the grip and the target, then validates the new version. Yugo makes this possible by turning the task into a program engineers can read and edit.",
   product: "Watch the two arms. One stages the housing while the other picks the insert. The system checks the fit before advancing the line. This is a simulation. The software runs on the plant network, and each controller integration is checked on site.",

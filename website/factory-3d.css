@@ -19,3 +19,11 @@
 @media(max-width:600px){.hero-grid{padding-block:40px 32px}.factory-viewport{height:360px}}
 @media(prefers-reduced-motion:reduce){.factory-canvas{transition:none}}
 @media print{.factory-canvas{display:none!important}.factory-fallback{visibility:visible!important}.factory-scene .scene-play{display:none}.factory-viewport{height:90mm}}
+
+/* Keep the model itself clear. The control stays available by keyboard and touch. */
+.factory-scene.tech-studio::before { content: none; }
+.factory-scene.tech-studio .factory-fallback { filter: none; }
+@media (hover: hover) and (pointer: fine) {
+  .factory-scene .scene-play { transition: opacity .16s; }
+  .factory-scene:not(:hover):not(:focus-within) .scene-play[aria-pressed="true"] { opacity: 0; }
+}

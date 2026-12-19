@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0f0f0f" />
     <title>Yugo Robotics | AI Software for Industrial Robot Arms</title>
-    <meta name="description" content="Yugo turns task instructions into Python programs for industrial robot arms across brands. Try the assembly simulation and see how approved skills run on premises." />
+    <meta name="description" content="Teach existing robots new tasks quickly. Yugo works with robotic arms across brands and runs entirely on premises." />
     <link rel="canonical" href="https://yugorobotics.com/" />
     <meta property="og:url" content="https://yugorobotics.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Yugo Robotics" />
     <meta property="og:title" content="Yugo Robotics | AI Software for Industrial Robot Arms" />
-    <meta property="og:description" content="Yugo turns task instructions into Python programs for industrial robot arms across brands. Try the assembly simulation and see how approved skills run on premises." />
+    <meta property="og:description" content="Teach existing robots new tasks quickly. Yugo works with robotic arms across brands and runs entirely on premises." />
     <meta property="og:image" content="https://yugorobotics.com/assets/flexible-cell.webp" />
     <meta property="og:image:alt" content="Two robot arms in Yugo’s assembly simulation" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -42,7 +42,7 @@
           "@id": "https://yugorobotics.com/#webpage",
           "url": "https://yugorobotics.com/",
           "name": "Yugo Robotics | AI Software for Industrial Robot Arms",
-          "description": "Yugo turns task instructions into Python programs for industrial robot arms across brands. Try the assembly simulation and see how approved skills run on premises.",
+          "description": "Teach existing robots new tasks quickly. Yugo works with robotic arms across brands and runs entirely on premises.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://yugorobotics.com/#website"
@@ -57,7 +57,7 @@
     <link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
+    <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
     <link rel="stylesheet" href="/landing.css?v=type-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
@@ -68,9 +68,7 @@
       #platform .trial:has([data-night][hidden]) {display:none}
       #platform:has(.fit-held) [data-status],.fit-held [data-held] {color:#af2f14}
       #applications .operation-photo {display:block;width:100%;height:auto;border-radius:9px}
-      #platform .tech-studio.night {background:radial-gradient(ellipse at center,#353c49,#0e121b);border-radius:12px}
-      #platform .night .studio-caption,#platform .night .studio-phases b {color:#eef2ff}
-      #platform .night .studio-caption {padding:0 12px 12px}
+      #platform .tech-studio.night {background:#10141a;border-radius:12px}
       #platform .trial button[hidden] {display:none}
       @media(max-width:680px){.landing-page .hero h1{font-size:min(9.4vw,48px)}}
     </style>
@@ -78,7 +76,7 @@
     <script src="/story.js?v=landing-motion-3" defer></script>
     <link rel="stylesheet" href="/production.css?v=1" />
     <script src="/hero-signal.js?v=line-1" defer></script>
-    <script type="module" src="/factory-3d.js?v=line-1"></script>
+    <script type="module" src="/factory-3d.js?v=studio-2"></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -171,7 +169,7 @@
               <span class="hero-highlight">24/7</span></span
             >
           </h1>
-          <p class="hero-product">Yugo uses AI to turn work instructions into Python programs for industrial robot arms. Our software works across brands, and approved programs run on premises.</p>
+          <p class="hero-product">Teach your existing robots new tasks quickly. Yugo turns work instructions into reusable skills for robotic arms across brands. Every approved task runs entirely on premises.</p>
           <div class="hero-actions">
             <a class="button hero-primary" href="#platform">See simulation</a
             ><a class="button hero-outline" href="#applications">Lights-out production</a>
@@ -362,10 +360,10 @@
                 <div class="factory-viewport">
                   <img
                     class="factory-fallback assembly-still"
-                    src="/assets/flexible-cell.webp"
+                    src="/assets/cell-clear.webp"
                     alt="Two black I2RT YAM arms assembling a housing and insert"
-                    width="1680"
-                    height="945"
+                    width="1632"
+                    height="1200"
                   /><canvas
                     class="factory-canvas"
                     tabindex="0"
@@ -381,12 +379,6 @@
                   >
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z" /></svg>
                   </button>
-                </div>
-                <div class="studio-caption">
-                  <span>Cell 01 <i>/</i> 3D simulation</span>
-                  <span class="studio-phases" aria-label="Load, assemble, then inspect">
-                    <b>Load</b><i>→</i><b>Fit</b><i>→</i><b>Inspect</b>
-                  </span>
                 </div>
               </div>
             </div>
@@ -406,17 +398,17 @@
           </div>
           <div class="application-use-cases">
             <article>
-              <img class="operation-photo" src="/assets/operation-1.webp" width="780" height="520" alt="Parallel loading in the simulated cell" loading="lazy" />
+              <img class="operation-photo" src="/assets/operation-1.webp" width="936" height="624" alt="Robot gripper lifting a housing from the feed belt" loading="lazy" />
               <h3><span aria-hidden="true">01</span>Parallel loading</h3>
               <p>Both arms prepare parts at once. The second arm is ready as soon as the first clears the fixture.</p><details><summary aria-label="More about parallel loading"></summary><p>Compare full cycle time against the same operations performed one after another.</p></details>
             </article>
             <article>
-              <img class="operation-photo" src="/assets/operation-2.webp" width="780" height="520" alt="Coordinated assembly in the simulated cell" loading="lazy" />
+              <img class="operation-photo" src="/assets/operation-2.webp" width="936" height="624" alt="Coordinated assembly in the simulated cell" loading="lazy" />
               <h3><span aria-hidden="true">02</span>Coordinated assembly</h3>
               <p>One arm aligns the housing. The second seats the insert in the same fixture.</p><details><summary aria-label="More about coordinated assembly"></summary><p>For a new product, teams can reuse shared motions and test the grip, alignment and tooling for the new geometry.</p></details>
             </article>
             <article>
-              <img class="operation-photo" src="/assets/operation-3.webp" width="780" height="520" alt="In-line inspection in the simulated cell" loading="lazy" />
+              <img class="operation-photo" src="/assets/operation-3.webp" width="936" height="624" alt="In-line inspection in the simulated cell" loading="lazy" />
               <h3><span aria-hidden="true">03</span>In-line inspection</h3>
               <p>The cell checks the fit and pauses a failed assembly for review.</p><details><summary aria-label="More about in-line inspection"></summary><p>For lights-out shifts, track accepted parts per hour, stoppages and how often a person needs to intervene.</p></details>
             </article>

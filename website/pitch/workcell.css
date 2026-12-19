@@ -1,3 +1,5 @@
+/* Let the transparent canvas sit directly on the slide. */
+.pitch-page .slide.tech-hero::before { content: none; }
 /* Fit the Technology studio to the available slide height without cropping the model. */
 .studio-slot { min-width: 0; }
 .studio-still {
@@ -15,7 +17,6 @@
 .pitch-page .scene-play:disabled { display: none; }
 @media screen and (max-width: 900px) {
   .pitch-page .studio-slot { width: min(100%, 490px); margin-inline: auto; }
-  .pitch-page .tech-studio::before { inset: -8% -4%; }
   #product .assembly-code { margin-inline: auto; max-width: 470px; }
   #product pre { font-size: clamp(12px, 3.6vw, 16px); padding: 14px 16px; }
   #product .code-top { padding-inline: 16px; font-size: 10px; }

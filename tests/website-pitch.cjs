@@ -47,6 +47,10 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
     const studio = page.locator('[data-factory-scene][data-dark-studio]');
     assert.equal(await studio.count(), 1);
+    assert.equal(await studio.locator('.studio-caption').count(), 0);
+    assert.equal(await studio.evaluate(el => getComputedStyle(el, '::before').content), 'none');
+    assert.match(await studio.locator('.factory-fallback').getAttribute('src'), /cell-clear\.webp$/);
+    assert.match(await page.locator('#vision .tech-lead').innerText(), /new tasks quickly.*entirely on premises/i);
     await page.waitForFunction(() => document.querySelector('#vision .tech-studio').factorySnapshot().elapsed > 200);
     assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The shared 3D studio draws the workcell');
     assert.equal(await page.locator('.slide:has-text("AMP1")').count(), 1);

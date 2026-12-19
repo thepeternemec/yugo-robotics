@@ -8,23 +8,23 @@
     <title>Yugo Robotics — Investor presentation</title>
     <meta
       name="description"
-      content="Yugo brings frontier AI to the robotic arms European factories already own. One pilot is in progress. Approved programs run entirely on premises."
+      content="Yugo uses frontier AI to help factories teach existing robots new tasks quickly. The software runs entirely on premises. One pilot is in progress."
     />
     <link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
+    <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
     <link rel="stylesheet" href="/landing.css?v=type-1" />
     <link rel="stylesheet" href="/technology.css?v=line-1" />
     <link rel="stylesheet" href="/assembly.css?v=line-1" />
-    <link rel="stylesheet" href="/pitch/workcell.css?v=sync-1" />
+    <link rel="stylesheet" href="/pitch/workcell.css?v=studio-2" />
     <link rel="stylesheet" href="/company.css?v=founders" />
-    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=investor-brief-2" />
+    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=studio-2" />
     <script>
       document.documentElement.classList.remove('no-js');
     </script>
-    <script src="/pitch/pitch.js?v=investor-brief-2" defer></script>
-    <script type="module" src="/factory-3d.js?v=line-1"></script>
+    <script src="/pitch/pitch.js?v=studio-2" defer></script>
+    <script type="module" src="/factory-3d.js?v=studio-2"></script>
   </head>
   <body class="pitch-page technology-page deck-dark">
     <a class="skip" href="#presentation">Skip to presentation</a>
@@ -66,19 +66,19 @@
           <div class="tech-copy p-hero-copy">
             <p class="tech-label">Yugo Robotics / Europe</p>
             <h1>Frontier AI for<br /><span class="hero-highlight">factory robots.</span></h1>
-            <p class="tech-lead">Yugo Robotics builds software that helps factories teach new jobs to the robots they already own.</p>
+            <p class="tech-lead">Yugo helps factories teach existing robots new tasks quickly. Teams can adapt skills across robot brands and run every job entirely on premises.</p>
             <a class="pilot-link" href="#milestones">One pilot in progress <span aria-hidden="true">→</span></a>
           </div>
           <div class="studio-slot">
-            <img class="studio-still" src="/assets/flexible-cell.webp" width="1680" height="945" alt="Two black I2RT YAM arms assembling a metal housing and insert in a Yugo simulation" decoding="async" />
+            <img class="studio-still" src="/assets/cell-clear.webp" width="1632" height="1200" alt="Two black I2RT YAM arms assembling a metal housing and insert in a Yugo simulation" decoding="async" />
             <div class="tech-studio factory-scene" data-dark-studio data-factory-scene data-render="fallback">
               <div class="factory-viewport">
                 <img
                   class="factory-fallback"
-                  src="/assets/flexible-cell.webp"
+                  src="/assets/cell-clear.webp"
                   alt="Two black I2RT YAM arms assembling a housing and insert"
-                  width="1317"
-                  height="968"
+                  width="1632"
+                  height="1200"
                 /><canvas
                   class="factory-canvas"
                   tabindex="0"
@@ -94,12 +94,6 @@
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z" /></svg>
                 </button>
-              </div>
-              <div class="studio-caption">
-                <span><a href="/assets/yam-license.txt">I2RT YAM</a> · Simulation</span>
-                <span class="studio-phases" aria-label="Load, assemble, then inspect">
-                  <b>Load</b><i>→</i><b>Fit</b><i>→</i><b>Inspect</b>
-                </span>
               </div>
             </div>
           </div>
@@ -149,19 +143,19 @@
           <div class="deck-intro">
             <p class="tech-label">Solution</p>
             <h2>Reuse the skill. <em>Adjust what changed.</em></h2>
-            <p>Yugo turns work instructions into robot programs engineers can reuse. For the wider housing, the team changes two settings and keeps the original quality check.</p>
+            <p>Yugo turns work instructions into robot skills that engineers can adapt quickly. A wider housing needs two adjustments. The quality check stays the same.</p>
           </div>
           <div class="tech-steps use-cases">
             <article>
-              <div class="p-use-preview"><img src="/assets/operation-1.webp" alt="" width="780" height="520" /></div>
+              <div class="p-use-preview"><img src="/assets/operation-1.webp" alt="" width="936" height="624" /></div>
               <h3>Adjust the grip</h3><p>Open the gripper wider.</p>
             </article>
             <article>
-              <div class="p-use-preview"><img src="/assets/operation-2.webp" alt="" width="780" height="520" /></div>
+              <div class="p-use-preview"><img src="/assets/operation-2.webp" alt="" width="936" height="624" /></div>
               <h3>Move the target</h3><p>Align the insert with the new hole.</p>
             </article>
             <article>
-              <div class="p-use-preview"><img src="/assets/operation-3.webp" alt="" width="780" height="520" /></div>
+              <div class="p-use-preview"><img src="/assets/operation-3.webp" alt="" width="936" height="624" /></div>
               <h3>Keep the fit check</h3><p>The insert still has to sit flush.</p>
             </article>
           </div>
@@ -184,7 +178,7 @@
               <div class="assembly-code">
               <div class="code-top">
                 <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code" /></svg>assembly.py</span>
-                Example policy
+                <a href="/assets/yam-license.txt">I2RT YAM licence</a>
               </div>
               <pre aria-label="Illustrative two-arm assembly sequence in Python"><code><span class="op-pick">with cell.parallel():</span>
 <span class="op-place">    left.load(housing)</span>
@@ -199,7 +193,7 @@
             </details>
           </div>
           <div class="studio-slot">
-            <img class="studio-still" src="/assets/operation-2.webp" width="780" height="520" alt="Simulated gripper aligning the insert above a housing" />
+            <img class="studio-still" src="/assets/operation-2.webp" width="936" height="624" alt="Simulated gripper aligning the insert above a housing" />
           </div>
         </div>
       </article>

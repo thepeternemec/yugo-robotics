@@ -24,21 +24,30 @@ function initializeFactory(host,buffer) {
   let motionReduced = reduced.matches, printing = print.matches;
   const compact = matchMedia('(max-width: 600px)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  const inWorkflow = Boolean(host.closest('.cx-demo'));
-  const density = inWorkflow && !compact ? Math.max(devicePixelRatio, 1.5) : devicePixelRatio;
-  renderer.setPixelRatio(Math.min(density, compact ? 1.5 : 2));
+  renderer.setPixelRatio(THREE.MathUtils.clamp(devicePixelRatio, 1.5, compact ? 1.5 : 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.04;
+  renderer.toneMappingExposure = 1.08;
   const scene = new THREE.Scene();
   scene.background = null;
   renderer.setClearColor(0x000000, 0);
   const camera = new THREE.PerspectiveCamera(23, 1, .1, 90);
-  const target = new THREE.Vector3(0, 1.75, .1);
-  let azimuth = -.085, elevation = .315, distance = 17;
+  const target = new THREE.Vector3(0, 1.38, 0);
+  const home = { azimuth: -.34, elevation: .365 };
+  let { azimuth, elevation } = home;
+  // Reserve space for the nearest table corner when the camera orbits upward.
+  const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  function frameCell() {
+    const nearEdge = 4.9 * Math.abs(Math.sin(azimuth)) + 2.57 * Math.cos(azimuth);
+    const drop = target.y + .42;
+    const bottom = drop * Math.cos(elevation) + nearEdge * Math.sin(elevation);
+    const depth = nearEdge * Math.cos(elevation) - drop * Math.sin(elevation);
+    return Math.max(19.8, 29.7 / camera.aspect, depth + bottom / (.93 * halfFov));
+  }
   function cameraPose() {
+    const distance = frameCell();
     camera.position.set(target.x + Math.sin(azimuth) * Math.cos(elevation) * distance,
       target.y + Math.sin(elevation) * distance,
       target.z + Math.cos(azimuth) * Math.cos(elevation) * distance);
@@ -47,35 +56,46 @@ function initializeFactory(host,buffer) {
 
   // A locally generated studio environment gives metal real reflections without remote HDR assets.
   function buildEnvironment() {
-  const studio = new THREE.Scene();
-  studio.background = new THREE.Color('#b7b7b7');
-  const softbox = (x, y, z, w, h, intensity) => {
-    const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:new THREE.Color(intensity,intensity,intensity), side:THREE.DoubleSide}));
-    panel.position.set(x,y,z); panel.lookAt(0,1,0); studio.add(panel);
-  };
-  softbox(-4,6,3,5,7,4); softbox(5,3,-2,3,6,2.3); softbox(0,6,-5,7,3,3);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const result = pmrem.fromScene(studio, .025);
-  studio.traverse(node => {node.geometry?.dispose(); node.material?.dispose();});
-  pmrem.dispose();
-  return result;
+    const studio = new THREE.Scene();
+    studio.background = new THREE.Color('#787d85');
+    // Long strip lights outline the black links without putting a backdrop in the scene.
+    function panel(x, y, z, width, height, luminance) {
+      const color = new THREE.Color(luminance, luminance, luminance);
+      const light = new THREE.Mesh(new THREE.PlaneGeometry(width, height),
+        new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
+      light.position.set(x, y, z);
+      light.lookAt(0, 0, 0);
+      studio.add(light);
+    }
+    panel(-5, 3, 3, 2, 9, 8);
+    panel(5, 0, 3, 1.4, 8, 6);
+    panel(0, 6, 0, 9, 4, 4);
+    panel(0, 2, -5, 12, 1.5, 12);
+    panel(0, -3, 5, 10, 1.2, 2);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const result = pmrem.fromScene(studio, .025);
+    studio.traverse(node => {node.geometry?.dispose(); node.material?.dispose();});
+    pmrem.dispose();
+    return result;
   }
   let environment = buildEnvironment();
   scene.environment = environment.texture;
-  scene.environmentIntensity = .46;
+  const daylight = { environment: .78, key: 2.45, rim: 4.1 };
+  scene.environmentIntensity = daylight.environment;
   scene.add(new THREE.HemisphereLight('#ffffff', '#888888', .55));
-  const key = new THREE.DirectionalLight('#ffffff', 3.0);
+  const key = new THREE.DirectionalLight('#fffefa', daylight.key);
   key.position.set(-4,10,5); key.castShadow = true;
   key.shadow.mapSize.set(compact ? 1024 : 2048, compact ? 1024 : 2048);
   Object.assign(key.shadow.camera, {left:-7,right:7,top:7,bottom:-7,near:.5,far:24});
   key.shadow.normalBias = .007; key.shadow.bias = -.00015; key.shadow.radius = 3;
   scene.add(key);
-  const rim = new THREE.DirectionalLight('#deebff', 3.2); rim.position.set(4,4,-5); scene.add(rim);
+  const rim = new THREE.DirectionalLight('#e4edff', daylight.rim); rim.position.set(4,4,-5); scene.add(rim);
 
   const material = (color, metalness = 0, roughness = .5) => new THREE.MeshStandardMaterial({color,metalness,roughness});
-  const graphite=material('#26272b',.37,.32), carbon=material('#151619',.23,.4);
-  const plate=material('#bdc5d0',.63,.32), edge=material('#727987',.78,.28);
-  const white=material('#f4f6fc',.05,.51), blue=material('#1549d7',.3,.28);
+  const beltSurface=material('#12141a',.06,.78);
+  const graphite=material('#2c3037',.54,.285), carbon=material('#17191e',.32,.34);
+  const plate=material('#989fa7',.65,.48), edge=material('#666e79',.75,.31);
+  const blue=material('#1549d7',.3,.28);
   const indicator=new THREE.MeshBasicMaterial({color:'#3a7eff'});
   const cube=new THREE.BoxGeometry(),round=new THREE.CylinderGeometry(1,1,1,24);
   function group(parent,x=0,y=0,z=0){
@@ -90,6 +110,20 @@ function initializeFactory(host,buffer) {
   }
   function screw(parent,x,y,z,r=.04){
     const o=mesh(parent,round,carbon,x,y,z);o.scale.set(r,.012,r);
+  }
+  // Bevel the perimeter of the milled base so the edge catches the studio lights.
+  function bed(width, height, depth, y, finish) {
+    const shape = new THREE.Shape();
+    const x = width / 2, z = depth / 2, r = .09;
+    shape.moveTo(-x + r, -z);
+    shape.lineTo(x - r, -z); shape.quadraticCurveTo(x, -z, x, -z + r);
+    shape.lineTo(x, z - r); shape.quadraticCurveTo(x, z, x - r, z);
+    shape.lineTo(-x + r, z); shape.quadraticCurveTo(-x, z, -x, z - r);
+    shape.lineTo(-x, -z + r); shape.quadraticCurveTo(-x, -z, -x + r, -z);
+    const surface = new THREE.ExtrudeGeometry(shape, {
+      depth: height - .036, bevelSize: .018, bevelThickness: .018, bevelSegments: 3
+    });
+    mesh(table, surface, finish, 0, y + .018, 0).rotation.x = -pi / 2;
   }
   // Positions are in 1/40 mm, baked in the Y-up zero pose. One unit = 100 mm.
   const data=new Int16Array(buffer);
@@ -141,38 +175,27 @@ function initializeFactory(host,buffer) {
   }
   const left=arm(-1),right=arm(1);
   const table=group(scene);
-  box(table,0,-.25,0,9.78,.34,5.12,graphite);
-  box(table,0,-.05,0,9.8,.1,5.14,plate);
+  bed(9.74, .32, 5.08, -.42, graphite);
+  bed(9.76, .10, 5.10, -.10, plate);
   for(const x of [-4.3,4.3])for(const z of [-2,2])box(table,x,-.49,z,.55,.16,.54,carbon);
   for(let i=-9;i<=9;i++)for(let j=-4;j<=4;j++)screw(table,i*.5,.001,j*.5,.022);
-  function plateText(text,w,h,color,bg){
-    const c=document.createElement('canvas');c.width=768;c.height=128;
-    const ctx=c.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,768,128);
-    ctx.fillStyle=color;ctx.font='bold 72px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,384,68);
-    const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
-    return new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map}));
-  }
-  const badge=plateText('Y U G O   /   01',1.64,.25,'white','#191b20');
-  table.add(badge);badge.position.set(0,-.25,2.565);
   for(const side of [-1,1]){
     for(const z of [-2.16,-.3])for(const dx of [-.26,.26])screw(table,side*3.99+dx,.065,z,.047);
     const track=group(table,side*3.2,0,1.09);
     box(track,0,.105,0,3.18,.21,1.02,edge);
-    box(track,0,.222,0,3.14,.033,.89,carbon);
+    box(track,0,.222,0,3.14,.033,.89,beltSurface);
     for(const dz of [-.5,.5]){
       box(track,0,.205,dz,3.22,.14,.08,plate);
       for(const dx of [-1.46,0,1.46])screw(track,dx,.28,dz);
     }
     // Short end covers hide the magazine reset as the belts index.
-    box(track,side*1.25,.84,0,1.02,.08,1.06,graphite);
-    for(const z of [-.49,.49])box(track,side*1.25,.527,z,1.02,.56,.076,edge);
-    box(track,side*1.25,.888,0,.65,.012,.09,indicator);
-    const tag=plateText(side<0?'01  HOUSING':'02  INSERT',1.28,.205,'white','#191b20');
-    track.add(tag);tag.position.set(0,.134,.55);
+    box(track,side*1.13,.84,0,1.14,.08,1.06,graphite);
+    for(const z of [-.49,.49])box(track,side*1.13,.527,z,1.14,.56,.076,edge);
+    box(track,side*1.13,.888,0,.65,.012,.09,indicator);
   }
   // The center belt carries accepted assemblies out through the inspection hood.
   box(table,0,.135,-.46,1.8,.27,3.98,graphite);
-  box(table,0,.29,-.46,1.44,.046,3.98,carbon);
+  box(table,0,.29,-.46,1.44,.046,3.98,beltSurface);
   for(const x of [-.82,.82]){
     box(table,x,.29,-.46,.17,.1,3.98,plate);
     box(table,x,.78,-1.69,.13,1.05,1.52,graphite);
@@ -181,8 +204,6 @@ function initializeFactory(host,buffer) {
   }
   box(table,0,1.33,-1.69,1.8,.13,1.52,edge);
   box(table,0,1.335,-.925,1.65,.045,.02,indicator);
-  const title=plateText('03  INSPECT',1.22,.19,'white','#191b20');
-  table.add(title);title.position.set(0,.14,1.54);
   const light=new THREE.MeshBasicMaterial({color:'#3c89ff'});
   const sweep=box(scene,0,.93,.88,1.42,.012,.026,light);
   const alloy=material('#bdc9da',.77,.25);
@@ -227,8 +248,24 @@ function initializeFactory(host,buffer) {
     nodes.forEach((o,i)=>{batch.setMatrixAt(i,o.matrixWorld);o.removeFromParent()});
     batch.castShadow=batch.receiveShadow=true;scene.add(batch);
   });
-  const floor=mesh(scene,new THREE.PlaneGeometry(90,90),new THREE.ShadowMaterial({opacity:.16}),0,-.43,0);
-  floor.rotation.x=-pi/2;floor.castShadow=false;
+  // A soft contact shadow grounds the feet on both light and dark pages.
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 7.4), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    vertexShader: `varying vec2 plane;
+      void main() {
+        plane = position.xy;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+      }`,
+    fragmentShader: `varying vec2 plane;
+      void main() {
+        vec2 d = max(abs(plane) - vec2(4.15, 1.93), 0.);
+        float shade = .24 * exp(-2.2 * dot(d,d));
+        gl_FragColor = vec4(.015, .02, .04, shade);
+      }`
+  }));
+  floor.rotation.x = -pi / 2;
+  floor.position.y = -.575;
+  scene.add(floor);
   const smooth=t=>t*t*(3-2*t);
   // Both arms stage parts in parallel. Only one tool can occupy the center fixture.
   const steps=[
@@ -256,9 +293,9 @@ function initializeFactory(host,buffer) {
       night.setAttribute('aria-pressed',String(dim));
       night.textContent=dim?'Turn room lights on':'Turn room lights off';
       host.classList.toggle('night',dim);
-      key.intensity=dim ? .48:3;
-      rim.intensity=dim?5:3.2;
-      scene.environmentIntensity=dim ? .14:.46;
+      key.intensity=dim ? .48 : daylight.key;
+      rim.intensity=dim ? 5 : daylight.rim;
+      scene.environmentIntensity=dim ? .14 : daylight.environment;
       render();
     });
   }
@@ -270,8 +307,10 @@ function initializeFactory(host,buffer) {
     if(mismatch&&t>=stop){t=stop;held=true;}
     move(steps,t,p,left);move(transfer,t,q,right);
     const ramp=(a,b)=>smooth(THREE.MathUtils.clamp((t-a)/(b-a),0,1));
-    const feed=ramp(.72,.93)*1.28;
-    magazines.forEach((g,i)=>g.position.set((i<2?-1:1)*(3.33+(i%2)*1.28-feed),.24,1.09));
+    // A full magazine fits behind the end cover even before the belt advances.
+    const spacing=1.135;
+    const feed=ramp(.72,.93)*spacing;
+    magazines.forEach((g,i)=>g.position.set((i<2?-1:1)*(2.05+(1+i%2)*spacing-feed),.24,1.09));
     const belt=.88-2.67*ramp(.85,1);
     if(t<.1)base.position.set(-2.05,.24,1.09);
     else if(t<.315)base.position.copy(p).y-=.2;
@@ -325,8 +364,6 @@ function initializeFactory(host,buffer) {
   function resize() {
     const {width,height}=viewport.getBoundingClientRect();if(!width||!height)return;
     renderer.setSize(width,height,false);camera.aspect=width/height;
-    // Leave room for the workflow caption and rotation hint around the cell.
-    distance = Math.max(17.6, 27.1 / camera.aspect);
     camera.updateProjectionMatrix();
     render();
   }
@@ -343,7 +380,7 @@ function initializeFactory(host,buffer) {
   canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);canvas.addEventListener('lostpointercapture',endDrag);
   canvas.addEventListener('keydown',event=>{
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(event.key))return;
-    event.preventDefault();if(event.key==='Home'){azimuth=-.085;elevation=.315;}
+    event.preventDefault();if(event.key==='Home'){({azimuth, elevation} = home);}
     else {azimuth=THREE.MathUtils.clamp(azimuth+(event.key==='ArrowLeft'?.1:event.key==='ArrowRight'?-.1:0),-1.3,1.3);elevation=THREE.MathUtils.clamp(elevation+(event.key==='ArrowUp'?.07:event.key==='ArrowDown'?-.07:0),.22,.9);}renderInteraction();
   });
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;host.dataset.render='fallback';sync();});

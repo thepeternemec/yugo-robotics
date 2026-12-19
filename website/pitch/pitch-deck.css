@@ -288,16 +288,11 @@
 }
 .slide .tech-steps article { padding-top: 28px; }
 .slide .use-cases article { border: 0; padding: 0; }
-.p-use-preview {
-  background: linear-gradient(115deg, #f8faff, #edf4ff 56%, #f7fbff);
-  border-radius: 9px;
-  padding: 12px;
-}
 .p-use-preview img {
   width: 100%;
   height: clamp(120px, 21dvh, 220px);
   object-fit: contain;
-  mix-blend-mode: multiply;
+  border-radius: 9px;
 }
 .detail-list { margin: 0; }
 .detail-list div { padding: clamp(20px, 3dvh, 32px) 0; border-top: 1px solid var(--line); }
@@ -665,7 +660,6 @@
   .slide::after { content: "Yugo Robotics   /   " attr(data-page); top: 24px; font: 13px var(--mono); }
   .slide .studio-slot { position: relative; }
   .slide .studio-still { border-radius: 12px; }
-  .slide .studio-slot:has(.studio-still)::after { content: 'Assembly simulation'; color: #b7c8ff; display: block; font: 12px var(--mono); margin-top: 10px; text-transform: uppercase; }
 }
 
 .deck-overview h3 { margin: 24px 0 12px; font: 12px var(--mono); color: var(--text); text-transform: uppercase; }
