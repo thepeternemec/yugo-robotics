@@ -22,6 +22,39 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "yugo-robotics.vercel.app"
+        }
+      ],
+      "destination": "https://yugorobotics.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "celeris-robotics.vercel.app"
+        }
+      ],
+      "destination": "https://yugorobotics.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.yugorobotics.com"
+        }
+      ],
+      "destination": "https://yugorobotics.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/team",
       "destination": "/about",
       "permanent": true

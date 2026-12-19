@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /pitch
-Sitemap: https://yugo-robotics.vercel.app/sitemap.xml
+Sitemap: https://yugorobotics.com/sitemap.xml

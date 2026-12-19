@@ -3,13 +3,75 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Why VLAs are losing ground — Yugo Robotics</title>
-    <meta
-      name="description"
-      content="GPT-6.3 Astra and Apple’s AMP1 are changing the economics of robotics. Can a small team writing code for a factory outpace a lab training its own model?"
-    />
     <meta name="theme-color" content="#0f0f0f" />
-    <link rel="canonical" href="https://yugo-robotics.vercel.app/blog/adaptive-arms" />
+    <title>Why VLAs Are Losing Ground to Code in Robotics | Yugo Robotics</title>
+    <meta name="description" content="How do vision-language-action models compare with Python robot policies? Yugo examines Apple’s AMP1 results and what changes when factory instructions change." />
+    <link rel="canonical" href="https://yugorobotics.com/blog/adaptive-arms" />
+    <meta property="og:url" content="https://yugorobotics.com/blog/adaptive-arms" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Yugo Robotics" />
+    <meta property="og:title" content="Why VLAs Are Losing Ground to Code in Robotics | Yugo Robotics" />
+    <meta property="og:description" content="How do vision-language-action models compare with Python robot policies? Yugo examines Apple’s AMP1 results and what changes when factory instructions change." />
+    <meta property="og:image" content="https://yugorobotics.com/assets/flexible-cell.webp" />
+    <meta property="og:image:alt" content="Two robot arms in Yugo’s assembly simulation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://yugorobotics.com/#organization",
+          "name": "Yugo Robotics",
+          "url": "https://yugorobotics.com/",
+          "sameAs": [
+            "https://www.linkedin.com/company/yugorobotics/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://yugorobotics.com/#website",
+          "url": "https://yugorobotics.com/",
+          "name": "Yugo Robotics",
+          "publisher": {
+            "@id": "https://yugorobotics.com/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://yugorobotics.com/blog/adaptive-arms#webpage",
+          "url": "https://yugorobotics.com/blog/adaptive-arms",
+          "name": "Why VLAs Are Losing Ground to Code in Robotics | Yugo Robotics",
+          "description": "How do vision-language-action models compare with Python robot policies? Yugo examines Apple’s AMP1 results and what changes when factory instructions change.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://yugorobotics.com/#website"
+          },
+          "publisher": {
+            "@id": "https://yugorobotics.com/#organization"
+          }
+        },
+        {
+          "@type": "BlogPosting",
+          "@id": "https://yugorobotics.com/blog/adaptive-arms#article",
+          "url": "https://yugorobotics.com/blog/adaptive-arms",
+          "headline": "Why VLAs are losing ground",
+          "description": "How do vision-language-action models compare with Python robot policies? Yugo examines Apple’s AMP1 results and what changes when factory instructions change.",
+          "image": "https://yugorobotics.com/assets/flexible-cell.webp",
+          "datePublished": "2026-12-15",
+          "author": {
+            "@id": "https://yugorobotics.com/#organization"
+          },
+          "publisher": {
+            "@id": "https://yugorobotics.com/#organization"
+          },
+          "mainEntityOfPage": {
+            "@id": "https://yugorobotics.com/blog/adaptive-arms#webpage"
+          }
+        }
+      ]
+    }
+    </script>
     <link rel="icon" href="/assets/favicon-mono.svg" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/landing.css?v=type-1" />
@@ -17,7 +79,7 @@
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
     <link rel="stylesheet" href="/technology.css?v=line-1" />
     <link rel="stylesheet" href="/assembly.css?v=line-1" />
-    <link rel="stylesheet" href="/blog.css?v=photo-1" />
+    <link rel="stylesheet" href="/blog.css?v=nav-2" />
     <noscript
       ><style>
         .menu-toggle,
@@ -107,7 +169,7 @@
 </section>
 <section id="results"><h2>The November and December results</h2>
 <p>In November, <a href="https://arxiv.org/html/2611.09892v1">Apple reported</a> that AMP1 with Gemini 4 Argon succeeded in <strong>85.6%</strong> of simulated RoboLab-120 trials without task-specific training. The leading VLA, BiMind v0.5, reached <strong>49.2%</strong>. AMP1 had extra sensor information. Even with only color images, a separate AMP1 run using Opus 5.5 reached 75.8%.</p>
-<p>Then came GPT-6.3 Astra. On <a href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics">AA-Robotics</a>, Artificial Analysis reported a score of <strong>79</strong> for GPT-6.2 Astra on November 17 and <strong>96</strong> for GPT-6.3 Astra on December 11. That’s a 17-point jump in 24 days. This comparison tracks two generations of Astra. Apple used other models in its AMP1 experiments.</p>
+<p>Then came GPT-6.3 Astra. On <a href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics">AA-Robotics</a>, Artificial Analysis reported a score of <strong>79</strong> for GPT-6.2 Astra on November 17 and <strong>96</strong> for GPT-6.3 Astra on December 11. That’s a 17-point jump in 24 days. This comparison tracks two generations of Astra. Apple used other models in its <a href="/benchmarks">AMP1 experiments</a>.</p>
 <p>Together, those results explain why we think specialist labs face a harder race. A small team building on a frontier model can try the next release against its hardest unsolved tasks the day it arrives. A lab training its own general-purpose VLA has to decide whether its next round of data collection will buy an advantage that lasts.</p>
 </section>
 <section id="clock"><h2>The factory runs on a clock</h2>
@@ -135,7 +197,7 @@
   </div>
   <div class="footer-grid simple-footer">
     <div><h3>Explore</h3><a href="/">Home</a><a href="/technology">Technology</a><a href="/benchmarks">Benchmarks</a><a href="/blog">Blog</a><a href="/about">About us</a></div>
-    <div><h3>Resources</h3><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
+    <div><h3>Resources</h3><a href="/partners">Investors &amp; partners</a><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
     <div><h3>Contact</h3><button type="button" data-open-contact>Contact us</button><button type="button" data-open-brief>Plan deployment</button><a href="https://www.linkedin.com/company/yugorobotics/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
   </div>
   <div class="legal"><span>Flexible cells for lights-out production.</span><span>© 2026 Yugo Robotics</span></div>

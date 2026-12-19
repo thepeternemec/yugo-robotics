@@ -61,3 +61,12 @@
 .journal-photo img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
 .journal-photo figcaption {background:white;color:#666;font-size:12px;line-height:1.6;padding:12px 0}
 .journal-article>.journal-photo {margin:36px 0 42px;border-radius:6px}
+
+/* These pages start on white. Keep the header in the document flow. */
+.blog-page .site-header {height:auto;top:0;transform:none;background:#fff;border-bottom:1px solid var(--line)}
+.blog-page .site-header:not(.pinned) .header-inner {background:var(--ink);color:white}
+.blog-page .site-header:not(.pinned) {background:var(--ink)}
+.blog-page .journal-photo figcaption a {color:var(--blue);text-decoration:underline}
+.blog-page .journal-shell :is(h1,h2) {text-transform:none;text-wrap:balance}
+.blog-page .journal-cta a {margin-inline:0;display:block}
+.blog-page .journal-sidebar nav {flex-wrap:wrap}

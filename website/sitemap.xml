@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://yugo-robotics.vercel.app/</loc></url>
-  <url><loc>https://yugo-robotics.vercel.app/technology</loc></url>
-  <url><loc>https://yugo-robotics.vercel.app/benchmarks</loc></url>
-  <url><loc>https://yugo-robotics.vercel.app/blog</loc></url>
-  <url><loc>https://yugo-robotics.vercel.app/blog/adaptive-arms</loc></url>
-  <url><loc>https://yugo-robotics.vercel.app/about</loc></url>
+  <url><loc>https://yugorobotics.com/</loc></url>
+  <url><loc>https://yugorobotics.com/technology</loc></url>
+  <url><loc>https://yugorobotics.com/benchmarks</loc></url>
+  <url><loc>https://yugorobotics.com/blog</loc></url>
+  <url><loc>https://yugorobotics.com/blog/adaptive-arms</loc></url>
+  <url><loc>https://yugorobotics.com/about</loc></url>
+  <url><loc>https://yugorobotics.com/partners</loc></url>
 </urlset>

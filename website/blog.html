@@ -3,13 +3,57 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Blog — Yugo Robotics</title>
-    <meta
-      name="description"
-      content="Yugo Robotics perspectives on physical AI, robot arm fleets and deployment in factories and labs."
-    />
     <meta name="theme-color" content="#0f0f0f" />
-    <link rel="canonical" href="https://yugo-robotics.vercel.app/blog" />
+    <title>Industrial Robotics and Physical AI Blog | Yugo Robotics</title>
+    <meta name="description" content="Read Yugo Robotics’ analysis of robot programming, vision-language-action models and the move from simulation to factory testing." />
+    <link rel="canonical" href="https://yugorobotics.com/blog" />
+    <meta property="og:url" content="https://yugorobotics.com/blog" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yugo Robotics" />
+    <meta property="og:title" content="Industrial Robotics and Physical AI Blog | Yugo Robotics" />
+    <meta property="og:description" content="Read Yugo Robotics’ analysis of robot programming, vision-language-action models and the move from simulation to factory testing." />
+    <meta property="og:image" content="https://yugorobotics.com/assets/flexible-cell.webp" />
+    <meta property="og:image:alt" content="Two robot arms in Yugo’s assembly simulation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://yugorobotics.com/#organization",
+          "name": "Yugo Robotics",
+          "url": "https://yugorobotics.com/",
+          "sameAs": [
+            "https://www.linkedin.com/company/yugorobotics/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://yugorobotics.com/#website",
+          "url": "https://yugorobotics.com/",
+          "name": "Yugo Robotics",
+          "publisher": {
+            "@id": "https://yugorobotics.com/#organization"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://yugorobotics.com/blog#webpage",
+          "url": "https://yugorobotics.com/blog",
+          "name": "Industrial Robotics and Physical AI Blog | Yugo Robotics",
+          "description": "Read Yugo Robotics’ analysis of robot programming, vision-language-action models and the move from simulation to factory testing.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@id": "https://yugorobotics.com/#website"
+          },
+          "publisher": {
+            "@id": "https://yugorobotics.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>
     <link rel="icon" href="/assets/favicon-mono.svg" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/landing.css?v=type-1" />
@@ -17,7 +61,7 @@
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
     <link rel="stylesheet" href="/technology.css?v=line-1" />
     <link rel="stylesheet" href="/assembly.css?v=line-1" />
-    <link rel="stylesheet" href="/blog.css?v=photo-1" />
+    <link rel="stylesheet" href="/blog.css?v=nav-2" />
     <noscript
       ><style>
         .menu-toggle,
@@ -109,7 +153,7 @@
   </div>
   <div class="footer-grid simple-footer">
     <div><h3>Explore</h3><a href="/">Home</a><a href="/technology">Technology</a><a href="/benchmarks">Benchmarks</a><a href="/blog">Blog</a><a href="/about">About us</a></div>
-    <div><h3>Resources</h3><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
+    <div><h3>Resources</h3><a href="/partners">Investors &amp; partners</a><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
     <div><h3>Contact</h3><button type="button" data-open-contact>Contact us</button><button type="button" data-open-brief>Plan deployment</button><a href="https://www.linkedin.com/company/yugorobotics/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
   </div>
   <div class="legal"><span>Flexible cells for lights-out production.</span><span>© 2026 Yugo Robotics</span></div>

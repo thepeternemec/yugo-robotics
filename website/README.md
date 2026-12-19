@@ -1,6 +1,6 @@
 # Yugo Robotics website and pitch
 
-- Public website: https://yugo-robotics.vercel.app/
+- Public website: https://yugorobotics.com/
 - The pitch is unlisted, noindexed, and not linked from the landing.
 
 This directory contains the production website, the eleven-slide browser pitch,
