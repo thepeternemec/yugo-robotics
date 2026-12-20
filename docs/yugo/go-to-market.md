@@ -5,10 +5,10 @@ pricing, revenue, or market size are asserted here.
 
 ## Commercial thesis
 
-Yugo is commercializing Apple's AMP1 research into software for industrial
-robot tasks that change often enough for programming and changeover effort to
-matter. The proposed customer value is faster motion on suitable tasks,
-inspectable behavior, and complete policy processing inside the factory.
+Yugo turns work instructions into reusable Python skills that run on the factory
+network. The first buying question is whether a plant can change jobs faster on
+its existing robots while maintaining quality. The next is whether adapting the
+same skill to a new part takes fewer engineering hours.
 
 The research foundation is a starting point. The commercial product must earn
 its value through cell integration, operator workflow, measured task quality,
@@ -18,9 +18,9 @@ that proposition.
 
 ## First customer and use case
 
-Start with manufacturers that already operate a robot cell and can identify a
+Start with European component makers that already operate a robot cell and can identify a
 repeatable manipulation task, a measurable baseline, and an owner for the
-pilot. Prioritize a bounded kitting or pick-and-place task with known parts,
+pilot. Prioritize short runs of related assemblies with known parts,
 fixtures, and a verifiable completion condition. Evaluate machine tending
 when the required machine signals, access, and integration responsibilities
 are understood.
@@ -73,8 +73,8 @@ operator workflow. Measure the buyer's problem: cycle time, task quality,
 changeover effort, intervention load, and the ability to keep processing local.
 Do not price or sell the 4.3× figure as a guaranteed factory-wide outcome.
 
-A candidate commercial model is a scoped integration fee followed by recurring
-software and support per deployed cell. Validate the billing unit, support
+The proposed model combines a task setup fee with a software subscription
+based on agreed working hours per robot. Validate the billing unit, support
 cost, procurement preference, and willingness to pay before setting prices.
 
 ## Buying economics and route to market

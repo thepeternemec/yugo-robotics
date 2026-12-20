@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://yugorobotics.com/#platform"><strong>Try the simulation</strong></a> ·
+  <a href="https://yugorobotics.com/"><strong>Watch the simulation</strong></a> ·
   <a href="https://yugorobotics.com/technology">Technology</a> ·
   <a href="https://yugorobotics.com/benchmarks">Benchmarks</a> ·
   <a href="#repository-guide">Repository guide</a> ·
@@ -27,10 +27,10 @@ Yugo works with robotic arms from different brands through their controller inte
 > Load the housing, fit the insert and advance the line only if the insert sits flush.
 
 <p align="center">
-  <a href="https://yugorobotics.com/#platform"><img src="website/assets/flexible-cell.webp" alt="Open the Yugo simulation of two robotic arms assembling and checking a part" width="720"></a>
+  <a href="https://yugorobotics.com/"><img src="website/assets/flexible-cell.webp" alt="Open the Yugo simulation of two robotic arms assembling and checking a part" width="720"></a>
 </p>
 
-[Try a bad fit in the simulation →](https://yugorobotics.com/#platform) One arm loads the housing while the other picks up the insert. Once the first arm clears the fixture, the second fits the insert. If the gauge detects a raised edge, the cell holds the assembly for review.
+[Watch the assembly simulation →](https://yugorobotics.com/) One arm loads the housing while the other picks up the insert. Once the first arm clears the fixture, the second fits the insert. The example program below holds the assembly for review if the gauge detects a raised edge.
 
 <details>
 <summary><strong>See the illustrative Python policy</strong></summary>
@@ -54,7 +54,7 @@ else:
 
 </details>
 
-The [browser simulation](https://yugorobotics.com/#platform) illustrates the workflow. Hardware demos are coming soon.
+The [browser simulation](https://yugorobotics.com/) illustrates the workflow. Hardware demos are coming soon.
 
 ## Technology
 

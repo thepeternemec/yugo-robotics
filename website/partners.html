@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#0f0f0f" />
     <title>Yugo Robotics for Investors and Industrial Partners</title>
-    <meta name="description" content="Explore Yugo Robotics’ product, founders and pilot plans. See what the assembly simulation demonstrates and what still needs testing on physical robots." />
+    <meta name="description" content="Explore Yugo Robotics’ product and founders. One pilot in progress. See what the assembly simulation demonstrates and what still needs testing on physical robots." />
     <link rel="canonical" href="https://yugorobotics.com/partners" />
     <meta property="og:url" content="https://yugorobotics.com/partners" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Yugo Robotics" />
     <meta property="og:title" content="Yugo Robotics for Investors and Industrial Partners" />
-    <meta property="og:description" content="Explore Yugo Robotics’ product, founders and pilot plans. See what the assembly simulation demonstrates and what still needs testing on physical robots." />
+    <meta property="og:description" content="Explore Yugo Robotics’ product and founders. One pilot in progress. See what the assembly simulation demonstrates and what still needs testing on physical robots." />
     <meta property="og:image" content="https://yugorobotics.com/assets/flexible-cell.webp" />
     <meta property="og:image:alt" content="Two robot arms in Yugo’s assembly simulation" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -42,7 +42,7 @@
           "@id": "https://yugorobotics.com/partners#webpage",
           "url": "https://yugorobotics.com/partners",
           "name": "Yugo Robotics for Investors and Industrial Partners",
-          "description": "Explore Yugo Robotics’ product, founders and pilot plans. See what the assembly simulation demonstrates and what still needs testing on physical robots.",
+          "description": "Explore Yugo Robotics’ product and founders. One pilot in progress. See what the assembly simulation demonstrates and what still needs testing on physical robots.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://yugorobotics.com/#website"
@@ -148,40 +148,40 @@
           <span>ON THIS PAGE</span>
           <a href="#product">The product</a>
           <a href="#evidence">Evidence so far</a>
-          <a href="#pilot">The first pilot</a>
+          <a href="#pilot">Commercial progress</a>
           <a href="#contact">Talk to Yugo</a>
         </div>
-        <div class="journal-side-bottom"><a href="/#platform">Try the simulation →</a></div>
+        <div class="journal-side-bottom"><a href="/">Watch the simulation →</a></div>
       </aside>
       <article class="journal-article">
         <div class="journal-meta"><span>YUGO ROBOTICS</span><span>COMPANY OVERVIEW</span></div>
         <h1>For investors <em>and partners</em></h1>
-        <p class="journal-deck">Yugo Robotics is building AI software for industrial robot arms. Our first question is how much time a factory can save when it switches an existing cell to a new job.</p>
+        <p class="journal-deck">Yugo helps manufacturers teach existing robots new tasks. We’re starting with European component makers where a small design change can make a short production run too expensive to automate.</p>
         <figure class="journal-photo">
           <img src="/assets/flexible-cell.webp" width="1680" height="945" alt="Two simulated robot arms fitting an insert into a housing" />
-          <figcaption>Yugo’s browser simulation. <a href="/#platform">Try a bad fit</a> to see what stops the line.</figcaption>
+          <figcaption><a href="/">Watch the assembly simulation</a>. Two arms load a housing and fit an insert.</figcaption>
         </figure>
         <div class="journal-prose">
           <section id="product">
             <h2>Why start with changeovers?</h2>
             <p>A manufacturer gets an order for a short run. The arm already knows how to pick up the part, but the tray has changed and the new batch needs a different inspection rule. An engineer has to decide whether reprogramming the cell will take longer than doing the job by hand.</p>
             <p>Yugo turns the new instructions into a Python program that reuses skills the cell already has. Engineers can inspect the changed steps, test the sequence and get operator approval. The approved program runs on the factory’s own network. <a href="/technology#runtime">Read an example program</a>.</p>
-            <p>Our proposed business model pairs task training with a software subscription based on agreed working hours. The commercial question is how much engineering work carries over to the next part or the next cell.</p>
+            <p>We propose charging for task setup and a software subscription based on agreed working hours per robot. The test for a repeatable business is whether the next part takes fewer engineering hours to deploy.</p>
           </section>
           <section id="evidence">
             <h2>What has Yugo demonstrated?</h2>
             <dl class="journal-tasks">
-              <div><dt>Interactive assembly simulation</dt><dd>Two virtual arms fit an insert into a housing. A simulated gauge checks the fit. A raised edge puts the part on hold for review.</dd></div>
-              <div><dt>Motion speed in one simulation</dt><dd>Yugo measured 4.3× faster robot motion than a vision-language-action baseline on one simulated task. The result covers motion alone. Full cycle time, yield and hardware performance remain open questions.</dd></div>
+              <div><dt>Interactive assembly simulation</dt><dd>Two virtual arms fit an insert into a housing. The example program checks the fit before advancing the line. Physical testing is still ahead.</dd></div>
+              <div><dt>Motion speed in one simulation</dt><dd>Yugo’s founders report 4.3× faster robot motion than a vision-language-action baseline on one simulated task. The result covers motion alone. Full cycle time, yield and hardware performance remain open questions.</dd></div>
               <div><dt>Independent research</dt><dd>Apple’s AMP1 research explores how models can write robot programs. Apple produced the benchmark scores. Yugo is independent of Apple and plans to test the approach on physical cells.</dd></div>
             </dl>
             <p>Review the <a href="/technology#benchmark">motion comparison</a> and the <a href="/benchmarks">five AMP1 benchmarks and proposed hardware tests</a>.</p>
           </section>
           <section id="pilot">
-            <h2>How we’d evaluate a first pilot</h2>
-            <p>Start with one manufacturer, one cell and a repeatable job such as placing known parts in a kit. Agree on the placement tolerance and record how the current process performs. Then introduce a tray variant the team set aside during development.</p>
-            <p>Time the changeover until the first verified good kit. Count accepted kits per operating hour, failed attempts, retries and minutes of operator intervention. A shorter robot movement matters only if the overall process improves.</p>
-            <p>A manufacturing partner can bring a task and a baseline. An integrator can help define the controller interface, tooling and acceptance tests. The <a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">proposed testing protocol</a> describes what we would record.</p>
+            <h2>One pilot in progress.</h2>
+            <p>What would make a plant manager pay for a faster changeover? Before a trial, we propose agreeing on the minimum improvement that would justify a purchase.</p>
+            <p>Compare the current process with Yugo under the same quality requirements. Time the gap between the last good part of one run and the first good part of the next. Count accepted parts and operator interventions per scheduled hour, including downtime.</p>
+            <p>Then introduce a part variant held back from development. Record what the team reuses, what needs rewriting and how many engineering hours the change takes. <a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Read the proposed testing protocol</a>.</p>
           </section>
           <section id="contact" class="journal-cta">
             <h2>Talk to the founders</h2>

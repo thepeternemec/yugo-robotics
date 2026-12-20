@@ -55,7 +55,10 @@ const server = http.createServer((request, response) => {
     assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The shared 3D studio draws the workcell');
     assert.equal(await page.locator('.slide:has-text("AMP1")').count(), 1);
     assert.match(await page.locator('#foundation').innerText(), /AMP1/);
-    assert.match(await page.locator('#performance').innerText(), /4\.3×\s*Faster motion than a VLA model/i);
+    assert.match(await page.locator('#performance').innerText(), /GPT-6\.3 Astra.*Python/);
+    assert.match(await page.locator('#revenue').innerText(), /Proposed business model/i);
+    assert.match(await page.locator('#foundation').innerText(), /Founder-reported.*simulated task/i);
+    assert.match(await page.locator('#foundation').innerText(), /4\.3×\s*Faster motion than a VLA model/i);
     assert.match(await page.locator('#milestones').innerText(), /One pilot in progress/i);
     assert.match(await page.locator('#revenue').innerText(), /working hours agreed for each robot/i);
     assert.deepEqual(await page.locator('#founders .portrait img').evaluateAll(imgs => imgs.map(i => i.alt)), ['Peter Nemec', 'Rok Benko']);
