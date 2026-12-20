@@ -33,14 +33,14 @@ const server = http.createServer((request, response) => {
     page.on('request', request => requests.push(request.url()));
     await page.goto(url + 'pitch/');
     await page.waitForSelector('[data-render="ready"]', {timeout:30000});
-    assert.equal(await page.locator('.slide:not(.appendix)').count(), 9);
+    assert.equal(await page.locator('.slide:not(.appendix)').count(), 10);
     assert.equal(await page.locator('.slide.appendix').count(), 4);
     assert.deepEqual(await page.locator('.slide:not(.appendix)').evaluateAll(slides => slides.map(s => s.id)),
-      ['vision','problem','solution','product','performance','milestones','revenue','founders','next']);
+      ['vision','problem','solution','product','performance','milestones','market','revenue','founders','next']);
     assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 09');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 10');
     assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Mission');
-    assert.equal(await page.locator('.deck-overview a').count(), 13);
+    assert.equal(await page.locator('.deck-overview a').count(), 14);
     assert.match(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
     assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '610');
     assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /JetBrains/);
@@ -67,13 +67,26 @@ const server = http.createServer((request, response) => {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({path:path.join(artifacts,'vision.png')});
 
-    // Keyboard navigation through all 13 slides.
-    for (let index = 1; index < 13; index++) {
-      await page.keyboard.press('ArrowRight');
+    assert.match(await page.locator('#next h2').textContent(), /raising a pre-seed round/i);
+    assert.equal(await page.locator('#next .round-plan li').count(), 3);
+    assert.match(await page.locator('#next .contact').getAttribute('href'), /^mailto:contact@yugorobotics\.com/);
+    assert.deepEqual(await page.locator('#market meter').evaluateAll(ms => ms.map(m => m.value)), [390000,712000]);
+    assert.match(await page.locator('#market a').getAttribute('href'), /^https:\/\/ifr\.org/);
+    assert.match(await page.locator('#performance').textContent(), /RoboDK/);
+    assert.doesNotMatch(await page.locator('#presentation').textContent(), /pre-revenue|[$€£]\s*\d/i);
+
+    // Advance into the appendix only on request.
+    async function advance(index) {
+      if (index === 10) await page.getByRole('button', {name:'Appendix'}).click();
+      else await page.keyboard.press('ArrowRight');
+    }
+    // Keyboard navigation through all 14 slides.
+    for (let index = 1; index < 14; index++) {
+      await advance(index);
       await page.evaluate(() => document.getAnimations().forEach(animation => {
         if (animation.effect.getTiming().iterations !== Infinity) animation.finish();
       }));
-      assert.equal((await page.locator('.deck-counter').textContent()).trim(), index < 9 ? String(index + 1).padStart(2, '0') + ' / 09' : 'A' + (index - 8) + ' / 04');
+      assert.equal((await page.locator('.deck-counter').textContent()).trim(), index < 10 ? String(index + 1).padStart(2, '0') + ' / 10' : 'A' + (index - 9) + ' / 04');
       assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
       const slide = page.locator('.slide:not([hidden])');
       const fit = await slide.evaluate(el => ({scroll:el.scrollHeight, client:el.clientHeight, overflow:el.scrollHeight - el.clientHeight}));
@@ -83,13 +96,13 @@ const server = http.createServer((request, response) => {
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A4 / 04');
     assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Sales strategy');
     await page.keyboard.press('Home');
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 09');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 10');
 
     // Overview, notes, and 3D controls.
     await page.locator('.overview-toggle').click();
     assert.equal(await page.locator('#deck-overview').isVisible(), true);
     await page.locator('#deck-overview a[href="#product"]').click();
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '04 / 09');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '04 / 10');
     assert.equal(await page.locator('#deck-overview').isVisible(), false);
     await page.locator('.notes-toggle').click();
     assert.ok((await page.locator('#notes-content').innerText()).length > 20);
@@ -124,6 +137,8 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'milestones');
     await page.keyboard.press('End');
     assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'next');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'next');
     await page.getByRole('button', {name:'Appendix'}).click();
     assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'foundation');
     await page.keyboard.press('Home');
@@ -135,8 +150,8 @@ const server = http.createServer((request, response) => {
     await page.setViewportSize({width:1280,height:720});
     await page.keyboard.press('Home');
     const laptopOverflows = [];
-    for (let index=0; index<13; index++) {
-      if (index) await page.keyboard.press('ArrowRight');
+    for (let index=0; index<14; index++) {
+      if (index) await advance(index);
       await page.evaluate(() => document.getAnimations().forEach(animation => {
         if (animation.effect.getTiming().iterations !== Infinity) animation.finish();
       }));
@@ -157,10 +172,10 @@ const server = http.createServer((request, response) => {
     for (const width of [390,320]) {
       await page.setViewportSize({width,height:844});
       await page.keyboard.press('Home');
-      for (let n=0; n<13; n++) {
-        if (n) await page.keyboard.press('ArrowRight');
+      for (let n=0; n<14; n++) {
+        if (n) await advance(n);
         const fit = await page.locator('.slide:not([hidden])').evaluate(el => el.scrollWidth - el.clientWidth);
-        if (width === 390 && n < 9) {
+        if (width === 390 && n < 10) {
           await page.waitForTimeout(420);
           await page.screenshot({path:path.join(artifacts, 'mobile-' + (n+1) + '.png')});
         }
@@ -175,21 +190,21 @@ const server = http.createServer((request, response) => {
 
     await page.setViewportSize({width:1280,height:720});
     await page.emulateMedia({media:'print'});
-    assert.equal(await page.locator('.slide:visible').count(), 9);
+    assert.equal(await page.locator('.slide:visible').count(), 10);
     assert.equal(await page.locator('.deck-footer').isVisible(), false);
     const clipped = await page.locator('.slide').evaluateAll(slides =>
       slides.filter(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1).map(el => el.id));
     assert.deepEqual(clipped, [], 'No print clipping in the wide layout');
     assert.equal(await page.locator('.studio-still:visible').count(), 2);
-    assert.ok(await page.locator('#next .closing-mark').isVisible());
+    assert.ok(await page.locator('#next .round-plan').isVisible());
     assert.ok(await page.locator('.part-study svg').evaluate(svg => svg.clientHeight > 160));
     const pdf = await page.pdf({preferCSSPageSize:true, printBackground:true, path:path.join(artifacts,'pitch.pdf')});
-    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 9);
+    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 10);
     await page.emulateMedia({media:'screen'});
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: 9 main slides, 4 appendix slides, navigation, slide fit at 1440×900, overview, notes, 3D control, responsive widths, mobile slide, and no remote runtime dependencies.');
+    console.log('PASS: 10 main slides, 4 appendix slides, navigation, slide fit at 1440×900, overview, notes, 3D control, responsive widths, mobile slide, and no remote runtime dependencies.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

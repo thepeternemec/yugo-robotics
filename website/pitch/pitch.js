@@ -1,13 +1,14 @@
 const speakerNotes = {
-  vision: "A factory can own the right robots and still assemble a small order by hand. We’re building Yugo so engineers can teach the arms they already own a new job quickly, entirely on premises.",
-  problem: "Take a wider housing. Moving one hole changes where a robot grips the part and places the insert. For a small order, engineering and testing time can eat up the margin.",
-  solution: "Yugo makes the existing skill editable. An engineer changes the grip and insertion point, checks the same seating rule and approves a version for the new part. That is the work we want to shorten.",
-  product: "Here is a simulation. One arm loads the housing while the other picks the insert. The approved Python program runs locally. Each controller and tool combination still needs validation on real equipment.",
-  performance: "Frontier models can draft the code. What plants still need is a way to connect it to their equipment, test it against previous failures and keep an approved version running without cloud access. That is where we focus.",
-  milestones: "One pilot is in progress. Here is how we propose to evaluate the product. Agree on purchase criteria up front. Measure the time to the next good part, accepted output per scheduled hour and operator interventions.",
-  revenue: "We plan to sell directly to European component makers that change jobs often. We propose charging for setup and then a subscription per robot. The key question is how much engineering time the second task requires.",
-  founders: "Peter led an enterprise software product at NewsAPI.ai. Rok built an open-source tool for coordinating multiple robots. Together we bring product experience and robotics software to the factory changeover problem.",
-  next: "We want to earn a paid deployment and repeat it with less engineering work. We’re looking for early investors who can introduce us to European plant managers and the integrators who support their lines.",
+  vision: "Yugo helps manufacturers teach existing robots new tasks quickly. Our software turns work instructions into programs that factory teams can review and run entirely on premises.",
+  problem: "Look at the blue circle. A customer needs a slightly wider housing. The insert stays the same, but the hole moves. For a small order, reprogramming the cell can eat up the profit. The factory may do the work by hand.",
+  solution: "The next order rarely changes every step. Yugo adapts the grip and the target in the existing program. The engineer can review those edits and reuse the test for a flush fit.",
+  product: "In this simulation one arm loads the housing while the other picks the insert. The local program checks the fit before advancing the line. A physical installation still needs testing with its own tools and controller.",
+  performance: "Offline programming already works across robot brands. Frontier models now let us propose a specific code change from an instruction. Our advantage depends on how much work we save when engineers review and validate the next variant.",
+  milestones: "One pilot is in progress. Here is our proposed test. Agree with a plant manager on what would justify a purchase. Compare the time to the first good part, accepted output and the number of times someone has to step in.",
+  market: "The EU had more than seven hundred thousand industrial robots in operation in 2025. Only a fraction fit our starting market. We want component plants where the same robots switch between related parts often enough for setup time to matter.",
+  revenue: "We plan to charge for adapting the first task and sell a subscription for each robot based on agreed working hours. We’ll sell directly first. Integrators could then help us bring proven skills to other lines.",
+  founders: "Peter has led an enterprise software product at NewsAPI.ai. Rok built open-source software for coordinating robots. We want to make a tested robot skill as easy to reuse across a factory as software is across computers.",
+  next: "We’re raising a pre-seed round. We want to validate offline operation on a physical cell, win our first paid deployment and adapt the skill to another part in fewer hours. Would you meet with us to review the deployment plan and discuss investing?",
   foundation: "We use GPT-6.3 Astra during training. The motion comparison covers one simulated task. We would need the exact baseline, repeated runs and raw timing logs for replication. A factory cares about accepted output across an entire shift.",
   approach: "Separate development from production. The plant keeps instructions, images and logs on its own network. An approved local program can run without a live call to a frontier model. The plant decides when to update it.",
   advantage: "We aim to reduce integration effort as the controller library, skills and failure tests grow. Each installation still needs testing with its own tools, clearances and quality requirements. Customer data stays at the plant.",
@@ -30,7 +31,7 @@ function showSlide(index, updateHash = true) {
   current = Math.max(0, Math.min(slides.length - 1, index));
   const active = slides[current];
   document.body.classList.toggle('deck-dark', active.matches('.tech-hero, #milestones'));
-  // Keep the same WebGL context, camera and play state across the three studio views.
+  // Keep the same WebGL context, camera and play state between the cover and product slides.
   const slot = active.querySelector('.studio-slot');
   if (slot && studio.parentElement !== slot) slot.append(studio);
   slides.forEach((s, i) => {
@@ -56,7 +57,7 @@ function showSlide(index, updateHash = true) {
   document.title = 'Yugo Robotics — ' + document.querySelector('.deck-title').textContent;
 }
 function fromHash() {
-  const id = location.hash === '#beachhead' ? 'solution' : location.hash.slice(1);
+  const id = location.hash === '#beachhead' ? 'solution' : location.hash === '#ask' ? 'next' : location.hash.slice(1);
   const index = slides.findIndex((s) => s.id === id);
   showSlide(index < 0 ? 0 : index, false);
 }
@@ -113,7 +114,8 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ' ' && document.activeElement.matches('button,a,input,textarea,select,summary')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
     e.preventDefault();
-    showSlide(current + 1);
+    // Stop presenting at the ask. Open supporting slides explicitly via Appendix.
+    if (current !== mainCount - 1) showSlide(current + 1);
   } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
     e.preventDefault();
     showSlide(current - 1);

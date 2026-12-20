@@ -3,16 +3,15 @@
 - Public website: https://yugorobotics.com/
 - The pitch is unlisted, noindexed, and not linked from the landing.
 
-This directory contains the production website, the eleven-slide browser pitch,
-self-hosted fonts, original SVG diagrams, and a real-time 3D factory workcell. It is a static site: no build step,
-package installation, application server, database, or API keys are required.
+The browser pitch has ten main slides and four optional appendix slides.
+The cover and the assembly simulation share a single 3D workcell. The market
+slide links to the International Federation of Robotics report behind the
+installed-base comparison.
 
-The eleven-slide pitch uses the landing page’s Geist Sans and JetBrains Mono
-fonts, geometric wordmark, light icon outlines and blue gradients. Its opening
-shares the landing’s scan-line animation and interactive workcell. White story
-slides include a motion-time benchmark, factory policy flow, readable policy
-example and the same three industrial task illustrations. A blue-gradient
-closing slide invites a deployment discussion.
+Use the arrow keys to present. The main presentation stops at the pre-seed
+ask. Choose Appendix to open the supporting material or use Slides to jump
+directly to a topic. The closing slide is accessible at `/pitch#ask`.
+Print or save as PDF to export just the ten main slides.
 
 The landing page follows the layout and motion of [Composio](https://composio.dev).
 The hero pairs a rotating task headline with a benchmark announcement. One row
@@ -115,8 +114,7 @@ The pitch loads the landing foundation in `landing.css` and uses
 `pitch/workcell.css` fits the shared workcell to the presentation stage.
 The shared `hero-signal.js` pauses hidden canvases and respects reduced motion.
 Presentation controls switch between the dark opening and white story slides.
-Without JavaScript, the deck displays every slide in sequence. Printing includes
-all eleven slides and uses the workcell’s static fallback.
+Without JavaScript, the deck displays every slide in sequence. The print layout uses still images for the workcell.
 
 - Two original industrial manipulators with beveled cast housings, concentric
   joints, fasteners, cable conduits, and a parallel gripper.
@@ -162,7 +160,7 @@ The landing suite checks the animated hero canvas and rotating phrase, the white
 section canvas and blue-sky frames, the feature accordion, the illustrated task cards,
 policy copy, the six workflow steps, keyboard navigation, 3D controls, responsive
 widths, mobile navigation, reduced motion, the no-JavaScript navigation fallback,
-the static workcell fallback and the halftone wordmark. The pitch suite checks all eleven slides,
+the static workcell fallback and the halftone wordmark. The pitch suite checks all fourteen slides,
 slide fit at 1440×900, the overview, speaker notes, the 3D control, responsive
 widths, and mobile layouts, shared fonts and icons, reduced motion, hero lighting and print visibility.
 
