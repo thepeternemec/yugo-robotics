@@ -21,7 +21,7 @@ const server = http.createServer((request, response) => {
   response.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
   fs.createReadStream(file).pipe(response);
 });
-const snapshot = page => page.locator('#platform [data-factory-scene]').evaluate(el => el.factorySnapshot());
+const snapshot = page => page.locator('.hero [data-factory-scene]').evaluate(el => el.factorySnapshot());
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 (async () => {
@@ -36,26 +36,25 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     page.on('request', request => requests.push(request.url()));
     await page.goto(url);
     await page.waitForSelector('.hero-cell[data-render="ready"]');
-    assert.equal(await page.locator('.hero-cell').evaluate(el => el.factorySnapshot().elapsed), 0);
-    await page.locator('#platform .factory-scene').scrollIntoViewIfNeeded();
-    await page.waitForSelector('#platform [data-render="ready"]');
+    assert.equal(await page.locator('[data-factory-scene]').count(), 1);
+    assert.equal(await page.locator('#platform canvas, #platform .trial').count(), 0);
     assert.equal((await snapshot(page)).elapsed, 0);
-    assert.equal(requests.filter(u=>u.includes('yam-v1.bin')).length, 1, 'Hero and workflow share the model download');
-    assert.equal(await page.locator('#platform .factory-scene .scene-play').isDisabled(), true);
+    assert.equal(requests.filter(u=>u.includes('yam-v1.bin')).length, 1, 'Download one model for the landing page');
+    assert.equal(await page.locator('.hero .factory-scene .scene-play').isDisabled(), true);
     assert.ok((await snapshot(page)).calls < 200, 'Static hardware should be instanced');
     await page.screenshot({path:path.join(artifacts,'factory-desktop.png')});
-    await page.locator('#platform .factory-viewport').screenshot({path:path.join(artifacts,'factory-detail.png')});
+    await page.locator('.hero .factory-viewport').screenshot({path:path.join(artifacts,'factory-detail.png')});
     if (process.env.UPDATE_FACTORY_POSTER === '1') {
-      await page.addStyleTag({content:'#platform .factory-overlay,.factory-view-controls{visibility:hidden!important}'});
-      await page.locator('#platform .factory-canvas').screenshot({path:path.join(root,'assets/factory-workcell.png')});
-      await page.reload();await page.locator('#platform .factory-scene').scrollIntoViewIfNeeded();await page.waitForSelector('#platform [data-render="ready"]');
+      await page.addStyleTag({content:'.hero .factory-overlay,.factory-view-controls{visibility:hidden!important}'});
+      await page.locator('.hero .factory-canvas').screenshot({path:path.join(root,'assets/factory-workcell.png')});
+      await page.reload();await page.locator('.hero .factory-scene').scrollIntoViewIfNeeded();await page.waitForSelector('.hero [data-render="ready"]');
     }
-    for (const width of [1440,1024,820,390,320]) {
+    for (const width of [1440,1024,901,820,390,320]) {
       await page.setViewportSize({width,height:1100});
-      await page.locator('#platform .factory-scene').scrollIntoViewIfNeeded();
+      await page.locator('.hero .factory-scene').scrollIntoViewIfNeeded();
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
-      const size=await page.locator('#platform .factory-canvas').boundingBox();assert.ok(size.width>240&&size.height>250);
-      for (const button of ['#platform .factory-scene .scene-play']) {
+      const size=await page.locator('.hero .factory-canvas').boundingBox();assert.ok(size.width >= Math.min(width * .6, 770) && size.height > 200);
+      for (const button of ['.hero .factory-scene .scene-play']) {
         const control=page.locator(button);
         // Reduced motion intentionally hides the pause control; the landing suite
         // checks its 44px target in the default motion mode.
@@ -63,53 +62,67 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
           const box=await control.boundingBox();assert.ok(box.width>=44&&box.height>=44,'44px touch target');
         }
       }
-      if(width===390)await page.screenshot({path:path.join(artifacts,'factory-mobile.png')});
+      assert.ok(await page.locator('#platform .cx-demo').evaluate(el=>el.scrollWidth <= el.clientWidth + 1));
+      if(width===390) {
+        await page.screenshot({path:path.join(artifacts,'factory-mobile.png')});
+        await page.locator('#platform .cx-demo').screenshot({path:path.join(artifacts,'steps-mobile.png')});
+      }
+      if(width===901)await page.screenshot({path:path.join(artifacts,'factory-tablet.png')});
     }
-    await page.setViewportSize({width:1440,height:1100});
+    await page.setViewportSize({width:1440,height:900});
+    await page.locator('.hero-primary').click();
+    const workflow = page.locator('#platform .cx-demo');
+    const height = await workflow.evaluate(el=>el.offsetHeight);
+    for (const step of ['task','policy','review','execute','verify','log']) {
+      await page.locator('#tab-' + step).click();
+      assert.equal(await workflow.locator('[data-stage]:visible').getAttribute('data-stage'),step);
+      assert.ok(await workflow.locator('.assembly-code').isVisible());
+      assert.equal(await workflow.evaluate(el=>el.offsetHeight),height);
+    }
+    await workflow.screenshot({path:path.join(artifacts,'workflow.png')});
     // Isolate behavior checks from Playwright's screenshot/viewport emulation state.
     await page.reload();
-    await page.locator('#platform .factory-scene').scrollIntoViewIfNeeded();
-    await page.waitForSelector('#platform [data-render="ready"]');
+    await page.locator('.hero .factory-scene').scrollIntoViewIfNeeded();
+    await page.waitForSelector('.hero [data-render="ready"]');
     await page.emulateMedia({reducedMotion:'no-preference'});
-    await page.waitForFunction(()=>document.querySelector('#platform [data-factory-scene]').factorySnapshot().elapsed>200);
-    assert.equal(await page.locator('.hero-cell').evaluate(el=>el.factorySnapshot().running),false);
-    await page.locator('#platform .factory-scene .scene-play').click();
+    await page.waitForFunction(()=>document.querySelector('.hero [data-factory-scene]').factorySnapshot().elapsed>200);
+    await page.locator('.hero .factory-scene .scene-play').click();
     const paused=await snapshot(page);await delay(180);
     assert.equal((await snapshot(page)).elapsed,paused.elapsed);assert.equal(paused.running,false);
-    assert.equal(await page.locator('#platform .factory-scene .scene-play').getAttribute('aria-label'),'Play workcell animation');
-    await page.locator('#platform .factory-canvas').focus();await page.keyboard.press('ArrowLeft');
+    assert.equal(await page.locator('.hero .factory-scene .scene-play').getAttribute('aria-label'),'Play workcell animation');
+    await page.locator('.hero .factory-canvas').focus();await page.keyboard.press('ArrowLeft');
     assert.notEqual((await snapshot(page)).azimuth,paused.azimuth);
     await page.keyboard.press('Home');assert.equal((await snapshot(page)).azimuth,paused.azimuth);
-    const box=await page.locator('#platform .factory-canvas').boundingBox();
+    const box=await page.locator('.hero .factory-canvas').boundingBox();
     await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
     await page.mouse.move(box.x+box.width/2+45,box.y+box.height/2+20,{steps:5});await page.mouse.up();
     assert.notEqual((await snapshot(page)).azimuth,paused.azimuth);
-    await page.locator('#platform .factory-canvas').focus();await page.keyboard.press('Home');assert.equal((await snapshot(page)).azimuth,paused.azimuth);
-    await page.locator('#platform .factory-scene .scene-play').click();
-    await page.waitForFunction(()=>document.querySelector('#platform [data-factory-scene]').factorySnapshot().running);
+    await page.locator('.hero .factory-canvas').focus();await page.keyboard.press('Home');assert.equal((await snapshot(page)).azimuth,paused.azimuth);
+    await page.locator('.hero .factory-scene .scene-play').click();
+    await page.waitForFunction(()=>document.querySelector('.hero [data-factory-scene]').factorySnapshot().running);
     await page.locator('footer').scrollIntoViewIfNeeded();
-    await page.waitForFunction(()=>!document.querySelector('#platform [data-factory-scene]').factorySnapshot().running);
+    await page.waitForFunction(()=>!document.querySelector('.hero [data-factory-scene]').factorySnapshot().running);
     const offscreen=await snapshot(page);await delay(180);assert.equal((await snapshot(page)).elapsed,offscreen.elapsed);
-    await page.locator('#platform .factory-scene').scrollIntoViewIfNeeded();
-    await page.waitForFunction(()=>document.querySelector('#platform [data-factory-scene]').factorySnapshot().running);
+    await page.locator('.hero .factory-scene').scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>document.querySelector('.hero [data-factory-scene]').factorySnapshot().running);
     await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));});
     assert.equal((await snapshot(page)).running,false);
     await page.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
     await page.emulateMedia({media:'print'});
-    await page.waitForFunction(()=>!document.querySelector('#platform [data-factory-scene]').factorySnapshot().running);
+    await page.waitForFunction(()=>!document.querySelector('.hero [data-factory-scene]').factorySnapshot().running);
     assert.equal((await snapshot(page)).running,false);
-    assert.equal(await page.locator('#platform .factory-fallback').evaluate(el=>getComputedStyle(el).visibility),'visible');
+    assert.equal(await page.locator('.hero .factory-fallback').evaluate(el=>getComputedStyle(el).visibility),'visible');
     await page.emulateMedia({media:'screen',reducedMotion:'reduce'});
-    await page.waitForFunction(()=>document.querySelector('#platform .factory-scene .scene-play').disabled);
+    await page.waitForFunction(()=>document.querySelector('.hero .factory-scene .scene-play').disabled);
     assert.equal((await snapshot(page)).elapsed,0);
     // A real GPU context-loss/restoration cycle, not just a synthetic DOM event.
-    await page.evaluate(()=>{window.__loseContext=document.querySelector('#platform .factory-canvas').getContext('webgl2').getExtension('WEBGL_lose_context');window.__loseContext.loseContext();});
-    await page.waitForSelector('#platform [data-render="fallback"]');
-    assert.equal(await page.locator('#platform .factory-fallback').evaluate(el=>getComputedStyle(el).visibility),'visible');
-    assert.equal(await page.locator('#platform .factory-scene .scene-play').isDisabled(),true);
+    await page.evaluate(()=>{window.__loseContext=document.querySelector('.hero .factory-canvas').getContext('webgl2').getExtension('WEBGL_lose_context');window.__loseContext.loseContext();});
+    await page.waitForSelector('.hero [data-render="fallback"]');
+    assert.equal(await page.locator('.hero .factory-fallback').evaluate(el=>getComputedStyle(el).visibility),'visible');
+    assert.equal(await page.locator('.hero .factory-scene .scene-play').isDisabled(),true);
     await delay(250);await page.evaluate(()=>window.__loseContext.restoreContext());
-    await page.waitForSelector('#platform [data-render="ready"]');
-    await page.locator('#platform .factory-viewport').screenshot({path:path.join(artifacts,'factory-restored.png')});
+    await page.waitForSelector('.hero [data-render="ready"]');
+    await page.locator('.hero .factory-viewport').screenshot({path:path.join(artifacts,'factory-restored.png')});
     assert.ok((await snapshot(page)).triangles>20000);
     // Menu, use-case cards, brief dialog, and pitch remain independent of the new renderer.
     assert.equal(await page.locator('.application-use-cases article').count(),3);assert.equal(await page.locator('#application-illustration').count(),0);

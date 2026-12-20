@@ -58,24 +58,20 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
-    <link rel="stylesheet" href="/landing.css?v=hero-cell-1" />
+    <link rel="stylesheet" href="/landing.css?v=single-cell" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
     <link rel="stylesheet" href="/technology.css?v=line-1" />
-    <link rel="stylesheet" href="/assembly.css?v=line-1" />
+    <link rel="stylesheet" href="/assembly.css?v=single-cell" />
     <style>
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
-      #platform .trial:has([data-night][hidden]) {display:none}
-      #platform:has(.fit-held) [data-status],.fit-held [data-held] {color:#af2f14}
       #applications .operation-photo {display:block;width:100%;height:auto;border-radius:9px}
-      #platform .tech-studio.night {background:#10141a;border-radius:12px}
-      #platform .trial button[hidden] {display:none}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=landing-motion-3" defer></script>
-    <link rel="stylesheet" href="/production.css?v=1" />
+    <link rel="stylesheet" href="/production.css?v=single-cell" />
     <script src="/hero-signal.js?v=hero-cell-1" defer></script>
-    <script type="module" src="/factory-3d.js?v=hero-cell-1"></script>
+    <script type="module" src="/factory-3d.js?v=single-cell"></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -254,9 +250,9 @@
       <div class="light-sections">
         <section id="platform" class="platform">
           <div class="section-heading">
-            <div class="overline"><i></i> Interactive simulation</div>
+            <div class="overline"><i></i> Workflow</div>
             <h2>From one instruction <em>to robot motion.</em></h2>
-            <p>Ask two arms to assemble a part. Follow the Python program from review to execution, then simulate a bad fit to see why the line stops.</p>
+            <p>Follow a single assembly task from the operator’s instruction to the final quality check.</p>
           </div>
           <div class="cx-demo python-demo">
             <div class="cx-demo-rail" role="tablist" aria-label="Explore the Yugo workflow">
@@ -294,9 +290,11 @@
               <div id="workflow-content">
                 <div data-stage="task" data-title="TASK INSTRUCTION">
                   <h3>“Fit the insert and release the assembly only if it sits flush.”</h3>
+                  <p>The operator describes the job and what counts as a good part.</p>
                 </div>
                 <div data-stage="policy" data-title="ON-PREMISES POLICY" aria-hidden="true">
                   <h3>Yugo writes a Python program using this cell’s skills.</h3>
+                  <p>The program gives each arm a job and defines when the line can advance.</p>
                 </div>
                 <div data-stage="review" data-title="REVIEW & VALIDATION" aria-hidden="true">
                   <h3>The operator reviews the sequence before either arm moves.</h3>
@@ -308,13 +306,14 @@
                 </div>
                 <div data-stage="execute" data-title="LOCAL EXECUTION" aria-hidden="true">
                   <h3>Both arms follow the approved policy on premises.</h3>
+                  <p>One arm loads the housing while the other picks the insert. The first arm moves clear before the second fits the insert.</p>
                 </div>
                 <div data-stage="verify" data-title="COMPLETION CHECK" aria-hidden="true">
-                  <h3>The gauge checks whether the insert sits flush.</h3>
+                  <h3>If the insert sits too high, the line stops for review.</h3>
                   <dl class="workflow-details">
                     <div><dt>Housing</dt><dd>Located</dd></div>
-                    <div><dt>Insert</dt><dd data-held="Raised">Seated</dd></div>
-                    <div><dt>Result</dt><dd data-held="Held for review">Released</dd></div>
+                    <div><dt>Insert</dt><dd>Seated</dd></div>
+                    <div><dt>Result</dt><dd>Released</dd></div>
                   </dl>
                 </div>
                 <div data-stage="log" data-title="LOCAL RECORD" aria-hidden="true">
@@ -324,24 +323,9 @@
                     <li><time>09:41:03</time>Policy generated</li>
                     <li><time>09:41:18</time>Operator approved</li>
                     <li><time>09:41:24</time>Insert fitted</li>
-                    <li><time>09:41:26</time><span data-held="Fit failed">Fit verified</span></li>
-                    <li><time>09:41:27</time><span data-held="Line paused">Assembly released</span></li>
+                    <li><time>09:41:26</time><span>Fit verified</span></li>
+                    <li><time>09:41:27</time><span>Assembly released</span></li>
                   </ol>
-                </div>
-                <div class="assembly-code">
-                  <div class="code-top">
-                    <span><svg viewBox="0 0 24 24" role="presentation"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
-                    Example policy
-                  </div>
-                  <pre aria-label="Illustrative two-arm assembly sequence in Python"><code><span class="op-pick">with cell.parallel():</span>
-<span class="op-place">    left.load(housing)</span>
-<span class="op-place">    right.pick(insert)</span>
-<span class="op-clear">left.retract()</span>
-<span class="op-fit">right.fit(insert)</span>
-<span class="op-retract">right.retract()</span>
-<span class="op-scan">if gauge.seated():</span>
-<span class="op-release">    line.advance()</span>
-<span class="op-hold">else: cell.hold()</span></code></pre>
                 </div>
               </div>
               <div class="workflow-actions">
@@ -359,40 +343,23 @@
               </div>
             </div>
 
-            <div class="platform-sky">
-              <div class="tech-studio factory-scene" data-factory-scene data-lazy-cell data-render="fallback">
-                <div class="factory-viewport">
-                  <img
-                    class="factory-fallback assembly-still"
-                    src="/assets/cell-clear.webp"
-                    alt="Two black I2RT YAM arms assembling a housing and insert"
-                    width="1632"
-                    height="1200"
-                  /><canvas
-                    class="factory-canvas"
-                    tabindex="0"
-                    role="img"
-                    aria-label="Interactive 3D workcell. Two arms stage components in parallel, assemble them and wait for an inspection before advancing the line. Drag to rotate, or use arrow keys. Press Home to reset the view."
-                  ></canvas
-                  ><button
-                    type="button"
-                    class="scene-play"
-                    aria-label="3D animation unavailable"
-                    aria-pressed="false"
-                    disabled
-                  >
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z" /></svg>
-                  </button>
-                </div>
+            <div class="assembly-code">
+              <div class="code-top">
+                <span><svg viewBox="0 0 24 24" role="presentation"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
+                Example policy
               </div>
-            </div>
-            <div class="trial">
-              <span data-status role="status"></span>
-              <button type="button" data-trial hidden>Simulate a bad fit</button>
-              <button type="button" data-night aria-pressed="false" hidden>Turn room lights off</button>
+              <pre aria-label="Illustrative two-arm assembly sequence in Python"><code><span class="op-pick">with cell.parallel():</span>
+<span class="op-place">    left.load(housing)</span>
+<span class="op-place">    right.pick(insert)</span>
+<span class="op-clear">left.retract()</span>
+<span class="op-fit">right.fit(insert)</span>
+<span class="op-retract">right.retract()</span>
+<span class="op-scan">if gauge.seated():</span>
+<span class="op-release">    line.advance()</span>
+<span class="op-hold">else: cell.hold()</span></code></pre>
             </div>
           </div>
-          <p class="model-credit">Illustrative cycle · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
+          <p class="model-credit">Hero simulation · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
         </section>
 
         <section id="applications">
@@ -833,7 +800,7 @@ if not gauge.seated():
               Hardware demos are coming soon. Tell us which operation limits your output and how many parts you need per shift.</p>
             <div class="hero-actions">
               <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20arm%20demo%20request">Request a demo <span>→</span></a
-              ><a class="button" href="#platform">View simulation</a>
+              ><a class="button" href="#top">View simulation</a>
             </div>
           </div>
         </section>

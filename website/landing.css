@@ -400,10 +400,10 @@ code {
 }
 .hero-stage {
   display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
   width: min(91%, var(--max));
   margin: auto;
-  padding: clamp(98px, 12vh, 132px) 0 clamp(32px, 6vh, 82px);
+  padding: clamp(84px, 10vh, 112px) 0 clamp(18px, 3vh, 44px);
   align-items: center;
   text-align: left;
 }
@@ -421,7 +421,13 @@ code {
 .hero-product strong { color: white; font-weight: 580; }
 .hero-stage .hero-actions { justify-content: flex-start; }
 .hero-stage .button { min-width: 0; font-size: clamp(12px, 1vw, 14px); padding-inline: clamp(12px, 1.45vw, 22px); }
-.hero-stage .hero-cell { min-width: 0; width: 100%; margin: 0; }
+.hero-stage .hero-cell {
+  min-width: 0;
+  width: min(115%, 61vw);
+  margin: 0;
+  justify-self: center;
+}
+.hero-stage .hero-cell .factory-viewport { aspect-ratio: 1.43; }
 .hero-stage .hero-cell .scene-play svg { width: 20px; height: 20px; fill: currentColor; }
 .hero-stage .hero-highlight { margin: .06em 0 0 -.09em; padding-inline: .09em .12em; }
 .hero-second > span { display: inline-block; }
@@ -889,6 +895,6 @@ body.landing-page #robosuite h2 {
   .hero-stage .hero-product { margin: 18px auto 0; max-width: min(100%, 30em); text-wrap: balance; }
   .hero-stage .hero-actions { margin: 22px auto 0; width: 100%; gap: 10px; flex-direction: row; justify-content: center; }
   .hero-stage .hero-actions .button { width: auto; font-size: clamp(11px, 3.2vw, 13px); padding-inline: clamp(9px, 3vw, 19px); }
-  .hero-stage .hero-cell { max-width: 480px; justify-self: center; }
+  .hero-stage .hero-cell { width: min(100vw, 610px); }
   .hero-composio .cx-logo-cloud { padding-bottom: 32px; }
 }

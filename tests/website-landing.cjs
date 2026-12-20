@@ -40,7 +40,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.ok((await page.locator('.hero-composio .hero-product').innerText()).includes('on premises'));
     assert.equal(await page.locator('.hero-highlight').isVisible(), true);
     assert.ok(await page.locator('.light-sections').count() >= 2);
-    assert.equal(await page.locator('.platform-sky .factory-scene').count(), 1);
+    assert.equal(await page.locator('[data-factory-scene]').count(), 1);
     assert.equal(await page.locator('#cell').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
     assert.equal(await page.locator('.hero-composio').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(15, 15, 15)');
     assert.ok((await page.locator('.cx-feature-sky').evaluate(el => getComputedStyle(el).backgroundImage)).includes('gradient'));
@@ -90,9 +90,9 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.waitForTimeout(1700);
     assert.equal(await page.locator('[data-copy-code]').textContent(), 'Copy');
 
-    // 3D pause control in the sky-framed demo.
-    await page.locator('.platform-sky').scrollIntoViewIfNeeded();
-    const play = page.locator('.platform-sky .scene-play');
+    // 3D pause control in the hero.
+    await page.locator('.hero-cell').scrollIntoViewIfNeeded();
+    const play = page.locator('.hero-cell .scene-play');
     assert.equal(await play.isDisabled(), false);
     const before = await play.getAttribute('aria-pressed');
     await play.click();
@@ -143,7 +143,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
         items.map(tab => ({top: tab.offsetTop, fits: tab.scrollWidth <= tab.clientWidth && tab.clientHeight >= 44}))
       );
       assert.ok(tabs.every(tab => tab.top === tabs[0].top && tab.fits), `Single row of legible tabs at ${width}px`);
-      for (const selector of ['[data-copy-code]','.platform-sky .scene-play']) {
+      for (const selector of ['[data-copy-code]','.hero-cell .scene-play']) {
         const box = await page.locator(selector).boundingBox();
         assert.ok(box.width >= 44 && box.height >= 40, `${selector} target at ${width}px`);
       }
@@ -180,7 +180,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
 
     // Reduced motion keeps a still 3D view and disables the motion control.
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.waitForFunction(()=>document.querySelector('.platform-sky .scene-play')?.disabled===true);
+    await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
     await page.emulateMedia({reducedMotion:'no-preference'});
 
     // No JavaScript: static workcell and CSS-only mobile navigation.

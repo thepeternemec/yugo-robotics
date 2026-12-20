@@ -27,12 +27,6 @@
 #platform {padding-block:76px 60px}
 #platform .overline {justify-content:center;color:#515968;margin-bottom:16px}
 #platform .cx-demo {margin-top:32px}
-#platform .trial {display:flex;flex-wrap:wrap;align-items:center;grid-column:1/-1;gap:10px;padding:15px 24px;border-top:1px solid #e3e7ed;background:#fafbfd}
-#platform .trial [data-status] {font:12px var(--mono);text-transform:uppercase;display:flex;gap:10px;align-items:center;margin-right:auto}
-#platform .trial [data-status]::before {content:"";width:7px;height:7px;border-radius:50%;background:#12a477;box-shadow:0 0 0 4px #12a47717}
-#platform .fit-held .trial [data-status]::before {background:#d84225;box-shadow:0 0 0 4px #d8422517}
-#platform .trial button {color:#212833;font-size:14px;border:1px solid #dfe3ea;background:white;padding:9px 16px;border-radius:6px;transition:background .2s}
-#platform .trial button:is(:hover,[aria-pressed=true]) {color:white;background:#171c28;border-color:#171c28}
 #platform .model-credit {margin:17px auto 0;font:11px/1.5 var(--mono);color:#68707b}
 #platform .model-credit a:hover {text-decoration:underline}
 /* Illustrated 24-hour schedule */
@@ -99,9 +93,6 @@
   .concept-credit{font-size:8px;bottom:10px;right:5%}
   .overline{font-size:11px}
   #platform{padding-block:48px 40px}
-  #platform .trial{padding:16px;justify-content:center;gap:8px}
-  #platform .trial [data-status]{justify-content:center;width:100%;margin:0 0 6px;font-size:11px}
-  #platform .trial button{font-size:12px;padding:9px 8px}
   #productivity{padding:48px 6%;grid-template-columns:minmax(0,1fr);gap:24px}
   .landing-page main #productivity h2{font-size:clamp(36px,10.6vw,56px);margin:16px 0}
   #productivity .shift-copy>p:first-of-type{max-width:100%}

@@ -1,30 +1,14 @@
 /* Yugo assembly simulation. I2RT YAM v1 model © I2RT Robotics, MIT license in assets/yam-license.txt. Geometry and timing are illustrative, not robot telemetry. */
 import * as THREE from './assets/three.module.min.js';
 
-// Fetch the mesh once. Defer the second renderer until the workflow is near the viewport.
-const cells = document.querySelectorAll('[data-factory-scene]');
-if (cells.length) {
+const host = document.querySelector('[data-factory-scene]');
+if (host) {
   try {
     const response = await fetch(new URL('./assets/yam-v1.bin', import.meta.url));
     if (!response.ok) throw Error('Missing YAM model');
-    const model = await response.arrayBuffer();
-    const mount = host => {
-      try {
-        initializeFactory(host, model);
-      } catch (error) {
-        host.dataset.render = 'fallback';
-        console.warn('Using the static workcell.', error);
-      }
-    };
-    const nearby = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        nearby.unobserve(entry.target);
-        mount(entry.target);
-      }
-    }, {rootMargin:'240px 0px'});
-    cells.forEach(host => host.hasAttribute('data-lazy-cell') ? nearby.observe(host) : mount(host));
+    initializeFactory(host, await response.arrayBuffer());
   } catch (error) {
+    host.dataset.render = 'fallback';
     console.warn('Using the static workcell.', error);
   }
 }
@@ -54,12 +38,13 @@ function initializeFactory(host,buffer) {
   let { azimuth, elevation } = home;
   // Reserve space for the nearest table corner when the camera orbits upward.
   const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const frameWidth = host.classList.contains('hero-cell') ? 28.4 : 29.7;
   function frameCell() {
     const nearEdge = 4.9 * Math.abs(Math.sin(azimuth)) + 2.57 * Math.cos(azimuth);
     const drop = target.y + .42;
     const bottom = drop * Math.cos(elevation) + nearEdge * Math.sin(elevation);
     const depth = nearEdge * Math.cos(elevation) - drop * Math.sin(elevation);
-    return Math.max(19.8, 29.7 / camera.aspect, depth + bottom / (.93 * halfFov));
+    return Math.max(19.8, frameWidth / camera.aspect, depth + bottom / (.93 * halfFov));
   }
   function cameraPose() {
     const distance = frameCell();
@@ -300,26 +285,8 @@ function initializeFactory(host,buffer) {
     const k=smooth((t-a[0])/(b[0]-a[0])),mix=j=>a[j]+(b[j]-a[j])*k;
     point.set(mix(1),mix(2),mix(3));pose(point,mix(4));
   }
-  const changes=host.closest('.cx-demo');
-  const night=changes?.querySelector('[data-night]');
-  if(night){
-    night.hidden=false;
-    night.addEventListener('click',()=>{
-      const dim=night.getAttribute('aria-pressed')!=='true';
-      night.setAttribute('aria-pressed',String(dim));
-      night.textContent=dim?'Turn room lights on':'Turn room lights off';
-      host.classList.toggle('night',dim);
-      key.intensity=dim ? .48 : daylight.key;
-      rim.intensity=dim ? 5 : daylight.rim;
-      scene.environmentIntensity=dim ? .14 : daylight.environment;
-      render();
-    });
-  }
-  const trial=changes?.querySelector('[data-trial]'), status=changes?.querySelector('[data-status]');
-  let mismatch=false,held=false;
   function drawPose(t){
     const stop=.845;
-    if(mismatch&&t>=stop){t=stop;held=true;}
     move(steps,t,p,left);move(transfer,t,q,right);
     const ramp=(a,b)=>smooth(THREE.MathUtils.clamp((t-a)/(b-a),0,1));
     // A full magazine fits behind the end cover even before the belt advances.
@@ -333,13 +300,9 @@ function initializeFactory(host,buffer) {
     if(t<.25)bushing.position.set(2.05,.24,1.09);
     else if(t<.615)bushing.position.copy(q).y-=.283;
     else bushing.position.set(0,.524,belt);
-    // A simulated seating fault leaves the flange proud of the housing.
-    const gap=mismatch ? .12*ramp(.55,.615):0;
-    bushing.position.y+=gap;
-    if(gap)move(transfer,t,q,(v,o)=>{v.y+=gap*(1-ramp(.65,.71));right(v,o)});
-    sweep.visible=t>.733&&t<stop;sweep.position.z=.58+.6*ramp(.733,stop);sweep.position.y=.956+gap;
-    indicator.color.set(held?'#ff3e1a':t>=stop?'#00ce96':'#337eff');
-    const phase=held?'hold':t<.14?'pick':t<.34?'place':t<.43?'clear':t<.65?'fit':t<.733?'retract':t<stop?'scan':'release';
+    sweep.visible=t>.733&&t<stop;sweep.position.z=.58+.6*ramp(.733,stop);sweep.position.y=.956;
+    indicator.color.set(t>=stop?'#00ce96':'#337eff');
+    const phase=t<.14?'pick':t<.34?'place':t<.43?'clear':t<.65?'fit':t<.733?'retract':t<stop?'scan':'release';
     if(host.dataset.phase!==phase)host.dataset.phase=phase;
     host.style.setProperty('--cycle-progress',(100*t).toFixed(2)+'%');
   }
@@ -347,33 +310,22 @@ function initializeFactory(host,buffer) {
   const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z"/></svg>';
   const pauseIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h3v12H7zm7 0h3v12h-3z"/></svg>';
   function render() {if(!lost&&!disposed){cameraPose();renderer.render(scene,camera);}}
-  function running() {return visible&&!held&&!paused&&!document.hidden&&!motionReduced&&!printing&&!lost&&!disposed;}
+  function running() {return visible&&!paused&&!document.hidden&&!motionReduced&&!printing&&!lost&&!disposed;}
   function tick(time) {
     request=0;if(!running())return;
     if(compact&&last&&time-last<1000/30){request=requestAnimationFrame(tick);return;}
     if(last)elapsed+=Math.min(time-last,80);last=time;
     drawPose((elapsed%4700)/4700);
-    if(held){sync();return;}
     render();request=requestAnimationFrame(tick);
   }
   function sync() {
     cancelAnimationFrame(request);request=0;last=0;
-    play.disabled=motionReduced||lost||held;
-    if(trial){
-      trial.hidden=motionReduced||lost;
-      trial.textContent=mismatch?'Reset simulation':'Simulate a bad fit';
-      status.textContent=held?'Fit failed · Line paused':mismatch?'Simulating a raised insert…':'Automatic cycle';
-      changes.classList.toggle('fit-held',held);
-      for(const field of changes.querySelectorAll('[data-held]')){
-        field.dataset.original??=field.textContent;
-        field.textContent=held?field.dataset.held:field.dataset.original;
-      }
-    }
-    play.setAttribute('aria-pressed',String(!paused&&!motionReduced&&!lost&&!held));
-    play.setAttribute('aria-label',held?'Assembly held for review':lost?'3D animation unavailable':motionReduced?'Animation disabled by reduced motion preference':paused?'Play workcell animation':'Pause workcell animation');
+    play.disabled=motionReduced||lost;
+    play.setAttribute('aria-pressed',String(!paused&&!motionReduced&&!lost));
+    play.setAttribute('aria-label',lost?'3D animation unavailable':motionReduced?'Animation disabled by reduced motion preference':paused?'Play workcell animation':'Pause workcell animation');
     play.innerHTML=paused||motionReduced||lost?playIcon:pauseIcon;
     host.classList.toggle('motion-running',running());host.closest('.hero')?.classList.toggle('motion-paused',!running());
-    if(motionReduced) {elapsed=0;drawPose(held ? .845 : .545);}
+    if(motionReduced) {elapsed=0;drawPose(.545);}
     render();if(running())request=requestAnimationFrame(tick);
   }
   function resize() {
@@ -382,10 +334,6 @@ function initializeFactory(host,buffer) {
     camera.updateProjectionMatrix();
     render();
   }
-  trial?.addEventListener('click',()=>{
-    mismatch=!mismatch;held=false;elapsed=0;paused=false;
-    drawPose(0);sync();
-  });
   play.addEventListener('click',()=>{paused=!paused;sync();});
   const renderInteraction=()=>{if(!running())render();};
   let drag=null;

@@ -1,4 +1,4 @@
-/* The renderer owns data-phase. One mapping keeps all three pages in step, even while paused. */
+/* The pitch follows the renderer. The landing walkthrough follows the selected tab. */
 .assembly-code code { display: block; }
 .assembly-code {
   background: #101117;
@@ -83,43 +83,28 @@
 .cx-demo .code-top > span { color: var(--ink); }
 .cx-demo .code-top svg, .cx-demo .py-var { color: var(--blue); }
 .cx-demo .py-string { color: #087258; }
-.cx-demo .tech-studio::before { opacity: .46; inset: -6%; }
-.cx-demo .studio-caption { color: #5b6275; }
-.cx-demo .studio-phases b { text-shadow: none; }
-.cx-demo :is([data-phase='pick'],[data-phase='place']) .studio-phases b:first-child,
-.cx-demo :is([data-phase='clear'], [data-phase='fit'], [data-phase='retract']) .studio-phases b:nth-child(3),
-.cx-demo :is([data-phase='scan'], [data-phase='hold'], [data-phase='release']) .studio-phases b:last-child {
-  color: var(--blue);
-  text-shadow: none;
+.cx-demo > .assembly-code {
+  align-self: center;
+  margin: var(--inset);
 }
-.cx-demo .tech-studio .scene-play {
-  color: var(--ink);
-  background: white;
-  border-color: #dce1ec;
-  box-shadow: 0 2px 6px #12285c0a;
-}
-.cx-demo .tech-studio .scene-play:hover:not(:disabled) { color: white; }
 .python-demo #workflow-content {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  margin-block: 16px;
+  align-items: center;
+  margin-block: 20px;
 }
 .python-demo #workflow-content h3 { font-size: clamp(21px, 2vw, 26px); }
-.python-demo #workflow-content :is([data-stage='review'], [data-stage='verify'], [data-stage='log']) {
-  grid-row: 1 / 3;
-  align-self: center;
-}
-.python-demo #workflow-content .assembly-code { grid-area: 2 / 1; align-self: center; margin-top: 18px; }
-#workflow-content:has(:is([data-stage='review'], [data-stage='verify'], [data-stage='log'])[aria-hidden='false']) .assembly-code {
-  visibility: hidden;
+.python-demo #workflow-content p { margin-top: 16px; color: #555b66; line-height: 1.55; }
+.cx-demo:has(#tab-task[aria-selected="true"]) .op-fit,
+.cx-demo:has(#tab-policy[aria-selected="true"]) :is(.op-pick, .op-place),
+.cx-demo:has(#tab-review[aria-selected="true"]) :is(.op-clear, .op-retract),
+.cx-demo:has(#tab-execute[aria-selected="true"]) :is(.op-clear, .op-fit, .op-retract),
+.cx-demo:has(#tab-verify[aria-selected="true"]) :is(.op-scan, .op-release, .op-hold),
+.cx-demo:has(#tab-log[aria-selected="true"]) .op-release {
+  background: var(--active-fill);
+  color: var(--active-ink);
+  box-shadow: inset 2px 0 var(--active-edge);
 }
 .cx-demo .assembly-code pre { font-size: clamp(13px, 1.25vw, 16px); line-height: 1.6; padding: 18px 20px; }
 .cx-demo .code-top { padding-inline: 20px; }
-.python-demo .platform-sky { grid-template-columns: minmax(0, 1fr); align-items: center; padding-inline: 4%; }
-.python-demo .platform-sky::before { display: none; }
-.python-demo .platform-sky .factory-viewport { min-height: 0; height: auto; }
-.python-demo .platform-sky .tech-studio { margin: 0; width: 100%; min-width: 0; }
-.python-demo .platform-sky .scene-play { right: 3%; bottom: 8px; }
 .python-demo .scene-play:hover:not(:disabled) { background: #132fff; }
 .python-demo .tech-studio[data-render="fallback"] .studio-phases b { color: inherit; text-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -127,7 +112,6 @@
 }
 @media (min-width: 741px) and (max-width: 970px) {
   .cx-demo .assembly-code .code-top { font-size: 10px; padding-inline: 14px; }
-  .cx-demo .studio-caption, .cx-demo .studio-phases { gap: 5px; font-size: 10px; }
 }
 @media (max-width: 900px) {
   .assembly-hero h1 { font-size: min(8.5vw, 56px); }
@@ -141,12 +125,8 @@
 }
 @media (max-width: 740px) {
   .python-demo .workflow-panel { padding-right: var(--inset); padding-block: 18px 0; border: 0; }
-  .python-demo .platform-sky { padding: 8px var(--inset) 20px; }
-  .python-demo .platform-sky .tech-studio { max-width: 470px; margin-inline: auto; }
-  .python-demo .platform-sky .scene-play { right: 0; bottom: 0; }
-  .python-demo .platform-sky .factory-viewport { aspect-ratio: auto; width: 100%; height: clamp(252px, 66vw, 345px); }
   .python-demo #workflow-content { margin: 12px 0; }
-  .python-demo #workflow-content .assembly-code { margin-top: 14px; }
+  .cx-demo > .assembly-code { margin: 12px var(--inset) var(--inset); }
   .python-demo #workflow-content h3 { font-size: clamp(19px, 5.2vw, 23px); }
   .cx-demo .workflow-actions { padding-top: 4px; }
 }
@@ -161,9 +141,4 @@
   .python-demo .assembly-code .code-top > span { gap: 8px; font-size: 12px; }
   .python-demo .assembly-code .code-top svg { width: 18px; height: 18px; }
   .python-demo .studio-caption, .python-demo .studio-phases { gap: 4px; font-size: clamp(9px, 2.45vw, 11px); }
-}
-
-@media (max-width:740px) {
-  #platform .python-demo .platform-sky { grid-row:2; padding-block:8px; }
-  #platform .python-demo .workflow-panel { grid-row:3; padding-block:10px 14px; }
 }
