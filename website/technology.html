@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0f0f0f" />
+    <meta name="theme-color" content="#ffffff" />
     <title>On-Premises AI Robot Programming with Python | Yugo Robotics</title>
     <meta name="description" content="See how Yugo turns work instructions into Python, connects to robot controllers and lets teams review and run approved programs on the factory network." />
     <link rel="canonical" href="https://yugorobotics.com/technology" />
@@ -62,10 +62,12 @@
     <link rel="stylesheet" href="/technology.css?v=line-1" />
     <link rel="stylesheet" href="/assembly.css?v=line-1" />
     <script src="/technology.js?v=sync-1" defer></script>
+    <link rel="stylesheet" href="/studio.css?v=1" />
     <noscript
       ><style>
         .menu-toggle,
         .header-actions,
+        [data-open-contact],
         [data-open-brief],
         [data-copy-code] {
           display: none !important;
@@ -74,9 +76,8 @@
           position: relative;
           height: auto;
           margin: 0 auto;
-          background: #0f0f0f;
         }
-        .header-inner {
+        #top .site-header .header-inner {
           flex-wrap: wrap;
           height: auto;
           padding-block: 12px;
@@ -84,7 +85,8 @@
         #main-nav {
           display: flex;
           position: static;
-          flex-wrap: wrap;
+          flex-flow: row wrap;
+          box-shadow: none;
           width: 100%;
           padding: 0;
           gap: 12px;
@@ -108,11 +110,6 @@
   <body class="landing-page technology-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
     <!-- site-header:start -->
-<a class="cx-announce" href="/technology#benchmark"
-  ><span class="cx-announce-label long-label">SIMULATION</span>
-  <span><strong>4.3× faster motion</strong> vs. VLA · one simulated task</span>
-  <span class="explore"><span class="long-label">Explore </span>→</span></a
->
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="Yugo Robotics home"
@@ -131,7 +128,7 @@
       <button type="button" class="nav-contact" data-open-contact>Contact</button>
     </nav>
     <div class="header-actions">
-      <button type="button" class="button header-cta" data-open-brief>Plan deployment</button>
+      <button type="button" class="button header-cta" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
     </div>
   </div>
 </header>

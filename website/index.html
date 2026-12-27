@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0f0f0f" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Yugo Robotics | AI Software for Industrial Robot Arms</title>
     <meta name="description" content="Teach existing robots new tasks quickly. Yugo works with robotic arms across brands and runs entirely on premises." />
     <link rel="canonical" href="https://yugorobotics.com/" />
@@ -72,10 +72,12 @@
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <script src="/hero-signal.js?v=hero-cell-1" defer></script>
     <script type="module" src="/factory-3d.js?v=single-cell"></script>
+    <link rel="stylesheet" href="/studio.css?v=1" />
     <noscript
       ><style>
         .menu-toggle,
         .header-actions,
+        [data-open-contact],
         [data-open-brief],
         [data-copy-code] {
           display: none !important;
@@ -84,9 +86,8 @@
           position: relative;
           height: auto;
           margin: 0 auto;
-          background: #0f0f0f;
         }
-        .header-inner {
+        #top .site-header .header-inner {
           flex-wrap: wrap;
           height: auto;
           padding-block: 12px;
@@ -94,7 +95,8 @@
         #main-nav {
           display: flex;
           position: static;
-          flex-wrap: wrap;
+          flex-flow: row wrap;
+          box-shadow: none;
           width: 100%;
           padding: 0;
           gap: 12px;
@@ -123,11 +125,6 @@
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
     <!-- site-header:start -->
-<a class="cx-announce" href="/technology#benchmark"
-  ><span class="cx-announce-label long-label">SIMULATION</span>
-  <span><strong>4.3× faster motion</strong> vs. VLA · one simulated task</span>
-  <span class="explore"><span class="long-label">Explore </span>→</span></a
->
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="Yugo Robotics home"
@@ -146,7 +143,7 @@
       <button type="button" class="nav-contact" data-open-contact>Contact</button>
     </nav>
     <div class="header-actions">
-      <button type="button" class="button header-cta" data-open-brief>Plan deployment</button>
+      <button type="button" class="button header-cta" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
     </div>
   </div>
 </header>
@@ -155,14 +152,21 @@
       <section class="hero hero-composio">
         <div class="hero-stage">
           <div class="hero-composio-inner">
+            <a class="hero-result" href="/technology#benchmark">
+              <svg width="23" height="16" viewBox="0 0 23 16" fill="currentColor" aria-hidden="true">
+                <path d="M6 1h4L4 15H0z" opacity=".32"/><path d="M12.5 1h4l-6 14h-4z" opacity=".65"/><path d="M19 1h4l-6 14h-4z"/>
+              </svg>
+              <span><strong>4.3× faster motion</strong> vs. VLA on one simulated task</span>
+              <span aria-hidden="true">↗</span>
+            </a>
             <h1 aria-label="Teach robots to assemble, inspect and fit parts. Fast.">
               <span class="hero-first">Teach robots to</span>
               <span class="hero-second"><span class="hero-highlight" data-hero-rotator>assemble.</span> <span>Fast.</span></span>
             </h1>
-            <p class="hero-product">Adapt your existing robots to new tasks quickly. Yugo works across brands and runs <strong>entirely on premises</strong>. No cloud required.</p>
+            <p class="hero-product">Yugo turns instructions into new skills for the robotic arms you already own. It works across brands and runs <strong>entirely on premises.</strong></p>
             <div class="hero-actions">
-              <a class="button hero-primary" href="#platform">See how it works</a>
-              <button type="button" class="button hero-outline" data-open-brief>Plan deployment</button>
+              <a class="button hero-primary" href="#platform">See how it works <span aria-hidden="true">↓</span></a>
+              <button type="button" class="button hero-outline" data-open-contact>Talk to us <span aria-hidden="true">↗</span></button>
             </div>
           </div>
           <div class="tech-studio factory-scene hero-cell" data-factory-scene data-render="fallback">
@@ -250,8 +254,8 @@
       <div class="light-sections">
         <section id="platform" class="platform">
           <div class="section-heading">
-            <div class="overline"><i></i> Workflow</div>
-            <h2>From one instruction <em>to robot motion.</em></h2>
+            <span class="section-index">01 / Workflow</span>
+            <h2>From instruction <em>to motion.</em></h2>
             <p>Follow a single assembly task from the operator’s instruction to the final quality check.</p>
           </div>
           <div class="cx-demo python-demo">
@@ -364,8 +368,9 @@
 
         <section id="applications">
           <div class="section-heading">
+            <span class="section-index">02 / Assembly</span>
             <h2>One cycle, <em>three operations.</em></h2>
-            <p>Tap an operation to see how we plan to measure performance.</p>
+            <p>Explore how the arms handle a part, fit the insert and check the result. Select an operation to see what we’ll measure.</p>
           </div>
           <div class="application-use-cases">
             <article>
@@ -388,8 +393,9 @@
         </section>
         <section id="cell">
           <div class="section-heading">
-            <h2>Inside the <em>cell.</em></h2>
-            <p>Keep the robotic arms you already own. Yugo connects arms from different brands with your tooling, sensors and on-site software as one cell. For lights-out operation, the cell needs its own sensing and lighting, a reliable parts supply and a way to call for help.</p>
+            <span class="section-index">03 / Hardware</span>
+            <h2>Your robots. <em>One cell.</em></h2>
+            <p>Yugo connects arms from different brands to your tools, sensors and local software. Lights-out operation also needs dedicated lighting, a steady supply of parts and a way to call for help.</p>
           </div>
           <div class="cx-integration-grid">
             <div class="cx-integration">
@@ -488,8 +494,9 @@
         </section>
         <section id="performance" class="performance">
           <div class="section-heading">
-            <h2><em>4.3× faster</em> robot motion</h2>
-            <p>Yugo replaces live vision-language-action (VLA) predictions with approved Python code for repeatable jobs. On one simulated task, the same motion took less than a quarter of the time.</p>
+            <span class="section-index">04 / Performance</span>
+            <h2><em>4.3× faster</em> robot motion.</h2>
+            <p>On one simulated task, a Python program completed the same motion in less than a quarter of the time taken by a vision-language-action (VLA) model.</p>
           </div>
           <div class="motion-chart" id="motion-chart">
             <div class="panel-top">
@@ -506,7 +513,7 @@
               <div class="track"><i></i></div>
             </div>
           </div>
-          <p class="fine">This separate simulation measures motion alone. It does not measure cell throughput. Yugo hardware speed and accuracy still need testing.</p>
+          <p class="fine">This simulation measures motion only. Cell throughput and accuracy still need hardware testing. <a href="/technology#benchmark">See the comparison ↗</a></p>
           <a class="model-result" href="/technology#training">
             <span class="model-score">96<span>/100</span></span>
             <span class="model-text"><strong>GPT-6.3 Astra on AA-Robotics v0.1</strong>
@@ -517,7 +524,8 @@
         </section>
         <section class="cx-feature-section" id="technology" data-feature-section>
           <div class="section-heading">
-            <h2>Every policy stays <em>inside your factory</em></h2>
+            <span class="section-index">05 / Local execution</span>
+            <h2>Every task runs <em>on premises.</em></h2>
             <p>
               Images, instructions, robot state, and code stay on the factory network. No policy processing happens in
               the cloud.
@@ -671,7 +679,8 @@ if not gauge.seated():
         </section>
         <section id="origin">
           <div class="section-heading">
-            <h2>New models. <em>New skills for your fleet.</em></h2>
+            <span class="section-index">06 / Training</span>
+            <h2>New skills for <em>your fleet.</em></h2>
             <p>
               We use GPT-6.3 Astra for robot training and track advances in models like Claude Mythos 5.2. Your team decides which improvements reach the line.</p>
           </div>

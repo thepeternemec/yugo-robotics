@@ -10,7 +10,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const root = path.resolve(__dirname, '../website');
 const artifacts = path.resolve(process.env.ARTIFACTS_DIR || path.join(require('node:os').tmpdir(), 'yugo-landing-tests'));
 fs.mkdirSync(artifacts, { recursive: true });
-const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
+const mime = {'.webp':'image/webp','.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
 const server = http.createServer((request, response) => {
   let file;
   try { file = path.resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname)); }
@@ -32,7 +32,8 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
     page.on('request', request => requests.push(request.url()));
-    await page.goto(url);
+    page.setDefaultTimeout(16000);
+    await page.goto(url, {timeout:45000});
     await page.waitForSelector('[data-render="ready"]', {timeout:30000});
     assert.equal(await activeStep(page), 'task');
     assert.equal(await page.locator('.hero-cell .factory-canvas').count(), 1);
@@ -42,7 +43,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.ok(await page.locator('.light-sections').count() >= 2);
     assert.equal(await page.locator('[data-factory-scene]').count(), 1);
     assert.equal(await page.locator('#cell').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
-    assert.equal(await page.locator('.hero-composio').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(15, 15, 15)');
+    assert.equal(await page.locator('.hero-composio').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
     assert.ok((await page.locator('.cx-feature-sky').evaluate(el => getComputedStyle(el).backgroundImage)).includes('gradient'));
     assert.ok((await page.locator('.cx-final-inner').evaluate(el => getComputedStyle(el).backgroundImage)).includes('gradient'));
     await page.locator('[data-feature-tab="review"]').click();
@@ -53,13 +54,14 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.locator('[data-feature-tab="policy"]').click();
     assert.equal(await page.locator('[data-feature-panel="policy"]').isVisible(), true);
     await page.waitForTimeout(600);
-    assert.match(await page.locator('.cx-announce').innerText(), /4.3× faster motion.*one simulated task/);
+    assert.match(await page.locator('.hero-result').innerText(), /4.3× faster motion.*one simulated task/);
     await page.locator('h1').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('.hero-cell').factorySnapshot().elapsed > 200);
     const first = await page.locator('[data-hero-rotator]').innerText();
     await page.waitForFunction(text => document.querySelector('[data-hero-rotator]').innerText !== text, first, {timeout: 6000});
     await page.locator('#applications').scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => [...document.querySelectorAll('.art img')].every(img => img.naturalWidth > 0), null, {timeout:5000});
+    assert.equal(await page.locator('.operation-photo').count(), 3);
+    await page.waitForFunction(() => [...document.querySelectorAll('.operation-photo')].every(img => img.naturalWidth > 0), null, {timeout:5000});
 
     // Six-step workflow and keyboard navigation.
     const workflow = [
@@ -84,11 +86,10 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.keyboard.press('Home'); assert.equal(await activeStep(page), 'task');
     await page.keyboard.press('ArrowUp'); assert.equal(await activeStep(page), 'log');
 
-    // Copy control.
-    await page.locator('[data-copy-code]').click();
-    assert.equal(await page.locator('[data-copy-code]').textContent(), 'Copied');
-    await page.waitForTimeout(1700);
-    assert.equal(await page.locator('[data-copy-code]').textContent(), 'Copy');
+    assert.match(await workspace.locator('pre').innerText(), /left\.load\(housing\)/);
+    const operation = page.locator('#applications article').first();
+    await operation.locator('summary').click();
+    assert.ok(await operation.locator('details[open] p').isVisible());
 
     // 3D pause control in the hero.
     await page.locator('.hero-cell').scrollIntoViewIfNeeded();
@@ -102,40 +103,43 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     // FAQ and deployment brief.
     await page.locator('#questions details').first().locator('summary').click();
     assert.equal(await page.locator('#questions details').first().evaluate(el => el.open), true);
-    await page.locator('[data-open-brief]').first().click();
-    assert.equal(await page.locator('dialog').evaluate(el => el.open), true);
-    await page.locator('[name="organization"]').fill('Deployment form check');
-    await page.locator('[name="task"]').fill('Place parts in a fixture');
-    await page.locator('[name="setup"]').fill('Six-axis robot and gripper');
-    await page.locator('[name="success"]').fill('Defined placement tolerance');
-    await page.locator('[name="hours"]').fill('16 hours per day');
-    const downloadReady = page.waitForEvent('download');
-    await page.locator('[data-download-brief]').click();
-    const download = await downloadReady;
-    assert.equal(download.suggestedFilename(), 'yugo-deployment-brief.txt');
-    assert.match(fs.readFileSync(await download.path(), 'utf8'), /WORKING HOURS PER ROBOT\n16 hours per day/);
+    await page.locator('.header-cta').click();
+    const deployment = page.locator('#deployment-panel');
+    assert.ok(await deployment.isVisible());
+    for (const field of ['organization','task','setup','success','hours']) {
+      const input = deployment.locator('[name="' + field + '"]');
+      assert.ok(await input.evaluate(el => el.required));
+      await input.fill('Test value');
+    }
+    await page.locator('#contact-tab').click();
+    assert.ok(await page.locator('#contact-panel [name="message"]').isVisible());
+    await page.locator('#deployment-tab').click();
+    assert.equal(await deployment.locator('[name="hours"]').inputValue(), 'Test value');
+    await page.keyboard.press('Escape');
+    await page.locator('.hero-stage .hero-outline').click();
+    assert.ok(await page.locator('#contact-panel').isVisible());
+    assert.ok(await deployment.isHidden());
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('dialog').evaluate(el => el.open), false);
+    assert.ok(!requests.some(request => request.includes('/api/contact')));
 
     // Content sections are present and labelled.
-    for (const selector of ['#platform','#cell','.cx-feature-section','.cx-shared-panel','#build','#technology','#controls','.cx-security-section','#origin','#applications','#questions','#pilot']) {
-      assert.ok(await page.locator(selector).count() === 1, `Expected one ${selector}`);
+    for (const selector of ['#platform','#cell','#technology','#performance','#origin','#applications','#questions','#pilot']) {
+      assert.equal(await page.locator(selector + ' h2').count(), 1, 'Expected one heading in ' + selector);
     }
-    assert.equal(await page.locator('.site-header .nav-item').count(), 3);
-    assert.equal(await page.locator('.cx-logo-cloud-row:not([aria-hidden]) span').count(), 10);
+    assert.deepEqual(await page.locator('#main-nav > a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
+      ['/', '/technology', '/benchmarks', '/blog', '/about']);
+    assert.equal(await page.locator('.hero-result').getAttribute('href'), '/technology#benchmark');
+    assert.equal(await page.locator('.cx-logo-cloud-row:not([aria-hidden]) a').count(), 10);
     assert.equal(await page.locator('.cx-demo-rail [role="tab"]').count(), 6);
     assert.equal(await page.locator('.cx-integration-icon').count(), 6);
-    assert.equal(await page.locator('.cx-security-section .cx-permission').count(), 2);
-    assert.equal(await page.locator('.cx-stack-row').count(), 6);
     assert.equal(await page.locator('.step-icon').count(), 6);
     assert.equal(await page.locator('.motion-chart').count(), 1);
     assert.equal(await page.locator('.application-use-cases article').count(), 3);
-    assert.equal(await page.locator('.cx-security-meter').count(), 1);
-    assert.equal(await page.locator('.cx-search-toggle').count(), 1);
     assert.equal(await page.locator('.header-actions').count(), 1);
 
     // Responsive layout and control sizes.
-    for (const width of [1440,1100,900,820,700,390,320]) {
+    for (const width of [1440,1100,941,940,901,900,820,700,390,320]) {
       await page.setViewportSize({width,height:1000});
       await page.waitForTimeout(120);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
@@ -143,7 +147,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
         items.map(tab => ({top: tab.offsetTop, fits: tab.scrollWidth <= tab.clientWidth && tab.clientHeight >= 44}))
       );
       assert.ok(tabs.every(tab => tab.top === tabs[0].top && tab.fits), `Single row of legible tabs at ${width}px`);
-      for (const selector of ['[data-copy-code]','.hero-cell .scene-play']) {
+      for (const selector of ['.hero-stage .hero-primary','.hero-stage .hero-outline','.hero-cell .scene-play']) {
         const box = await page.locator(selector).boundingBox();
         assert.ok(box.width >= 44 && box.height >= 40, `${selector} target at ${width}px`);
       }
@@ -161,21 +165,13 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
       return count;
     });
     assert.ok(dots > 100, 'The footer should contain a visible halftone wordmark');
-    // Header quick search.
-    await page.setViewportSize({width:1440,height:1000});
-    await page.locator('.cx-search-toggle').click();
-    assert.equal(await page.locator('#cx-search-menu').isVisible(), true);
-    await page.locator('#cx-search-menu input').fill('motion');
-    assert.equal(await page.locator('#cx-search-menu a:visible').count(), 1);
-    await page.locator('#cx-search-menu a[href="/#performance"]').click();
-    assert.equal(await page.locator('#cx-search-menu').isVisible(), false);
 
     await page.setViewportSize({width:390,height:900});
     await page.locator('.menu-toggle').click();
     assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
     assert.ok(await page.locator('#main-nav').evaluate(el => el.classList.contains('open')));
-    await page.locator('.site-header .nav-item summary', {hasText:'Platform'}).click();
-    await page.locator('#main-nav a[href="/#cell"]').click();
+    assert.ok(await page.locator('#main-nav a[href="/technology"]').isVisible());
+    await page.keyboard.press('Escape');
     assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'false');
 
     // Reduced motion keeps a still 3D view and disables the motion control.
@@ -191,13 +187,13 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await fallback.locator('.hero .factory-fallback').evaluate(el => el.complete && el.naturalWidth > 0), true);
     assert.equal(await fallback.locator('#main-nav').evaluate(el => getComputedStyle(el).display), 'flex');
     assert.equal(await fallback.locator('.menu-toggle').evaluate(el => getComputedStyle(el).display), 'none');
-    assert.match(await fallback.locator('#workflow-content').innerText(), /Place the component in the fixture/);
+    assert.match(await fallback.locator('#workflow-content').innerText(), /Fit the insert/);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await noJs.close();
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: six workflow steps, keyboard navigation, copy control, 3D controls, FAQ, deployment dialog, new content sections, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
+    console.log('PASS: six workflow steps, keyboard navigation, operation details, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
