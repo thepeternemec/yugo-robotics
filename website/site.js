@@ -47,6 +47,7 @@
  function select(tab) {
   tabs.forEach(t => { const selected=t===tab; t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!selected; });
   dialog.setAttribute('aria-labelledby',tab.id);
+  dialog.scrollTop = 0;
  }
  function open(deployment) { select(tabs[deployment?1:0]);dialog.showModal();document.body.classList.add('modal-open'); }
  document.querySelectorAll('[data-open-brief]').forEach(b=>b.addEventListener('click',()=>open(true)));

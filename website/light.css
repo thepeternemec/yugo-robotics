@@ -106,64 +106,158 @@
 .modal-open {
   overflow: hidden;
 }
-dialog {
-  border: none;
-  border-radius: 10px;
-  width: min(520px, 94%);
-  max-height: 92dvh;
-  padding: 24px 30px 30px;
+/* Both inquiry tabs are shared by all public pages. */
+body.modal-open {
+  overflow: hidden;
+}
+#brief-dialog {
+  --inset: clamp(16px, 5vw, 32px);
+  width: min(700px, 100% - 24px);
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0 var(--inset) 20px;
+  border: 0;
+  border-radius: 16px;
+  background: white;
   color: var(--ink);
   box-shadow: 0 12px 70px #0002;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 68px;
 }
-dialog::backdrop {
+#brief-dialog::backdrop {
   background: #0d14278c;
   backdrop-filter: blur(4px);
 }
-.dialog-header {
-  display: flex;
+/* Keep the tabs and dismiss control within reach on the longer form. */
+#brief-dialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+}
+#brief-dialog > * {
+  grid-column: 1 / -1;
+}
+#brief-dialog .dialog-header,
+#brief-dialog .inquiry-tabs {
+  position: sticky;
+  top: 0;
+  grid-row: 1;
+  background: white;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+}
+#brief-dialog .dialog-header {
+  grid-column: 2;
+  display: grid;
   align-items: center;
-  justify-content: space-between;
-  font: 12px var(--mono);
-  color: var(--text);
+}
+.dialog-header .eyebrow {
+  display: none;
 }
 .close-dialog {
   width: 44px;
   height: 44px;
-  font:
-    30px Geist,
-    sans-serif;
+  font: 28px/1 Geist, sans-serif;
+  color: var(--text);
 }
-dialog h2 {
-  margin: 8px 0 12px;
-  font-size: 32px;
+#brief-dialog .inquiry-tabs {
+  grid-column: 1;
+  display: flex;
+  gap: clamp(14px, 5vw, 28px);
 }
-dialog p {
+.inquiry-tabs button {
+  min-height: 56px;
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text);
   font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -.015em;
 }
-#brief-form {
-  margin-top: 20px;
+.inquiry-tabs [aria-selected="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+#brief-dialog > section {
+  padding: 20px 0 0;
+  text-align: left;
+  border: 0;
+  overflow: visible;
+}
+#brief-dialog h2 {
+  margin-bottom: 8px;
+  font-size: clamp(25px, 7vw, 34px);
+  text-transform: none !important;
+  font-weight: 610 !important;
+  letter-spacing: -.04em;
+}
+#brief-dialog p {
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#brief-dialog form,
+.inquiry-fields {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
-#brief-form label {
+#brief-dialog form {
+  margin-top: 18px;
+}
+#brief-dialog label {
   display: grid;
+  min-width: 0;
   gap: 6px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 530;
+  line-height: 1.3;
 }
-#brief-form input,
-#brief-form textarea {
-  resize: vertical;
-  font-size: 16px;
-  padding: 10px 12px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
-  font-weight: 400;
-  width: 100%;
-  min-width: 0;
-}
-.form-status:empty {
+#brief-dialog .inquiry-trap,
+#brief-dialog .form-status:empty {
   display: none;
+}
+#brief-dialog :is(input, textarea, select) {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cdd4df;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font: 400 16px/1.35 Geist, sans-serif;
+  resize: vertical;
+}
+#brief-dialog :is(input, textarea, select):focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+#brief-dialog .inquiry-note {
+  font-size: 13px;
+}
+#brief-dialog > .inquiry-note {
+  margin-top: 16px;
+  text-align: center;
+}
+#brief-dialog a {
+  color: var(--blue);
+}
+#brief-dialog button[type="submit"] {
+  white-space: normal;
+  padding: 10px 12px;
+}
+#brief-dialog button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+@media (min-width: 640px) {
+  .inquiry-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #contact-form .inquiry-fields label:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -511,9 +605,6 @@ dialog p {
   .legal {
     flex-direction: column;
     align-items: start;
-  }
-  dialog {
-    padding: 12px 20px 22px;
   }
 }
 @media (max-width: 370px) {
