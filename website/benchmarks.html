@@ -56,14 +56,13 @@
     </script>
     <link rel="icon" href="/assets/favicon-mono.svg" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/factory-3d.css?v=coordinated-cell" />
     <link rel="stylesheet" href="/landing.css?v=type-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
-    <link rel="stylesheet" href="/technology.css?v=detail-1" />
-    <link rel="stylesheet" href="/assembly.css?v=sync-1" />
-    <link rel="stylesheet" href="/benchmarks.css?v=skill-lines-1" />
     <link rel="stylesheet" href="/studio.css?v=1" />
+    <link rel="stylesheet" href="/policy.css?v=1" />
+    <link rel="stylesheet" href="/benchmarks.css?v=lab-1" />
+    <script src="/benchmarks.js?v=lab-1" defer></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -102,11 +101,12 @@
           width: 100%;
           overflow: auto;
         }
-        .example-picker { display: none; }
+        .style-picker, [data-replay] { display: none !important; }
+        #RoboLab-120 ul[hidden] { display: block !important; }
+        #RoboLab-120 ul::before { content: attr(aria-label); display: block; margin-top: 20px; }
       </style></noscript
     >
     <script src="/site.js?v=inquiry-2" defer></script>
-      <link rel="stylesheet" href="/public-typography.css?v=1" />
   </head>
   <body class="landing-page benchmarks-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -136,118 +136,351 @@
 <!-- site-header:end -->
 
     <main id="main" class="bench">
-  <header class="bench-intro">
-    <span class="b-tag">Yugo Robotics · Benchmarks</span>
-    <h1>From benchmarks<br><em>to Yugo robot skills</em></h1>
-    <p>We’re building Yugo cells that run Python skills on premises. Five benchmarks from Apple’s AMP1 research guide how we’ll test those skills on the factory floor.</p>
-    <nav aria-label="Jump to a benchmark"><a href="#RoboLab-120">RoboLab-120<strong>85.6%</strong></a><a href="#LIBERO-PRO">LIBERO-PRO<strong>95.2%</strong></a><a href="#robosuite">robosuite<strong>100%</strong></a><a href="#BEHAVIOR-1K">BEHAVIOR-1K<strong>96%</strong></a><a href="#RoboDojo">RoboDojo<strong>84.1%</strong></a></nav>
-<p class="b-attribution">The scores come from Apple’s AMP1 and AMP1+ research. Each chart pairs those results with a proposed Yugo hardware test.</p>
-  </header>
-  <div class="b-key"><span>Apple AMP1 / AMP1+</span><span>Other methods</span><small>Task success · Higher is better</small></div>
-  <section id="RoboLab-120">
-    <div><span class="b-tag">01 / 05</span><h2>RoboLab-120</h2><h3>Following instructions</h3><p>Apple tested 120 tasks over 1,200 trials per instruction style. Switch between default, vague and specific instructions to see how wording changes the success rate.</p><small>* Astranomy ran separately with five attempts per task. Missing results are omitted.</small><div class="b-context"><strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
+      <header class="stack-hero t-frame">
+        <div>
+          <p class="t-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 21h20M5 18V10h3v8m3 0V3h3v15m3 0V7h3v11"/></svg>Benchmarks</p>
+          <h1 id="bench-title">From research<br><em>to the factory.</em></h1>
+          <p class="stack-lead">How well can a robot follow an instruction, coordinate two arms or recover from a mistake? Five benchmarks from Apple’s AMP1 research guide the tests we’re designing for Yugo cells.</p>
+          <div class="stack-actions">
+            <a class="button hero-primary" href="#RoboLab-120">Compare results <span aria-hidden="true">↓</span></a>
+            <a class="t-link" href="https://apple-aiml-research.github.io/ml-amp/#benchmarks">Apple research <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="stack-art">
+          <svg class="b-sculpture" viewBox="0 0 720 545" fill="none" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="b-grid" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 0 48 24M0 24 48 0" stroke="#6984bc" stroke-width=".75"/></pattern>
+              <radialGradient id="b-fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+              <mask id="b-field"><ellipse cx="360" cy="266" rx="363" ry="278" fill="url(#b-fade)"/></mask>
+              <linearGradient id="b-metal">
+                <stop stop-color="#899bb6"/><stop offset=".04" stop-color="#eef4ff"/><stop offset=".17" stop-color="#9caec9"/><stop offset=".184" stop-color="#eef2ff"/>
+                <stop offset=".21" stop-color="#a8b8cf"/><stop offset=".94" stop-color="#e4ecfa"/><stop offset="1" stop-color="#93a3be"/>
+              </linearGradient>
+              <linearGradient id="b-top" x2="1" y2=".9"><stop stop-color="#c5d5f1"/><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="#e3ebff"/></linearGradient>
+              <linearGradient id="b-glass" x2=".28" y2="1">
+                <stop stop-color="#8fceff"/><stop offset=".055" stop-color="#447dff"/><stop offset=".45" stop-color="#214dfc"/><stop offset="1" stop-color="#0b32e1"/>
+              </linearGradient>
+              <linearGradient id="b-side" x2=".24" y2="1">
+                <stop stop-color="#4f98ff"/><stop offset=".18" stop-color="#2a55ed"/><stop offset=".67" stop-color="#102cba"/><stop offset="1" stop-color="#0b207a"/>
+              </linearGradient>
+              <linearGradient id="b-cap" x2=".9" y2=".5"><stop stop-color="#adcfff"/><stop offset="1" stop-color="#4987ff"/></linearGradient>
+              <pattern id="b-lines" width="5" height="12" patternUnits="userSpaceOnUse"><path d="M1 0v12" stroke="white" stroke-opacity=".16"/></pattern>
+              <pattern id="b-vents" width="6" height="11" patternUnits="userSpaceOnUse"><path d="M2 0v11" stroke="#3a4b67" stroke-width="2.4"/></pattern>
+              <filter id="b-shadow" x="-.2" y="-.45" width="1.4" height="2"><feGaussianBlur stdDeviation="13"/></filter>
+              <path id="b-plate" d="M26 376 567 223q9-2 16 3l111 84q9 7-1 10L154 472q-9 3-17-2L25 386q-8-7 1-10Z"/>
+              <path id="b-rim" d="M21 381v14q0 3 4 5l112 84q8 6 17 2l539-152q6-2 6-7v-11l-552 153z"/>
+              <g id="b-slot">
+                <path d="M-74-10 15-35 74 10-15 35Z" stroke="#a8b9db" fill="#ccdafa"/>
+                <path d="M-68-8 14-32 68 8-14 32Z" fill="#425eb5"/>
+                <path d="M-16 46l16-4.5M-31 34l-26-20" stroke="#8195ba" stroke-width="1.6"/>
+              </g>
+              <g id="b-left">
+                <rect x="-60" y="-218" width="47" height="218" fill="url(#b-side)"/>
+                <rect x="-60" y="-218" width="47" height="218" fill="url(#b-lines)"/>
+              </g>
+              <g id="b-front">
+                <rect x="-13" y="-218" width="73" height="218" fill="url(#b-glass)"/>
+                <path d="M-12-218V0M59-218V0" stroke="#a3d8ff" stroke-width="1.6" opacity=".8"/>
+              </g>
+              <path id="b-lid" d="M-60-7 13-27.65 60 7.8-13 28.45Z"/>
+              <g id="b-layers" stroke="#c6ecff">
+                <use href="#b-lid" fill="url(#b-cap)" stroke-width="1.8"/>
+                <use href="#b-lid" transform="scale(.84)" opacity=".68"/>
+                <path d="m-60 0 47 35.5L60 15" opacity=".5"/>
+              </g>
+            </defs>
+            <rect width="720" height="545" fill="url(#b-grid)" mask="url(#b-field)" opacity=".68"/>
+            <use href="#b-plate" y="38" fill="#253b70" filter="url(#b-shadow)" opacity=".28"/>
+            <use href="#b-rim" y="13" fill="#1e293e"/>
+            <use href="#b-rim" fill="url(#b-metal)" stroke="#8192af"/>
+            <use href="#b-plate" fill="url(#b-top)" stroke="#9eafcb" stroke-width="1.25"/>
+            <use href="#b-plate" transform="translate(7 7) scale(.98)" stroke="white" stroke-width="2"/>
+            <path d="m145 457 529-150M55 386l530-150" stroke="#8fa4c5" stroke-dasharray="1 6" stroke-width="8"/>
+            <rect width="86" height="9" fill="url(#b-vents)" transform="matrix(1 .75 0 1 36 397)"/>
+            <path d="M157 493 692 341" stroke="#7296ff" stroke-width="1.8" stroke-dasharray="4 10"/>
+            <!-- Each column height is 218 times the AMP1 task success rate. -->
+            <g transform="translate(572 288)" style="--delay:340ms">
+              <use href="#b-slot"/>
+              <g transform="skewY(37) translate(0 38.25) scale(1 0.841)">
+                <use href="#b-left" class="b-rise"/>
+              </g>
+              <g transform="skewY(-15.8) translate(0 24.79) scale(1 0.841)">
+                <use href="#b-front" class="b-rise"/>
+              </g>
+              <g transform="translate(0 -183.34)">
+                <use href="#b-layers" class="b-lift" style="--lift:183.34px"/>
+                <text class="b-value" y="-49" text-anchor="middle">84.1%</text>
+              </g>
+              <text class="b-index" transform="translate(22 3) skewY(-15.8)" text-anchor="middle">05</text>
+            </g>
+            <g transform="translate(466 318)" style="--delay:255ms">
+              <use href="#b-slot"/>
+              <g transform="skewY(37) translate(0 38.25) scale(1 0.960)">
+                <use href="#b-left" class="b-rise"/>
+              </g>
+              <g transform="skewY(-15.8) translate(0 24.79) scale(1 0.960)">
+                <use href="#b-front" class="b-rise"/>
+              </g>
+              <g transform="translate(0 -209.28)">
+                <use href="#b-layers" class="b-lift" style="--lift:209.28px"/>
+                <text class="b-value" y="-49" text-anchor="middle">96%</text>
+              </g>
+              <text class="b-index" transform="translate(22 3) skewY(-15.8)" text-anchor="middle">04</text>
+            </g>
+            <g transform="translate(360 348)" style="--delay:170ms">
+              <use href="#b-slot"/>
+              <g transform="skewY(37) translate(0 38.25) scale(1 1.000)">
+                <use href="#b-left" class="b-rise"/>
+              </g>
+              <g transform="skewY(-15.8) translate(0 24.79) scale(1 1.000)">
+                <use href="#b-front" class="b-rise"/>
+              </g>
+              <g transform="translate(0 -218.00)">
+                <use href="#b-layers" class="b-lift" style="--lift:218.00px"/>
+                <text class="b-value" y="-49" text-anchor="middle">100%</text>
+              </g>
+              <text class="b-index" transform="translate(22 3) skewY(-15.8)" text-anchor="middle">03</text>
+            </g>
+            <g transform="translate(254 378)" style="--delay:85ms">
+              <use href="#b-slot"/>
+              <g transform="skewY(37) translate(0 38.25) scale(1 0.952)">
+                <use href="#b-left" class="b-rise"/>
+              </g>
+              <g transform="skewY(-15.8) translate(0 24.79) scale(1 0.952)">
+                <use href="#b-front" class="b-rise"/>
+              </g>
+              <g transform="translate(0 -207.54)">
+                <use href="#b-layers" class="b-lift" style="--lift:207.54px"/>
+                <text class="b-value" y="-49" text-anchor="middle">95.2%</text>
+              </g>
+              <text class="b-index" transform="translate(22 3) skewY(-15.8)" text-anchor="middle">02</text>
+            </g>
+            <g transform="translate(148 408)" style="--delay:0ms">
+              <use href="#b-slot"/>
+              <g transform="skewY(37) translate(0 38.25) scale(1 0.856)">
+                <use href="#b-left" class="b-rise"/>
+              </g>
+              <g transform="skewY(-15.8) translate(0 24.79) scale(1 0.856)">
+                <use href="#b-front" class="b-rise"/>
+              </g>
+              <g transform="translate(0 -186.61)">
+                <use href="#b-layers" class="b-lift" style="--lift:186.61px"/>
+                <text class="b-value" y="-49" text-anchor="middle">85.6%</text>
+              </g>
+              <text class="b-index" transform="translate(22 3) skewY(-15.8)" text-anchor="middle">01</text>
+            </g>
+          </svg>
+          <p class="sculpture-key">AMP1 / AMP1+ &nbsp;·&nbsp; Task success</p>
+        </div>
+      </header>
+      <nav class="benchmark-jump t-frame" aria-label="Jump to a benchmark. Scores show AMP1 with Gemini 4 Argon under default instructions, or AMP1+ for RoboDojo.">
+        <a href="#RoboLab-120"><span>01</span>RoboLab-120<strong>85.6%</strong><i aria-hidden="true">↓</i></a>
+        <a href="#LIBERO-PRO"><span>02</span>LIBERO-PRO<strong>95.2%</strong><i aria-hidden="true">↓</i></a>
+        <a href="#robosuite"><span>03</span>robosuite<strong>100%</strong><i aria-hidden="true">↓</i></a>
+        <a href="#BEHAVIOR-1K"><span>04</span>BEHAVIOR-1K<strong>96%</strong><i aria-hidden="true">↓</i></a>
+        <a href="#RoboDojo"><span>05</span>RoboDojo<strong>84.1%</strong><i aria-hidden="true">↓</i></a>
+      </nav>
+      <section id="RoboLab-120" class="b-study t-block" aria-labelledby="RoboLab-120-title">
+        <div class="t-frame t-split">
+          <div class="b-copy">
+            <p class="t-label">01 / Following instructions</p>
+            <h2 id="RoboLab-120-title">RoboLab-120</h2>
+            <p>Apple tested 120 tasks over 1,200 trials per instruction style. Compare the same tasks with default, vague and specific instructions.</p><small>* Astranomy ran separately with five attempts per task. Missing results are omitted.</small>
+            <div class="b-context">
+              <span>Proposed Yugo test</span>
+              <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Yugo test · Batch sorting</strong><p>Ask a Yugo arm to load every housing except those marked for inspection. Rephrase the order and count how often the arm leaves the right parts behind.</p><small>Measure · Correctly sorted batches</small></div></div>
-    <figure><figcaption><label>Instructions <select aria-label="Instruction style"><option value="default">Default</option><option value="vague">Vague</option><option value="specific">Specific</option></select></label><span>0 – 100%</span></figcaption>
-    <div aria-live="polite"><ul  aria-label="RoboLab-120 default results"><li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>85.6%</b><i style="--score:85.6%"></i></li>
-<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>82.8%</b><i style="--score:82.8%"></i></li>
-<li><span>Astranomy (GPT-6 Astra)*</span><b>74.8%</b><i style="--score:74.8%"></i></li>
-<li><span>SenseNova-RoboRSI (GPT-6 Astra)</span><b>57.1%</b><i style="--score:57.1%"></i></li>
-<li><span>Lakeside</span><b>51%</b><i style="--score:51%"></i></li>
-<li><span>BiMind v0.5 (strongest VLA)</span><b>49.2%</b><i style="--score:49.2%"></i></li>
-<li><span>FLUX 3 Action</span><b>40.2%</b><i style="--score:40.2%"></i></li>
-<li><span>π0.5</span><b>28%</b><i style="--score:28%"></i></li></ul>
-<ul hidden aria-label="RoboLab-120 vague results"><li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>84%</b><i style="--score:84%"></i></li>
-<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>79.8%</b><i style="--score:79.8%"></i></li>
-<li><span>BiMind v0.5 (strongest VLA)</span><b>46.2%</b><i style="--score:46.2%"></i></li>
-<li><span>FLUX 3 Action</span><b>28.4%</b><i style="--score:28.4%"></i></li>
-<li><span>π0.5</span><b>15.2%</b><i style="--score:15.2%"></i></li></ul>
-<ul hidden aria-label="RoboLab-120 specific results"><li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>87.1%</b><i style="--score:87.1%"></i></li>
-<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>82.8%</b><i style="--score:82.8%"></i></li>
-<li><span>BiMind v0.5 (strongest VLA)</span><b>47.2%</b><i style="--score:47.2%"></i></li>
-<li><span>FLUX 3 Action</span><b>41.9%</b><i style="--score:41.9%"></i></li>
-<li><span>π0.5</span><b>28.1%</b><i style="--score:28.1%"></i></li></ul></div>
-    </figure></section>
-<section id="LIBERO-PRO">
-    <div><span class="b-tag">02 / 05</span><h2>LIBERO-PRO</h2><h3>Starting without practice</h3><p>AMP1 with Gemini 4 Argon completed 95.2% of 3,000 trials without practicing on these tasks. HarnessPAI reached 96.5% after adapting its code on examples from the evaluation.</p><small>CaP-Gym · 50 trials per task</small><div class="b-context"><strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
+        /></svg>Batch sorting</strong><p>Ask a Yugo arm to load every housing except those marked for inspection. Rephrase the order and count how often the arm leaves the right parts behind.</p><small>Measure · Correctly sorted batches</small>
+            </div>
+          </div>
+          <figure>
+            <figcaption>
+              <span>Task success</span>
+              <button type="button" data-replay aria-label="Replay RoboLab-120 chart"><span aria-hidden="true">↻</span> Replay</button>
+            </figcaption>
+          <div class="style-picker" role="group" aria-label="Instruction style">
+            <span>Instructions</span>
+            <button type="button" aria-pressed="true" data-style="default">Default</button>
+            <button type="button" aria-pressed="false" data-style="vague">Vague</button>
+            <button type="button" aria-pressed="false" data-style="specific">Specific</button>
+          </div>
+            <div class="chart-body-b">
+            <ul aria-label="RoboLab-120 default results">
+              <li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>85.6%</b><i style="--score:85.6%"></i></li>
+              <li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>82.8%</b><i style="--score:82.8%"></i></li>
+              <li><span>Astranomy (GPT-6 Astra)*</span><b>74.8%</b><i style="--score:74.8%"></i></li>
+              <li><span>SenseNova-RoboRSI (GPT-6 Astra)</span><b>57.1%</b><i style="--score:57.1%"></i></li>
+              <li><span>Lakeside</span><b>51%</b><i style="--score:51%"></i></li>
+              <li><span>BiMind v0.5 (strongest VLA)</span><b>49.2%</b><i style="--score:49.2%"></i></li>
+              <li><span>FLUX 3 Action</span><b>40.2%</b><i style="--score:40.2%"></i></li>
+              <li><span>π0.5</span><b>28%</b><i style="--score:28%"></i></li>
+            </ul>
+            <ul hidden aria-label="RoboLab-120 vague results">
+              <li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>84%</b><i style="--score:84%"></i></li>
+              <li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>79.8%</b><i style="--score:79.8%"></i></li>
+              <li><span>BiMind v0.5 (strongest VLA)</span><b>46.2%</b><i style="--score:46.2%"></i></li>
+              <li><span>FLUX 3 Action</span><b>28.4%</b><i style="--score:28.4%"></i></li>
+              <li><span>π0.5</span><b>15.2%</b><i style="--score:15.2%"></i></li>
+            </ul>
+            <ul hidden aria-label="RoboLab-120 specific results">
+              <li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>87.1%</b><i style="--score:87.1%"></i></li>
+              <li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>82.8%</b><i style="--score:82.8%"></i></li>
+              <li><span>BiMind v0.5 (strongest VLA)</span><b>47.2%</b><i style="--score:47.2%"></i></li>
+              <li><span>FLUX 3 Action</span><b>41.9%</b><i style="--score:41.9%"></i></li>
+              <li><span>π0.5</span><b>28.1%</b><i style="--score:28.1%"></i></li>
+            </ul>
+            </div>
+            <div class="b-key"><span>AMP1</span><span>Other methods</span><small>Higher is better</small></div>
+          </figure>
+        </div>
+      </section>
+      <section id="LIBERO-PRO" class="b-study t-block" aria-labelledby="LIBERO-PRO-title">
+        <div class="t-frame t-split">
+          <div class="b-copy">
+            <p class="t-label">02 / Adapting without practice</p>
+            <h2 id="LIBERO-PRO-title">LIBERO-PRO</h2>
+            <p>AMP1 with Gemini 4 Argon completed 95.2% of 3,000 trials without practicing on these tasks. HarnessPAI reached 96.5% after adapting its code on examples from the evaluation.</p><small>CaP-Gym · 50 trials per task</small>
+            <div class="b-context">
+              <span>Proposed Yugo test</span>
+              <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Yugo test · Part changeover</strong><p>Switch to a different tray layout. Can the arm find and seat the first insert without an operator teaching it new positions?</p><small>Measure · First-attempt placements</small></div></div>
-    <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
-    <div aria-live="polite"><ul  aria-label="LIBERO-PRO default results"><li><span>HarnessPAI</span><b>96.5%</b><i style="--score:96.5%"></i></li>
-<li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>95.2%</b><i style="--score:95.2%"></i></li>
-<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>93.2%</b><i style="--score:93.2%"></i></li>
-<li><span>Harness VLA (CC)</span><b>87.7%</b><i style="--score:87.7%"></i></li>
-<li><span>Harness VLA (Codex)</span><b>79.3%</b><i style="--score:79.3%"></i></li>
-<li><span>ASPIRE</span><b>71.7%</b><i style="--score:71.7%"></i></li>
-<li><span>π0.5 (fine-tuned VLA)</span><b>34.9%</b><i style="--score:34.9%"></i></li>
-<li><span>CaP-Agent0 (zero-shot agent)</span><b>18.2%</b><i style="--score:18.2%"></i></li>
-<li><span>OpenVLA (fine-tuned)</span><b>0%</b><i style="--score:0%"></i></li>
-<li><span>π0 (fine-tuned)</span><b>0%</b><i style="--score:0%"></i></li></ul></div>
-    </figure></section>
-<section id="robosuite">
-    <div><span class="b-tag">03 / 05</span><h2>robosuite</h2><h3>Coordinating two arms</h3><p>Seven tasks tested manipulation with one or two arms. AMP1 with Gemini 4 Argon completed all 700 trials, including two tasks that required both arms to work together.</p><small>CaP-Gym · 100 trials per task</small><div class="b-context"><strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
+        /></svg>Part changeover</strong><p>Switch to a different tray layout. Can the arm find and seat the first insert without an operator teaching it new positions?</p><small>Measure · First-attempt placements</small>
+            </div>
+          </div>
+          <figure>
+            <figcaption>
+              <span>Task success</span>
+              <button type="button" data-replay aria-label="Replay LIBERO-PRO chart"><span aria-hidden="true">↻</span> Replay</button>
+            </figcaption>
+            <div class="chart-body-b">
+            <ul aria-label="LIBERO-PRO default results">
+              <li><span>HarnessPAI</span><b>96.5%</b><i style="--score:96.5%"></i></li>
+              <li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>95.2%</b><i style="--score:95.2%"></i></li>
+              <li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>93.2%</b><i style="--score:93.2%"></i></li>
+              <li><span>Harness VLA (CC)</span><b>87.7%</b><i style="--score:87.7%"></i></li>
+              <li><span>Harness VLA (Codex)</span><b>79.3%</b><i style="--score:79.3%"></i></li>
+              <li><span>ASPIRE</span><b>71.7%</b><i style="--score:71.7%"></i></li>
+              <li><span>π0.5 (fine-tuned VLA)</span><b>34.9%</b><i style="--score:34.9%"></i></li>
+              <li><span>CaP-Agent0 (zero-shot agent)</span><b>18.2%</b><i style="--score:18.2%"></i></li>
+              <li><span>OpenVLA (fine-tuned)</span><b>0%</b><i style="--score:0%"></i></li>
+              <li><span>π0 (fine-tuned)</span><b>0%</b><i style="--score:0%"></i></li>
+            </ul>
+            </div>
+            <div class="b-key"><span>AMP1</span><span>Other methods</span><small>Higher is better</small></div>
+          </figure>
+        </div>
+      </section>
+      <section id="robosuite" class="b-study t-block" aria-labelledby="robosuite-title">
+        <div class="t-frame t-split">
+          <div class="b-copy">
+            <p class="t-label">03 / Coordinating two arms</p>
+            <h2 id="robosuite-title">robosuite</h2>
+            <p>Seven tasks tested manipulation with one or two arms. AMP1 with Gemini 4 Argon completed all 700 trials, including two tasks that required both arms to work together.</p><small>CaP-Gym · 100 trials per task</small>
+            <div class="b-context">
+              <span>Proposed Yugo test</span>
+              <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Yugo test · Two-arm assembly</strong><p>One Yugo arm holds a valve body while the other seats a seal. Check the fit before the first arm releases the valve.</p><small>Measure · Seals seated within tolerance</small></div></div>
-    <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
-    <div aria-live="polite"><ul  aria-label="robosuite default results"><li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>100%</b><i style="--score:100%"></i></li>
-<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>98.4%</b><i style="--score:98.4%"></i></li>
-<li><span>HarnessPAI</span><b>96.3%</b><i style="--score:96.3%"></i></li>
-<li><span>Human-expert programs</span><b>82.6%</b><i style="--score:82.6%"></i></li>
-<li><span>ASPIRE</span><b>81%</b><i style="--score:81%"></i></li>
-<li><span>CaP-Agent0</span><b>68.3%</b><i style="--score:68.3%"></i></li></ul></div>
-    </figure></section>
-<section id="BEHAVIOR-1K">
-    <div><span class="b-tag">04 / 05</span><h2>BEHAVIOR-1K</h2><h3>Moving and manipulating</h3><p>A mobile robot had to move into position and handle objects. Both AMP1 models succeeded in 48 of 50 trials. ASPIRE refined its programs over repeated attempts.</p><small>CaP-Gym · Two tasks with 25 trials each</small><div class="b-context"><strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
+        /></svg>Two-arm assembly</strong><p>One Yugo arm holds a valve body while the other seats a seal. Check the fit before the first arm releases the valve.</p><small>Measure · Seals seated within tolerance</small>
+            </div>
+          </div>
+          <figure>
+            <figcaption>
+              <span>Task success</span>
+              <button type="button" data-replay aria-label="Replay robosuite chart"><span aria-hidden="true">↻</span> Replay</button>
+            </figcaption>
+            <div class="chart-body-b">
+            <ul aria-label="robosuite default results">
+              <li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>100%</b><i style="--score:100%"></i></li>
+              <li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>98.4%</b><i style="--score:98.4%"></i></li>
+              <li><span>HarnessPAI</span><b>96.3%</b><i style="--score:96.3%"></i></li>
+              <li><span>Human-expert programs</span><b>82.6%</b><i style="--score:82.6%"></i></li>
+              <li><span>ASPIRE</span><b>81%</b><i style="--score:81%"></i></li>
+              <li><span>CaP-Agent0</span><b>68.3%</b><i style="--score:68.3%"></i></li>
+            </ul>
+            </div>
+            <div class="b-key"><span>AMP1</span><span>Other methods</span><small>Higher is better</small></div>
+          </figure>
+        </div>
+      </section>
+      <section id="BEHAVIOR-1K" class="b-study t-block" aria-labelledby="BEHAVIOR-1K-title">
+        <div class="t-frame t-split">
+          <div class="b-copy">
+            <p class="t-label">04 / Positioning and handling</p>
+            <h2 id="BEHAVIOR-1K-title">BEHAVIOR-1K</h2>
+            <p>A mobile robot had to move into position and handle objects. Both AMP1 models succeeded in 48 of 50 trials. ASPIRE refined its programs over repeated attempts.</p><small>CaP-Gym · Two tasks with 25 trials each</small>
+            <div class="b-context">
+              <span>Proposed Yugo test</span>
+              <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Yugo test · Station alignment</strong><p>For a fixed Yugo cell, we’d test the positioning step by moving a sample rack between runs. Can the arm locate the rack and place a vial in the correct slot?</p><small>Measure · Placement error in millimeters</small></div></div>
-    <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
-    <div aria-live="polite"><ul  aria-label="BEHAVIOR-1K default results"><li><span>ASPIRE (Opus 5.5)</span><b>100%</b><i style="--score:100%"></i></li>
-<li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>96%</b><i style="--score:96%"></i></li>
-<li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>96%</b><i style="--score:96%"></i></li>
-<li><span>HarnessPAI</span><b>96%</b><i style="--score:96%"></i></li>
-<li><span>ASPIRE (GPT-6 Astra)</span><b>96%</b><i style="--score:96%"></i></li>
-<li><span>ASPIRE (Opus 4.6)</span><b>88%</b><i style="--score:88%"></i></li>
-<li><span>CaP-Agent0</span><b>64%</b><i style="--score:64%"></i></li>
-<li><span>Human-written programs</span><b>54%</b><i style="--score:54%"></i></li></ul></div>
-    </figure></section>
-<section id="RoboDojo">
-    <div><span class="b-tag">05 / 05</span><h2>RoboDojo</h2><h3>Learning from practice</h3><p>AMP1+ reached 84.1% after practice, 15.2 percentage points ahead of Q0-Preview. This result measures a policy that had opportunities to refine its approach.</p><small>AMP1+ · After practice</small><div class="b-context"><strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
+        /></svg>Station alignment</strong><p>Move a sample rack between runs in a fixed cell. Can the arm locate the rack and place a vial in the correct slot?</p><small>Measure · Placement error in millimeters</small>
+            </div>
+          </div>
+          <figure>
+            <figcaption>
+              <span>Task success</span>
+              <button type="button" data-replay aria-label="Replay BEHAVIOR-1K chart"><span aria-hidden="true">↻</span> Replay</button>
+            </figcaption>
+            <div class="chart-body-b">
+            <ul aria-label="BEHAVIOR-1K default results">
+              <li><span>ASPIRE (Opus 5.5)</span><b>100%</b><i style="--score:100%"></i></li>
+              <li class="amp"><span>AMP1 (Gemini 4 Argon)</span><b>96%</b><i style="--score:96%"></i></li>
+              <li class="amp"><span>AMP1 (Claude Opus 5.5)</span><b>96%</b><i style="--score:96%"></i></li>
+              <li><span>HarnessPAI</span><b>96%</b><i style="--score:96%"></i></li>
+              <li><span>ASPIRE (GPT-6 Astra)</span><b>96%</b><i style="--score:96%"></i></li>
+              <li><span>ASPIRE (Opus 4.6)</span><b>88%</b><i style="--score:88%"></i></li>
+              <li><span>CaP-Agent0</span><b>64%</b><i style="--score:64%"></i></li>
+              <li><span>Human-written programs</span><b>54%</b><i style="--score:54%"></i></li>
+            </ul>
+            </div>
+            <div class="b-key"><span>AMP1</span><span>Other methods</span><small>Higher is better</small></div>
+          </figure>
+        </div>
+      </section>
+      <section id="RoboDojo" class="b-study t-block" aria-labelledby="RoboDojo-title">
+        <div class="t-frame t-split">
+          <div class="b-copy">
+            <p class="t-label">05 / Learning from practice</p>
+            <h2 id="RoboDojo-title">RoboDojo</h2>
+            <p>AMP1+ reached 84.1% after practice, 15.2 percentage points ahead of Q0-Preview. This result measures a policy that had opportunities to refine its approach.</p><small>AMP1+ · After practice</small>
+            <div class="b-context">
+              <span>Proposed Yugo test</span>
+              <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Yugo test · Fault recovery</strong><p>Present a tilted insert to the cell. After refining the Python skill, repeat the test with fresh parts and time how long it takes to resume assembly.</p><small>Measure · Time to recover</small></div></div>
-    <figure><figcaption>Success rate<span>0 – 100%</span></figcaption>
-    <div aria-live="polite"><ul  aria-label="RoboDojo default results"><li class="amp"><span>AMP1+</span><b>84.1%</b><i style="--score:84.1%"></i></li>
-<li><span>Q0-Preview</span><b>68.9%</b><i style="--score:68.9%"></i></li>
-<li><span>GO-3 Nano Preview</span><b>56.4%</b><i style="--score:56.4%"></i></li>
-<li><span>PyRUA-Lean</span><b>50.4%</b><i style="--score:50.4%"></i></li>
-<li><span>HexaShell-Preview</span><b>46.9%</b><i style="--score:46.9%"></i></li>
-<li><span>WorldScape-R²SI</span><b>39.4%</b><i style="--score:39.4%"></i></li>
-<li><span>EmbodiedEvo</span><b>39%</b><i style="--score:39%"></i></li>
-<li><span>WALL-OSS-1.0-lite</span><b>35%</b><i style="--score:35%"></i></li></ul></div>
-    </figure></section>
-  <aside><h2>What should a Yugo cell<br>prove on your line?</h2><p>Tell us which parts you handle, what changes between batches and how you decide a part passes inspection. We’ll use those details to define a test for your cell.</p><div class="b-actions"><button type="button" class="button blue" data-open-brief>Plan your deployment ↗</button><a href="/technology">Explore Yugo’s technology →</a></div><a href="https://apple-aiml-research.github.io/ml-amp/#benchmarks">Source · Apple’s AMP1 benchmarks ↗</a></aside>
-</main>
-<script>
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const charts = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting) continue;
-        target.classList.add('in-view');
-        charts.unobserve(target);
-      }
-    });
-    document.querySelectorAll('.bench figure').forEach(chart => {
-      chart.querySelectorAll('ul').forEach(list => {
-        Array.from(list.children).forEach((row, i) => row.style.setProperty('--row', i));
-      });
-      chart.classList.add('animate-bars');
-      charts.observe(chart);
-    });
-  }
-  const stylePicker = document.querySelector('.bench select');
-  stylePicker.addEventListener('change', () => {
-    stylePicker.closest('figure').querySelectorAll('ul').forEach((list, i) => list.hidden = i !== stylePicker.selectedIndex);
-  });
-</script>
+        /></svg>Fault recovery</strong><p>Present a tilted insert to the cell. After refining the Python skill, repeat the test with fresh parts and time how long it takes to resume assembly.</p><small>Measure · Time to recover</small>
+            </div>
+          </div>
+          <figure>
+            <figcaption>
+              <span>Task success</span>
+              <button type="button" data-replay aria-label="Replay RoboDojo chart"><span aria-hidden="true">↻</span> Replay</button>
+            </figcaption>
+            <div class="chart-body-b">
+            <ul aria-label="RoboDojo default results">
+              <li class="amp"><span>AMP1+</span><b>84.1%</b><i style="--score:84.1%"></i></li>
+              <li><span>Q0-Preview</span><b>68.9%</b><i style="--score:68.9%"></i></li>
+              <li><span>GO-3 Nano Preview</span><b>56.4%</b><i style="--score:56.4%"></i></li>
+              <li><span>PyRUA-Lean</span><b>50.4%</b><i style="--score:50.4%"></i></li>
+              <li><span>HexaShell-Preview</span><b>46.9%</b><i style="--score:46.9%"></i></li>
+              <li><span>WorldScape-R²SI</span><b>39.4%</b><i style="--score:39.4%"></i></li>
+              <li><span>EmbodiedEvo</span><b>39%</b><i style="--score:39%"></i></li>
+              <li><span>WALL-OSS-1.0-lite</span><b>35%</b><i style="--score:35%"></i></li>
+            </ul>
+            </div>
+            <div class="b-key"><span>AMP1+</span><span>Other methods</span><small>Higher is better</small></div>
+          </figure>
+        </div>
+      </section>
+      <aside class="cx-final tech-final">
+        <div class="cx-final-inner">
+          <h2>What would you <em>test on your line?</em></h2>
+          <p>Tell us which parts you handle, what changes between batches and how you decide a part passes inspection.</p>
+          <div class="hero-actions">
+            <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
+            <a class="button" href="/technology">Explore technology</a>
+          </div>
+        </div>
+      </aside>
+    </main>
 
     <!-- site-footer:start -->
 <footer class="site-footer light-sections">

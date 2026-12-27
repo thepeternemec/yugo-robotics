@@ -1,0 +1,96 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const root = path.resolve(__dirname, '../website');
+const mime = {'.webp':'image/webp','.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.ttf':'font/ttf'};
+const server = http.createServer((request, response) => {
+  let file;
+  try { file = path.resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname)); }
+  catch { response.writeHead(400).end(); return; }
+  if (file !== root && !file.startsWith(root + path.sep)) { response.writeHead(403).end(); return; }
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+  if (!fs.existsSync(file) && !path.extname(file)) file += '.html';
+  if (!fs.existsSync(file)) { response.writeHead(404).end(); return; }
+  response.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
+  fs.createReadStream(file).pipe(response);
+});
+(async () => {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const url = process.env.SITE_URL || `http://127.0.0.1:${server.address().port}/`;
+  const pageUrl = new URL('/benchmarks', url).href;
+  const browser = await chromium.launch({headless:true, ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})});
+  const errors = [];
+  try {
+    const page = await browser.newPage({viewport:{width:1440,height:1000}});
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
+    page.setDefaultTimeout(10000);
+    await page.goto(pageUrl);
+    const nav = page.locator('#main-nav a[href="/benchmarks"]');
+    assert.equal(await nav.getAttribute('aria-current'), 'page');
+    const scores = {
+      'RoboLab-120': [85.6,82.8,74.8,57.1,51,49.2,40.2,28],
+      'LIBERO-PRO': [96.5,95.2,93.2,87.7,79.3,71.7,34.9,18.2,0,0],
+      robosuite: [100,98.4,96.3,82.6,81,68.3],
+      'BEHAVIOR-1K': [100,96,96,96,96,88,64,54],
+      RoboDojo: [84.1,68.9,56.4,50.4,46.9,39.4,39,35]
+    };
+    const links = page.locator('.benchmark-jump a');
+    assert.deepEqual(await links.evaluateAll(items => items.map(a => a.hash.slice(1))), Object.keys(scores));
+    assert.deepEqual(await links.locator('strong').allTextContents(), ['85.6%','95.2%','100%','96%','84.1%']);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    for (const id of Object.keys(scores)) {
+      await page.locator('#' + id + ' figure [data-replay]').click();
+    }
+    // Check an intermediate frame as well as the final label after replay.
+    await page.waitForFunction(() => {
+      const row = document.querySelector('#RoboDojo li');
+      const fill = parseFloat(row.querySelector('i').style.getPropertyValue('--fill'));
+      return fill > 0 && fill < 1;
+    }, null, {timeout: 3000});
+    await page.waitForFunction(() => document.querySelector('#RoboDojo li b').textContent === '84.1%');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.reload();
+    await page.evaluate(() => document.fonts.ready);
+    async function check(id, expected) {
+      const chart = page.locator('#' + id + ' figure');
+      await chart.scrollIntoViewIfNeeded();
+      const lists = chart.locator('ul:visible');
+      assert.equal(await lists.count(), 1);
+      const rows = await lists.locator('li').evaluateAll(items => items.map(row => [
+        row.querySelector('span').textContent.trim(),
+        row.querySelector('b').textContent.trim(),
+        getComputedStyle(row.querySelector('i')).getPropertyValue('--score').trim()
+      ]));
+      assert.equal(rows.length, expected.length, id);
+      rows.forEach(([label, text, bar], index) => {
+        assert.ok(label);
+        assert.equal(text, expected[index] + '%', id + ' ' + label);
+        assert.equal(bar, text, id + ' ' + label);
+      });
+      assert.equal(await chart.evaluate(el => el.getAnimations({subtree:true})
+        .filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length), 0);
+    }
+    for (const [id, values] of Object.entries(scores)) await check(id, values);
+    for (const width of [1440,940,768,390,320]) {
+      await page.setViewportSize({width,height:900});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width);
+    }
+    for (const [style, values] of Object.entries({
+      vague: [84,79.8,46.2,28.4,15.2], specific: [87.1,82.8,47.2,41.9,28.1], default: scores['RoboLab-120']
+    })) {
+      await page.locator('#RoboLab-120 [data-style="' + style + '"]').click();
+      const active = page.locator('#RoboLab-120 [data-style][aria-pressed="true"]');
+      assert.equal(await active.getAttribute('data-style'), style);
+      await check('RoboLab-120', values);
+    }
+    await page.locator('.menu-toggle').click();
+    assert.ok(await nav.isVisible());
+    await page.keyboard.press('Escape');
+    assert.ok(await nav.isHidden());
+    assert.deepEqual(errors, []);
+    console.log('PASS: all five benchmarks, 50 score labels and bars, replay controls, instruction styles, responsive navigation and reduced motion.');
+  } finally { await browser.close(); server.close(); }
+})().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
