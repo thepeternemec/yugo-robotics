@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 580" fill="none">
+  <title>Yugo software architecture</title>
+  <desc>A Python policy, the on-site runtime and the interfaces to robot controllers.</desc>
+  <defs>
+    <linearGradient id="ceramic" x1="0" x2="1" y1=".1" y2=".85">
+      <stop stop-color="#f8faff"/><stop offset=".42" stop-color="#fff"/><stop offset="1" stop-color="#dfe6f3"/>
+    </linearGradient>
+    <linearGradient id="aluminium">
+      <stop stop-color="#909db6"/><stop offset=".024" stop-color="#e7edfa"/><stop offset=".43" stop-color="#a1afc5"/>
+      <stop offset=".487" stop-color="#e2e8f4"/><stop offset=".51" stop-color="#a5b3cc"/><stop offset=".56" stop-color="#8493b1"/>
+      <stop offset=".91" stop-color="#c5cee0"/><stop offset=".978" stop-color="#a6b0c1"/><stop offset="1" stop-color="#e7eefa"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#1141e7"/><stop offset=".035" stop-color="#5687ff"/><stop offset=".42" stop-color="#1847f8"/>
+      <stop offset=".5" stop-color="#4f8dff"/><stop offset=".545" stop-color="#1028c7"/><stop offset=".98" stop-color="#12298d"/><stop offset="1" stop-color="#437fff"/>
+    </linearGradient>
+    <linearGradient id="board" x2=".95" y2=".9">
+      <stop stop-color="#0b2ed9"/><stop offset=".54" stop-color="#3e72ff"/><stop offset=".93" stop-color="#1643f1"/><stop offset="1" stop-color="#4396ff"/>
+    </linearGradient>
+    <linearGradient id="ink" x2=".1" y2="1">
+      <stop stop-color="#697895"/><stop offset=".45" stop-color="#3a445b"/><stop offset="1" stop-color="#172035"/>
+    </linearGradient>
+    <linearGradient id="carbon">
+      <stop stop-color="#0d1728"/><stop offset=".02" stop-color="#526077"/><stop offset=".42" stop-color="#283349"/>
+      <stop offset=".501" stop-color="#46516a"/><stop offset=".53" stop-color="#18223a"/><stop offset=".95" stop-color="#212a3c"/><stop offset=".99" stop-color="#55627e"/><stop offset="1" stop-color="#25324d"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#3e6eff" stop-opacity=".63"/><stop offset="1" stop-color="#3464ff" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-35%" y="-70%" width="170%" height="240%"><feGaussianBlur stdDeviation="13"/></filter>
+    <pattern id="grid" width="46" height="23" patternUnits="userSpaceOnUse"><path d="M0 0 46 23M0 23 46 0" stroke="#7991c1" stroke-width=".58"/></pattern>
+    <radialGradient id="fade"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="field"><ellipse cx="360" cy="298" rx="360" ry="283" fill="url(#fade)"/></mask>
+    <pattern id="pins" width="7" height="16" patternUnits="userSpaceOnUse"><rect width="3" height="16" fill="#141d31"/><path d="M3 0V16" stroke="#7f8fa6" stroke-width=".9"/></pattern>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".7" fill="#fff" opacity=".65"/></pattern>
+    <!-- Faces use the same 2:1 projection as the background grid. -->
+    <path id="face" d="M-205-8 -16-102Q0-110 16-102L205-8Q221 0 205 8L16 102Q0 110-16 102L-205 8Q-221 0-205-8Z"/>
+    <path id="rim" d="M-213 0H213V14Q213 18 205 22L16 116Q0 124-16 116L-205 22Q-213 18-213 14Z"/>
+    <g id="via"><circle r="4.3" fill="#fff" fill-opacity=".72"/><circle r="2.5" fill="#516b9a"/></g>
+    <g id="vias">
+      <use xlink:href="#via" x="104" y="104"/><use xlink:href="#via" x="-104" y="104"/>
+      <use xlink:href="#via" x="-104" y="-104"/><use xlink:href="#via" x="104" y="-104"/>
+    </g>
+    <g id="bus" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+      <path d="M-38 42v17l-39 39v14M-32 42v20L-67 97v15M-26 42v25l-30 30v15M-19 42v28l-21 21v19M-13 42v31l-14 14v25M-6 42v70M0 42v59M6 42v35l15 15v20M12 42v32l21 21v17M18 42v28l26 26v14M24 42v21l36 36v13M31 42v18l40 40v12M38 42v14l46 46v10M50 55l36 36h12"/>
+      <path stroke-width="3.7" stroke-dasharray=".1 9.9" d="M-79 116H83M-34 47H40"/>
+    </g>
+    <g id="circuit">
+      <use xlink:href="#bus"/><use xlink:href="#bus" transform="rotate(90)"/><use xlink:href="#bus" transform="rotate(180)"/><use xlink:href="#bus" transform="rotate(270)"/>
+    </g>
+    <path id="brand" d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"/>
+    <g id="port">
+      <rect width="28" height="11" rx="2" fill="#131c2f" stroke="#92a2c3" stroke-width=".65"/>
+      <path d="M4 3H24M4 7H24" stroke="#b3c2d7" stroke-width="2" stroke-dasharray="2 2"/>
+    </g>
+    <g id="led"><rect width="5" height="4" rx="1" fill="#8ad9ff"/><rect x="10" width="5" height="4" rx="1" fill="#a2c6ff"/></g>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .signal { stroke-dasharray: 24 370; animation: pulse 4.8s linear infinite; }
+      .current { animation: current 3.2s ease-in-out infinite alternate; }
+      @keyframes pulse { from { stroke-dashoffset: 24; } to { stroke-dashoffset:-370; } }
+      @keyframes current { from { opacity:.1; } to { opacity:.48; } }
+    }
+  </style>
+  <rect width="720" height="580" fill="url(#grid)" mask="url(#field)" opacity=".64"/>
+  <g transform="translate(359 0)">
+    <use xlink:href="#face" y="449" fill="#233568" opacity=".22" filter="url(#soft)"/>
+    <use xlink:href="#face" y="439" fill="#354875" opacity=".24" filter="url(#soft)"/>
+    <path d="M-206 139V421M206 139V421M0 39V311" stroke="#879ac4" stroke-dasharray="3 5"/>
+    <g transform="translate(0 411)">
+      <use xlink:href="#rim" fill="url(#carbon)" transform="scale(1 1.075)"/>
+      <use xlink:href="#face" y="4" stroke="#94a7ca" stroke-width=".85"/>
+      <use xlink:href="#face" fill="url(#ink)" stroke="#8595b0"/>
+      <g transform="matrix(.86 .43 -.86 .43 0 0)">
+        <use xlink:href="#vias"/>
+        <rect x="-116" y="-116" width="232" height="232" rx="9" stroke="#c3cee2" stroke-opacity=".5"/>
+        <rect x="-94" y="-94" width="188" height="188" rx="7" fill="url(#dots)" opacity=".55"/>
+        <use xlink:href="#circuit" color="#9fb4de" opacity=".65"/>
+        <rect x="-45" y="-45" width="90" height="90" rx="7" fill="#141d32" stroke="#b0bcdc"/>
+        <rect x="-36" y="-36" width="72" height="72" rx="4" fill="url(#board)"/>
+      </g>
+      <rect x="0" y="0" width="84" height="14" transform="matrix(1 .5 0 1 -194 19)" fill="url(#pins)"/>
+      <g transform="matrix(1 .5 0 1 -85 74)"><use xlink:href="#port"/><use xlink:href="#port" x="38"/></g>
+      <g transform="matrix(1 -.5 0 1 24 105)">
+        <use xlink:href="#led"/><rect x="48" y="-5" width="122" height="13" fill="url(#pins)"/>
+      </g>
+    </g>
+    <ellipse cx="0" cy="368" rx="246" ry="91" fill="url(#glow)" class="current" opacity=".45"/>
+    <g transform="translate(0 284)">
+      <use xlink:href="#face" y="21" fill="#1544ff" filter="url(#soft)" opacity=".38"/>
+      <use xlink:href="#rim" fill="url(#edge)"/>
+      <use xlink:href="#face" y="9" stroke="#7fc5ff" opacity=".65"/>
+      <use xlink:href="#face" fill="url(#board)" stroke="#84aeff" stroke-width="1.5"/>
+      <g transform="matrix(.86 .43 -.86 .43 0 0)">
+        <rect x="-116" y="-116" width="232" height="232" rx="8" stroke="#8ebdff"/>
+        <use xlink:href="#circuit" color="#a6d9ff" opacity=".8"/>
+        <use xlink:href="#vias"/>
+        <rect x="-50" y="-50" width="100" height="100" rx="7" fill="#123cc2" stroke="#9abfff"/>
+        <rect x="-41" y="-41" width="82" height="82" rx="5" fill="#2259ff" stroke="#addaff" stroke-width="2"/>
+        <rect x="-35" y="-35" width="70" height="70" fill="url(#dots)"/>
+      </g>
+      <path d="m-190 24 183 91q7 3 14 0l182-91" stroke="#a9eaff" stroke-width="2" class="signal" stroke-dasharray="16 400"/>
+    </g>
+    <g transform="translate(0 146)">
+      <use xlink:href="#face" y="39" fill="#3454ad" filter="url(#soft)" opacity=".18"/>
+      <use xlink:href="#rim" y="5" fill="url(#aluminium)" stroke="#8f9fbe"/>
+      <use xlink:href="#face" y="12" stroke="#6b80ab" stroke-width="1.5"/>
+      <use xlink:href="#rim" fill="url(#aluminium)" transform="scale(1 .975)"/>
+      <use xlink:href="#face" fill="url(#ceramic)" stroke="#b8c5dc" stroke-width="1.4"/>
+      <use xlink:href="#face" transform="scale(.984)" stroke="white" stroke-width="2"/>
+      <g transform="matrix(.86 .43 -.86 .43 0 0)">
+        <use xlink:href="#vias"/>
+        <rect x="-93" y="-93" width="186" height="186" rx="7" stroke="#cad6e8" stroke-width="1.2"/>
+        <path d="M-107 -77v154M107 -77v154M-77 -107H77M-77 107H77" stroke="#9cabcb" stroke-dasharray="1 4" stroke-width="6"/>
+      </g>
+      <g transform="matrix(4.5 0 0 3.55 -63 -51)">
+        <use xlink:href="#brand" y="1" fill="#0c28ad"/>
+        <use xlink:href="#brand" fill="url(#board)"/>
+      </g>
+      <path d="m-170 46 28 14m6 3 5 2.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path d="M0 271v63M0 399v60" stroke="#accaff" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <path d="M0 271v63M0 399v60" stroke="#fff" stroke-width="2.3" class="signal" stroke-dasharray="12 300"/>
+  </g>
+  <g stroke="#7285a9" stroke-width="1.2">
+    <path d="M504 129 559 74H694M195 274 137 216H6M492 451l52 52H709"/>
+    <g fill="#214dff" stroke="#fff" stroke-width="2.5">
+      <circle cx="504" cy="129" r="5"/><circle cx="195" cy="274" r="5"/><circle cx="492" cy="451" r="5"/>
+    </g>
+  </g>
+</svg>

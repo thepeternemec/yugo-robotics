@@ -59,9 +59,7 @@
     <link rel="stylesheet" href="/landing.css?v=type-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=workflow-1" />
-    <link rel="stylesheet" href="/technology.css?v=line-1" />
-    <link rel="stylesheet" href="/assembly.css?v=line-1" />
-    <script src="/technology.js?v=sync-1" defer></script>
+    <script src="/technology.js?v=stack-1" defer></script>
     <link rel="stylesheet" href="/studio.css?v=1" />
     <noscript
       ><style>
@@ -101,11 +99,11 @@
           width: 100%;
           overflow: auto;
         }
-        .example-picker { display: none; }
+        .example-picker, .example-hint, [data-fault], [data-replay] { display: none !important; }
       </style></noscript
     >
     <script src="/site.js?v=inquiry-2" defer></script>
-      <link rel="stylesheet" href="/public-typography.css?v=1" />
+    <link rel="stylesheet" href="/policy.css?v=1" />
   </head>
   <body class="landing-page technology-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -135,276 +133,208 @@
 <!-- site-header:end -->
 
     <main id="main">
-      <section class="tech-hero assembly-hero" aria-labelledby="tech-title">
-        <div class="tech-hero-inner python-demo">
-          <div class="tech-copy">
-            <p class="tech-label">Yugo technology</p>
-            <h1 id="tech-title">From frontier AI<br /><span class="hero-highlight">to the factory.</span></h1>
-            <p class="tech-lead">Yugo turns a task your team describes into Python code your robots can run. We connect arms from different brands through their controllers. Your team reviews, tests and runs each program entirely on premises.</p>
-            <div class="assembly-code">
-              <div class="code-top">
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
-                Example policy
-              </div>
-              <pre aria-label="Illustrative two-arm assembly sequence in Python"><code><span class="op-pick">with cell.parallel():</span>
-<span class="op-place">    left.load(housing)</span>
-<span class="op-place">    right.pick(insert)</span>
-<span class="op-clear">left.retract()</span>
-<span class="op-fit">right.fit(insert)</span>
-<span class="op-retract">right.retract()</span>
-<span class="op-scan">if gauge.seated():</span>
-<span class="op-release">    line.advance()</span>
-<span class="op-hold">else: cell.hold()</span></code></pre>
-            </div>
-          </div>
-          <div class="runtime-map" aria-label="Yugo runtime architecture">
-            <div class="runtime-map-top"><span>YUGO / LOCAL RUNTIME</span><span>ARCHITECTURE</span></div>
-            <div class="runtime-map-body">
-              <div class="runtime-node"><span>01 / INPUT</span><strong>Task + cell state</strong><p>Instructions · RGB-D · Robot telemetry</p></div>
-              <div class="runtime-wire" aria-hidden="true">↓</div>
-              <div class="runtime-node runtime-core"><span>02 / POLICY</span><strong>Python program</strong><p>Perception → Planning → Motion commands</p><code>scene → policy.py → cell</code></div>
-              <div class="runtime-wire" aria-hidden="true">↓</div>
-              <div class="runtime-pair">
-                <div class="runtime-node"><span>03 / CHECK</span><strong>Review + preview</strong><p>Operator approval<br>Limits and collisions</p></div>
-                <div class="runtime-node"><span>04 / EXECUTE</span><strong>Local controller</strong><p>Timed waypoints<br>Gripper and tool commands</p></div>
-              </div>
-              <div class="runtime-loop"><span aria-hidden="true">↳</span> Observe · Verify · Log · Repeat</div>
-            </div>
-            <div class="runtime-map-bottom">FACTORY NETWORK <span>ON PREMISES</span></div>
-          </div>
-          <div class="hero-actions">
-            <a class="button" href="#runtime">More examples <span aria-hidden="true">↓</span></a>
-            <button class="button hero-outline" type="button" data-open-brief>Plan deployment</button>
+      <section id="architecture" class="stack-hero t-frame" aria-labelledby="tech-title">
+        <div>
+          <p class="t-label"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 6 9-4 9 4-9 4zM1 10l9 4 9-4M1 14l9 4 9-4"/></svg>Technology</p>
+          <h1 id="tech-title">Robot skills,<br><em>written in Python.</em></h1>
+          <p class="stack-lead">Yugo turns work instructions into programs for the robotic arms you already own. It works across brands and runs entirely on premises.</p>
+          <div class="stack-actions">
+            <a class="button hero-primary" href="#runtime">Explore a skill <span aria-hidden="true">↓</span></a>
+            <a class="t-link" href="#benchmark">Motion test <span aria-hidden="true">↘</span></a>
           </div>
         </div>
-        <div class="tech-stats">
-          <a href="#benchmark"><strong>4.3×</strong><span>Faster motion vs. VLA<small>One simulated task</small></span></a>
-          <a href="#training"><strong>96<small>/100</small></strong><span>GPT-6.3 Astra<small>Top AA-Robotics v0.1 score</small></span></a>
-          <a href="#boundary"><strong>100%</strong><span>On-premises execution<small>Zero cloud calls during motion</small></span></a>
+        <div class="stack-art" role="group" aria-label="Explore the three software layers">
+          <img src="/assets/policy-stack.svg" width="720" height="580" fetchpriority="high" alt="Exploded view of Yugo’s three software layers">
+          <a href="#runtime">Python policy</a>
+          <a href="#boundary">Local runtime</a>
+          <a href="#deploy">Controllers</a>
         </div>
       </section>
-      <div class="light-sections">
-        <section id="runtime" class="tech-split">
-          <div class="tech-copy">
-            <p class="tech-label">Python policies</p>
-            <h2>A policy your team<br /><em>can inspect</em></h2>
-            <p>A policy is the Python program that coordinates a task. It finds parts, calls the cell’s available skills, checks machine signals and verifies the result. Engineers can inspect the sequence before an operator releases it.</p>
-            <p>These examples show the task logic. Engineers configure the underlying robot commands, camera calibration, tooling and checks for each installation.</p>
-            <div class="example-picker" role="group" aria-label="Choose a Python example">
-              <button type="button" data-example="assembly" aria-pressed="false" aria-controls="example-view">
-                <span>01</span><span>Assembly<small>Fit an insert and verify seating.</small></span><span aria-hidden="true">→</span>
-              </button>
-              <button type="button" data-example="kitting" aria-pressed="true" aria-controls="example-view">
-                <span>02</span><span>Kitting<small>Fill each tray slot with the right part.</small></span><span aria-hidden="true">→</span>
-              </button>
-              <button type="button" data-example="tending" aria-pressed="false" aria-controls="example-view">
-                <span>03</span><span>Machine tending<small>Load a blank into an available fixture.</small></span><span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </div>
-          <div class="tech-code-card" id="example-view">
-            <div class="code-top">
-              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>
-                <span id="example-file">kitting.py</span>
-              </span>
-              <button type="button" data-copy-code>Copy</button>
-            </div>
-            <pre id="policy-code" tabindex="0" aria-label="Example Python code"><code><span class="py-var">tray</span> = cell.tray(<span class="py-string">1</span>)
 
-<span class="py-key">for</span> slot <span class="py-key">in</span> tray.slots:
+      <section id="runtime" class="t-lab t-block" aria-labelledby="skill-title">
+        <div class="t-frame">
+          <div class="t-intro">
+            <div>
+              <p class="t-label">01 / Python policy</p>
+              <h2 id="skill-title">One task. <em>Two outcomes.</em></h2>
+            </div>
+            <p>A policy tells the robot how to respond to sensor readings. <span class="example-hint">Choose a task and simulate a fault to see which line of Python runs.</span></p>
+          </div>
+          <div class="example-picker" role="group" aria-label="Example task">
+            <button type="button" data-example="assembly" aria-pressed="true" aria-controls="example-view">Assembly</button>
+            <button type="button" data-example="kitting" aria-pressed="false" aria-controls="example-view">Kitting</button>
+            <button type="button" data-example="tending" aria-pressed="false" aria-controls="example-view">Machine tending</button>
+          </div>
+          <div id="example-view" data-task="assembly">
+            <div class="sensor">
+              <h3 data-instruction>Fit an insert into the housing.</h3>
+              <div class="sensor-art" aria-hidden="true">
+                <svg viewBox="0 0 400 148" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                  <defs>
+                    <pattern id="section-cut" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke-width=".7" stroke="#aab9d1"/></pattern>
+                    <g id="disc"><circle r="28" fill="#204cf6" stroke="none"/><circle r="18" stroke="#a7beff"/><circle r="8" fill="#fff" stroke="white"/></g>
+                  </defs>
+                  <g class="fit">
+                    <path d="M60 59h87v37h106V59h87v56H60z" fill="url(#section-cut)"/>
+                    <path d="M90 59v56M310 59v56M50 115h300"/>
+                    <path d="M40 59h320M200 6v132" stroke="#7b90b0" stroke-dasharray="6 4"/>
+                    <g class="insert">
+                      <path d="M149 59h102v35H149z" fill="currentColor" stroke-width="3"/>
+                      <path d="M158 66h84v20h-84z" stroke="#fff" opacity=".7"/>
+                      <path d="M200 27v18m-6-6 6 6 6-6M143 52h114"/>
+                    </g>
+                  </g>
+                  <g class="kit">
+                    <rect x="38" y="12" width="324" height="124" rx="8" fill="url(#section-cut)"/>
+                    <rect x="46" y="20" width="308" height="108" rx="4" fill="white"/>
+                    <path d="M158 20v108m84 0V20M46 74h308" stroke="#acbddb" stroke-dasharray="5 5"/>
+                    <use href="#disc" x="112" y="74"/><use href="#disc" x="200" y="74"/>
+                    <circle cx="288" cy="74" r="28" stroke="currentColor" stroke-dasharray="5 4"/>
+                    <use class="last-part" href="#disc" x="288" y="74"/>
+                  </g>
+                  <g class="load">
+                    <path d="M158 24h149v100H158zM142 16v116M316 16v116" stroke-dasharray="5 4" stroke="#7b90b0"/>
+                    <path d="M305 13h40v122h-40zM200 19h105v27H200zM200 102h105v27H200z" fill="url(#section-cut)"/>
+                    <path d="M35 74h325" stroke-dasharray="7 5" stroke="#7b90b0"/>
+                    <g class="blank"><rect x="187" y="48" width="110" height="52" rx="3" fill="currentColor"/><path d="M198 49v50m89-50v50" stroke="white" opacity=".7"/></g>
+                  </g>
+                </svg>
+              </div>
+              <button type="button" data-fault aria-pressed="false"><span>Simulate a bad fit</span><i aria-hidden="true"></i></button>
+              <p data-outcome role="status">Insert seated. The line advances.</p>
+            </div>
+            <div class="policy-file">
+              <div><span id="example-file">assembly.py</span><button type="button" data-copy-code>Copy</button></div>
+              <pre id="policy-code" tabindex="0" aria-label="Illustrative Python policy"><code>arm.pick(insert)
+arm.fit(insert, housing)
+arm.retract()
+
+<b>if</b> gauge.seated():
+<mark data-pass>    line.advance()</mark>
+<b>else</b>:
+<mark data-hold>    cell.hold()</mark></code></pre>
+              <template id="example-kitting"><code><b>for</b> slot <b>in</b> tray.slots:
     part = scene.find(slot.part)
-    arm.pick(part)
-    arm.place(slot)
-    cell.verify_placement(slot)
+    <b>if</b> part:
+        arm.place_in_slot(part, slot)
 
-cell.verify_kit(tray)</code></pre>
-            <template id="example-assembly"><code><span class="op-pick">with cell.parallel():</span>
-<span class="op-place">    left.load(housing)</span>
-<span class="op-place">    right.pick(insert)</span>
-<span class="op-clear">left.retract()</span>
-<span class="op-fit">right.fit(insert)</span>
-<span class="op-retract">right.retract()</span>
-<span class="op-scan">if gauge.seated():</span>
-<span class="op-release">    line.advance()</span>
-<span class="op-hold">else: cell.hold()</span></code></template>
-            <template id="example-tending"><code><span class="py-var">blank</span> = scene.find(<span class="py-string">"blank"</span>)
-<span class="py-var">fixture</span> = machine.fixture
+<b>if</b> tray.complete():
+<mark data-pass>    line.release_kit()</mark>
+<b>else</b>:
+<mark data-hold>    cell.hold()</mark></code></template>
+              <template id="example-tending"><code>blank = scene.find(<i>"blank"</i>)
+fixture = machine.fixture
 
-<span class="py-key">if</span> machine.ready_to_load():
+<b>if</b> machine.ready_to_load():
     arm.pick(blank)
-    arm.place(fixture)
+<mark data-pass>    arm.place(fixture)</mark>
     arm.retract()
-    cell.verify_placement(fixture)</code></template>
-            <div class="code-foot">Example policy <span>Operator review required</span></div>
-          </div>
-        </section>
-
-        <section id="training" class="tech-split">
-          <div class="tech-copy">
-            <p class="tech-label">Robot training</p>
-            <h2>How better models<br /><em>reach your line</em></h2>
-            <p>We use <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra ↗</a> during training to develop and evaluate robot programs. We also track models such as <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Claude Mythos 5.2 ↗</a>, which Anthropic offers through restricted access programs.</p>
-            <p>When a new model becomes available to us, the question is whether it can improve a specific job. Can a revised pick sequence handle a shifted tray? Does it recover from a missed grasp without slowing down the cycle?</p>
-            <p>Engineers compare the new program with the approved version, check it on the cell and ask an operator to sign off. The factory controls the rollout. A model update alone never changes robot motion.</p>
-          </div>
-          <figure class="rank-chart">
-            <figcaption class="plot-caption">AA-Robotics v0.1 <span>Model score / 100</span></figcaption>
-            <div class="rank-number">96<span>/100</span></div>
-            <p>Astra scored 17 points above GPT-6.2 Astra on this external model test. We measure cycle time and quality separately on each cell.</p>
-            <div class="rank-rows">
-              <div><span>GPT-6.3 Astra</span><b>96</b><i style="--score: 96%"></i></div>
-              <div><span>GPT-6.2 Astra</span><b>79</b><i style="--score: 79%"></i></div>
-              <div><span>GPT-6.2 Sol</span><b>78</b><i style="--score: 78%"></i></div>
+<b>else</b>:
+<mark data-hold>    cell.hold()</mark></code></template>
+              <small>Illustrative Python <span>Simulated inputs</span></small>
             </div>
-            <p class="chart-source"><a href="https://x.com/ArtificialAnlys/status/2131542968603668871">Artificial Analysis ↗</a> · 11 Dec 2026 · <a href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics">Results ↗</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pipeline" class="t-block t-frame t-split" aria-labelledby="network-title">
+        <div id="boundary">
+          <p class="t-label">02 / Local runtime</p>
+          <h2 id="network-title">Your factory <em>keeps control.</em></h2>
+          <p>Yugo generates, checks and runs each production policy on your network. Camera images, machine signals, code and logs stay inside the plant. The robot can repeat an approved task without a cloud connection.</p>
+          <button type="button" class="t-link" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
+        </div>
+        <ol class="t-steps" id="deploy">
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="3"/><path d="M11 1v4m10-4v4M11 27v4m10-4v4M1 11h4m-4 10h4m22-10h4m-4 10h4M11 11h10v10H11z"/></svg>
+            <h3>Connect the controllers</h3>
+            <p>Engineers map skills like pick and place to each supported controller. They calibrate the cameras and tools for the arm at that station.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 12 5v8q0 9-12 15Q4 24 4 15V7zM10 15l4 4 8-8"/></svg>
+            <h3>Test the sequence</h3>
+            <p>The team checks reach, machine signals and recovery when a part is missing or out of position. An operator approves the tested program.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13a12 12 0 0 1 22-4l2 4m0-8v8h-8M28 19A12 12 0 0 1 6 23l-2-4m0 8v-8h8"/><circle cx="16" cy="16" r="3"/></svg>
+            <h3>Run and verify</h3>
+            <p>The controller executes the motion. Yugo checks the result, records the cycle locally and flags exceptions for review.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="benchmark" class="t-block t-speed" aria-labelledby="motion-title">
+        <div class="t-frame t-split">
+          <div>
+            <p class="t-label">03 / Motion test</p>
+            <h2 id="motion-title"><em>4.3× faster</em> robot motion.</h2>
+            <p>On one simulated task, Yugo’s Python policy ran the motion 4.3 times as fast as a vision-language-action (VLA) model. The program can call the controller directly without waiting for a model to predict each move.</p>
+          </div>
+          <figure class="race">
+            <figcaption>Relative motion speed <button type="button" data-replay><span aria-hidden="true">↻</span> Replay</button></figcaption>
+            <div class="speed-row">VLA baseline <strong>1×</strong></div>
+            <div class="speed-scale"><i></i></div>
+            <div class="speed-row">Yugo Python policy <strong>4.3×</strong></div>
+            <div class="speed-scale"><i></i></div>
+            <p>Yugo simulation · Motion only. Hardware accuracy, full cycle time and output per shift still need testing on the physical cell.</p>
           </figure>
-        </section>
+        </div>
+      </section>
 
-        <section id="architecture" class="tech-process">
-          <div class="section-heading">
-            <p class="tech-label">Software architecture</p>
-            <h2>What sits between<br /> <em>Python and your robot?</em></h2>
-            <p>Yugo connects reusable Python skills to each robotic arm through its controller interface. The connection is configured for your robot model and tooling, so the same task approach can be used across different brands. Each controller carries out motion within the equipment’s operating limits.</p>
+      <section id="training" class="t-block t-frame t-split" aria-labelledby="research-title">
+        <div>
+          <p class="t-label">04 / Frontier AI and training</p>
+          <h2 id="research-title">How a skill <em>improves.</em></h2>
+          <p>We use <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> to develop and evaluate robot skills. For example, can a revised pick sequence handle a shifted tray? Engineers compare it with the approved version before testing it on the cell.</p>
+          <p>Your team decides when to adopt a new skill. A model update can’t change an approved program on the line.</p>
+        </div>
+        <div class="t-evidence">
+          <div id="foundation">
+            <h3>Code as policy</h3>
+            <p><a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1 research</a> shows how a model can write Python to call perception and motion tools. Yugo builds on that approach with controller integration, on-site execution and operator approval.</p>
+            <a class="t-link" href="/benchmarks">Explore five benchmarks <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="tech-steps architecture-steps">
-            <article><span>01 / CONTEXT</span><h3>Observe the cell</h3><p>Camera observations, robot state, fixture locations and machine signals give the program context. Calibration connects what the camera sees to coordinates the robot can use.</p></article>
-            <article><span>02 / SKILLS</span><h3>Call a defined operation</h3><p>Functions such as picking, placing or tightening expose the operations the cell supports. Their implementation depends on the controller, gripper, sensors and tooling.</p></article>
-            <article><span>03 / FEEDBACK</span><h3>Check the outcome</h3><p>The program checks the signals that matter to the job, such as a seated part or target torque. Engineers define the response when a check fails before release.</p></article>
+          <div class="score">
+            <strong>96<small>/100</small></strong>
+            <p>GPT-6.3 Astra’s score on <a href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics">AA-Robotics v0.1 ↗</a>. This measures the model. We test each robot cell separately.</p>
           </div>
-          <div class="architecture-flow" aria-label="Software execution path">
-            <span>Python policy</span><i aria-hidden="true">→</i><span>Cell skills</span><i aria-hidden="true">→</i><span>Robot controller</span><i aria-hidden="true">→</i><span>Sensors and checks</span>
-          </div>
-          <p class="tech-detail-note">Yugo coordinates the task. Cell interlocks, emergency stops and the robot’s controller remain part of the equipment’s control system.</p>
-        </section>
+        </div>
+      </section>
 
-        <section id="foundation" class="tech-split">
-          <div class="tech-copy">
-            <p class="tech-label">Research foundation</p>
-            <h2>From AMP1 research<br /> <em>to an industrial cell</em></h2>
-            <p><a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1 research ↗</a> demonstrates a model writing Python to access sensing, perception and motion tools. The model can inspect outcomes and decide what to observe next.</p>
-            <p>Yugo commercializes this code-based approach for industrial tasks. It combines Python policies with equipment integration, local policy generation, operator review and execution records. Yugo is independent of Apple. <a href="/benchmarks">Compare the five research benchmarks</a>.</p>
+      <section id="faq" class="t-frame t-block t-split" aria-labelledby="questions-title">
+        <div>
+          <p class="t-label">05 / Deployment</p>
+          <h2 id="questions-title">Before you <em>deploy.</em></h2>
+        </div>
+        <div class="t-answers">
+          <details>
+            <summary>Can we keep our current robotic arms?</summary>
+            <p>Yugo works across brands. We check the exact arm, controller interface, gripper, sensors and machine signals for your task before confirming compatibility.</p>
+          </details>
+          <details>
+            <summary>Do operators need to write Python?</summary>
+            <p>Operators describe the job and review the sequence. Engineers set up the equipment connections, inspect the Python and test it on the cell.</p>
+          </details>
+          <details>
+            <summary>Does the cell need access to GPT during a run?</summary>
+            <p>No. GPT helps us develop skills. Once your team approves a program, the cell uses its local sensors and controller without a live model or cloud call.</p>
+          </details>
+          <details>
+            <summary>What changes when we add a new task?</summary>
+            <p>Engineers reuse compatible equipment connections and skills. They configure the new part, fixture and checks, then test cycle time, quality and recovery before release.</p>
+          </details>
+        </div>
+      </section>
+      <section class="cx-final tech-final">
+        <div class="cx-final-inner">
+          <h2>What should your <em>robots do next?</em></h2>
+          <p>Hardware demos are coming soon. Tell us about your equipment and the task you want to automate.</p>
+          <div class="hero-actions">
+            <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
+            <a class="button" href="/partners">Investors &amp; partners</a>
           </div>
-          <div class="foundation-detail">
-            <p class="tech-label">What deployment adds</p>
-            <dl>
-              <div><dt>Equipment connection</dt><dd>Map task skills to the actual robot, tool and machine signals.</dd></div>
-              <div><dt>Task acceptance</dt><dd>Test the sequence, variations and recovery against the site’s targets.</dd></div>
-              <div><dt>Local operation</dt><dd>Generate, process and execute approved task programs inside the plant.</dd></div>
-            </dl>
-          </div>
-        </section>
-
-        <section id="pipeline" class="tech-process">
-          <div class="section-heading" id="boundary">
-            <p class="tech-label">Factory network</p>
-            <h2>Every production step <em>stays local.</em></h2>
-            <p>In production, instructions, camera images, robot state, generated code and logs stay on the factory network. Policy generation, processing and execution use local infrastructure. Robot motion requires no live GPT or cloud calls.</p>
-          </div>
-          <div class="tech-flow">
-            <article class="tech-step">
-              <div class="tech-map-node"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h6M8 16h4"/></svg><span>01</span></div>
-              <h3>Define the task</h3>
-              <p>Specify the part, tooling, destination and what counts as a successful cycle.</p>
-            </article>
-            <article class="tech-step">
-              <div class="tech-map-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>02</span></div>
-              <h3>Generate Python</h3>
-              <p>Yugo writes a policy on the factory network using the skills your cell supports.</p>
-            </article>
-            <article class="tech-step">
-              <div class="tech-map-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5c0 5.2-4 8.5-8 10.5C8 19.5 4 16.2 4 11V6Z M8.7 11.6l2.2 2.2 4.7-4.7"/></svg><span>03</span></div>
-              <h3>Review and test</h3>
-              <p>Engineers simulate the sequence and test recovery. An operator approves the policy.</p>
-            </article>
-            <article class="tech-step">
-              <div class="tech-map-node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m10 8 6 4-6 4Z"/></svg><span>04</span></div>
-              <h3>Run and verify</h3>
-              <p>The robot follows the approved program. The cell checks the result and logs it locally.</p>
-            </article>
-          </div>
-        </section>
-
-        <section id="benchmark" class="tech-split">
-          <div class="tech-copy">
-            <p class="tech-label">Motion benchmark</p>
-            <h2><em>4.3× faster</em> <br />robot motion</h2>
-            <p>For an approved task, Python code replaces live predictions from a vision-language-action (VLA) model. The program reads sensors, calls the controller and checks the result locally. It can repeat the cycle without asking a model to predict the next move.</p>
-            <p>In Yugo’s simulation of one task, the robot completed the motion in 23.3% of the time the VLA model took. Full cycle time depends on the equipment and process at your site.</p>
-          </div>
-          <figure class="motion-plot">
-            <figcaption class="plot-caption">Motion time <span>Lower is faster</span></figcaption>
-            <div class="time-row">
-              <div>VLA baseline <b>100%</b></div>
-              <div class="time-track"><i></i></div>
-            </div>
-            <div class="time-row">
-              <div>Yugo Python policy <b>23.3%</b></div>
-              <div class="time-track"><i class="tech-line yugo"></i></div>
-            </div>
-            <div class="time-axis" aria-hidden="true"><span>0</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
-            <p class="chart-source">Yugo Robotics · One simulated task · Motion time only</p>
-          </figure>
-        </section>
-
-        <section id="deploy" class="tech-deploy">
-          <div class="section-heading">
-            <p class="tech-label">Industrial deployment</p>
-            <h2>Multiple tasks. <em>One local controller.</em></h2>
-            <p>Our goal is fast deployment across factory and lab stations. A shared arm design lets us reuse the program while checking each station’s tools, geometry and operating conditions.</p>
-          </div>
-          <div class="tech-steps">
-            <article>
-              <span>01</span>
-              <h3>Connect the cell</h3>
-              <p>Start with your existing robotic arms. Connect their controllers to Yugo, configure the tooling and calibrate the cameras and fixture positions.</p>
-            </article>
-            <article>
-              <span>02</span>
-              <h3>Test against your baseline</h3>
-              <p>Measure full cycle time, placement quality and operator interventions. Test missing parts, occupied fixtures, incorrect poses and recovery after an interrupted cycle.</p>
-            </article>
-            <article>
-              <span>03</span>
-              <h3>Add the next task</h3>
-              <p>Record the approved program and operating conditions. Reuse compatible equipment connections for the next job, then repeat task-specific tests before release.</p>
-            </article>
-          </div>
-        </section>
-        <section id="faq" class="tech-faq">
-          <div class="tech-copy">
-            <p class="tech-label">Questions</p>
-            <h2>Before you <em>deploy</em></h2>
-          </div>
-          <div class="faq-list">
-            <details>
-              <summary>Do operators need to write Python?</summary>
-              <p>Operators describe the job and review the sequence. Engineers configure the robot interface, inspect the Python code and test it with the cell’s controls.</p>
-            </details>
-            <details>
-              <summary>Does GPT-6.3 Astra control the robot?</summary>
-              <p>We use Astra during robot training and policy development. On the factory floor, Yugo generates, checks and runs policies on premises. The robot makes no live GPT or cloud calls.</p>
-            </details>
-            <details>
-              <summary>How do the two benchmarks differ?</summary>
-              <p>Artificial Analysis scored Astra on a set of robotics tasks. The 4.3× result compares robot motion time on one simulated task. To assess throughput in your factory, we measure the full cycle with your equipment and parts.</p>
-            </details>
-            <details>
-              <summary>What does Yugo add to AMP1?</summary>
-              <p>Apple’s AMP1 research uses Python to connect AI reasoning with robot actions. Yugo adds the industrial integration, local policy generation, operator approval and execution records. Yugo is independent of Apple.</p>
-            </details>
-          </div>
-        </section>
-        <section class="cx-final tech-final">
-          <div class="cx-final-inner">
-            <h2>What should a Yugo cell <em>do next?</em></h2>
-            <p>Hardware demos are coming soon. Tell us which factory or lab task you’d like to see.</p>
-            <div class="hero-actions">
-              <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">→</span></button>
-              <a class="button" href="/partners">Investors &amp; partners</a>
-            </div>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
 
     <!-- site-footer:start -->
