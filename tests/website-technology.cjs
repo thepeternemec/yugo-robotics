@@ -43,6 +43,8 @@ const server = http.createServer((request, response) => {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('main h1').count(), 1);
     assert.equal(await page.locator('.factory-canvas').count(), 0);
+    assert.match(await page.locator('#architecture').innerText(), /across brands.*entirely on premises/i);
+    assert.doesNotMatch(await page.locator('main').textContent(), /assembly|scann|housing|insert|gauge|kitting/i);
     for (const id of ['runtime','architecture','training','foundation','pipeline','boundary','benchmark','deploy','faq']) {
       assert.equal(await page.locator('#' + id).count(), 1, 'Expected one #' + id);
     }
@@ -56,30 +58,31 @@ const server = http.createServer((request, response) => {
     // Each example must show its own program and copy the active selection.
     const active = page.locator('[data-example][aria-pressed="true"]');
     const code = page.locator('#policy-code');
-    assert.equal(await active.getAttribute('data-example'), 'assembly');
+    assert.equal(await active.getAttribute('data-example'), 'mirror');
     assert.equal(await page.locator('[data-example]').count(), 3);
     const programs = new Set();
-    for (const task of ['kitting', 'tending', 'assembly']) {
+    const fault = page.locator('#runtime [data-fault]');
+    const outcome = page.locator('#runtime [data-outcome]');
+    for (const task of ['path', 'transfer', 'mirror']) {
       await page.locator('[data-example="' + task + '"]').click();
       assert.equal(await active.getAttribute('data-example'), task);
       assert.equal((await page.locator('#example-file').innerText()).trim(), task + '.py');
       const text = (await code.innerText()).trim();
       assert.ok(text.length > 0);
       programs.add(text);
+      assert.equal(await page.locator('.skill-art svg > g:visible').count(), 1);
+      assert.ok(await page.locator('.skill-art .' + task).isVisible());
+      assert.equal(await fault.getAttribute('aria-pressed'), 'false');
+      const initial = await outcome.innerText();
+      await fault.click();
+      assert.equal(await fault.getAttribute('aria-pressed'), 'true');
+      assert.notEqual(await outcome.innerText(), initial);
+      await fault.click();
+      assert.equal(await outcome.innerText(), initial);
       await page.locator('[data-copy-code]').click();
       assert.equal((await page.evaluate(() => window.copiedText)).trim(), text);
     }
     assert.equal(programs.size, 3);
-    const fault = page.locator('#runtime [data-fault]');
-    const outcome = page.locator('#runtime [data-outcome]');
-    const initial = await outcome.innerText();
-    assert.equal(await fault.getAttribute('aria-pressed'), 'false');
-    await fault.click();
-    assert.equal(await fault.getAttribute('aria-pressed'), 'true');
-    assert.notEqual(await outcome.innerText(), initial);
-    await fault.click();
-    assert.equal(await fault.getAttribute('aria-pressed'), 'false');
-    assert.equal(await outcome.innerText(), initial);
     const faq = page.locator('#faq details').first();
     const open = await faq.evaluate(el => el.open);
     await faq.locator('summary').click();
@@ -108,13 +111,13 @@ const server = http.createServer((request, response) => {
     assert.ok(await benchmark.isVisible());
     assert.equal(await benchmark.evaluate(el => el.getAnimations({subtree:true})
       .filter(anim => anim.playState === 'running' && anim.effect.getTiming().duration > 1).length), 0);
-    await page.locator('[data-example="kitting"]').click();
-    assert.equal(await active.getAttribute('data-example'), 'kitting');
+    await page.locator('[data-example="path"]').click();
+    assert.equal(await active.getAttribute('data-example'), 'path');
 
     const fallback = await browser.newPage({viewport:{width:390,height:900}, javaScriptEnabled:false});
     await fallback.goto(pageUrl);
     assert.ok(await fallback.locator('#main-nav a[href="/technology"]').isVisible());
-    assert.equal((await fallback.locator('#example-file').innerText()).trim(), 'assembly.py');
+    assert.equal((await fallback.locator('#example-file').innerText()).trim(), 'mirror.py');
     assert.ok((await fallback.locator('#policy-code').innerText()).trim().length > 0);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await fallback.close();
