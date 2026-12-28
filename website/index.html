@@ -12,8 +12,8 @@
     <meta property="og:site_name" content="Yugo Robotics" />
     <meta property="og:title" content="Yugo Robotics | AI Software for Industrial Robot Arms" />
     <meta property="og:description" content="Teach existing robots new tasks quickly. Yugo works with robotic arms across brands and runs entirely on premises." />
-    <meta property="og:image" content="https://yugorobotics.com/assets/arm-motion.webp" />
-    <meta property="og:image:alt" content="Two robotic arms following mirrored paths" />
+    <meta property="og:image" content="https://yugorobotics.com/assets/arm-duet.webp" />
+    <meta property="og:image:alt" content="Two black robotic arms tracing blue ribbons in sync" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
     {
@@ -71,7 +71,8 @@
     <script src="/story.js?v=landing-motion-3" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <script src="/hero-signal.js?v=skills-2" defer></script>
-    <script type="module" src="/factory-3d.js?v=motion-2"></script>
+    <link rel="modulepreload" href="/duet.js?v=1" />
+    <script type="module" src="/factory-3d.js?v=duet-1"></script>
     <link rel="stylesheet" href="/studio.css?v=1" />
     <noscript
       ><style>
@@ -169,12 +170,12 @@
               <button type="button" class="button hero-outline" data-open-contact>Talk to us <span aria-hidden="true">↗</span></button>
             </div>
           </div>
-          <div class="tech-studio factory-scene hero-cell" data-factory-scene data-render="fallback">
+          <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-render="fallback">
             <div class="factory-viewport">
-              <img class="factory-fallback" src="/assets/arm-motion.webp" width="1632" height="1200"
-                alt="Two robotic arms following mirrored motion paths" fetchpriority="high" />
+              <img class="factory-fallback" src="/assets/arm-duet.webp" width="1632" height="1142"
+                alt="Two black robotic arms tracing blue ribbons in sync" fetchpriority="high" />
               <canvas class="factory-canvas" tabindex="0" role="img"
-                aria-label="3D simulation of two arms following mirrored paths. Drag or use arrow keys to rotate the two robotic arms. Press Home to reset the view."></canvas>
+                aria-label="Two simulated arms sweep, twist and roll in sync, tracing blue ribbons. Drag or use arrow keys to rotate the view. Press Home to reset the view."></canvas>
               <button type="button" class="scene-play" aria-label="3D animation unavailable" aria-pressed="false" disabled></button>
             </div>
           </div>

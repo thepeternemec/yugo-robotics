@@ -10,7 +10,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const root = path.resolve(__dirname, '../website');
 const artifacts = path.resolve(process.env.ARTIFACTS_DIR || path.join(require('node:os').tmpdir(), 'yugo-factory-tests'));
 fs.mkdirSync(artifacts, { recursive: true });
-const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
+const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
 const server = http.createServer((request, response) => {
   let file;
   try { file = path.resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname)); }
@@ -39,6 +39,9 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(await page.locator('[data-factory-scene]').count(), 1);
     assert.equal(await page.locator('#platform canvas, #platform .trial').count(), 0);
     assert.equal((await snapshot(page)).elapsed, 0);
+    assert.equal((await snapshot(page)).phase, 'sweep');
+    assert.match(await page.locator('.hero .factory-fallback').getAttribute('src'), /arm-duet\.webp$/);
+    assert.ok(!requests.some(u=>u.includes('pitch/coupling.js')), 'Only the pitch loads the pump assembly');
     assert.equal(requests.filter(u=>u.includes('yam-v1.bin')).length, 1, 'Download one model for the landing page');
     assert.equal(await page.locator('.hero .factory-scene .scene-play').isDisabled(), true);
     assert.ok((await snapshot(page)).calls < 200, 'Static hardware should be instanced');
@@ -53,7 +56,11 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
       await page.setViewportSize({width,height:1100});
       await page.locator('.hero .factory-scene').scrollIntoViewIfNeeded();
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
-      const size=await page.locator('.hero .factory-canvas').boundingBox();assert.ok(size.width >= Math.min(width * .6, 770) && size.height > 200);
+      const size=await page.locator('.hero .factory-canvas').boundingBox();
+      // The desktop canvas fills 112% of the 57% art column, capped at 60vw.
+      const stage=await page.locator('.hero-stage').boundingBox();
+      const expected=width<=900 ? Math.min(width*1.02,640) : Math.min(width*.6,stage.width*.57*1.12);
+      assert.ok(Math.abs(size.width-expected)<1 && size.height>200, `Hero canvas ${size.width} at ${width}px`);
       for (const button of ['.hero .factory-scene .scene-play']) {
         const control=page.locator(button);
         // Reduced motion intentionally hides the pause control; the landing suite
@@ -148,6 +155,8 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     const mobile=await mobileContext.newPage();mobile.on('pageerror',error=>errors.push(error.message));
     await mobile.goto(url);await mobile.waitForSelector('[data-render="ready"]');await mobile.locator('.hero-cell').scrollIntoViewIfNeeded();
     await mobile.waitForFunction(()=>document.querySelector('[data-factory-scene]').factorySnapshot().elapsed>1000);
+    await mobile.waitForSelector('.hero-cell[data-phase="twist"]');
+    await mobile.waitForSelector('.hero-cell[data-phase="unison"]');
     console.log('Mobile rendering:',await mobile.locator('.hero-cell').evaluate(el=>el.factorySnapshot()));await mobileContext.close();
     assert.deepEqual(errors,[],'No uncaught page exceptions');
     assert.ok(requests.every(request=>request.startsWith(url)),'No remote runtime dependencies');

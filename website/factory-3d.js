@@ -4,19 +4,20 @@ import * as THREE from './assets/three.module.min.js';
 const host = document.querySelector('[data-factory-scene]');
 if (host) {
   try {
-    const [response, cover] = await Promise.all([
+    const [response, cover, duet] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=6') : null
+      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=6') : null,
+      host.hasAttribute('data-duet') ? import('./duet.js?v=1') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
-    initializeFactory(host, await response.arrayBuffer(), cover);
+    initializeFactory(host, await response.arrayBuffer(), cover, duet);
   } catch (error) {
     host.dataset.render = 'fallback';
     console.warn('Using the static workcell.', error);
   }
 }
 
-function initializeFactory(host,buffer,cover) {
+function initializeFactory(host,buffer,cover,duet) {
   const canvas = host.querySelector('canvas');
   const viewport = host.querySelector('.factory-viewport');
   const play = host.querySelector('.scene-play');
@@ -36,7 +37,7 @@ function initializeFactory(host,buffer,cover) {
   scene.background = null;
   renderer.setClearColor(0x000000, 0);
   const camera = new THREE.PerspectiveCamera(23, 1, .1, 90);
-  const target = new THREE.Vector3(0, 2.02, -.4);
+  const target = new THREE.Vector3(0, duet ? 2.45 : 2.02, -.4);
   const home = {azimuth:-.074,elevation:.3};
   let { azimuth, elevation } = home;
   // Reserve space for the nearest table corner when the camera orbits upward.
@@ -144,24 +145,47 @@ function initializeFactory(host,buffer,cover) {
   function arm(side){
     const root=group(scene,side*3.99,0,-1.23);
     const yaw=group(root), shoulder=group(yaw,.2,1.135), elbow=group(shoulder,-2.64), wrist=group(elbow,2.45,.6);
-    const hand=group(wrist,1.096);
-    const links=[root,yaw,shoulder,elbow,wrist,wrist,hand,hand,hand];
+    const pivot=.67, flange=1.096;
+    const swivel=group(wrist,pivot), hand=group(swivel,flange-pivot);
+    const links=[root,yaw,shoulder,elbow,wrist,swivel,hand,hand,hand];
     const parts=links.map((parent,i)=>{
-      const x=[0,0,.2,-2.44,.01,.01,1.106,1.106,1.106][i];
+      const x=[0,0,.2,-2.44,.01,.01+pivot,1.106,1.106,1.106][i];
       return mesh(parent,geometry[i],i===2||i===3?graphite:carbon,-x,i<2?0:i<4?-1.135:-1.735);
     });
     const l=2.64,m=Math.hypot(2.45,.6),bias=Math.atan2(.6,2.45);
-    // Two-link inverse kinematics. Keep the tool vertical, with jaw travel along X at zero roll.
+    function solve(r,h,pitch,open) {
+      const a=Math.acos(THREE.MathUtils.clamp((r*r+h*h-l*l-m*m)/(2*l*m),-1,1));
+      const b=Math.atan2(h,r)+Math.atan2(m*Math.sin(a),l+m*Math.cos(a));
+      shoulder.rotation.z=b-pi;
+      elbow.rotation.z=pi-a-bias;
+      wrist.rotation.z=pitch-b+a+bias;
+      parts[7].position.z=-.24-.154*open;
+      parts[8].position.z=-parts[7].position.z;
+    }
+    // Vertical tools and mirrored grippers on the pitch slides.
     let tool, toolLength=2.436;
     const pose=(p,open,roll=0)=>{
       const dx=p.x-root.position.x,dz=p.z-root.position.z;
-      const r=Math.hypot(dx,dz)-.2,h=p.y+toolLength-1.135;
-      const a=Math.acos(THREE.MathUtils.clamp((r*r+h*h-l*l-m*m)/(2*l*m),-1,1));
-      const b=Math.atan2(h,r)+Math.atan2(m*Math.sin(a),l+m*Math.cos(a));
       yaw.rotation.y=-Math.atan2(dz,dx);
-      shoulder.rotation.z=b-pi;elbow.rotation.z=pi-a-bias;wrist.rotation.z=-pi/2-b+a+bias;
+      solve(Math.hypot(dx,dz)-.2,p.y+toolLength-1.135,-pi/2,open);
       hand.rotation.x=yaw.rotation.y+(tool?.visible ? 0 : (side>0?pi:0)+pi/2-roll);
-      parts[7].position.z=-.24-.154*open;parts[8].position.z=-parts[7].position.z;
+    };
+    // A tilted wrist has both a sideways offset and a shorter forward
+    // projection. Solve back from the fingertips, then articulate the elbow.
+    const tipDistance=2.565;
+    pose.dance=(x,y,z,pitch,bank,roll,open)=>{
+      const dx=x-root.position.x,dz=z-root.position.z;
+      const offset=-(tipDistance-pivot)*Math.sin(bank);
+      const reach=pivot+(tipDistance-pivot)*Math.cos(bank);
+      const radial=Math.sqrt(dx*dx+dz*dz-offset*offset);
+      yaw.rotation.y=Math.atan2(offset,radial)-Math.atan2(dz,dx);
+      solve(radial-.2-reach*Math.cos(pitch),y-1.135-reach*Math.sin(pitch),pitch,open);
+      swivel.rotation.y=bank;
+      hand.rotation.x=roll;
+    };
+    pose.tip=(sign,v)=>{
+      v.set(tipDistance-flange,0,parts[sign<0?7:8].position.z);
+      return hand.localToWorld(v);
     };
     // Attach the cover tools to the actual flange and solve to their
     // contact planes. The product and home studies retain the original jaws.
@@ -175,7 +199,7 @@ function initializeFactory(host,buffer,cover) {
       if(!tool)return;
       tool.visible=enabled;
       for(let i=6;i<parts.length;i++) parts[i].visible=!enabled;
-      toolLength=enabled?hand.position.x+tool.position.x:2.436;
+      toolLength=enabled?flange+tool.position.x:2.436;
     };
     return pose;
   }
@@ -184,14 +208,17 @@ function initializeFactory(host,buffer,cover) {
   const motionLayer=group(scene);
   function motionStudy() {
     // Separate mounting plates leave both work envelopes unobstructed.
-    const V = THREE.Vector3;
-    const arms = [-1, 1].map(side => {
+    for(const side of [-1,1]) {
       const mount = group(table, side*3.99, 0, -1.23);
       box(mount, 0,-.17,0, 1.48,.20,2.38, graphite);
       box(mount, 0,-.035,0, 1.52,.07,2.42, plate);
       for (const x of [-.61,.61]) for (const z of [-1.06,1.06]) screw(mount,x,0,z,.055);
       box(mount,0,-.14,1.191,.57,.032,.006,indicator);
+    }
+    if(duet)return duet.createDuet(motionLayer,left,right);
 
+    const V = THREE.Vector3;
+    const arms = [-1, 1].map(side => {
       // The wrist and its trace share the same arc-length parameter, including
       // at the loop boundary. Mirror the taught path across the workspace.
       const path = new THREE.CatmullRomCurve3([
@@ -246,11 +273,11 @@ function initializeFactory(host,buffer,cover) {
     // A higher three-quarter view separates the line from the mounting feet.
     const atHome = azimuth === home.azimuth && elevation === home.elevation;
     home.azimuth = onCover ? -.24 : -.074;
-    home.elevation = onCover ? .53 : .3;
+    home.elevation = onCover ? .53 : duet ? .24 : .3;
     if (atHome) ({azimuth,elevation}=home);
     frameWidth = onCover ? 30.9 : 26.4;
-    start = onCover ? .641 : .335;
-    duration = onCover ? 9600 : 4200;
+    start = onCover ? .641 : duet ? .258 : .335;
+    duration = onCover ? 9600 : duet ? 8550 : 4200;
     study = onCover ? coupling.draw : motion;
   }
   function drawPose(t) {
