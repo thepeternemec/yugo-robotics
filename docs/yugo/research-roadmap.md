@@ -8,6 +8,18 @@ software for bounded industrial tasks. The central question is whether a local
 model can author useful policies that a controlled runtime can execute
 reliably, with enough quality and operating benefit to justify deployment.
 
+## Next research question
+
+Can the robot tell which parts of an instruction still hold after its last
+move? Start with [Yugo’s path to first on RoboLab-120](robolab-120.md) and
+the [12-task comparison](robolab-120-experiment.md). One model chooses
+every action in simulation. The first measure is full task success.
+
+Carry the useful checks into the [industrial protocol](industrial-validation.md)
+as candidate acceptance tests. For example, a placement should leave earlier
+parts in their assigned slots. Measure the time to approve a second job and
+retest the first one with the local runtime.
+
 ## Foundation and research boundary
 
 AMP1 writes and executes Python through sensing, perception, and motion

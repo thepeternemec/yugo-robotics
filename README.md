@@ -14,6 +14,7 @@
   <a href="https://yugorobotics.com/"><strong>Watch the simulation</strong></a> ·
   <a href="https://yugorobotics.com/technology">Technology</a> ·
   <a href="https://yugorobotics.com/benchmarks">Benchmarks</a> ·
+  <a href="docs/yugo/robolab-120.md">RoboLab-120 roadmap</a> ·
   <a href="#repository-guide">Repository guide</a> ·
   <a href="https://github.com/rokbenko/caap">CaaP origin</a>
 </p>
@@ -32,14 +33,22 @@ Yugo grew out of co-founder **[Rok Benko’s CaaP](https://github.com/rokbenko/c
 
 On **2 December 2026**, Rok presented [CaaP 0.1 in Berlin](https://github.com/rokbenko/caap/tree/caap-0.1). In one MuJoCo experiment, the same model, Nemotron 3.5 Super VL with default reasoning, played two different roles. It either chose actions throughout an episode or wrote a reusable Python policy ahead of time.
 
-| CaaP 0.1 experiment | Successful trials | Mean time per successful episode | Mean model calls per episode |
+| CaaP 0.1 experiment | Successful trials | Median time per successful episode | Mean model calls per episode |
 | --- | ---: | ---: | ---: |
 | Model selects actions during execution | 6/10 | 75.4 s | 6.9 |
 | Robot executes the saved program | 9/10 | 17.6 s | 0 |
 
-The saved program took **10.7 minutes to author**. The table reports execution time only for successful episodes and excludes preparation. With ten trials per method and different failure rates, the table cannot tell a factory how many runs it takes to recover the engineering effort. [Original measurements and limitations](https://github.com/rokbenko/caap/blob/caap-0.1/README.md#results) · [CaaP development in Roboglot](https://github.com/rokbenko/roboglot/tree/main/docs/guides/caap)
+The saved program took **10.7 minutes to author**. The live agent’s time includes model waits. The saved program’s time covers motion alone. With ten trials per method and different failure rates, the table cannot tell a factory how many runs it takes to recover the engineering effort. [Original run report](https://github.com/rokbenko/caap/blob/caap-0.1/results/simulation/nemotron-default-reasoning/20261202-115149-pick_place_bowl/REPORT.md) · [CaaP development in Roboglot](https://github.com/rokbenko/roboglot/tree/main/docs/guides/caap)
 
 That upfront cost is the reason Yugo studies **skill reuse**. A program that runs quickly can still be expensive to change.
+
+## Road to RoboLab-120
+
+**Our research goal is first place on [NVIDIA’s RoboLab-120 leaderboard](https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html?family=all) for full task success with Default instructions.** Yugo has no published score yet.
+
+If a robot places two parts in a tray and knocks the first one out while placing the second, both moves can look successful. The kit is still incomplete. We want to test whether a model that keeps track of each part and checks what changed can finish more jobs than the same model using ordinary tool history.
+
+[Read the research direction](docs/yugo/robolab-120.md) · [Inspect the 12-task experiment](docs/yugo/robolab-120-experiment.md) · [See the factory validation plan](docs/yugo/industrial-validation.md)
 
 ## Customer interviews
 
@@ -157,11 +166,13 @@ The percentages are task success rates from the [published research](https://app
 
 | Suite | Success | Proposed on-premises experiment |
 | --- | ---: | --- |
-| RoboLab-120 | 85.6% | Rephrase the same path change and measure first-draft agreement with the task specification. |
+| RoboLab-120 | [85.6% in the paper](https://apple-aiml-research.github.io/ml-amp/) (1,200 episodes) | Rephrase the same path change and measure first-draft agreement with the task specification. |
 | LIBERO-PRO | 95.2% | Adapt a saved route and measure time to first approval. |
 | robosuite | 100% | Mirror a motion and measure timing skew between controllers. |
 | BEHAVIOR-1K | 96% | Transfer a skill to another workstation and record engineering hours. |
 | RoboDojo | 84.1% | Test a revised policy against previously unseen timing faults. |
+
+Apple’s [RoboLab leaderboard entry](https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html?family=all) reports 86.0% over 3,000 episodes. Both RoboLab figures belong to AMP1.
 
 [Explore the five charts](https://yugorobotics.com/benchmarks) · [Read the experimental plan](docs/yugo/research-roadmap.md)
 
