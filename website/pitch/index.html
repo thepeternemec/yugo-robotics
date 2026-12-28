@@ -19,14 +19,14 @@
     <link rel="stylesheet" href="/assembly.css?v=line-1" />
     <link rel="stylesheet" href="/pitch/workcell.css?v=studio-2" />
     <link rel="stylesheet" href="/company.css?v=founders" />
-    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=investor-2" />
+    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=motion-3" />
     <script>
       document.documentElement.classList.remove('no-js');
     </script>
-    <script src="/pitch/pitch.js?v=investor-2" defer></script>
-    <script type="module" src="/factory-3d.js?v=studio-2"></script>
+    <script src="/pitch/pitch.js?v=motion-3" defer></script>
+    <script type="module" src="/factory-3d.js?v=motion-2"></script>
   </head>
-  <body class="pitch-page technology-page deck-dark">
+  <body class="pitch-page technology-page">
     <a class="skip" href="#presentation">Skip to presentation</a>
     <svg class="p-sprite" aria-hidden="true">
       <symbol id="i-pick-place" viewBox="0 0 24 24">
@@ -66,25 +66,25 @@
           <div class="tech-copy p-hero-copy">
             <a class="brand print-brand" href="https://yugorobotics.com/"><svg aria-hidden="true" viewBox="0 0 28 28" fill="currentColor"><use href="#yugo-symbol"/></svg>Yugo Robotics</a>
             <p class="tech-label">Pre-seed / Europe</p>
-            <h1>Faster setup for<br /><span class="hero-highlight">factory robots</span></h1>
-            <p class="tech-lead">Yugo helps manufacturers teach existing robots new tasks quickly. Our software works across robot brands and runs entirely on premises.</p>
+            <h1>Teach robots <br /><span class="hero-highlight">new tasks.</span> Fast.</h1>
+            <p class="tech-lead">Use plain language to teach existing robots new tasks quickly. Yugo works across brands and runs <strong>entirely on premises.</strong></p>
             <a class="pilot-link" href="#milestones">One pilot in progress <span aria-hidden="true">→</span></a>
           </div>
           <div class="studio-slot">
-            <img class="studio-still" src="/assets/cell-clear.webp" width="1632" height="1200" alt="Two black I2RT YAM arms assembling a metal housing and insert in a Yugo simulation" decoding="async" />
-            <div class="tech-studio factory-scene" data-dark-studio data-factory-scene data-render="fallback">
+            <img class="studio-still" src="/assets/arm-motion.webp" width="1632" height="1200" alt="Two robotic arms following mirrored paths in a Yugo simulation" decoding="async" />
+            <div class="tech-studio factory-scene" data-factory-scene data-render="fallback">
               <div class="factory-viewport">
                 <img
                   class="factory-fallback"
-                  src="/assets/cell-clear.webp"
-                  alt="Two black I2RT YAM arms assembling a housing and insert"
+                  src="/assets/arm-motion.webp"
+                  alt="Two robotic arms following mirrored paths"
                   width="1632"
                   height="1200"
                 /><canvas
                   class="factory-canvas"
                   tabindex="0"
                   role="img"
-                  aria-label="Interactive 3D workcell. Two arms stage components in parallel, assemble them and wait for an inspection before advancing the line. Drag to rotate, or use arrow keys. Press Home to reset the view."
+                  aria-label="Two simulated arms follow mirrored paths in sync. Drag to rotate, or use arrow keys. Press Home to reset the view."
                 ></canvas
                 ><button
                   type="button"
@@ -105,36 +105,30 @@
         <div class="tech-split">
           <div class="tech-copy">
             <p class="tech-label">Problem</p>
-            <h2>Setup time can erase <em>a small order’s profit</em></h2>
-            <p>A customer orders a wider housing. The insert stays the same, but the hole moves. An engineer has to adjust the grip, change the target and test the job again.</p>
-            <p>On a short run, doing the work by hand can cost less than reprogramming the robot.</p>
+            <h2>The robot is ready. <em>The program isn’t.</em></h2>
+            <p>A plant wants a second arm to mirror a motion the first arm already knows. An engineer has to map the new path, coordinate the timing and test both arms together.</p>
+            <p>For a short run, setup can take longer than the job itself.</p>
           </div>
-          <figure class="part-study">
-            <figcaption class="plot-caption">Assembly drawing <span>Top view</span></figcaption>
-            <svg viewBox="0 0 480 240" role="img" width="480" height="240" aria-label="The housing gets wider and the centre of the insert moves. The gripper and placement coordinates need to change.">
-              <g fill="#e1e6f0" stroke="#71819c" stroke-width="1.5">
-                <rect x="35" y="61" width="146" height="118" rx="14"/>
-                <rect x="258" y="61" width="194" height="118" rx="14" fill="#dbe5ff" stroke="#1b38ff"/>
-                <path d="M258 61h132q14 0 14 14v90q0 14-14 14H258" fill="none" stroke-dasharray="4 4"/>
-                <g fill="white">
-                  <circle cx="108" cy="120" r="32"/>
-                  <circle cx="377" cy="120" r="32" stroke="#1b38ff"/>
-                  <circle cx="331" cy="120" r="32" fill="none" stroke-dasharray="4 4"/>
-                  <circle cx="51" cy="77" r="5"/><circle cx="165" cy="163" r="5"/>
-                  <circle cx="274" cy="77" r="5"/><circle cx="436" cy="163" r="5"/>
-                </g>
-                <path d="M20 120h176M108 44v152M331 44v152" stroke-dasharray="5 4"/>
+          <figure class="path-study">
+            <figcaption class="plot-caption">One job <span>Two controllers</span></figcaption>
+            <svg viewBox="0 0 480 252" role="img" aria-label="The left arm has a saved path. A second arm needs a mirrored path and matching timing.">
+              <g stroke="#99a9c5" stroke-dasharray="4 6" fill="none">
+                <path d="M240 22V193M68 168H412M156 61H324"/>
               </g>
-              <g fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M209 120h23m-9-9 10 9-10 9M242 120h226M377 44v152"/>
-                <path d="M35 90H22v60h13m146-60h13v60h-13M258 90h-13v60h13m194-60h13v60h-13" stroke-width="5"/>
-                <circle cx="377" cy="120" r="22"/><circle cx="377" cy="120" r="4" fill="currentColor"/>
+              <g stroke-width="4" fill="none" stroke-linecap="round">
+                <path stroke="currentColor" d="M68 168C68 91 103 34 156 61S191 154 144 178"/>
+                <path stroke="#8596b2" stroke-dasharray="6 8" d="M412 168C412 91 377 34 324 61S289 154 336 178"/>
               </g>
-              <g font-size="13" text-anchor="middle" fill="currentColor">
-                <text x="108" y="225">Original part</text><text x="355" y="225">Wider variant</text>
+              <g fill="#fff" stroke-width="3">
+                <g stroke="currentColor"><circle cx="68" cy="168" r="6"/><circle cx="156" cy="61" r="6"/><circle cx="144" cy="178" r="6"/></g>
+                <g stroke="#8596b2"><circle cx="412" cy="168" r="6"/><circle cx="324" cy="61" r="6"/><circle cx="336" cy="178" r="6"/></g>
+              </g>
+              <g font-size="14" text-anchor="middle">
+                <text x="126" y="221" fill="currentColor">Saved motion</text>
+                <text x="354" y="221" fill="#495773">New program</text>
               </g>
             </svg>
-            <div class="part-checks"><span>Grip width</span><span>Target position</span><span>Fit check</span></div>
+            <div class="path-checks"><span>Plan path</span><span>Sync timing</span><span>Test motion</span></div>
           </figure>
         </div>
       </article>
@@ -143,21 +137,21 @@
         <div>
           <div class="deck-intro">
             <p class="tech-label">Solution</p>
-            <h2>One assembly program for <em>a family of parts</em></h2>
-            <p>Yugo uses the new work instructions to update an existing Python program. The engineer reviews two changes and reruns the same fit check.</p>
+            <h2>Teach a skill once. <em>Adapt it fast.</em></h2>
+            <p>Describe what should change. Yugo updates the robot program in Python so engineers can review, test and approve the new skill on site.</p>
           </div>
           <div class="tech-steps use-cases">
             <article>
-              <div class="p-use-preview"><img src="/assets/operation-1.webp" alt="" width="936" height="624" /></div>
-              <h3>Wider grip</h3><p>Open the jaws to fit the wider housing.</p>
+              <div class="p-use-preview"><img src="/assets/skill-path.svg" alt="" width="600" height="400" /></div>
+              <h3>Change a path</h3><p>“Take a wider turn. Keep the same start and end points.”</p>
             </article>
             <article>
-              <div class="p-use-preview"><img src="/assets/operation-2.webp" alt="" width="936" height="624" /></div>
-              <h3>New target</h3><p>Align the insert with the new hole.</p>
+              <div class="p-use-preview"><img src="/assets/skill-sync.svg" alt="" width="600" height="400" /></div>
+              <h3>Coordinate two arms</h3><p>“Mirror the left arm’s movement on the right. Keep them in sync.”</p>
             </article>
             <article>
-              <div class="p-use-preview"><img src="/assets/operation-3.webp" alt="" width="936" height="624" /></div>
-              <h3>Same fit check</h3><p>The insert still has to sit flush.</p>
+              <div class="p-use-preview"><img src="/assets/skill-transfer.svg" alt="" width="600" height="400" /></div>
+              <h3>Reuse a skill</h3><p>“Adapt this motion for the other line. It uses a different robot brand.”</p>
             </article>
           </div>
         </div>
@@ -166,35 +160,36 @@
       <article class="slide tech-hero python-demo" id="product" data-page="04" aria-label="Slide 4 of 10: Product" hidden>
         <div class="tech-hero-inner">
           <div class="tech-copy">
-            <p class="tech-label">Product / Assembly simulation</p>
-            <h2>One program runs both arms <em>on site</em></h2>
-            <p class="tech-lead">The factory team approves a version that runs without a cloud connection. Each robot and controller pairing needs on-site testing.</p>
+            <p class="tech-label">Product / Motion simulation</p>
+            <h2>Two arms. <em>One instruction.</em></h2>
+            <p class="tech-lead">“Mirror the left arm’s movement on the right. Keep them in sync.”</p>
+            <p class="local-note">The approved program runs entirely on premises, without a cloud connection.</p>
             <div class="cycle-readout">
-              <div class="step-load"><span>01</span>Load the housing and pick the insert.</div>
-              <div class="step-fit"><span>02</span>Fit the insert into the housing.</div>
-              <div class="step-inspect"><span>03</span>Check the fit. Stop if the insert sits too high.</div>
+              <div class="step-lift"><span>01</span>Raise both arms together.</div>
+              <div class="step-inward"><span>02</span>Follow mirrored paths toward the center.</div>
+              <div class="step-return"><span>03</span>Return to the starting positions in sync.</div>
             </div>
             <details class="source-view">
               <summary>View Python</summary>
               <div class="assembly-code">
               <div class="code-top">
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code" /></svg>assembly.py</span>
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-code" /></svg>mirror.py</span>
                 <a href="/assets/yam-license.txt">I2RT YAM licence</a>
               </div>
-              <pre aria-label="Illustrative two-arm assembly sequence in Python"><code><span class="op-pick">with cell.parallel():</span>
-<span class="op-place">    left.load(housing)</span>
-<span class="op-place">    right.pick(insert)</span>
-<span class="op-clear">left.retract()</span>
-<span class="op-fit">right.fit(insert)</span>
-<span class="op-retract">right.retract()</span>
-<span class="op-scan">if gauge.seated():</span>
-<span class="op-release">    line.advance()</span>
-<span class="op-hold">else: cell.hold()</span></code></pre>
+              <pre aria-label="Illustrative Python policy for mirrored motion"><code>path = left.saved_path()
+mirror = path.reflect(center)
+plan = sync(left=path, right=mirror)
+cell.check_clearance(plan)
+cell.require_approval(plan)
+with cell.run(plan) as run:
+<span class="op-lift">    run.follow("lift")</span>
+<span class="op-inward">    run.follow("inward")</span>
+<span class="op-return">    run.follow("return")</span></code></pre>
               </div>
             </details>
           </div>
           <div class="studio-slot">
-            <img class="studio-still" src="/assets/operation-2.webp" width="936" height="624" alt="Simulated gripper aligning the insert above a housing" />
+            <img class="studio-still" src="/assets/arm-motion.webp" width="1632" height="1200" alt="Two robotic arms tracing mirrored paths" />
           </div>
         </div>
       </article>
@@ -204,7 +199,7 @@
           <div class="tech-copy">
             <p class="tech-label">Why now</p>
             <h2>Frontier AI can edit <em>robot programs</em></h2>
-            <p>We use GPT-6.3 Astra to turn work instructions into Python. Engineers can inspect the changes and test them against past failures before approving a job.</p>
+            <p>We use GPT-6.3 Astra to turn work instructions into Python. Engineers can review the changes and test them against past failures before approving a job.</p>
           </div>
           <dl class="detail-list">
             <div>
@@ -213,11 +208,11 @@
             </div>
             <div>
               <dt>Where Yugo competes</dt>
-              <dd>Yugo proposes the edits for a new part while reusing the plant’s controller connections and quality checks.</dd>
+              <dd>Yugo adapts a proven skill to a new task using the plant’s existing controllers and tests.</dd>
             </div>
             <div>
               <dt>How we’ll measure the difference</dt>
-              <dd>Compare engineering hours for the same part change using Yugo and the plant’s current tools.</dd>
+              <dd>Compare the engineering hours needed to teach the same new task with Yugo and with the plant’s current tools.</dd>
             </div>
           </dl>
         </div>
@@ -228,13 +223,13 @@
           <div class="tech-copy">
             <p class="tech-label">Commercial progress</p>
             <h2>One pilot <em>in progress</em></h2>
-            <p>Our proposed test compares Yugo with the plant’s current process. The buyer sets the improvement needed to justify a purchase. The equipment and inspection rules stay the same.</p>
+            <p>We propose teaching the same task on the same robots with Yugo and the plant’s current tools. The buyer defines success before the test.</p>
           </div>
           <div class="pilot-plan">
             <h3>Proposed comparison</h3>
             <dl class="detail-list">
-              <div><dt><svg class="p-ic" aria-hidden="true"><use href="#i-clock"/></svg>Changeover time</dt><dd>Minutes from the last good part of one run to the first good part of the next.</dd></div>
-              <div><dt><svg class="p-ic" aria-hidden="true"><use href="#i-cube"/></svg>Accepted parts per hour</dt><dd>Parts that pass inspection per scheduled hour, including downtime.</dd></div>
+              <div><dt><svg class="p-ic" aria-hidden="true"><use href="#i-clock"/></svg>Time to first run</dt><dd>Time from receiving the instructions to the first approved run.</dd></div>
+              <div><dt><svg class="p-ic" aria-hidden="true"><use href="#i-cube"/></svg>Engineering effort</dt><dd>Hours spent programming, testing and correcting the new skill.</dd></div>
               <div><dt><svg class="p-ic" aria-hidden="true"><use href="#i-target"/></svg>Operator interventions</dt><dd>Times an operator has to step in per scheduled hour.</dd></div>
             </dl>
           </div>
@@ -246,8 +241,8 @@
           <div class="tech-copy">
             <p class="tech-label">First customers</p>
             <h2>European factories that <em>switch jobs often</em></h2>
-            <p>We’re targeting component plants where teams still assemble short runs by hand because changing the robot program takes too long.</p>
-            <p>We start with related parts on one line. The goal is to take a proven skill across the plant, even when the robot brand changes.</p>
+            <p>We’re targeting plant managers with frequent changeovers and a backlog of jobs waiting for a robotics engineer.</p>
+            <p>We start with one recurring task. Once the plant approves the skill, we can adapt it to other lines and robot brands.</p>
           </div>
           <figure class="installed-base">
             <figcaption>Industrial robots in operation in the EU</figcaption>
@@ -318,15 +313,15 @@
           <div class="tech-copy">
             <p class="tech-label">The ask</p>
             <h2>We’re raising a <em>pre-seed round</em></h2>
-            <p class="tech-lead">We’re seeking investment for controller integration and on-site trials. We’d also value introductions to European component manufacturers.</p>
+            <p class="tech-lead">We’re funding support for more robot controllers and on-site trials. We’re also looking for introductions to European factories that switch jobs frequently.</p>
             <a class="contact" href="mailto:contact@yugorobotics.com?subject=Yugo%20Robotics%20pre-seed%20round">contact@yugorobotics.com <span aria-hidden="true">↗</span></a>
           </div>
           <div class="round-plan">
             <h3>What we aim to prove</h3>
             <ol>
-              <li><strong>Offline operation</strong>Verify part quality on a physical cell with internet access blocked.</li>
-              <li><strong>First paid deployment</strong>Meet the buyer’s changeover target and secure a software subscription.</li>
-              <li><strong>Faster setup on the next part</strong>Adapt the skill in fewer engineering hours than the first installation, with the same quality checks.</li>
+              <li><strong>Offline operation</strong>Run an approved skill on a physical robot with internet access blocked.</li>
+              <li><strong>First paid deployment</strong>Meet the buyer’s setup time target and secure a software subscription.</li>
+              <li><strong>Faster setup on the next task</strong>Reuse the skill and measure how many engineering hours the team saves.</li>
             </ol>
           </div>
         </div>
@@ -338,7 +333,7 @@
             <p class="tech-label">Appendix / Model development</p>
             <h2>How we evaluate <em>new models</em></h2>
             <p>We use <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> to write and test Python skills during training. We also track models such as <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Claude Mythos 5.2</a>.</p>
-            <p>Building on <a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1 research</a>, Yugo connects that code to real controllers. Engineers can edit a grip or a fit check without retraining a vision-language-action (VLA) model.</p>
+            <p>Building on <a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1 research</a>, Yugo connects that code to real controllers. Engineers can adjust a path or change the timing without retraining a vision-language-action (VLA) model.</p>
             <p>We can test new models against past failures. The plant decides which updates to deploy.</p>
           </div>
           <figure class="motion-plot">
@@ -356,13 +351,13 @@
           <div class="deck-intro">
             <p class="tech-label">Appendix / Factory network</p>
             <h2>Production runs <em>entirely on premises</em></h2>
-            <p>Our deployment design keeps production instructions, images and logs inside the factory. To verify it, run the approved program with external connections blocked and check the network logs.</p>
+            <p>The robot program, task instructions and execution logs stay inside the factory. To verify it, run the approved program with external connections blocked and check the network logs.</p>
           </div>
           <div class="tech-flow">
             <article class="tech-step">
               <div class="tech-map-node"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h6M8 16h4"/></svg><span>01</span></div>
               <h3>Define the task</h3>
-              <p>Name the part and tooling. Define a good result.</p>
+              <p>Describe the motion and how to verify it.</p>
             </article>
             <article class="tech-step">
               <div class="tech-map-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>02</span></div>
@@ -377,7 +372,7 @@
             <article class="tech-step">
               <div class="tech-map-node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m10 8 6 4-6 4Z"/></svg><span>04</span></div>
               <h3>Run and verify</h3>
-              <p>Run locally, inspect the part and record the result.</p>
+              <p>Run locally and record the result on site.</p>
             </article>
           </div>
         </div>
@@ -394,8 +389,8 @@
             <thead><tr><th scope="col">In the cell</th><th scope="col">What carries over</th><th scope="col">What each plant must validate</th></tr></thead>
             <tbody>
               <tr><th scope="row">Robot and tools</th><td>Connections to existing robots across brands</td><td>Controller interface, tooling, reach and clearance</td></tr>
-              <tr><th scope="row">Python program</th><td>Skills for picking, assembly and inspection</td><td>Placement coordinates, insert position and task sequence</td></tr>
-              <tr><th scope="row">Quality control</th><td>Fault tests and approval procedures</td><td>Placement tolerance, seating depth and recovery after a fault</td></tr>
+              <tr><th scope="row">Python program</th><td>Reusable motion and coordination skills</td><td>Paths, timing and task sequence</td></tr>
+              <tr><th scope="row">Quality control</th><td>Fault tests and approval procedures</td><td>Motion accuracy, synchronization and fault recovery</td></tr>
             </tbody>
           </table>
         </div>
@@ -406,7 +401,7 @@
           <div class="tech-copy">
             <p class="tech-label">Appendix / Go-to-market</p>
             <h2>How we reach <em>more plants</em></h2>
-            <p>We plan to sell directly to plants with frequent changeovers. The buying decision comes down to cost per accepted part, including setup time, support and retries.</p>
+            <p>We plan to sell directly to plants with frequent changeovers. The buying decision comes down to cost per successful task, including setup time, support and retries.</p>
           </div>
           <ol class="market-route">
             <li><h3>Win the first job</h3><p>Choose a recurring task with the plant manager. Agree on the baseline and the criteria for purchase.</p></li>

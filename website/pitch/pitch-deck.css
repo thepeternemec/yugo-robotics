@@ -494,7 +494,7 @@
 .slide .deck-intro > p:last-child { max-width: 46em; }
 .pitch-header .brand-mark { color: #2f51ff; }
 .slide .plot-caption { gap: 12px; }
-.slide .rank-chart, .slide .motion-plot, .part-study {
+.slide .rank-chart, .slide .motion-plot, .path-study {
   margin: 0;
   background: #f5f7fc;
   border: 1px solid #dfe5f0;
@@ -504,8 +504,9 @@
 .slide .rank-rows i { height: 12px; }
 .slide .rank-number { font-weight: 570; }
 .slide .chart-source { border-top-color: #d7dfea; color: #505968; }
-.part-study { padding: clamp(18px, 2.5vw, 36px); }
-.part-study svg {
+#problem h2 em { display: block; }
+.path-study { padding: clamp(18px, 2.5vw, 36px); }
+.path-study svg {
   display: block;
   width: 100%;
   height: auto;
@@ -514,7 +515,7 @@
   color: var(--blue);
   background: radial-gradient(#607ec62e 1px, transparent 1px) center / 14px 14px;
 }
-.part-checks {
+.path-checks {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -523,7 +524,7 @@
   font-size: clamp(13px, 1.15vw, 17px);
   letter-spacing: -.01em;
 }
-.part-checks span::before { content: '↳ '; color: var(--blue); }
+.path-checks span::before { content: '↳ '; color: var(--blue); }
 
 #milestones {
   color: white;
@@ -632,9 +633,9 @@
   #milestones h2 em { display: inline; }
 }
 @media screen and (max-width: 600px) {
-  .part-checks { font-size: 12px; }
-  .part-checks span::before { content: none; }
-  .part-study svg { margin-bottom: 18px; }
+  .path-checks { font-size: 12px; }
+  .path-checks span::before { content: none; }
+  .path-study svg { margin-bottom: 18px; }
   .pilot-plan { padding: 20px 16px 4px; }
   .pilot-plan dt { font-size: 19px; gap: 10px; }
   .pilot-plan .p-ic { width: 24px; height: 24px; flex-shrink: 0; }
@@ -658,13 +659,26 @@
 }
 
 .deck-overview h3 { margin: 24px 0 12px; font: 12px var(--mono); color: var(--text); text-transform: uppercase; }
+/* Keep the motion demonstration on the same white canvas as the homepage. */
+:is(#vision, #product) {
+  color: var(--ink);
+  background: white;
+}
+:is(#vision, #product) .tech-label, #product h2 em { color: var(--blue); }
+#vision .hero-highlight { background: transparent; padding: 0; margin: 0; color: var(--blue); }
+#vision .tech-lead, #product .tech-lead { color: #505968; }
+#vision .tech-lead strong { color: var(--ink); font-weight: 600; }
+#product .local-note { font-size: clamp(15px, 1.24vw, 18px); margin-top: 12px; }
+:is(#vision, #product) .studio-slot {
+  background: radial-gradient(ellipse at center, #eaf0ff 0, transparent 70%);
+}
 .slide .pilot-link {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   min-height: 44px;
   margin-top: 22px;
-  color: #daedff;
+  color: var(--blue);
   font: 14px var(--mono);
   text-transform: uppercase;
 }
@@ -673,15 +687,15 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #75eedc;
-  box-shadow: 0 0 0 4px #75eedc1c;
+  background: var(--blue);
+  box-shadow: 0 0 0 4px #214dff16;
   margin-left: 4px;
 }
 .pilot-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 #vision .tech-lead { font-size: clamp(18px, 1.65vw, 24px); }
 #product .cycle-readout {
   text-align: left;
-  border-top: 1px solid #ffffff24;
+  border-top: 1px solid var(--line);
   margin: clamp(20px, 4dvh, 36px) 0 10px;
 }
 .cycle-readout > div {
@@ -690,21 +704,28 @@
   display: flex;
   gap: 18px;
   align-items: baseline;
-  color: #d3d5df;
-  border-bottom: 1px solid #ffffff24;
+  color: #424c60;
+  border-bottom: 1px solid var(--line);
 }
-.cycle-readout span { font: 13px var(--mono); color: #9ab2ff; }
-#product:has([data-phase='pick'], [data-phase='place']) .step-load,
-#product:has([data-phase='clear'], [data-phase='fit'], [data-phase='retract']) .step-fit,
-#product:has([data-phase='scan'], [data-phase='release'], [data-phase='hold']) .step-inspect {
-  color: #a3ffef;
-  background: #143033;
-  box-shadow: inset 2px 0 #8dffed;
+.cycle-readout span { font: 13px var(--mono); color: #4362cf; }
+#product:has([data-phase='lift']) .step-lift,
+#product:has([data-phase='inward']) .step-inward,
+#product:has([data-phase='return']) .step-return {
+  color: #173dc9;
+  background: #edf2ff;
+  box-shadow: inset 2px 0 var(--blue);
+}
+#product:has([data-phase='lift']) .op-lift,
+#product:has([data-phase='inward']) .op-inward,
+#product:has([data-phase='return']) .op-return {
+  color: #8dffed;
+  background: #183541;
+  box-shadow: inset 2px 0 currentColor;
 }
 .source-view summary {
   font: 13px/1.5 var(--mono);
   text-transform: uppercase;
-  color: #b7c8ff;
+  color: var(--blue);
   cursor: pointer;
   padding: 10px 0;
 }
@@ -752,7 +773,7 @@
   .pitch-page .slide.appendix, .source-view, .pilot-link span { display: none !important; }
   .pitch-page .slide#next { break-after: auto; }
   #product:has(.source-view[open]) .cycle-readout { display: block; }
-  #product .cycle-readout > div { color: white; background: none; box-shadow: none; }
+  #product .cycle-readout > div { color: var(--ink); background: none; box-shadow: none; }
 }
 
 /* Investment case and closing slide */
@@ -861,7 +882,7 @@
     left: 72px;
     align-items: center;
     gap: 8px;
-    color: white;
+    color: var(--ink);
     font-size: 24px;
     letter-spacing: -.04em;
   }

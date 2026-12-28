@@ -45,11 +45,14 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '610');
     assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /JetBrains/);
     assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
-    const studio = page.locator('[data-factory-scene][data-dark-studio]');
+    const studio = page.locator('[data-factory-scene]');
     assert.equal(await studio.count(), 1);
+    assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => i.getAttribute('src'))), ['/assets/arm-motion.webp', '/assets/arm-motion.webp']);
+    assert.doesNotMatch(await page.locator('#presentation').textContent(), /assembly|scanner|housing|insert|fit check/i);
+    assert.match(await page.locator('#product').textContent(), /entirely on premises/);
     assert.equal(await studio.locator('.studio-caption').count(), 0);
     assert.equal(await studio.evaluate(el => getComputedStyle(el, '::before').content), 'none');
-    assert.match(await studio.locator('.factory-fallback').getAttribute('src'), /cell-clear\.webp$/);
+    assert.match(await studio.locator('.factory-fallback').getAttribute('src'), /arm-motion\.webp$/);
     assert.match(await page.locator('#vision .tech-lead').innerText(), /new tasks quickly.*entirely on premises/i);
     await page.waitForFunction(() => document.querySelector('#vision .tech-studio').factorySnapshot().elapsed > 200);
     assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The shared 3D studio draws the workcell');
@@ -112,6 +115,7 @@ const server = http.createServer((request, response) => {
     await play.click();
     assert.ok(await studio.evaluate(el => el.factorySnapshot().paused));
     assert.ok(await page.locator('#product .cycle-readout').isVisible());
+    assert.match(await studio.getAttribute('data-phase'), /^(lift|inward|return)$/);
     await page.locator('#product summary').click();
     assert.ok(await page.locator('#product .assembly-code').isVisible());
     const highlight = await page.locator('#product').evaluate(el => {
@@ -143,7 +147,7 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'foundation');
     await page.keyboard.press('Home');
     for (let i=0; i<3; i++) {
-      assert.equal(await page.locator('#solution .p-use-preview img').nth(i).getAttribute('src'), '/assets/operation-' + (i + 1) + '.webp');
+      assert.equal(await page.locator('#solution .p-use-preview img').nth(i).getAttribute('src'), '/assets/skill-' + ['path','sync','transfer'][i] + '.svg');
     }
 
     // Fit every slide on a standard laptop and allow vertical scrolling on phones.
@@ -197,7 +201,7 @@ const server = http.createServer((request, response) => {
     assert.deepEqual(clipped, [], 'No print clipping in the wide layout');
     assert.equal(await page.locator('.studio-still:visible').count(), 2);
     assert.ok(await page.locator('#next .round-plan').isVisible());
-    assert.ok(await page.locator('.part-study svg').evaluate(svg => svg.clientHeight > 160));
+    assert.ok(await page.locator('.path-study svg').evaluate(svg => svg.clientHeight > 160));
     const pdf = await page.pdf({preferCSSPageSize:true, printBackground:true, path:path.join(artifacts,'pitch.pdf')});
     assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 10);
     await page.emulateMedia({media:'screen'});

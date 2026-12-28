@@ -1,18 +1,18 @@
 const speakerNotes = {
-  vision: "Yugo helps manufacturers teach existing robots new tasks quickly. Our software turns work instructions into programs that factory teams can review and run entirely on premises.",
-  problem: "Look at the blue circle. A customer needs a slightly wider housing. The insert stays the same, but the hole moves. For a small order, reprogramming the cell can eat up the profit. The factory may do the work by hand.",
-  solution: "The next order rarely changes every step. Yugo adapts the grip and the target in the existing program. The engineer can review those edits and reuse the test for a flush fit.",
-  product: "In this simulation one arm loads the housing while the other picks the insert. The local program checks the fit before advancing the line. A physical installation still needs testing with its own tools and controller.",
-  performance: "Offline programming already works across robot brands. Frontier models now let us propose a specific code change from an instruction. Our advantage depends on how much work we save when engineers review and validate the next variant.",
-  milestones: "One pilot is in progress. Here is our proposed test. Agree with a plant manager on what would justify a purchase. Compare the time to the first good part, accepted output and the number of times someone has to step in.",
-  market: "The EU had more than seven hundred thousand industrial robots in operation in 2025. Only a fraction fit our starting market. We want component plants where the same robots switch between related parts often enough for setup time to matter.",
+  vision: "A factory may already own the right robots for its next job. Yugo helps the team teach them a new task quickly, in plain language. The approved program runs on site, even when the plant is offline.",
+  problem: "Look at the solid path on the left. The team has already taught that motion. Adding a second arm still means writing another program, coordinating two controllers and testing the timing. That effort can make a short run uneconomic.",
+  solution: "Yugo takes a saved skill and an instruction about what should change. It proposes a Python program for the installed controllers. The engineer can review the new path and reuse the tests that still apply.",
+  product: "Here both arms follow the same motion reflected across the center. The timing comes from one local program. Open View Python to follow the steps as they run. This simulation illustrates the program. Each physical installation needs its own validation.",
+  performance: "Offline tools already support multiple robot brands. Frontier models let Yugo propose code changes from plain language. We want to measure how much engineering time this saves on the next task, including testing and approval.",
+  milestones: "One pilot is in progress. These are proposed measures. We want to compare time to the first approved run, total engineering hours and the number of times someone has to step in, under the same conditions.",
+  market: "The EU installed base is context for the opportunity. Our initial buyers are plant managers who often need to switch jobs on robots they already own. Start with one task and expand to other lines as the plant validates more skills.",
   revenue: "We plan to charge for adapting the first task and sell a subscription for each robot based on agreed working hours. We’ll sell directly first. Integrators could then help us bring proven skills to other lines.",
   founders: "Peter has led an enterprise software product at NewsAPI.ai. Rok built open-source software for coordinating robots. We want to make a tested robot skill as easy to reuse across a factory as software is across computers.",
-  next: "We’re raising a pre-seed round. We want to validate offline operation on a physical cell, win our first paid deployment and adapt the skill to another part in fewer hours. Would you meet with us to review the deployment plan and discuss investing?",
+  next: "We’re raising a pre-seed round to support more controllers and validate on-site deployment. Our goals are to show offline execution, secure a paid subscription and reduce the effort to teach the next task. Would you meet with us to discuss investing?",
   foundation: "We use GPT-6.3 Astra during training. The motion comparison covers one simulated task. We would need the exact baseline, repeated runs and raw timing logs for replication. A factory cares about accepted output across an entire shift.",
-  approach: "Separate development from production. The plant keeps instructions, images and logs on its own network. An approved local program can run without a live call to a frontier model. The plant decides when to update it.",
+  approach: "The plant keeps its instructions, robot programs and logs on its own network. The approved program runs without a live call to a frontier model. The plant decides when to update it.",
   advantage: "We aim to reduce integration effort as the controller library, skills and failure tests grow. Each installation still needs testing with its own tools, clearances and quality requirements. Customer data stays at the plant.",
-  model: "Our proposed sales path begins with direct work at one site. Compare the cost of producing an accepted part under both processes. After acceptance we can offer a subscription and then approach integrators who already support similar cells.",
+  model: "Start at one site and compare the cost per successful task, including the effort of teaching it. Once the buyer accepts the result, offer a subscription and work with integrators who already support similar robots.",
 };
 const slides = Array.from(document.querySelectorAll('.slide'));
 const mainCount = slides.filter(slide => !slide.classList.contains('appendix')).length;
@@ -30,7 +30,7 @@ function closeOverview() {
 function showSlide(index, updateHash = true) {
   current = Math.max(0, Math.min(slides.length - 1, index));
   const active = slides[current];
-  document.body.classList.toggle('deck-dark', active.matches('.tech-hero, #milestones'));
+  document.body.classList.toggle('deck-dark', active.matches('#next, #milestones'));
   // Keep the same WebGL context, camera and play state between the cover and product slides.
   const slot = active.querySelector('.studio-slot');
   if (slot && studio.parentElement !== slot) slot.append(studio);
