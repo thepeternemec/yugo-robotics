@@ -1,63 +1,60 @@
-/* Opening study for the investor deck. Dimensions match the YAM scene (100 mm per unit). */
+/* Opening study for the investor deck. One scene unit is 100 mm. */
 import * as THREE from '../assets/three.module.min.js';
 
-const halfLength = .84, halfDepth = .31, halfHeight = .34;
-const floor = -.27, rest = floor + halfHeight;
-const turn = Math.PI / 2;
-const step = (t, a, b) => THREE.MathUtils.smootherstep(t, a, b);
+const floor=-.27, halfHeight=.34, rest=floor+halfHeight, spacing=1.03;
+const seat=.395, travel=.56, lead=.28, tip=.04, tau=2*Math.PI;
+const step = (t,a,b) => THREE.MathUtils.smootherstep(t,a,b);
 const mix = THREE.MathUtils.lerp;
 
-// The socket has a through-bore. The pin can travel into it up to the shoulder.
-function housing(socket) {
-  const shape = new THREE.Shape();
-  const x = halfDepth - .018, y = halfHeight - .018, bevel = .065;
-  shape.moveTo(x-bevel, y);
-  for (const [u,v] of [[-x+bevel,y],[-x,y-bevel],[-x,-y+bevel],[-x+bevel,-y],
-    [x-bevel,-y],[x,-y+bevel],[x,y-bevel]]) shape.lineTo(u,v);
-  shape.closePath();
-  if (socket) {
-    const bore = new THREE.Path();
-    bore.absarc(0,0,.203,0,Math.PI*2,true);
-    shape.holes.push(bore);
-  }
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth:1.324, bevelThickness:.018, bevelSize:.018, bevelSegments:3, curveSegments:24
-  });
-  return geo.translate(0,0,-.662).rotateY(turn);
-}
-
-// One timeline drives the tool, gripped part, shadow and path. Horizontal
-// travel only starts after the part clears the surface. Both halves share
-// one rigid frame from the moment the pin seats until extraction starts.
-const timing = [
-  [.054,.087,.299,.711,.923,.957],
-  [.126,.158,.378,.679,.872,.911]
-];
+// The same frame drives both grips after seating. The screw is modelled from
+// the underside of its washer, the socket from the centre of its body.
 function sample(t, side, p) {
-  const socket = side === -1;
-  const [down, grip, ready, back, release, clear] = timing[socket ? 0 : 1];
-  const held = step(t,down,grip) - step(t,release,clear);
-  const arc = Math.PI*(step(t,grip,ready) - step(t,back,release));
-  const travel = .5-.5*Math.cos(arc);
-  const seated = step(t,.385,.466) - step(t,.607,.673);
-  const present = step(t,.466,.544) - step(t,.544,.607);
-  const yaw = .16 - .36*present;
-  const offset = side*halfLength + (socket ? 0 : .76*(1-seated));
-  const sweep = 6*travel*(1-travel)**2;
-  p.angle = mix(socket ? -.54 : .76,yaw,travel);
-  p.x = mix(socket ? -2.91 : 2.98,offset*Math.cos(yaw),travel);
-  p.z = mix(socket ? .94 : 1.65,1.06-offset*Math.sin(yaw),travel)
-    + (socket ? .51 : -.38)*sweep;
-  // Vertical departure, then level out before the straight insertion.
-  const rise = Math.sin(arc)*(1-travel);
-  p.y = mix(rest,1.03,travel) + (socket ? 1.73 : 1.92)*rise + .21*present;
-  // The model's lowest pad edge is .1285 below the tool centre.
-  const approach = 1 - step(t, socket ? 0 : .035, down) + step(t,clear,socket ? 1 : .99);
-  // Grip outboard of the midpoint so the two wrist motor housings clear.
-  p.toolX = p.x + side*.26*Math.cos(p.angle);
-  p.toolZ = p.z - side*.26*Math.sin(p.angle);
-  p.toolY = p.y+.144+approach*(socket ? .7 : 1.08);
-  p.jaw = mix(.394,halfDepth-.00025,held);
+  const base = side<0;
+  const down=base ? .055 : .105, grip=down+.033;
+  const pick = step(t,grip,base ? .295 : .34);
+  const approach = .5-.5*Math.cos(Math.PI*pick);
+  const lift = Math.sin(Math.PI*pick);
+  const engage = step(t,.345,.39);
+  const tighten = step(t,.39,.61);
+  const move = step(t,.635,.805);
+  const carry = .5-.5*Math.cos(Math.PI*move);
+  const swivel = mix(.085,-.30,carry);
+  const x = mix(-.65,.68,carry);
+  const z = mix(-.08,1.84,carry);
+  const y = mix(.44,rest,carry)+.68*Math.sin(Math.PI*move);
+  const dx = spacing*Math.cos(swivel), dz = -spacing*Math.sin(swivel);
+  const clearance = .37*(1-engage) + travel*(1-tighten);
+  const startAngle = base ? -.32 : .45;
+  const startX = base ? -2.12 : 2.83, startZ = base ? 1.36 : 1.67;
+  const startY = base ? rest : floor+travel+tip;
+  const angle = mix(startAngle,swivel,approach);
+  const partX = mix(startX,base ? x : x+dx,approach);
+  const partZ = mix(startZ,base ? z : z+dz,approach) + (base ? .24 : -.27)*lift;
+  const partY = mix(startY,base ? y : y+seat+clearance,approach) + (base ? .92 : .61)*lift;
+  // A right-handed helix advances one lead per clockwise revolution.
+  const roll = angle - (base ? 0 : tau*travel*tighten/lead);
+  const open = 1-step(t,down,grip)+step(t,.811,.844);
+  const retract = step(t,.844,.904);
+  const reset = step(t,.878,1);
+  const hover = base ? .81 : .93;
+  const gripY = base ? .144 : .297;
+  const reachY = hover*(1-step(t,base ? 0 : .025,down)) + .66*retract;
+  const offset = base ? spacing : 0;
+  p.toolX = mix(partX-offset*Math.cos(angle),startX-offset*Math.cos(startAngle),reset);
+  p.toolZ = mix(partZ+offset*Math.sin(angle),startZ+offset*Math.sin(startAngle),reset);
+  p.toolY = mix(partY+gripY+reachY,startY+gripY+hover,reset) + .21*Math.sin(Math.PI*reset);
+  p.jaw = mix((base ? .31 : .33)-.00025,.394,open);
+  p.roll = mix(roll,startAngle-(base ? 0 : tau*travel/lead),reset);
+
+  // The arms return empty. Dissolve between cycles only while both the
+  // completed unit and the next pair of components rest on the ground.
+  const fresh = t>=.932;
+  p.x = fresh ? startX : partX;
+  p.z = fresh ? startZ : partZ;
+  p.y = fresh ? startY : partY;
+  p.angle = fresh ? startAngle : roll;
+  p.opacity = 1-step(t,.905,.932)+step(t,.932,.967);
+  p.clearance = p.y-startY;
   return p;
 }
 
@@ -67,7 +64,9 @@ function trail(layer, side) {
   const count = 384, points = [], indices = [], time = [], p = {};
   for (let i=0; i<=count; i++) {
     sample(i/count,side,p);
-    points.push(new THREE.Vector3(p.toolX,p.toolY-.126,p.toolZ));
+    // Trace the rotating pad while threading, then fade back to the centre.
+    const r=side<0 ? 0 : .46*(step(i/count,.31,.39)-step(i/count,.61,.67));
+    points.push(new THREE.Vector3(p.toolX+r*Math.sin(p.roll),p.toolY-.13,p.toolZ+r*Math.cos(p.roll)));
   }
   const positions=[], tangent=new THREE.Vector3(), normal=new THREE.Vector3();
   const view=new THREE.Vector3(-.07,.3,1);
@@ -94,37 +93,85 @@ function trail(layer, side) {
     fragmentShader:`varying float pointTime; uniform float progress;
       void main(){
         float age=fract(progress-pointTime+1.);
-        gl_FragColor=vec4(.13,.31,1.,1.-smoothstep(.105,.395,age));
+        gl_FragColor=vec4(.13,.31,1.,1.-smoothstep(.035,.213,age));
       }`
   });
   layer.add(new THREE.Mesh(geo,ink));
   return ink.uniforms.progress;
 }
 
-export function createCoupling({scene,group,mesh,material,graphite,carbon,left,right}) {
+// Bevel the edges and the actual bore, keeping the gripping flats planar.
+function machined(shape,height,bevel=.018) {
+  return new THREE.ExtrudeGeometry(shape,{
+    depth:height-2*bevel, bevelThickness:bevel, bevelSize:bevel,
+    bevelSegments:3, curveSegments:24
+  }).translate(0,0,bevel-height/2).rotateX(-Math.PI/2);
+}
+
+function socket() {
+  const s=new THREE.Shape();
+  s.moveTo(-1.36,-.292);
+  for(const [x,z] of [[.30,-.292],[.49,-.50],[1.40,-.50],[1.52,-.38],
+    [1.52,.38],[1.40,.50],[.49,.50],[.30,.292],[-1.36,.292],[-1.47,.182],[-1.47,-.182]]) s.lineTo(x,z);
+  s.closePath();
+  const hole=new THREE.Path();
+  hole.absarc(spacing,0,.259,0,tau,true);
+  s.holes.push(hole);
+  return machined(s,2*halfHeight);
+}
+
+// Sweep a trapezoidal thread along the stud. Its pitch also drives the wrist.
+function thread() {
+  const positions=[], indices=[];
+  const profile=[[-.067,.181],[-.015,.232],[.015,.232],[.067,.181]];
+  for(let i=0;i<=112;i++) {
+    const y=-travel+.067+i*(travel-.134)/112;
+    const a=tau*y/lead;
+    for(const [dy,r] of profile) positions.push(r*Math.cos(a),y+dy,-r*Math.sin(a));
+    if(i===112) break;
+    for(let k=i*4;k<i*4+3;k++) indices.push(k,k+4,k+1,k+1,k+4,k+5);
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+export function createCoupling({scene,group,mesh,material,left,right}) {
   const layer=group(scene);
-  const steel=material('#b8bec9',.95,.23);
-  const gunmetal=material('#434954',.82,.31);
-  const plane=new THREE.PlaneGeometry(1.95,1.03).rotateX(-turn);
+  const graphite=material('#292d35',.57,.29), carbon=material('#14181e',.38,.29);
+  const steel=material('#c5cbd5',.93,.235), gunmetal=material('#565d6a',.82,.31);
+  const finishes=[graphite,carbon,steel,gunmetal];
+  const base=group(layer),bolt=group(layer);
+  function lathe(parent,profile,finish,x=0) {
+    const shape=profile.map(([r,y])=>new THREE.Vector2(r,y));
+    mesh(parent,new THREE.LatheGeometry(shape,48),finish,x);
+  }
+  mesh(base,socket(),graphite);
+  lathe(base,[[.241,.34],[.393,.34],[.393,.374],[.373,seat],[.255,seat],[.241,.38],[.241,.34]],steel,spacing);
+  for(const x of [-.49,.13]) {
+    const cap=mesh(base,new THREE.CylinderGeometry(.062,.074,.012,16),gunmetal,x,.346);
+    mesh(base,new THREE.CylinderGeometry(.032,.032,.003,6),carbon,x,cap.position.y+.007);
+  }
+  lathe(bolt,[[0,-travel-tip],[.136,-travel-tip],[.183,-travel],[.183,0],[0,0]],steel);
+  mesh(bolt,thread(),steel);
+  lathe(bolt,[[0,0],[.365,0],[.398,.022],[.398,.068],[.37,.088],[0,.088]],gunmetal);
+  const hex=new THREE.Shape();
+  for(let i=0;i<6;i++) {
+    const a=i*tau/6, r=(.33-.018)/Math.cos(Math.PI/6);
+    hex[i?'lineTo':'moveTo'](r*Math.cos(a),r*Math.sin(a));
+  }
+  hex.closePath();
+  mesh(bolt,machined(hex,.47),graphite,0,.323);
+  lathe(bolt,[[0,.558],[.239,.558],[.22,.575],[0,.575]],carbon);
+  // A single index mark makes each revolution readable at slide scale.
+  mesh(bolt,new THREE.BoxGeometry(.091,.009,.042),steel,.269,.563);
+  mesh(bolt,new THREE.BoxGeometry(.062,.040,.006),steel,.06,.113,.330);
+
+  const plane=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2);
   const halves=[-1,1].map(side=>{
-    const socket=side<0;
-    const body=group(layer);
-    mesh(body,housing(socket),graphite);
-    // Turn the collar profiles around the local X axis. Both shoulders
-    // terminate exactly at halfLength, leaving the pin as the only overlap.
-    function turned(profile,mat,axis=-side) {
-      const shape=profile.map(([x,r])=>new THREE.Vector2(r,axis*x));
-      if(axis<0) shape.reverse();
-      const geo=new THREE.LatheGeometry(shape,48).rotateZ(-turn);
-      mesh(body,geo,mat);
-    }
-    const inner=socket ? .185 : .156;
-    turned([[.68,inner],[.68,.275],[.70,.30],[.78,.30],[.80,.28],
-      [.80,.254],[.83,.254],[halfLength,.244],[halfLength,inner+.018],
-      [.82,inner],[.68,inner]],gunmetal);
-    turned([[.715,.30],[.715,.303],[.743,.303],[.743,.30]],steel);
-    turned([[.68,0],[.68,.244],[.69,.258],[.736,.258],[.754,.24],[.754,0]],carbon,side);
-    if(!socket) turned([[.68,0],[.68,.156],[1.27,.156],[1.34,.116],[1.34,0]],steel);
+    const body=side<0?base:bolt;
     const shadow=new THREE.Mesh(plane,new THREE.ShaderMaterial({
       transparent:true,depthWrite:false,uniforms:{opacity:{value:0}},
       vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -133,21 +180,31 @@ export function createCoupling({scene,group,mesh,material,graphite,carbon,left,r
           gl_FragColor=vec4(.02,.025,.05,opacity*exp(-75.*dot(d,d)));}`
     }));
     layer.add(shadow);
-    const pose=socket ? left : right, progress=trail(layer,side), p={}, tool=new THREE.Vector3();
+    const pose=side<0 ? left : right, progress=trail(layer,side), p={}, tool=new THREE.Vector3();
     return t=>{
       sample(t,side,p);
       body.position.set(p.x,p.y,p.z);
       body.rotation.y=shadow.rotation.y=p.angle;
       shadow.position.set(p.x,floor,p.z);
-      shadow.scale.setScalar(1+(p.y-rest)*.5);
-      shadow.material.uniforms.opacity.value=.32/(1+5*(p.y-rest));
+      const scale=1+p.clearance*.6;
+      shadow.scale.set((side<0?3.70:.72)*scale,1,(side<0?1.26:.72)*scale);
+      shadow.material.uniforms.opacity.value=.32*p.opacity/(1+5*p.clearance);
       tool.set(p.toolX,p.toolY,p.toolZ);
-      pose(tool,(p.jaw-.24)/.154,turn+p.angle);
+      pose(tool,(p.jaw-.24)/.154,Math.PI/2+p.roll);
       progress.value=t;
+      return p.opacity;
     };
   });
   return {layer,draw(t){
-    for(const move of halves) move(t);
-    return t<.158 ? 'grasp' : t<.385 ? 'align' : t<.607 ? 'join' : t<.679 ? 'separate' : 'place';
+    const opacity=halves[0](t);
+    halves[1](t);
+    for(const finish of finishes) {
+      if (finish.transparent !== (opacity<1)) {
+        finish.transparent=opacity<1;
+        finish.needsUpdate=true;
+      }
+      finish.opacity=opacity;
+    }
+    return t<.138?'grasp':t<.39?'align':t<.635?'tighten':t<.805?'carry':t<.878?'place':'return';
   }};
 }

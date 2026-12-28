@@ -6,7 +6,7 @@ if (host) {
   try {
     const [response, cover] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=1') : null
+      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=2') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
     initializeFactory(host, await response.arrayBuffer(), cover);
@@ -222,8 +222,8 @@ function initializeFactory(host,buffer,cover) {
     const onCover = !!coupling && !!host.closest('#vision');
     motionLayer.visible = !onCover;
     if (coupling) coupling.layer.visible = onCover;
-    start = onCover ? .306 : .335;
-    duration = onCover ? 6600 : 4200;
+    start = onCover ? .329 : .335;
+    duration = onCover ? 7800 : 4200;
     study = onCover ? coupling.draw : motion;
   }
   function drawPose(t) {

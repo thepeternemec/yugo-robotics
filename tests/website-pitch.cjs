@@ -47,15 +47,15 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
     const studio = page.locator('[data-factory-scene]');
     assert.equal(await studio.count(), 1);
-    assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => i.getAttribute('src'))), ['/assets/arm-coupling.webp', '/assets/arm-motion.webp']);
+    assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => i.getAttribute('src'))), ['/assets/arm-coupling.webp?v=2', '/assets/arm-motion.webp']);
     assert.doesNotMatch(await page.locator('#presentation').textContent(), /assembly|scanner|housing|insert|fit check/i);
     assert.match(await page.locator('#product').textContent(), /entirely on premises/);
     assert.equal(await studio.locator('.studio-caption').count(), 0);
     assert.equal(await studio.evaluate(el => getComputedStyle(el, '::before').content), 'none');
     const checkCover = async () => {
-      assert.match(await studio.locator('.factory-fallback').getAttribute('src'), /arm-coupling\.webp$/);
-      assert.match(await studio.locator('canvas').getAttribute('aria-label'), /pin and socket/);
-      assert.match(await studio.getAttribute('data-phase'), /^(grasp|align|join|separate|place)$/);
+      assert.match(await studio.locator('.factory-fallback').getAttribute('src'), /arm-coupling\.webp\?v=2$/);
+      assert.match(await studio.locator('canvas').getAttribute('aria-label'), /tighten a bolt and move/);
+      assert.match(await studio.getAttribute('data-phase'), /^(grasp|align|tighten|carry|place|return)$/);
     };
     await checkCover();
     assert.match(await page.locator('#vision .tech-lead').innerText(), /new and existing robots.*entirely on premises/i);

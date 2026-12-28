@@ -40,7 +40,7 @@ function showSlide(index, updateHash = true) {
     fallback.src = still.src;
     fallback.alt = still.alt;
     const canvas = studio.querySelector('canvas');
-    const action = active.id === 'vision' ? 'pick up and join a pin and socket' : 'follow mirrored paths in sync';
+    const action = active.id === 'vision' ? 'tighten a bolt and move the assembled part to a new position' : 'follow mirrored paths in sync';
     canvas.setAttribute('aria-label', 'Two simulated arms ' + action + '. Drag to rotate, or use arrow keys. Press Home to reset the view.');
     studio.dispatchEvent(new Event('studychange'));
   }
