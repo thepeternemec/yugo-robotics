@@ -60,28 +60,35 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     const first = await page.locator('[data-hero-rotator]').innerText();
     await page.waitForFunction(text => document.querySelector('[data-hero-rotator]').innerText !== text, first, {timeout: 6000});
 
-    // Manual industry selection pauses autoplay.
+    // Individual task disclosures and the expand/collapse-all control.
     const applications = page.locator('#applications');
     assert.match(await applications.innerText(), /2030/);
-    assert.equal(await applications.locator('.sketch-pad, .factory-canvas, .factory-fallback').count(), 0);
-    const showcase = applications.locator('.industry-showcase');
-    const choices = showcase.locator('.industries input[type=radio]');
-    const cycle = showcase.locator('button[data-cycle]');
-    const industries = ['auto', 'aero', 'lab'];
-    assert.deepEqual(await choices.evaluateAll(inputs => inputs.map(input => input.value)), industries);
-    assert.ok(await choices.first().isChecked());
-    await showcase.scrollIntoViewIfNeeded();
-    await applications.locator('.industry-showcase[data-ready] canvas').waitFor();
-    assert.equal(await cycle.getAttribute('aria-pressed'), 'true');
-    for (const value of ['aero', 'lab', 'auto']) {
-      await showcase.locator(`.industries label:has(input[value="${value}"])`).click();
-      assert.equal(await showcase.locator('input:checked').inputValue(), value);
-      assert.equal(await cycle.getAttribute('aria-pressed'), 'false');
-    }
-    await cycle.click();
-    assert.equal(await cycle.getAttribute('aria-pressed'), 'true');
-    await cycle.click();
-    assert.equal(await cycle.getAttribute('aria-pressed'), 'false');
+    assert.ok((await applications.innerText()).includes('We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking.'));
+    assert.ok(await applications.locator('a[href="/technology#sketch"]').isVisible());
+    assert.equal(await applications.locator('canvas, .sketch-pad, .factory-fallback, input[type=radio]').count(), 0);
+    const tasks = applications.locator('.task-grid details');
+    const toggleTasks = applications.locator('button[data-toggle-tasks]');
+    assert.equal(await tasks.count(), 12);
+    assert.ok(await tasks.evaluateAll(items => items.every(item =>
+      item.querySelector('summary svg') && item.querySelector('summary').innerText.trim() && item.querySelector('p')?.textContent.trim()
+    )), 'Each task has an icon, title and description');
+    const checkOpenTasks = async count => {
+      assert.equal(await applications.locator('.task-grid details[open]').count(), count);
+      await applications.locator(`button[data-toggle-tasks][aria-expanded="${count === 12}"]`).waitFor();
+    };
+    const summary = tasks.first().locator('summary');
+    await checkOpenTasks(0);
+    await summary.click();
+    await checkOpenTasks(1);
+    assert.ok(await tasks.first().locator('p').isVisible());
+    await toggleTasks.click();
+    await checkOpenTasks(12);
+    await summary.press('Enter');
+    await checkOpenTasks(11);
+    await summary.press('Enter');
+    await checkOpenTasks(12);
+    await toggleTasks.click();
+    await checkOpenTasks(0);
 
     // Six-step workflow and keyboard navigation.
     const workflow = [
@@ -218,7 +225,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     // Reduced motion keeps a still 3D view and disables the motion control.
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
-    assert.ok(await cycle.isHidden());
+    assert.ok(await toggleTasks.isVisible());
     await lesson.locator('[value="color"]').check();
     const colors = await arrangement();
     assert.ok(colors.slice(0,4).every(part => part.startsWith('blue')));
@@ -241,22 +248,17 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.ok(await fallback.locator('[data-result="color"]').isHidden());
     await fallback.locator('[data-result="shape"] img').evaluate(img => img.decode());
     assert.ok(await fallback.locator('[data-top-view]').isHidden());
-    const staticShowcase = fallback.locator('#applications .industry-showcase');
-    const previews = staticShowcase.locator('.industry-stage img');
-    assert.equal(await previews.count(), industries.length);
-    assert.ok(await staticShowcase.locator('button[data-cycle]').isHidden());
-    for (const [index, value] of industries.entries()) {
-      if (index) await staticShowcase.locator(`.industries label:has(input[value="${value}"])`).click();
-      assert.equal(await staticShowcase.locator('.industry-stage img:visible').count(), 1);
-      await previews.nth(index).scrollIntoViewIfNeeded();
-      assert.ok(await previews.nth(index).isVisible());
-      await previews.nth(index).evaluate(img => img.decode());
-    }
+    const staticTasks = fallback.locator('#applications .task-grid details');
+    assert.equal(await staticTasks.count(), 12);
+    assert.ok(await fallback.locator('#applications button[data-toggle-tasks]').isHidden());
+    await staticTasks.first().locator('summary').click();
+    assert.ok(await staticTasks.first().locator('p').isVisible());
+    assert.ok(await staticTasks.nth(1).locator('p').isHidden());
     await noJs.close();
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, industry showcase, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
+    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, task grid, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

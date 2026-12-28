@@ -74,8 +74,8 @@
     <script type="module" src="/factory-3d.js?v=motion-lab-2"></script>
     <script type="module" src="/lesson-3d.js?v=1"></script>
     <link rel="stylesheet" href="/studio.css?v=tasks-1" />
-    <link rel="stylesheet" href="/industries.css?v=1" />
-    <script type="module" src="/industries.js?v=1"></script>
+    <link rel="stylesheet" href="/industries.css?v=tasks-1" />
+    <script type="module" src="/industries.js?v=tasks-1"></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -340,33 +340,127 @@
             <h2 id="industries-title">New products. <em>Same robots.</em></h2>
             <p>We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking. <a href="/technology#sketch">Draw a robot path <span aria-hidden="true">↗</span></a></p>
           </div>
-          <div class="industry-showcase" data-reveal>
-            <div class="industry-stage">
-              <img src="/assets/vision-auto.webp" width="1170" height="520" loading="lazy" alt="A car sculpted from blue points of light" />
-              <img src="/assets/vision-aero.webp" width="1170" height="520" loading="lazy" alt="A jet engine with curved fan blades" />
-              <img src="/assets/vision-lab.webp" width="1170" height="520" loading="lazy" alt="Sample vials in a lab rack" />
-              <canvas aria-hidden="true"></canvas>
-              <button type="button" data-cycle aria-label="Animate industry examples" aria-pressed="true" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/><path d="M8 5v14l11-7z"/></svg>
+          <div class="task-panel" data-reveal>
+            <div class="task-heading">
+              <div>
+                <h3 id="tasks-title">Industrial applications</h3>
+                <p>Choose a task to see how it could adapt.</p>
+              </div>
+              <button type="button" data-toggle-tasks aria-expanded="false" aria-controls="task-list" hidden>
+                <span>Expand all</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
               </button>
             </div>
-            <div class="industries" role="radiogroup" aria-label="Explore potential industrial applications">
-              <label>
-                <input type="radio" name="industry" value="auto" checked>
-                <strong>Automotive</strong>
-                <span>Adapt a sealant path to fit the windshield of a new car model.</span>
-              </label>
-              <label>
-                <input type="radio" name="industry" value="aero">
-                <strong>Aerospace</strong>
-                <span>Reuse a polishing routine when the curve of a turbine blade changes.</span>
-              </label>
-              <label>
-                <input type="radio" name="industry" value="lab">
-                <strong>Lab automation</strong>
-                <span>Switch vial sizes between batches by adjusting the grip and rack positions.</span>
-              </label>
-            </div>
+            <ul id="task-list" class="task-grid" aria-labelledby="tasks-title">
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 4h26v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM13 13v5l2 2h6l2-2v-5M18 20v4M12 32v-3h12v3M14 29v-2h8v2M3 32h30"/></svg>
+                    Assembly
+                  </summary>
+                  <p>Fit a second bearing size by adapting the grip and insertion depth.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="24" y="3" width="8" height="29" rx="1"/><path d="M24 6H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h19M7 12v11a2 2 0 0 0 2 2h4V12m0 7h4v4h-4m4-2h4m-1-2v4M3 32h21"/></svg>
+                    Machine tending
+                  </summary>
+                  <p>Load a longer shaft into the same lathe by changing where the gripper holds it.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 19v-5a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v5M10 10l2-6h12l2 6M4 32h28"/><rect x="10" y="14" width="16" height="13" rx="2"/><path d="M16 14v6l2-1.5 2 1.5v-6"/></svg>
+                    Pick and place
+                  </summary>
+                  <p>Move parts into a redesigned tray by updating the destination slots.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M26 16a10 10 0 1 1-6-10M12 15l4 4L29 6M3 31h30M8 28v3m5-2v2m5-3v3m5-2v2m5-3v3"/></svg>
+                    Quality inspection
+                  </summary>
+                  <p>Check a revised housing for missing screws using the new hole positions.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="17" width="13" height="11" rx="2"/><rect x="20" y="17" width="13" height="11" rx="2"/><rect x="11.5" y="3" width="13" height="11" rx="2"/><path d="M16.5 3v4h3V3M8 17v4h3v-4m14 0v4h3v-4M3 32h30"/></svg>
+                    Palletizing
+                  </summary>
+                  <p>Build a new stacking pattern when a customer changes the carton size.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 32h28M8 32v-4h21v4M31 12l-9 4 3 6 6-2zM22 17l-5 2 2 4 5-2m-6 1-4 3M5 10l5 4m1-10 2 7m6-6-1 4M3 18l5 1m5-2h.1M8 23h.1"/></svg>
+                    Welding
+                  </summary>
+                  <p>Follow a revised seam on the next version of a sheet metal bracket.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="13" cy="21" r="8"/><circle cx="13" cy="21" r="4"/><path d="M17 14l9-8 6 6-11 11M22 10l6 6M4 32h28M7 3v7M3.5 6.5h7M14 8v3m-1.5-1.5h3"/></svg>
+                    Surface finishing
+                  </summary>
+                  <p>Adapt a polishing pass to the curves of a new blade profile.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 12l14 7 14-7-14-7zM4 12v13l14 7 14-7V12M18 19v13M11 8.5l14 7V21M25 8.5l-14 7"/></svg>
+                    Kitting
+                  </summary>
+                  <p>Prepare different product kits from the same bins by changing the parts list.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M19 4l13 9M24 7l2-4m-4 3-4 6 9 6 4-6M18 12l-7 10 7 5 7-10M12 23l-3 3 4 3 3-3M11 28l-2 3M4 32h28"/></svg>
+                    Dispensing
+                  </summary>
+                  <p>Trace a new sealant path when the outline of an enclosure changes.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M12 3h12v15l-3 4h-6l-3-4zM12 8h12m-12 8h12M18 22v5M9 32v-2h18v2M4 32h28M15 30v-3h6v3m6-19q6 2 1 7m0-4v4h4"/></svg>
+                    Fastening
+                  </summary>
+                  <p>Reuse a fastening sequence on a cover with a different bolt pattern.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 4h8m-7 0v20a3 3 0 0 0 6 0V4M21 4h8m-7 0v20a3 3 0 0 0 6 0V4M8 13h6m8 5h6M3 32h30M5 32V16h3m6 0h8m6 0h3v16"/></svg>
+                    Lab automation
+                  </summary>
+                  <p>Switch vial formats between batches by changing the grip and rack positions.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>
+                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 12V6a2 2 0 0 1 2-2h6m12 0h6a2 2 0 0 1 2 2v6m0 12v6a2 2 0 0 1-2 2h-6m-12 0H6a2 2 0 0 1-2-2v-6M3 18q15-20 30 0-15 20-30 0z"/><circle cx="18" cy="18" r="5"/></svg>
+                    Machine vision
+                  </summary>
+                  <p>Locate a part in a new orientation and guide the gripper to its pickup point.</p>
+                </details>
+              </li>
+            </ul>
           </div>
         </section>
 
