@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="414" viewBox="0 0 1120 414" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to complete the same 49 placements</title>
+  <desc id="desc">Across 50 simulated attempts the handwritten program used 750.44 seconds of motion. The generated program with supervision used 739.02 seconds of motion and 569.715 seconds waiting for the model, for a total of 1,308.735 seconds. The chart includes unsuccessful attempts.</desc>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#101b34}
+    .kicker{font-family:'Courier New',monospace;font-size:17px;font-weight:bold;letter-spacing:1px;fill:#244bdf}
+    .heading{font-weight:bold;font-size:34px;letter-spacing:-.7px}
+    .label{font-size:23px;font-weight:bold}
+    .value{font-size:22px;font-weight:bold}
+    .motion{fill:white}
+    .note{fill:#4c5c74;font-size:18px}
+  </style>
+  <rect x="1" y="1" width="1118" height="412" rx="18" fill="#fafbff" stroke="#d7dfef" stroke-width="2"/>
+  <text class="kicker" x="42" y="41">YUGO ROBOTICS  /  RESEARCH 01</text>
+  <text class="kicker" x="1076" y="41" text-anchor="end">CaaP 0.1  /  MuJoCo</text>
+  <text class="heading" x="42" y="88">Time across 50 simulated placements</text>
+  <text class="label" x="42" y="139">Handwritten program</text>
+  <rect x="42" y="155" width="510.299" height="52" rx="4" fill="#244bdf"/>
+  <text class="value motion" x="60" y="188">750.4 s of motion</text>
+  <text class="value" x="1076" y="188" text-anchor="end">750.4 s</text>
+  <text class="label" x="42" y="252">Generated program with a model supervisor</text>
+  <rect x="42" y="268" width="502.534" height="52" rx="4" fill="#244bdf"/>
+  <rect x="544.534" y="268" width="387.406" height="52" rx="4" fill="#ffbe72"/>
+  <text class="value motion" x="60" y="301">739.0 s of motion</text>
+  <text class="value" x="563" y="301">569.7 s waiting for the model</text>
+  <text class="value" x="1076" y="301" text-anchor="end">1,308.7 s</text>
+  <path d="M42 348H1076" stroke="#d5dded"/>
+  <text class="note" x="42" y="382">Both completed the same 49 placements. Totals include the failed attempt and exclude program development.</text>
+</svg>

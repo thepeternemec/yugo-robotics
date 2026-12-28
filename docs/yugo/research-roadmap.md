@@ -3,22 +3,18 @@
 **Status: proposed research and validation work.** This document does not report
 completed experiments or production readiness.
 
-Yugo aims to turn Apple's AMP1 research into inspectable, on-premises robot
-software for bounded industrial tasks. The central question is whether a local
-model can author useful policies that a controlled runtime can execute
-reliably, with enough quality and operating benefit to justify deployment.
+Yugo builds on [Rok Benko’s CaaP](https://github.com/rokbenko/caap)
+and uses Apple’s AMP1 as a research baseline. Our central question is
+whether an engineer can adapt a tested skill to a second job faster than
+starting from scratch, while preserving the original job.
 
-## Next research question
+## Research notes
 
-Can the robot tell which parts of an instruction still hold after its last
-move? Start with [Yugo’s path to first on RoboLab-120](robolab-120.md) and
-the [12-task comparison](robolab-120-experiment.md). One model chooses
-every action in simulation. The first measure is full task success.
-
-Carry the useful checks into the [industrial protocol](industrial-validation.md)
-as candidate acceptance tests. For example, a placement should leave earlier
-parts in their assigned slots. Measure the time to approve a second job and
-retest the first one with the local runtime.
+**28 December 2026 · [When should a robot call the model?](robolab-120.md)**
+We examined 50 matched CaaP placements and 1,200 public RoboLab episodes.
+The [evidence](robolab-120-experiment.md) informs our plan to use
+GPT-6.3 Astra in simulation and measure the cost of recovery alongside
+full task success.
 
 ## Foundation and research boundary
 

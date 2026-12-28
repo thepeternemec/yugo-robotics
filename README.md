@@ -14,7 +14,7 @@
   <a href="https://yugorobotics.com/"><strong>Watch the simulation</strong></a> ·
   <a href="https://yugorobotics.com/technology">Technology</a> ·
   <a href="https://yugorobotics.com/benchmarks">Benchmarks</a> ·
-  <a href="docs/yugo/robolab-120.md">RoboLab-120 roadmap</a> ·
+  <a href="docs/yugo/robolab-120.md">Research note 01</a> ·
   <a href="#repository-guide">Repository guide</a> ·
   <a href="https://github.com/rokbenko/caap">CaaP origin</a>
 </p>
@@ -29,6 +29,12 @@ Yugo grew out of co-founder **[Rok Benko’s CaaP](https://github.com/rokbenko/c
 
 [Research origins](#research-origins) · [Customer interviews](#customer-interviews) · [System design](#technology) · [Worked example](#worked-example) · [Evaluation](#evaluation)
 
+> **28 December 2026 · [When should a robot call the model?](docs/yugo/robolab-120.md)**
+>
+> Two CaaP programs completed the same 49 of 50 simulated placements. The one with the faster median took **74% longer** across all attempts. We examined nine handovers to a model and what GPT-6.3 Astra could do before the robot starts work.
+>
+> Our goal is first place on [NVIDIA’s RoboLab-120 leaderboard](https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html?family=all). This note records our research before a Yugo submission. [Evidence and calculations](docs/yugo/robolab-120-experiment.md)
+
 ## Research origins
 
 On **2 December 2026**, Rok presented [CaaP 0.1 in Berlin](https://github.com/rokbenko/caap/tree/caap-0.1). In one MuJoCo experiment, the same model, Nemotron 3.5 Super VL with default reasoning, played two different roles. It either chose actions throughout an episode or wrote a reusable Python policy ahead of time.
@@ -41,14 +47,6 @@ On **2 December 2026**, Rok presented [CaaP 0.1 in Berlin](https://github.com/ro
 The saved program took **10.7 minutes to author**. The live agent’s time includes model waits. The saved program’s time covers motion alone. With ten trials per method and different failure rates, the table cannot tell a factory how many runs it takes to recover the engineering effort. [Original run report](https://github.com/rokbenko/caap/blob/caap-0.1/results/simulation/nemotron-default-reasoning/20261202-115149-pick_place_bowl/REPORT.md) · [CaaP development in Roboglot](https://github.com/rokbenko/roboglot/tree/main/docs/guides/caap)
 
 That upfront cost is the reason Yugo studies **skill reuse**. A program that runs quickly can still be expensive to change.
-
-## Road to RoboLab-120
-
-**Our research goal is first place on [NVIDIA’s RoboLab-120 leaderboard](https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html?family=all) for full task success with Default instructions.** Yugo has no published score yet.
-
-If a robot places two parts in a tray and knocks the first one out while placing the second, both moves can look successful. The kit is still incomplete. We want to test whether a model that keeps track of each part and checks what changed can finish more jobs than the same model using ordinary tool history.
-
-[Read the research direction](docs/yugo/robolab-120.md) · [Inspect the 12-task experiment](docs/yugo/robolab-120-experiment.md) · [See the factory validation plan](docs/yugo/industrial-validation.md)
 
 ## Customer interviews
 
