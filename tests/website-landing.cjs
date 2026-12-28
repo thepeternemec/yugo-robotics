@@ -59,22 +59,42 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.waitForFunction(() => document.querySelector('.hero-cell').factorySnapshot().elapsed > 200);
     const first = await page.locator('[data-hero-rotator]').innerText();
     await page.waitForFunction(text => document.querySelector('[data-hero-rotator]').innerText !== text, first, {timeout: 6000});
-    await page.locator('#applications').scrollIntoViewIfNeeded();
-    const skills=page.locator('#applications');
+
+    // Choose a pattern, sketch a stroke and clear the pad.
+    const sketch = page.locator('#applications');
+    await sketch.scrollIntoViewIfNeeded();
     await page.waitForSelector('#applications[data-render="ready"]');
     assert.equal(requests.filter(url=>url.includes('yam-v1.bin')).length,1,'Reuse the hero meshes');
-    assert.equal(await skills.locator('canvas').count(),1);
-    await skills.locator('.scene-play').click();
-    assert.equal(await skills.evaluate(el=>el.factorySnapshot().paused),true);
-    for(const [mode,expected] of [['path','160 mm'],['sync','900 ms'],['frame','35°']]) {
-      const detail=skills.locator('[data-mode="'+mode+'"]');
-      if(!await detail.evaluate(el=>el.open))await detail.locator('summary').click();
-      await page.waitForSelector('#applications[data-phase="'+mode+'"]');
-      await skills.locator('input').press('End');
-      assert.equal(await skills.locator('output').innerText(),expected);
-      assert.ok(await detail.locator('p').isVisible());
+    assert.equal(await sketch.locator('canvas').count(), 1);
+    assert.equal(await sketch.locator('details').count(), 0);
+    const sketchPlay = sketch.locator('.scene-play');
+    await sketchPlay.click();
+    assert.equal(await sketch.evaluate(el => el.factorySnapshot().paused), true);
+    await sketchPlay.click();
+    const line = sketch.locator('path.sketch-line');
+    assert.equal(await sketch.locator('button[data-pattern][aria-pressed]').count(), 3);
+    const paths = new Set();
+    for (const pattern of ['rosette', 'wave', 'spiral']) {
+      if (pattern !== 'rosette') await sketch.locator(`button[data-pattern="${pattern}"]`).click();
+      assert.equal(await sketch.getAttribute('data-pattern'), pattern);
+      assert.equal(await sketch.locator('button[data-pattern][aria-pressed="true"]').getAttribute('data-pattern'), pattern);
+      const d = await line.getAttribute('d');
+      assert.ok(d && !paths.has(d), `Distinct path for ${pattern}`);
+      paths.add(d);
     }
-    await skills.locator('.scene-play').click();
+    const pad = sketch.locator('svg.sketch-pad');
+    await pad.scrollIntoViewIfNeeded();
+    const {x, y, width, height: padHeight} = await pad.boundingBox();
+    await page.mouse.move(x + width * .25, y + padHeight * .35);
+    await page.mouse.down();
+    await page.mouse.move(x + width * .75, y + padHeight * .65, {steps: 12});
+    await page.mouse.up();
+    assert.equal(await sketch.getAttribute('data-pattern'), 'custom');
+    const stroke = await line.getAttribute('d');
+    assert.ok(stroke && !paths.has(stroke));
+    await sketch.locator('button[data-clear]').click();
+    assert.equal(await sketch.getAttribute('data-pattern'), 'empty');
+    assert.equal(await line.getAttribute('d'), '');
 
     // Six-step workflow and keyboard navigation.
     const workflow = [
@@ -100,9 +120,6 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.keyboard.press('ArrowUp'); assert.equal(await activeStep(page), 'log');
 
     assert.match(await workspace.locator('pre').innerText(), /path\.reflect\(center\)/);
-    const operation = page.locator('#applications article').first();
-    await operation.locator('summary').click();
-    assert.ok(await operation.locator('details[open] p').isVisible());
 
     // 3D pause control in the hero.
     await page.locator('.hero-cell').scrollIntoViewIfNeeded();
@@ -173,7 +190,6 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await page.locator('.cx-integration-icon').count(), 6);
     assert.equal(await page.locator('.step-icon').count(), 6);
     assert.equal(await page.locator('.motion-chart').count(), 1);
-    assert.equal(await page.locator('.application-use-cases article').count(), 3);
     assert.equal(await page.locator('.header-actions').count(), 1);
 
     // Responsive layout and control sizes.
@@ -215,7 +231,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     // Reduced motion keeps a still 3D view and disables the motion control.
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
-    assert.ok(await skills.locator('.scene-play').isDisabled());
+    assert.ok(await sketchPlay.isDisabled());
     await lesson.locator('[value="color"]').check();
     const colors = await arrangement();
     assert.ok(colors.slice(0,4).every(part => part.startsWith('blue')));
@@ -238,15 +254,17 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.ok(await fallback.locator('[data-result="color"]').isHidden());
     await fallback.locator('[data-result="shape"] img').evaluate(img => img.decode());
     assert.ok(await fallback.locator('[data-top-view]').isHidden());
-    const staticStudy=fallback.locator('#applications');
-    await staticStudy.locator('[data-mode="sync"] summary').click();
-    assert.ok(await staticStudy.locator('img[src$="study-sync.webp"]').isVisible());
-    assert.ok(await staticStudy.locator('input').isHidden());
+    const staticSketch = fallback.locator('#applications');
+    const preview = staticSketch.locator('img.factory-fallback');
+    await preview.scrollIntoViewIfNeeded();
+    assert.ok(await preview.isVisible());
+    await preview.evaluate(img => img.decode());
+    assert.equal(await staticSketch.locator('button:visible, .sketch-pad:visible').count(), 0);
     await noJs.close();
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, interactive toolpaths, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
+    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, interactive sketch, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

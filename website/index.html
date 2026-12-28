@@ -71,10 +71,10 @@
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <script src="/hero-signal.js?v=skills-2" defer></script>
     <link rel="modulepreload" href="/duet.js?v=1" />
-    <script type="module" src="/factory-3d.js?v=skills-1"></script>
+    <script type="module" src="/factory-3d.js?v=sketch-1"></script>
     <script type="module" src="/lesson-3d.js?v=1"></script>
     <link rel="stylesheet" href="/studio.css?v=tasks-1" />
-    <link rel="stylesheet" href="/skills-3d.css?v=1" />
+    <link rel="stylesheet" href="/sketch.css?v=1" />
     <noscript
       ><style>
         .menu-toggle,
@@ -333,51 +333,38 @@
           <p class="model-credit">3D simulations · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
         </section>
 
-        <section id="applications" data-render="fallback" data-skill="path">
-          <div class="section-heading">
-            <span class="section-index">02 / Skill adaptation</span>
-            <h2>Motion planning <em>in 3D.</em></h2>
-            <p>Teach a path relative to the workpiece. Yugo translates that path into joint motion for each arm. Your team can adjust the program and run it entirely on premises.</p>
+        <section id="applications" data-render="fallback" data-pattern="rosette" aria-labelledby="sketch-title">
+          <div class="section-heading" data-reveal>
+            <span class="section-index">02 / Teach by drawing</span>
+            <h2 id="sketch-title">You draw. <em>The robot follows.</em></h2>
+            <p><span class="sketch-invite">Draw a line or pick a pattern. </span>Watch a simulated robot trace the path, just as a dispensing tool would follow a seam to apply sealant.</p>
           </div>
-          <div class="application-use-cases">
-            <div class="skill-choices">
-              <article>
-                <details open name="skill" data-mode="path">
-                  <summary><h3><span aria-hidden="true">01</span>Tool trajectory</h3></summary>
-                  <p>Adjust the height of the middle waypoint. The tool follows a new arc between the same two endpoints.</p>
-                </details>
-              </article>
-              <article>
-                <details name="skill" data-mode="sync">
-                  <summary><h3><span aria-hidden="true">02</span>Dual-arm timing</h3></summary>
-                  <p>Mirror the path across the cell. Delay the second arm to stagger the two motions, or set the delay to zero to move in sync.</p>
-                </details>
-              </article>
-              <article>
-                <details name="skill" data-mode="frame">
-                  <summary><h3><span aria-hidden="true">03</span>Coordinate frames</h3></summary>
-                  <p>Rotate the fixture to see the same path in a new position. The dashed arc shows the original path. Check reach and clearance before deploying to another robot.</p>
-                </details>
-              </article>
+          <div class="sketch-lab" data-reveal>
+            <div class="sketch-editor">
+              <div class="sketch-head">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15zM14 6l4 4M5 15l4 4"/></svg>Your sketch</span>
+                <button type="button" data-clear>Clear</button>
+              </div>
+              <svg class="sketch-pad" viewBox="0 0 320 240" role="img" aria-label="Drawing area. Draw a continuous line or choose a pattern below.">
+                <path class="sketch-line" d="" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="sketch-tip" r="6" fill="currentColor" stroke="white" stroke-width="2"/>
+                <text x="160" y="125" text-anchor="middle">Draw here</text>
+              </svg>
+              <div class="sketch-patterns" role="group" aria-label="Choose a path">
+                <button type="button" data-pattern="rosette" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 320 240"><path/></svg>Bloom</button>
+                <button type="button" data-pattern="wave" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 320 240"><path/></svg>Wave</button>
+                <button type="button" data-pattern="spiral" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 320 240"><path/></svg>Spiral</button>
+              </div>
             </div>
-            <div class="skill-display">
-              <div class="skill-view factory-viewport">
-                <img class="factory-fallback" src="/assets/study-path.webp" width="1400" height="1000" alt="Robot tool following a raised arc between fixed endpoints" loading="lazy" />
-                <img class="factory-fallback" src="/assets/study-sync.webp" width="1400" height="1000" alt="Two robots following mirrored arcs with a timing offset" loading="lazy" />
-                <img class="factory-fallback" src="/assets/study-frame.webp" width="1400" height="1000" alt="A toolpath rotated with the fixture relative to the original path" loading="lazy" />
-                <canvas class="factory-canvas" tabindex="0" role="img" aria-label="Robot tool following a raised arc. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
-                <span class="skill-label">3D simulation</span>
-                <span class="skill-coords" title="Tool centre point relative to the first arm’s base" aria-hidden="true">TCP<span>X</span><b></b><span>Y</span><b></b><span>Z</span><b></b> mm</span>
-                <button type="button" class="scene-play" disabled aria-label="Pause simulation"></button>
-              </div>
-              <div class="skill-adjust">
-                <label for="skill-value">Arc height</label>
-                <input type="range" id="skill-value" min="40" max="160" step="5" value="120" />
-                <output for="skill-value">120 mm</output>
-              </div>
+            <div class="sketch-scene factory-viewport">
+              <img class="factory-fallback" src="/assets/sketch-robot.webp" width="1440" height="1080" alt="A black robotic arm tracing a blue flower with a dispensing tool" loading="lazy" />
+              <canvas class="factory-canvas" tabindex="0" role="img" aria-label="Robot tracing the selected path. Drag or use arrow keys to rotate. Press Home to reset the view."></canvas>
+              <span class="sketch-caption">3D simulation</span>
+              <button type="button" class="scene-play" disabled aria-label="Pause simulation"></button>
             </div>
           </div>
         </section>
+
         <section id="cell">
           <div class="section-heading">
             <span class="section-index">03 / Hardware</span>

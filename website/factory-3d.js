@@ -13,17 +13,18 @@ if (host) {
     const models=initializeFactory(host, {buffer:await response.arrayBuffer(), cover, duet});
     // The below-fold study reuses the decoded meshes. Load its renderer
     // only as the section approaches the viewport.
-    const panel=document.querySelector('#applications .skill-display')?.closest('section');
+    const panel=document.querySelector('#applications[data-pattern]');
     if(panel) {
+      panel.dataset.render='pending';
       const near=new IntersectionObserver(async ([entry])=>{
         if(!entry.isIntersecting)return;
         near.disconnect();
         try {
-          const skills=await import('./skills-3d.js?v=1');
+          const skills=await import('./sketch-3d.js?v=1');
           initializeFactory(panel,{skills,models});
         } catch(error) {
           panel.dataset.render='fallback';
-          console.warn('Using the still toolpaths.',error);
+          console.warn('Using the still drawing.',error);
         }
       },{rootMargin:'350px'});
       near.observe(panel);
@@ -286,9 +287,9 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
   let start, duration, study;
   function selectStudy() {
     if(lesson) {
-      azimuth=home.azimuth=-.33;
-      elevation=home.elevation=.345;
-      start=.22;
+      azimuth=home.azimuth=lesson.azimuth ?? -.33;
+      elevation=home.elevation=lesson.elevation ?? .345;
+      start=lesson.start ?? .22;
       duration=lesson.period;
       study=lesson.draw;
       return;
@@ -369,7 +370,7 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
     if(lesson)play.setAttribute('aria-label',paused?'Play simulation':'Pause simulation');
     play.innerHTML=paused||motionReduced||lost?playIcon:pauseIcon;
     host.classList.toggle('motion-running',running());host.closest('.hero')?.classList.toggle('motion-paused',!running());
-    if(motionReduced) {elapsed=0;drawPose(start);}
+    if(motionReduced) {elapsed=0;drawPose(lesson?.still ?? start);}
     render();if(running())request=requestAnimationFrame(tick);
   }
   function resize() {
@@ -378,8 +379,13 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
     camera.updateProjectionMatrix();
     render();
   }
-  if(lesson)host.addEventListener('skillchange',()=>{
-    drawPose((start+elapsed/duration)%1);
+  if(lesson)host.addEventListener('skillchange',event=>{
+    if(event.detail?.restart) {
+      elapsed=0;
+      start=0;
+      duration=lesson.period;
+    }
+    drawPose(paused && event.detail?.restart ? lesson.still : (start+elapsed/duration)%1);
     if('held' in lesson)sync();
     else render();
   });
