@@ -15,143 +15,184 @@
   <a href="https://yugorobotics.com/technology">Technology</a> ·
   <a href="https://yugorobotics.com/benchmarks">Benchmarks</a> ·
   <a href="#repository-guide">Repository guide</a> ·
-  <a href="https://yugorobotics.com/about">About us</a>
+  <a href="https://github.com/rokbenko/caap">CaaP origin</a>
 </p>
 
-**Yugo turns work instructions into Python skills for industrial robots.** We use GPT-6.3 Astra during training to develop and evaluate those skills. Your team tests the program on your equipment, approves it and runs it **entirely on premises**.
+# Yugo Labs
 
-Yugo works with robotic arms from different brands through their controller interfaces. You can keep your existing robots and adapt a tested skill when a part, fixture or production order changes.
+**How much of a robot’s first job can we reuse when we teach it a second one?**
 
-## See a skill in action
+Yugo Robotics builds software for teams commissioning a new robotic arm or giving an existing arm multiple jobs. An engineer can adapt a Python skill across robot brands, review the change and run the approved program **entirely on premises**.
 
-> Load the housing, fit the insert and advance the line only if the insert sits flush.
+Yugo grew out of co-founder **[Rok Benko’s CaaP](https://github.com/rokbenko/caap)** (Code as a Policy). That project asked whether a language model could write a program once and then leave the motion loop. Interviews with factory teams gave us a second question. How quickly can a plant change that program while keeping a working process intact?
 
-<p align="center">
-  <a href="https://yugorobotics.com/"><img src="website/assets/flexible-cell.webp" alt="Open the Yugo simulation of two robotic arms assembling and checking a part" width="720"></a>
-</p>
+[Research origins](#research-origins) · [Customer interviews](#customer-interviews) · [System design](#technology) · [Worked example](#worked-example) · [Evaluation](#evaluation)
 
-[Watch the assembly simulation →](https://yugorobotics.com/) One arm loads the housing while the other picks up the insert. Once the first arm clears the fixture, the second fits the insert. The example program below holds the assembly for review if the gauge detects a raised edge.
+## Research origins
 
-<details>
-<summary><strong>See the illustrative Python policy</strong></summary>
+On **2 December 2026**, Rok presented [CaaP 0.1 in Berlin](https://github.com/rokbenko/caap/tree/caap-0.1). In one MuJoCo experiment, the same model, Nemotron 3.5 Super VL with default reasoning, played two different roles. It either chose actions throughout an episode or wrote a reusable Python policy ahead of time.
 
-A policy is the program that coordinates a task. This example shows the sequence in the simulation. Each installation needs its own controller connections, tooling and checks.
+| CaaP 0.1 experiment | Successful trials | Mean time per successful episode | Mean model calls per episode |
+| --- | ---: | ---: | ---: |
+| Model selects actions during execution | 6/10 | 75.4 s | 6.9 |
+| Robot executes the saved program | 9/10 | 17.6 s | 0 |
 
-```python
-with cell.parallel():
-    left.load(housing)
-    right.pick(insert)
+The saved program took **10.7 minutes to author**. The table reports execution time only for successful episodes and excludes preparation. With ten trials per method and different failure rates, the table cannot tell a factory how many runs it takes to recover the engineering effort. [Original measurements and limitations](https://github.com/rokbenko/caap/blob/caap-0.1/README.md#results) · [CaaP development in Roboglot](https://github.com/rokbenko/roboglot/tree/main/docs/guides/caap)
 
-left.retract()
-right.fit(insert)
-right.retract()
+That upfront cost is the reason Yugo studies **skill reuse**. A program that runs quickly can still be expensive to change.
 
-if gauge.seated():
-    line.advance()
-else:
-    cell.hold()
-```
+## Customer interviews
 
-</details>
+When we asked factory teams where they would use Yugo, they drew a clear line. If an arm already did one job reliably, they would keep its program. They saw value when commissioning a new arm or asking an installed arm to switch between jobs.
 
-The [browser simulation](https://yugorobotics.com/) illustrates the workflow. Hardware demos are coming soon.
+Teams at large automotive manufacturers gave us a second constraint. They could not send production instructions to a cloud model. That requirement shaped the architecture. A plant must be able to revise, approve and execute a skill locally, including after a cold restart.
+
+The interview findings informed the following design cases and proposed tests. **One pilot is in progress.**
+
+| Decision on the factory floor | What we would change | What would count as progress |
+| --- | --- | --- |
+| Keep a proven single-task arm | Leave its production program in place. Use its behavior as a baseline if the job changes. | The original job still passes its acceptance tests after a changeover. |
+| Give the same arm a second task | Reuse its controller connection, calibrated frames and compatible skills. Version the new path separately. | Less engineering time to the first approved run, including review and rework. |
+| Commission a different robot brand | Carry over the task specification and tests. Bind the skill to the new controller and revalidate the motion. | Less commissioning effort than programming the same task from scratch. |
+| Keep production inside the plant | Keep task authoring, review, execution and logs on the factory network. | Complete a task change and a restart with external network access blocked. |
 
 ## Technology
 
-### How a model improvement reaches the factory
+<p align="center">
+  <img src="docs/yugo/images/policy-lifecycle.svg" width="100%" alt="Yugo's proposed local architecture. A task change produces candidate Python. Approval binds it to a robot profile. The runtime exchanges commands and feedback with the controller without calling a model.">
+</p>
 
-We use [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) to help write and evaluate robot programs. When a new model becomes available, we can revisit a specific failure, such as a missed pick after a tray shifts. **A model release never changes the program running on your line automatically.**
+**A release binds one program revision to one robot configuration.** A waypoint expressed in the base frame of one arm may be unreachable on another. Reuse starts with the task constraints. The target arm’s coordinate frames, tool geometry, calibration and controller semantics determine the executable trajectory.
 
-| Stage | What happens |
+| Stage | Design contract |
 | --- | --- |
-| Define the task | An operator describes the job, the available tools and what a good part looks like. |
-| Develop the skill | Engineers use the model to draft or revise Python code that calls the skills available on the cell. |
-| Test and approve | The team compares the candidate with the current program, tests part variations and recovery, then approves a version for the cell. |
-| Run locally | The approved program reads sensors, commands the robot through its controller, checks the result and logs each cycle. |
+| Author | Turn a requested change and a saved skill into a reviewable Python diff. Limit available operations to the cell’s declared capabilities. |
+| Bind | Resolve frames, units, tool offsets and controller commands. Reject an unsupported operation before proposing a run. |
+| Validate | Pin the code revision, adapter version, calibration and test cases. Replay normal operation, delayed feedback and interrupted runs. Require approval for the resulting configuration. |
+| Execute | The approved program sequences local controller calls and evaluates feedback. The controller handles trajectory execution. A fault can pause the task and produce a local trace for review. |
 
-**On the factory network**, production policy generation, review and execution stay on site. Images, instructions, robot state and logs stay inside the plant. The motion loop makes no live calls to Astra or the cloud.
+We use **GPT-6.3 Astra** during skill development and evaluation. Customer instructions require a local authoring backend in the on-premises design. Updating a development model does not change a released program.
 
-### Why use code for repeatable work?
+The local policy can still respond to feedback. A timing deviation can select a predefined pause branch without asking a language model to interpret the deviation. An engineer reviews the trace before changing the policy.
 
-For a repeatable job, Yugo can run an approved program in place of asking a vision-language-action (VLA) model to predict each move. An engineer can inspect the exact condition that stops the line and test a change before releasing it.
+### Code lineage
 
-![Yugo’s Python program achieved 4.3 times the motion speed of a VLA baseline on one simulated task.](docs/yugo/images/motion.svg)
+The design originated in CaaP. The [GitHub fork](https://github.com/thepeternemec/yugo-robotics) preserves Apple’s [AMP1 research implementation](https://github.com/apple-aiml-research/ml-amp). In the [research agent loop](src/amp/agents/loop.py), a model can alternate between reasoning and tool execution during an episode. Yugo moves the revision of the policy outside repeated execution.
 
-**Yugo motion comparison.** On [one simulated task](https://yugorobotics.com/technology#benchmark), Yugo reported **4.3× faster motion** than the VLA baseline. The comparison covers motion time only. Hardware speed, full cycle time and accepted parts per hour still need validation on the physical cell.
+The public tree contains the research harness, validation plans and browser demonstration. **The production runtime and site-specific controller adapters are outside this repository.** The [research model configuration](docs/models.md) supports external providers, so a research run can have a different network boundary.
 
-### What the training model scored
+## Worked example
 
-![On AA-Robotics v0.1, GPT-6.3 Astra scored 96 out of 100 and GPT-6.2 Astra scored 79.](docs/yugo/images/astra.svg)
+> Mirror the left arm’s movement on the right. Keep them in sync.
 
-**Independent model evaluation.** [Artificial Analysis](https://x.com/ArtificialAnlys/status/2131542968603668871) reported **96/100** for GPT-6.3 Astra on [AA-Robotics v0.1](https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics). That score describes the model. We assess each Yugo installation separately against the customer’s parts and process.
+<p align="center">
+  <a href="https://yugorobotics.com/"><img src="website/assets/arm-motion.webp" width="660" alt="Two arms following mirrored paths in Yugo’s interactive motion study"></a>
+</p>
 
-### Research foundation
+[Rotate the simulation](https://yugorobotics.com/) · [Simulate timing drift](https://yugorobotics.com/technology#runtime) · [Read the browser implementation](website/factory-3d.js)
 
-Yugo is commercializing the code-based approach demonstrated in Apple’s [On Agentic Manipulation Policies (AMP1)](https://apple-aiml-research.github.io/ml-amp/). Yugo adds the controller integrations, task tests, approval process and local execution needed to deploy a skill on a particular cell.
+The visualization drives both arms from a shared path parameter. Two physical controllers can follow geometrically correct paths and still arrive at corresponding points at different times.
+
+For a plane through point $c$ with unit normal $n$, the reflection matrix is $H = I - 2nn^\top$. With both tool positions expressed in one calibrated frame and sampled on a common clock, define the synchronous error
+
+```math
+e(t) = \left\|p_R(t) - \left[c + H\left(p_L(t)-c\right)\right]\right\|_2.
+```
+
+This measures position at matched times. It mixes spatial error with timing skew. Compare timestamps at paired waypoints separately, and report clock uncertainty. The reflection has determinant $-1$, so applying it directly to a rotation matrix would produce an invalid tool orientation. A controller needs a valid orientation in $SO(3)$ and a feasible joint trajectory.
 
 <details>
-<summary><strong>Explore the five research benchmarks and proposed Yugo hardware tests</strong></summary>
+<summary><strong>Run a synthetic timing experiment with standard Python</strong></summary>
 
-The scores below come from [Apple’s research](https://apple-aiml-research.github.io/ml-amp/#benchmarks). The final column describes the physical tests we plan to run.
+The right arm follows the same reflected line with a 40 ms delay. Both paths have identical endpoints after both arms finish. At 90 mm/s, the largest synchronous error is 3.6 mm.
 
-| Benchmark | Research result | Proposed Yugo test |
+```python
+from math import dist, isclose
+
+def left(t):
+    return (-300 + 90 * min(1.0, max(0.0, t)), 0, 100)  # mm
+
+def mirror(point):
+    x, y, z = point
+    return (-x, y, z)
+
+def peak_error(delay):
+    times = (i / 1000 for i in range(1101))
+    return max(dist(mirror(left(t)), mirror(left(t - delay))) for t in times)
+
+assert peak_error(0) == 0
+assert isclose(peak_error(0.040), 3.6)
+print(f"{peak_error(0.040):.1f} mm")
+```
+
+This calculation uses synthetic coordinates only. It issues no robot commands. On hardware, log timestamped poses and preserve failed and interrupted runs alongside successes.
+
+</details>
+
+## Evaluation
+
+**Primary endpoint — elapsed time from a new instruction to the first approved run.** Compare Yugo with the plant’s current tools on matched changes. Hold the robot, acceptance criteria and operating limits fixed. Counterbalance which method the team uses first to reduce practice effects.
+
+Agree on a time budget $B$ before testing. For each task $i$ and method $m$, record time to approval $T_{i,m}$, including authoring, testing, review and retries. Set $T_{i,m}=\infty$ if approval never occurs within the budget. Estimate the paired difference in time spent waiting for approval, capped at $B$.
+
+```math
+\widehat{\Delta}_B = \frac{1}{N}\sum_{i=1}^{N}
+\left[\min(T_{i,\mathrm{baseline}}, B) - \min(T_{i,\mathrm{Yugo}}, B)\right]
+```
+
+A positive value favors Yugo. Two failures contribute zero to the difference, so report the approval rate by the deadline alongside the estimate. Track engineering hours separately. Estimate uncertainty by resampling paired tasks, keeping repeated cycles of the same program together.
+
+### Evidence by source
+
+| Evidence | What it measures | What remains open |
+| --- | --- | --- |
+| [CaaP 0.1](https://github.com/rokbenko/caap/blob/caap-0.1/README.md#results) | Successful episode duration with a live agent or a saved policy | Transfer across tasks and controllers |
+| [Yugo simulation](https://yugorobotics.com/technology#benchmark) | Founder-reported **4.3× faster motion** than a VLA baseline on one simulated task | Independent reproduction, full cycle time and hardware throughput |
+| [AA-Robotics v0.1](https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics) | [Reported model score](https://x.com/ArtificialAnlys/status/2131542968603668871) of 96/100 for GPT-6.3 Astra | Performance of any particular deployed skill |
+
+<details>
+<summary><strong>Five research benchmarks and the corresponding Yugo experiments</strong></summary>
+
+The percentages are task success rates from the [published research](https://apple-aiml-research.github.io/ml-amp/#benchmarks). The first four use AMP1 with Gemini 4 Argon. RoboLab-120 uses default instructions. RoboDojo reports AMP1+ after practice.
+
+| Suite | Success | Proposed on-premises experiment |
 | --- | ---: | --- |
-| RoboLab-120 | 85.6% | Rephrase a sorting instruction and check that the arm leaves flagged parts behind. |
-| LIBERO-PRO | 95.2% | Move a tray and measure first-attempt placement success. |
-| robosuite | 100% | Check whether two arms can seat a seal within tolerance. |
-| BEHAVIOR-1K | 96% | Shift a sample rack and measure placement error. |
-| RoboDojo | 84.1% | Present a tilted insert and time recovery after practice. |
+| RoboLab-120 | 85.6% | Rephrase the same path change and measure first-draft agreement with the task specification. |
+| LIBERO-PRO | 95.2% | Adapt a saved route and measure time to first approval. |
+| robosuite | 100% | Mirror a motion and measure timing skew between controllers. |
+| BEHAVIOR-1K | 96% | Transfer a skill to another workstation and record engineering hours. |
+| RoboDojo | 84.1% | Test a revised policy against previously unseen timing faults. |
 
-RoboLab-120 uses the paper’s default instruction setting. RoboDojo reports AMP1+ after practice. [Compare the methods and conditions →](https://yugorobotics.com/benchmarks)
+[Explore the five charts](https://yugorobotics.com/benchmarks) · [Read the experimental plan](docs/yugo/research-roadmap.md)
 
 </details>
 
 ## Deployment
 
-Start with a job that changes often. For a new tray layout, the team might keep the gripper commands, update the pick positions and rerun the placement tests. A second station can reuse that work after engineers check its controller, tooling, calibration and clearances.
+Our proposed commercial model covers initial task training and a software subscription based on working hours per robot. The first deployment should establish whether a second task takes less effort to commission while preserving the original job.
 
-| Application | What to verify on site |
-| --- | --- |
-| Assembly and inspection | Fit quality, cycle time and how the cell handles a failed check |
-| Kitting and sorting | Part selection, kit completeness and missing parts |
-| Pick and place | Position tolerance and recovery when the destination is occupied |
-| Machine tending | Fixture seating, machine signals and recovery after an interruption |
-
-For lights-out operation, the cell also needs reliable part supply, sensing, lighting and a way to call for assistance. The robot controller, interlocks and emergency stops remain part of the equipment’s control system. See the [industrial validation plan](docs/yugo/industrial-validation.md).
-
-### Business model
-
-Yugo combines **task training** with a **software subscription** based on agreed working hours per robot. Customers can start with one task on existing equipment and expand to compatible robots as they validate additional jobs. We scope each deployment around the equipment, tooling and work involved.
-
-[Plan a deployment](https://yugorobotics.com/#pilot) · [Contact Yugo](mailto:contact@yugorobotics.com) · [Read the journal](https://yugorobotics.com/blog)
+[Discuss a deployment](mailto:contact@yugorobotics.com) · [Industrial validation protocol](docs/yugo/industrial-validation.md) · [Customer discovery plan](docs/yugo/go-to-market.md)
 
 ## Repository guide
 
-This repository includes the public website, interactive workcell and preserved research implementation. The production robot runtime and site-specific controller integrations are supplied as part of a deployment.
-
-| Path | Start here for |
+| Path | What to inspect |
 | --- | --- |
-| [`src/amp/`](src/amp/) · [Upstream README](README-AMP1.md) | Research code for perception, planning, motion and evaluation |
-| [`docs/yugo/`](docs/yugo/) | [Technical roadmap](docs/yugo/research-roadmap.md), [deployment tests](docs/yugo/industrial-validation.md) and [go-to-market notes](docs/yugo/go-to-market.md) |
-| [`website/`](website/) · [`website-source/partials/`](website-source/partials/) | Public pages, shared navigation, simulation and browser pitch |
-| [`tests/`](tests/) | Browser checks for the website and pitch |
+| [Research README](README-AMP1.md) · [Quickstart](docs/quickstart.md) | Linux, Python 3.11, GPU and simulator requirements |
+| [Agent loop](src/amp/agents/loop.py) · [Trace reader](src/amp/trace/reader.py) | Model time, tool time and episode events. Tool time includes more than physical motion. |
+| [Robot contracts](src/amp/contracts/robot.py) · [Harness reference](src/amp/harnesses/amp1_basic/reference.md) | Backend interfaces and the operations exposed to the research agent |
+| [Reproduction guide](docs/reproducing-the-paper.md) · [Pinned dependencies](docs/reproducibility.md) | Benchmark setup and evaluation procedure |
+| [Website](website/) · [Shared page components](website-source/partials/) · [Tests](tests/) | Public product pages, motion study and browser checks |
 
-### Run the website locally
-
-From the repository root, serve the static files and open [localhost:4173](http://localhost:4173/).
+To view the motion study locally, run this from the repository root and open [localhost:4173](http://localhost:4173/).
 
 ```bash
 python3 -m http.server 4173 --directory website
 ```
 
-### Run the research code
-
-Start with the [research quickstart](docs/quickstart.md) for Linux, Python 3.11, NVIDIA GPU and simulator requirements. The research setup uses [configurable model endpoints](docs/models.md), which can include external providers. Review those settings before running [evaluations](docs/reproducing-the-paper.md).
-
 ## License and credits
+
+Yugo Robotics was co-founded by **Peter Nemec** and **Rok Benko**. [About the founders](https://yugorobotics.com/about) · [Report an issue](https://github.com/thepeternemec/yugo-robotics/issues)
 
 See the [license](LICENSE), [acknowledgements](ACKNOWLEDGEMENTS) and [research citation](CITATION.cff). The simulation uses [I2RT YAM geometry under the MIT license](website/assets/yam-license.txt). Website fonts and Three.js retain their included notices.
 
 Yugo Robotics is independent of Apple. Apple does not operate or endorse Yugo.
-
-[Report an issue](https://github.com/thepeternemec/yugo-robotics/issues)
