@@ -60,8 +60,21 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     const first = await page.locator('[data-hero-rotator]').innerText();
     await page.waitForFunction(text => document.querySelector('[data-hero-rotator]').innerText !== text, first, {timeout: 6000});
     await page.locator('#applications').scrollIntoViewIfNeeded();
-    assert.equal(await page.locator('.operation-photo').count(), 3);
-    await page.waitForFunction(() => [...document.querySelectorAll('.operation-photo')].every(img => img.naturalWidth > 0), null, {timeout:5000});
+    const skills=page.locator('#applications');
+    await page.waitForSelector('#applications[data-render="ready"]');
+    assert.equal(requests.filter(url=>url.includes('yam-v1.bin')).length,1,'Reuse the hero meshes');
+    assert.equal(await skills.locator('canvas').count(),1);
+    await skills.locator('.scene-play').click();
+    assert.equal(await skills.evaluate(el=>el.factorySnapshot().paused),true);
+    for(const [mode,expected] of [['path','160 mm'],['sync','900 ms'],['frame','35°']]) {
+      const detail=skills.locator('[data-mode="'+mode+'"]');
+      if(!await detail.evaluate(el=>el.open))await detail.locator('summary').click();
+      await page.waitForSelector('#applications[data-phase="'+mode+'"]');
+      await skills.locator('input').press('End');
+      assert.equal(await skills.locator('output').innerText(),expected);
+      assert.ok(await detail.locator('p').isVisible());
+    }
+    await skills.locator('.scene-play').click();
 
     // Six-step workflow and keyboard navigation.
     const workflow = [
@@ -177,6 +190,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     // Reduced motion keeps a still 3D view and disables the motion control.
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
+    assert.ok(await skills.locator('.scene-play').isDisabled());
     await page.emulateMedia({reducedMotion:'no-preference'});
 
     // No JavaScript: static workcell and CSS-only mobile navigation.
@@ -189,11 +203,15 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await fallback.locator('.menu-toggle').evaluate(el => getComputedStyle(el).display), 'none');
     assert.match(await fallback.locator('#workflow-content').innerText(), /Mirror the left arm/);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const staticStudy=fallback.locator('#applications');
+    await staticStudy.locator('[data-mode="sync"] summary').click();
+    assert.ok(await staticStudy.locator('img[src$="study-sync.webp"]').isVisible());
+    assert.ok(await staticStudy.locator('input').isHidden());
     await noJs.close();
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: six workflow steps, keyboard navigation, operation details, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
+    console.log('PASS: six workflow steps, keyboard navigation, interactive toolpaths, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

@@ -65,15 +65,15 @@
     <link rel="stylesheet" href="/assembly.css?v=single-cell" />
     <style>
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
-      #applications .operation-photo {display:block;width:100%;height:auto;border-radius:9px}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=landing-motion-3" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <script src="/hero-signal.js?v=skills-2" defer></script>
     <link rel="modulepreload" href="/duet.js?v=1" />
-    <script type="module" src="/factory-3d.js?v=duet-1"></script>
+    <script type="module" src="/factory-3d.js?v=skills-1"></script>
     <link rel="stylesheet" href="/studio.css?v=1" />
+    <link rel="stylesheet" href="/skills-3d.css?v=1" />
     <noscript
       ><style>
         .menu-toggle,
@@ -363,34 +363,52 @@
 <span class="op-release">log.save(run.result)</span></code></pre>
             </div>
           </div>
-          <p class="model-credit">Hero simulation · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
+          <p class="model-credit">3D simulations · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
         </section>
 
-        <section id="applications">
+        <section id="applications" data-render="fallback" data-skill="path">
           <div class="section-heading">
-            <span class="section-index">02 / Adaptability</span>
-            <h2>One skill. <em>Many ways to use it.</em></h2>
-            <p>When the job changes, your team can start from a motion it has already taught.</p>
+            <span class="section-index">02 / Skill adaptation</span>
+            <h2>Motion planning <em>in 3D.</em></h2>
+            <p>Teach a path relative to the workpiece. Yugo translates that path into joint motion for each arm. Your team can adjust the program and run it entirely on premises.</p>
           </div>
           <div class="application-use-cases">
-            <article>
-              <img class="operation-photo" src="/assets/skill-path.svg" width="600" height="400" alt="A new curved path between the same two endpoints" loading="lazy" />
-              <h3><span aria-hidden="true">01</span>Change the path</h3>
-              <p>Ask the arm to take a wider turn while keeping the same start and end points.</p>
-              <details><summary aria-label="More about changing a path"></summary><p>Review the new route against the arm’s reach and the boundaries of its workspace before approving the change.</p></details>
-            </article>
-            <article>
-              <img class="operation-photo" src="/assets/skill-sync.svg" width="600" height="400" alt="Two mirrored paths with matching timing marks" loading="lazy" />
-              <h3><span aria-hidden="true">02</span>Coordinate two arms</h3>
-              <p>Mirror a motion on a second arm and set when the two should move together.</p>
-              <details><summary aria-label="More about coordinating arms"></summary><p>Each arm follows its own path. The shared program defines when to start, when to wait and what to do if either arm falls behind.</p></details>
-            </article>
-            <article>
-              <img class="operation-photo" src="/assets/skill-transfer.svg" width="600" height="400" alt="The same motion mapped onto three different workspaces" loading="lazy" />
-              <h3><span aria-hidden="true">03</span>Reuse a skill</h3>
-              <p>Bring the skill to another workstation, even when the arm is a different brand.</p>
-              <details><summary aria-label="More about reusing skills"></summary><p>Keep the instructions and success criteria. Adapt the path to the new arm’s reach, tooling and controller, then validate it on site.</p></details>
-            </article>
+            <div class="skill-choices">
+              <article>
+                <details open name="skill" data-mode="path">
+                  <summary><h3><span aria-hidden="true">01</span>Tool trajectory</h3></summary>
+                  <p>Adjust the height of the middle waypoint. The tool follows a new arc between the same two endpoints.</p>
+                </details>
+              </article>
+              <article>
+                <details name="skill" data-mode="sync">
+                  <summary><h3><span aria-hidden="true">02</span>Dual-arm timing</h3></summary>
+                  <p>Mirror the path across the cell. Delay the second arm to stagger the two motions, or set the delay to zero to move in sync.</p>
+                </details>
+              </article>
+              <article>
+                <details name="skill" data-mode="frame">
+                  <summary><h3><span aria-hidden="true">03</span>Coordinate frames</h3></summary>
+                  <p>Rotate the fixture to see the same path in a new position. The dashed arc shows the original path. Check reach and clearance before deploying to another robot.</p>
+                </details>
+              </article>
+            </div>
+            <div class="skill-display">
+              <div class="skill-view factory-viewport">
+                <img class="factory-fallback" src="/assets/study-path.webp" width="1400" height="1000" alt="Robot tool following a raised arc between fixed endpoints" loading="lazy" />
+                <img class="factory-fallback" src="/assets/study-sync.webp" width="1400" height="1000" alt="Two robots following mirrored arcs with a timing offset" loading="lazy" />
+                <img class="factory-fallback" src="/assets/study-frame.webp" width="1400" height="1000" alt="A toolpath rotated with the fixture relative to the original path" loading="lazy" />
+                <canvas class="factory-canvas" tabindex="0" role="img" aria-label="Robot tool following a raised arc. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
+                <span class="skill-label">3D simulation</span>
+                <span class="skill-coords" title="Tool centre point relative to the first arm’s base" aria-hidden="true">TCP<span>X</span><b></b><span>Y</span><b></b><span>Z</span><b></b> mm</span>
+                <button type="button" class="scene-play" disabled aria-label="Pause simulation"></button>
+              </div>
+              <div class="skill-adjust">
+                <label for="skill-value">Arc height</label>
+                <input type="range" id="skill-value" min="40" max="160" step="5" value="120" />
+                <output for="skill-value">120 mm</output>
+              </div>
+            </div>
           </div>
         </section>
         <section id="cell">

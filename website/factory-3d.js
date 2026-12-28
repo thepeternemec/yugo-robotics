@@ -10,14 +10,31 @@ if (host) {
       host.hasAttribute('data-duet') ? import('./duet.js?v=1') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
-    initializeFactory(host, await response.arrayBuffer(), cover, duet);
+    const models=initializeFactory(host, {buffer:await response.arrayBuffer(), cover, duet});
+    // The below-fold study reuses the decoded meshes. Load its renderer
+    // only as the section approaches the viewport.
+    const panel=document.querySelector('#applications .skill-display')?.closest('section');
+    if(panel) {
+      const near=new IntersectionObserver(async ([entry])=>{
+        if(!entry.isIntersecting)return;
+        near.disconnect();
+        try {
+          const skills=await import('./skills-3d.js?v=1');
+          initializeFactory(panel,{skills,models});
+        } catch(error) {
+          panel.dataset.render='fallback';
+          console.warn('Using the still toolpaths.',error);
+        }
+      },{rootMargin:'350px'});
+      near.observe(panel);
+    }
   } catch (error) {
     host.dataset.render = 'fallback';
     console.warn('Using the static workcell.', error);
   }
 }
 
-function initializeFactory(host,buffer,cover,duet) {
+function initializeFactory(host,{buffer,cover,duet,skills,models}) {
   const canvas = host.querySelector('canvas');
   const viewport = host.querySelector('.factory-viewport');
   const play = host.querySelector('.scene-play');
@@ -53,7 +70,7 @@ function initializeFactory(host,buffer,cover,duet) {
     return Math.max(19.8, frameWidth / camera.aspect, depth + bottom / (.93 * halfFov));
   }
   function cameraPose() {
-    const distance = frameCell();
+    const distance = lesson ? lesson.distance(camera.aspect,elevation,azimuth) : frameCell();
     camera.position.set(target.x + Math.sin(azimuth) * Math.cos(elevation) * distance,
       target.y + Math.sin(elevation) * distance,
       target.z + Math.cos(azimuth) * Math.cos(elevation) * distance);
@@ -91,7 +108,8 @@ function initializeFactory(host,buffer,cover,duet) {
   scene.add(new THREE.HemisphereLight('#ffffff', '#888888', .55));
   const key = new THREE.DirectionalLight('#fffefa', daylight.key);
   key.position.set(-4,10,5); key.castShadow = true;
-  key.shadow.mapSize.set(compact ? 1024 : 2048, compact ? 1024 : 2048);
+  const shadowSize=compact || skills ? 1024 : 2048;
+  key.shadow.mapSize.set(shadowSize,shadowSize);
   Object.assign(key.shadow.camera, {left:-7,right:7,top:7,bottom:-7,near:.5,far:24});
   key.shadow.normalBias = .007; key.shadow.bias = -.00015; key.shadow.radius = 3;
   scene.add(key);
@@ -116,9 +134,9 @@ function initializeFactory(host,buffer,cover,duet) {
     const o=mesh(parent,round,carbon,x,y,z);o.scale.set(r,.012,r);
   }
   // Positions are in 1/40 mm, baked in the Y-up zero pose. One unit = 100 mm.
-  const data=new Int16Array(buffer);
+  const data=models ? null : new Int16Array(buffer);
   let offset=0;
-  const geometry=Array.from({length:9},()=>{
+  const geometry=models ?? Array.from({length:9},()=>{
     const n=data[offset++]*3,k=data[offset++];
     if(!n||!k||offset+n+k>data.length)throw Error('Incomplete robot geometry');
     const geo=new THREE.BufferGeometry();
@@ -201,6 +219,7 @@ function initializeFactory(host,buffer,cover,duet) {
       for(let i=6;i<parts.length;i++) parts[i].visible=!enabled;
       toolLength=enabled?flange+tool.position.x:2.436;
     };
+    pose.root=root;
     return pose;
   }
   const left=arm(-1),right=arm(1);
@@ -260,11 +279,20 @@ function initializeFactory(host,buffer,cover,duet) {
       return phase;
     };
   }
-  const motion = motionStudy();
+  const lesson=skills?.createSkills({host,scene,target,left,right,group,mesh,box,material,graphite,carbon,plate});
+  const motion=lesson ? lesson.draw : motionStudy();
   const coupling = cover?.createCoupling({scene,group,mesh,material,graphite,carbon,left,right});
   // Both slides reuse the two articulated arms, camera and WebGL context.
   let start, duration, study;
   function selectStudy() {
+    if(lesson) {
+      azimuth=home.azimuth=-.33;
+      elevation=home.elevation=.345;
+      start=.22;
+      duration=lesson.period;
+      study=lesson.draw;
+      return;
+    }
     const onCover = !!coupling && !!host.closest('#vision');
     motionLayer.visible = !onCover;
     left.useTool(onCover);
@@ -319,6 +347,7 @@ function initializeFactory(host,buffer,cover,duet) {
   floor.position.set(-3.99,-.271,-1.23);
   const second=floor.clone();
   second.position.x=3.99;
+  if(lesson)floor.visible=second.visible=false;
   scene.add(floor,second);
   let elapsed=0,last=0,request=0,visible=false,paused=false,lost=false,disposed=false;
   const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z"/></svg>';
@@ -337,6 +366,7 @@ function initializeFactory(host,buffer,cover,duet) {
     play.disabled=motionReduced||lost;
     play.setAttribute('aria-pressed',String(!paused&&!motionReduced&&!lost));
     play.setAttribute('aria-label',lost?'3D animation unavailable':motionReduced?'Animation disabled by reduced motion preference':paused?'Play workcell animation':'Pause workcell animation');
+    if(lesson)play.setAttribute('aria-label',paused?'Play simulation':'Pause simulation');
     play.innerHTML=paused||motionReduced||lost?playIcon:pauseIcon;
     host.classList.toggle('motion-running',running());host.closest('.hero')?.classList.toggle('motion-paused',!running());
     if(motionReduced) {elapsed=0;drawPose(start);}
@@ -348,6 +378,10 @@ function initializeFactory(host,buffer,cover,duet) {
     camera.updateProjectionMatrix();
     render();
   }
+  if(lesson)host.addEventListener('skillchange',()=>{
+    drawPose((start+elapsed/duration)%1);
+    render();
+  });
   if (coupling) host.addEventListener('studychange', () => {
     selectStudy();
     elapsed=0;
@@ -390,4 +424,5 @@ function initializeFactory(host,buffer,cover,duet) {
     scene.traverse(node=>{if(node.geometry)geometries.add(node.geometry);if(node.material){for(const m of [node.material].flat()){materials.add(m);if(m.map)textures.add(m.map);}}});
     geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());environment.dispose();renderer.dispose();
   });
+  return geometry;
 }

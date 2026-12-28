@@ -1,0 +1,105 @@
+#applications .application-use-cases {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 82px);
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.skill-choices article { border-top: 1px solid var(--line); }
+.skill-choices article:last-child { border-bottom: 1px solid var(--line); }
+.skill-choices summary { position: static; padding: 23px 0; }
+#applications .skill-choices h3 { margin: 0; font-size: clamp(19px, 1.8vw, 26px); gap: 14px; letter-spacing: -.04em; }
+#applications .skill-choices [open] h3 { color: var(--blue); }
+#applications .skill-choices [open] h3::after { background: var(--blue); color: white; border-color: var(--blue); }
+#applications .skill-choices details p { padding: 0 8px 26px 30px; border: 0; margin: -4px 0 0; font-size: clamp(16px,1.18vw,18px); }
+.skill-display {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #dce3f0;
+  background: white;
+}
+.skill-view.factory-viewport {
+  aspect-ratio: 1.4;
+  height: auto;
+  background: radial-gradient(ellipse at 48% 42%, white, #f3f7ff);
+}
+.skill-label {
+  position: absolute;
+  top: 21px;
+  left: 23px;
+  color: #435471;
+  font: 11px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  pointer-events: none;
+}
+.skill-label::before { content: ''; display: inline-block; margin: 0 9px 1px 0; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.skill-view .scene-play {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+  background: #ffffffeb;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.skill-view .scene-play:hover { color: var(--blue); border-color: currentColor; }
+.skill-view .scene-play svg { width: 20px; height: 20px; fill: currentColor; }
+.skill-view .scene-play:disabled, .skill-view .factory-fallback { display: none; }
+.skill-view .factory-fallback { filter: none; mix-blend-mode: normal; }
+#applications:has([data-mode="path"][open]) img:first-of-type,
+#applications:has([data-mode="sync"][open]) img:nth-of-type(2),
+#applications:has([data-mode="frame"][open]) img:last-of-type,
+#applications:not(:has(details[open])) img:first-of-type { display: block; }
+.skill-adjust {
+  align-items: center;
+  display: none;
+  gap: clamp(14px,2vw,28px);
+  grid-template-columns: auto 1fr 6ch;
+  border-top: 1px solid var(--line);
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 550;
+}
+#applications[data-render="ready"] .skill-adjust { display: grid; }
+.skill-adjust input { min-width: 0; width: 100%; height: 44px; margin: 0; accent-color: var(--blue); cursor: ew-resize; }
+.skill-adjust output { color: var(--blue); font: 14px/1.2 var(--mono); white-space: nowrap; text-align: right; justify-self: end; }
+@media (max-width: 900px) {
+  #applications .application-use-cases { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .skill-display { grid-row: 1; }
+  .skill-choices summary { padding: 15px 0; }
+  #applications .skill-choices details p { padding-bottom: 18px; }
+}
+@media (max-width: 540px) {
+  .skill-label { top: 12px; left: 14px; font-size: 10px; }
+  .skill-view .scene-play { bottom: 6px; right: 6px; }
+  .skill-adjust { padding: 5px 13px; font-size: 13px; gap: 10px; }
+  .skill-adjust output { font-size: 12px; }
+}
+@media print {
+  #applications .skill-view .scene-play, #applications .skill-adjust { display: none; }
+}
+.skill-coords {
+  display: none;
+  position: absolute;
+  right: 23px;
+  top: 21px;
+  font: 11px/1.5 var(--mono);
+  color: #435471;
+  align-items: baseline;
+}
+#applications[data-render="ready"] .skill-coords { display: flex; }
+.skill-coords span { color: var(--blue); margin-left: 1.1em; }
+.skill-coords b { font-weight: 400; width: 4ch; text-align: right; }
+.skill-coords b:last-child { padding-right: .55em; width: 4.55ch; }
+@media (max-width: 540px) {
+  .skill-coords { right: 13px; top: 12px; font-size: 10px; }
+  .skill-coords span { margin-left: .65em; }
+}
+@media (max-width: 360px) {
+  #applications[data-render="ready"] .skill-coords { display: none; }
+}
