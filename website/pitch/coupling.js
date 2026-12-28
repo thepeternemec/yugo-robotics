@@ -1,9 +1,9 @@
 /* Opening study for the investor deck. One scene unit is 100 mm. */
 import * as THREE from '../assets/three.module.min.js';
 
-const floor=-.27, belt=.16, lane=1.54, pitch=3.36, pickup=-.79;
+const floor=-.27, belt=.16, lane=1.54, pitch=3.52, pickup=-.60;
 const feederX=2.51, feederZ=-.03, feedStep=.95, feedHeight=.52;
-const halfHeight=.34, rest=belt+halfHeight, spacing=1.03;
+const halfHeight=.34, rest=belt+halfHeight, hubX=.63, gripX=-1.43;
 const seat=.395, travel=.56, lead=.28, tip=.04, tau=2*Math.PI;
 const step = (t,a,b) => THREE.MathUtils.smootherstep(t,a,b);
 const mix = THREE.MathUtils.lerp;
@@ -15,7 +15,7 @@ const index = t => (pitch+pickup)*step(t,.827,1);
 const distance = t => -pickup*step(t,.137,.355)+index(t);
 
 // The same frame drives both grips after seating. The screw is modelled from
-// the underside of its washer, the socket from the centre of its body.
+// the underside of its washer, the carrier from its centre above the rollers.
 function sample(time, side, p) {
   const t=clock(time);
   const base = side<0;
@@ -31,7 +31,7 @@ function sample(time, side, p) {
   const x = mix(-.14,0,carry);
   const z = mix(-.36,lane,carry);
   const y = mix(.82,rest,carry)+.47*Math.sin(Math.PI*move);
-  const dx = spacing*Math.cos(swivel), dz = -spacing*Math.sin(swivel);
+  const dx = hubX*Math.cos(swivel), dz = -hubX*Math.sin(swivel);
   const clearance = .37*(1-engage) + travel*(1-tighten);
   const startAngle = base ? 0 : .45;
   const startX = base ? pickup : feederX, startZ = base ? lane : feederZ;
@@ -47,8 +47,8 @@ function sample(time, side, p) {
   const reset = step(t,.878,1);
   const hover = base ? .81 : .93;
   const gripY = base ? .144 : .297;
-  const reachY = hover*(1-step(t,base ? 0 : .025,down)) + .66*retract;
-  const offset = base ? spacing : 0;
+  const reachY = hover*(1-step(t,base ? 0 : .025,down)) + (base ? .62 : .53)*retract;
+  const offset = base ? -gripX : 0;
   p.toolX = mix(partX-offset*Math.cos(angle),startX-offset*Math.cos(startAngle),reset);
   p.toolZ = mix(partZ+offset*Math.sin(angle),startZ+offset*Math.sin(startAngle),reset);
   p.toolY = mix(partY+gripY+reachY,startY+gripY+hover,reset) + .21*Math.sin(Math.PI*reset);
@@ -105,23 +105,92 @@ function trail(layer, side) {
 }
 
 // Bevel the edges and the actual bore, keeping the gripping flats planar.
-function machined(shape,height,bevel=.018) {
+function machined(shape,height,bevel=.018,segments=16) {
   return new THREE.ExtrudeGeometry(shape,{
     depth:height-2*bevel, bevelThickness:bevel, bevelSize:bevel,
-    bevelSegments:3, curveSegments:24
+    bevelSegments:2, curveSegments:segments
   }).translate(0,0,bevel-height/2).rotateX(-Math.PI/2);
 }
 
-function socket() {
+// A low carrier leaves a pair of parallel flats for the left gripper.
+// Both shaft seats register to the same centres used by the tooth profiles.
+const moduleSize=.078, wheelTeeth=24, pinionTeeth=11;
+const pinionX=hubX-(wheelTeeth+pinionTeeth)*moduleSize/2;
+function bore(shape,x,z,r) {
+  const opening=new THREE.Path();
+  opening.absarc(x,z,r,0,tau,true);
+  shape.holes.push(opening);
+}
+
+function carrier() {
   const s=new THREE.Shape();
-  s.moveTo(-1.36,-.292);
-  for(const [x,z] of [[.30,-.292],[.49,-.50],[1.40,-.50],[1.52,-.38],
-    [1.52,.38],[1.40,.50],[.49,.50],[.30,.292],[-1.36,.292],[-1.47,.182],[-1.47,-.182]]) s.lineTo(x,z);
+  s.moveTo(-1.68,-.25);
+  for(const [x,z] of [[-1.6,-.33],[-1.12,-.33],[-.90,-.43],[-.33,-.43],
+    [.20,-.645],[1.02,-.645],[1.24,-.42],[1.24,.42],[1.02,.645],
+    [.20,.645],[-.33,.43],[-.90,.43],[-1.12,.33],[-1.6,.33],[-1.68,.25]]) s.lineTo(x,z);
   s.closePath();
-  const hole=new THREE.Path();
-  hole.absarc(spacing,0,.259,0,tau,true);
-  s.holes.push(hole);
-  return machined(s,2*halfHeight);
+  bore(s,hubX,0,.259);
+  return machined(s,.15);
+}
+
+// Sample the involute on each side of a tooth, then sweep the rim along
+// opposite helices. A half-tooth offset on the pinion centres the mesh.
+function gear(teeth,hand,inner,top) {
+  const pitchRadius=teeth*moduleSize/2;
+  const pressure=.40, baseRadius=pitchRadius*Math.cos(pressure);
+  const root=pitchRadius-1.25*moduleSize, tipRadius=pitchRadius+moduleSize;
+  const involute=a=>Math.tan(a)-a;
+  const flank=r=>Math.PI/(2*teeth)+involute(pressure)-
+    involute(Math.acos(Math.min(1,baseRadius/r)))-.004/pitchRadius;
+  const contour=[];
+  for(let n=0;n<teeth;n++) {
+    const center=tau*n/teeth+(hand<0 ? Math.PI/teeth : 0);
+    for(const dir of [-1,1]) {
+      for(let j=0;j<=4;j++) {
+        const k=dir<0?j:4-j;
+        const r=k===0?root:mix(baseRadius,tipRadius,(k-1)/3);
+        contour.push([center+dir*flank(r),r]);
+      }
+    }
+  }
+  const positions=[], colors=[], indices=[], count=contour.length;
+  const low=-.146;
+  // Radial chamfers catch the studio strip lights on the tips of the teeth.
+  const rings=[[low,inner],[low,-.017],[low+.018,0],[-.012,0],
+    [top*.5,0],[top-.018,0],[top,-.017],[top,inner]];
+  for(let row=0;row<rings.length;row++) {
+    const [y,edge]=rings[row];
+    for(let i=0;i<count;i++) {
+      const [a,r]=contour[i], angle=a+hand*y*.35/pitchRadius;
+      const radius=edge>0?edge:r+edge;
+      positions.push(radius*Math.cos(angle),y,-radius*Math.sin(angle));
+      const v=edge>0 ? .54 : mix(.34,1,(r-root)/(tipRadius-root));
+      colors.push(v,v,v);
+      const next=(row+1)%rings.length, j=(i+1)%count;
+      const a0=row*count+i, a1=row*count+j, b0=next*count+i,b1=next*count+j;
+      indices.push(a0,a1,b0,a1,b1,b0);
+    }
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geo.setIndex(indices);
+  // Keep the bevel normals separate from the machined faces.
+  const flat=geo.toNonIndexed();
+  flat.computeVertexNormals();
+  geo.dispose();
+  return flat;
+}
+
+function wheelWeb() {
+  const s=new THREE.Shape();
+  s.absarc(0,0,.75,0,tau,false);
+  bore(s,0,0,.49);
+  for(let i=0;i<8;i++) {
+    const a=i*tau/8;
+    bore(s,.615*Math.cos(a),.615*Math.sin(a),.093);
+  }
+  return machined(s,.226,.009,9);
 }
 
 // Sweep a trapezoidal thread along the stud. Its pitch also drives the wrist.
@@ -152,12 +221,23 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
     const shape=profile.map(([r,y])=>new THREE.Vector2(r,y));
     mesh(parent,new THREE.LatheGeometry(shape,48),finish,x);
   }
-  mesh(base,socket(),graphite);
-  lathe(base,[[.241,.34],[.393,.34],[.393,.374],[.373,seat],[.255,seat],[.241,.38],[.241,.34]],steel,spacing);
-  for(const x of [-.49,.13]) {
-    const cap=mesh(base,new THREE.CylinderGeometry(.062,.074,.012,16),gunmetal,x,.346);
-    mesh(base,new THREE.CylinderGeometry(.032,.032,.003,6),carbon,x,cap.position.y+.007);
-  }
+  const milled=material('#abb6c1',.92,.235);
+  milled.vertexColors=true;
+  const bronze=material('#bd8d4a',.86,.31);
+  mesh(base,carrier(),graphite,0,-.265);
+  mesh(base,new THREE.BoxGeometry(.342,.41,.62),carbon,gripX,.015);
+  lathe(base,[[0,.22],[.155,.22],[.155,.234],[.138,.25],[.088,.25],[.088,.225],[0,.225]],gunmetal,gripX);
+  mesh(base,gear(wheelTeeth,1,.76,.272),milled,hubX);
+  mesh(base,gear(pinionTeeth,-1,.276,.19),milled,pinionX);
+  mesh(base,wheelWeb(),gunmetal,hubX,.03);
+  // Recessed bearing races, thrust ring and through-bore under the retaining bolt.
+  lathe(base,[[.241,-.19],[.48,-.19],[.48,.174],[.458,.211],[.241,.211],[.241,-.19]],carbon,hubX);
+  lathe(base,[[.241,.211],[.395,.211],[.395,.365],[.37,seat],[.259,seat],[.241,.378],[.241,.211]],steel,hubX);
+  lathe(base,[[.397,.211],[.455,.211],[.455,.285],[.446,.3],[.409,.3],[.397,.284],[.397,.211]],bronze,hubX);
+  lathe(base,[[.48,.144],[.511,.144],[.511,.209],[.493,.229],[.48,.229],[.48,.144]],steel,hubX);
+  lathe(base,[[.729,.143],[.76,.143],[.76,.19],[.751,.199],[.729,.199],[.729,.143]],steel,hubX);
+  lathe(base,[[0,-.19],[.276,-.19],[.276,.193],[.249,.217],[.139,.217],[.139,.072],[0,.072]],gunmetal,pinionX);
+  lathe(base,[[.145,.217],[.225,.217],[.225,.255],[.214,.272],[.155,.272],[.145,.26],[.145,.217]],steel,pinionX);
   lathe(bolt,[[0,-travel-tip],[.136,-travel-tip],[.183,-travel],[.183,0],[0,0]],steel);
   mesh(bolt,thread(),steel);
   lathe(bolt,[[0,0],[.365,0],[.398,.022],[.398,.068],[.37,.088],[0,.088]],gunmetal);
@@ -167,10 +247,18 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
     hex[i?'lineTo':'moveTo'](r*Math.cos(a),r*Math.sin(a));
   }
   hex.closePath();
+  const recess=new THREE.Path();
+  for(let i=0;i<6;i++) {
+    const a=-i*tau/6;
+    recess[i?'lineTo':'moveTo'](.169*Math.cos(a),.169*Math.sin(a));
+  }
+  recess.closePath();
+  hex.holes.push(recess);
   mesh(bolt,machined(hex,.47),graphite,0,.323);
-  lathe(bolt,[[0,.558],[.239,.558],[.22,.575],[0,.575]],carbon);
+  mesh(bolt,new THREE.CylinderGeometry(.13,.13,.245,6),carbon,0,.211);
+  lathe(bolt,[[.225,.558],[.282,.558],[.274,.571],[.23,.571],[.225,.558]],gunmetal);
   // A single index mark makes each revolution readable at slide scale.
-  mesh(bolt,new THREE.BoxGeometry(.091,.009,.042),steel,.269,.563);
+  mesh(bolt,new THREE.BoxGeometry(.057,.009,.037),steel,.276,.575);
   mesh(bolt,new THREE.BoxGeometry(.062,.040,.006),steel,.06,.113,.330);
 
   // Combine repeated frame hardware and the roller bed into instanced draws.
@@ -190,7 +278,7 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
     return o;
   }
   const span=10.36, radius=pitch/(4*tau);
-  const count=37, gap=span/count;
+  const count=35, gap=span/count;
   const axle=belt-radius;
   block(0,axle-.168,lane,span-.04,.04,1.47,carbon);
   for(const sign of [-1,1]) {
@@ -223,7 +311,7 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
   rollers.receiveShadow=rollers.castShadow=true;
   const spin=new THREE.Matrix4();
   layer.add(rollers);
-  for(const x of [-3.34,0,3.34]) {
+  for(const x of [-pitch,0,pitch]) {
     block(x,-.047,lane+.87,.61,.126,.024,carbon);
     for(const offset of [-.141,0,.141]) {
       for(const tilt of [-1,1]) block(x+offset,-.047+tilt*.023,lane+.887,.086,.023,.014,blue).rotation.z=-tilt*.64;
@@ -278,7 +366,7 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
     if(withBase) carrier.add(base.clone());
     if(withBolt) {
       const fastener=bolt.clone();
-      fastener.position.set(withBase?spacing:0,withBase?seat:0,0);
+      fastener.position.set(withBase?hubX:0,withBase?seat:0,0);
       fastener.rotation.y=withBase?0:.45;
       carrier.add(fastener);
     }

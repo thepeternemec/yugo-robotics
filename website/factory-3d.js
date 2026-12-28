@@ -6,7 +6,7 @@ if (host) {
   try {
     const [response, cover] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=3') : null
+      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=4') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
     initializeFactory(host, await response.arrayBuffer(), cover);
