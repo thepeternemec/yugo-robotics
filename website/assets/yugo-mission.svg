@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 580" fill="none">
+  <title>Yugo Robotics</title>
+  <desc>The four pieces of the Yugo mark come together above a local controller.</desc>
+  <defs>
+    <linearGradient id="ceramic" x1="0" x2="1" y1=".1" y2=".85">
+      <stop stop-color="#f8faff"/><stop offset=".42" stop-color="#fff"/><stop offset="1" stop-color="#dfe6f3"/>
+    </linearGradient>
+    <linearGradient id="aluminium">
+      <stop stop-color="#909db6"/><stop offset=".024" stop-color="#e7edfa"/><stop offset=".43" stop-color="#a1afc5"/>
+      <stop offset=".487" stop-color="#e2e8f4"/><stop offset=".51" stop-color="#a5b3cc"/><stop offset=".56" stop-color="#8493b1"/>
+      <stop offset=".91" stop-color="#c5cee0"/><stop offset=".978" stop-color="#a6b0c1"/><stop offset="1" stop-color="#e7eefa"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#1141e7"/><stop offset=".035" stop-color="#5687ff"/><stop offset=".42" stop-color="#1847f8"/>
+      <stop offset=".5" stop-color="#4f8dff"/><stop offset=".545" stop-color="#1028c7"/><stop offset=".98" stop-color="#12298d"/><stop offset="1" stop-color="#437fff"/>
+    </linearGradient>
+    <linearGradient id="board" x2=".95" y2=".9">
+      <stop stop-color="#0b2ed9"/><stop offset=".54" stop-color="#3e72ff"/><stop offset=".93" stop-color="#1643f1"/><stop offset="1" stop-color="#4396ff"/>
+    </linearGradient>
+    <linearGradient id="carbon">
+      <stop stop-color="#0d1728"/><stop offset=".02" stop-color="#526077"/><stop offset=".42" stop-color="#283349"/>
+      <stop offset=".501" stop-color="#46516a"/><stop offset=".53" stop-color="#18223a"/><stop offset=".95" stop-color="#212a3c"/><stop offset=".99" stop-color="#55627e"/><stop offset="1" stop-color="#25324d"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#3e6eff" stop-opacity=".63"/><stop offset="1" stop-color="#3464ff" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-35%" y="-70%" width="170%" height="240%"><feGaussianBlur stdDeviation="13"/></filter>
+    <pattern id="grid" width="46" height="23" patternUnits="userSpaceOnUse"><path d="M0 0 46 23M0 23 46 0" stroke="#7991c1" stroke-width=".58"/></pattern>
+    <radialGradient id="fade"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="field"><ellipse cx="360" cy="326" rx="359" ry="277" fill="url(#fade)"/></mask>
+    <pattern id="pins" width="7" height="16" patternUnits="userSpaceOnUse"><rect width="3" height="16" fill="#141d31"/><path d="M3 0V16" stroke="#7f8fa6" stroke-width=".9"/></pattern>
+    <!-- Faces use the same 2:1 projection as the background grid. -->
+    <path id="face" d="M-205-8 -16-102Q0-110 16-102L205-8Q221 0 205 8L16 102Q0 110-16 102L-205 8Q-221 0-205-8Z"/>
+    <path id="rim" d="M-213 0H213V14Q213 18 205 22L16 116Q0 124-16 116L-205 22Q-213 18-213 14Z"/>
+    <g id="via"><circle r="4.3" fill="#fff" fill-opacity=".72"/><circle r="2.5" fill="#516b9a"/></g>
+    <g id="vias">
+      <use xlink:href="#via" x="104" y="104"/><use xlink:href="#via" x="-104" y="104"/>
+      <use xlink:href="#via" x="-104" y="-104"/><use xlink:href="#via" x="104" y="-104"/>
+    </g>
+    <g id="bus" stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+      <path d="M-38 42v17l-39 39v14M-32 42v20L-67 97v15M-26 42v25l-30 30v15M-19 42v28l-21 21v19M-13 42v31l-14 14v25M-6 42v70M0 42v59M6 42v35l15 15v20M12 42v32l21 21v17M18 42v28l26 26v14M24 42v21l36 36v13M31 42v18l40 40v12M38 42v14l46 46v10M50 55l36 36h12"/>
+      <path stroke-width="3.7" stroke-dasharray=".1 9.9" d="M-79 116H83M-34 47H40"/>
+    </g>
+    <g id="circuit">
+      <use xlink:href="#bus"/><use xlink:href="#bus" transform="rotate(90)"/><use xlink:href="#bus" transform="rotate(180)"/><use xlink:href="#bus" transform="rotate(270)"/>
+    </g>
+    <path id="brand" d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"/>
+    <linearGradient id="crystal" x2=".95" y2=".75">
+      <stop stop-color="#7ebaff"/><stop offset=".23" stop-color="#3c70ff"/><stop offset=".56" stop-color="#1b48ff"/><stop offset="1" stop-color="#0a29b6"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#effaff" stop-opacity="0"/><stop offset=".7" stop-color="#7baaff" stop-opacity=".24"/><stop offset="1" stop-color="#2b63ff" stop-opacity=".55"/>
+    </linearGradient>
+    <path id="traces" d="M-272 204h62l61 30v143l88 44M272 204h-62l-61 30v143l-88 44M-234 119l139 69v130M234 119 95 188v130"/>
+    <pattern id="glass" width=".44" height="1" patternUnits="userSpaceOnUse"><path d="M.12 0v1" stroke="#fff" stroke-width=".08" opacity=".48"/></pattern>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .emblem { animation: hover 6s ease-in-out infinite; }
+      .signal { animation: transmit 4.5s cubic-bezier(.44,.07,.63,.95) infinite; }
+      .base { animation: breathe 3s ease-in-out alternate infinite; }
+      @keyframes hover { 50% { transform: translateY(-12px); } }
+      @keyframes transmit { from { stroke-dashoffset: 96; } to { stroke-dashoffset: -540; } }
+      @keyframes breathe { from { opacity:.45; } to { opacity:.92; } }
+    }
+  </style>
+  <rect width="720" height="580" fill="url(#grid)" mask="url(#field)" opacity=".74"/>
+  <g transform="translate(360 0)">
+    <g transform="translate(0 408) scale(1.21 1)">
+      <use xlink:href="#face" y="46" fill="#163567" filter="url(#soft)" opacity=".28"/>
+      <use xlink:href="#rim" y="21" fill="url(#carbon)"/>
+      <use xlink:href="#face" y="21" fill="url(#edge)" stroke="#7097ff"/>
+      <use xlink:href="#rim" y="4" fill="url(#edge)"/>
+      <use xlink:href="#face" y="16" stroke="#a9daff" stroke-width="1.5"/>
+      <use xlink:href="#rim" fill="url(#aluminium)" stroke="#8394b2"/>
+      <use xlink:href="#face" fill="url(#ceramic)" stroke="#a6b8d5" stroke-width="1.3"/>
+      <use xlink:href="#face" transform="scale(.98)" stroke="white" stroke-width="2"/>
+      <g transform="matrix(.86 .43 -.86 .43 0 0)">
+        <use xlink:href="#vias"/>
+        <rect x="-116" y="-116" width="232" height="232" rx="10" stroke="#b6c4df"/>
+        <use xlink:href="#circuit" color="#8ba9e8"/>
+        <rect x="-49" y="-49" width="98" height="98" rx="7" stroke="#618bff" stroke-width="2.5" fill="#99bdff"/>
+        <rect x="-42" y="-42" width="84" height="84" rx="4" fill="url(#board)" stroke="white" stroke-width="2"/>
+      </g>
+      <rect width="92" height="10" transform="matrix(1 .5 0 1 -184 36)" fill="url(#pins)"/>
+      <path d="m52 109 40-20m5-2 8-4m5-2 8-4" stroke="#98cfff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <ellipse class="base" cy="382" rx="182" ry="98" fill="url(#glow)"/>
+    <path d="M-78 207V407l78 33 78-33V207" fill="url(#beam)"/>
+    <use xlink:href="#traces" stroke="#9bb2e4" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <use xlink:href="#traces" class="signal" stroke="#4676ff" stroke-width="2" stroke-dasharray="44 600" stroke-dashoffset="96"/>
+    <g fill="#2558ff" stroke="white" stroke-width="3">
+      <circle cx="-272" cy="204" r="6"/><circle cx="272" cy="204" r="6"/>
+      <circle cx="-234" cy="119" r="6"/><circle cx="234" cy="119" r="6"/>
+      <circle cx="-61" cy="421" r="5"/><circle cx="61" cy="421" r="5"/>
+    </g>
+    <g class="emblem">
+      <g transform="translate(-177 56) scale(11.9)">
+        <use xlink:href="#brand" x="1.8" y="-.9" fill="#0c28ac"/>
+        <path d="M1 4.5 2.8 3.6 9.5 .1l6.2 3.4-1.8 .9L7.7 1Z M15.5 4.5l6.5-3.5 1.8-.9 5 2.8-1.8.9L22 1Z M1 14l6.7-3.5 6.2 3.4 1.8-.9-6.2-3.4-6.7 3.5zM15.5 20l5.7-3.2 1.8-.9-5.7 3.2Z" fill="#94c2ff"/>
+        <path d="M13.9 4.4l1.8-.9v7.7l-1.8.9ZM27 3.8l1.8-.9v7.7l-1.8.9ZM13.9 13.9l1.8-.9v13.1l-1.8.9ZM21.2 16.8l1.8-.9v6.8l-1.8.9Z" fill="#0b259f"/>
+        <use xlink:href="#brand" fill="url(#crystal)" stroke="#88bcff" stroke-width=".105"/>
+        <use xlink:href="#brand" fill="url(#glass)"/>
+        <path d="M1.3 4.6 7.7 1.24l6 3.3M15.75 4.6 22 1.25l4.8 2.7M1.3 14.06l6.4-3.3 6 3.23" stroke="#d3e8ff" stroke-width=".105"/>
+      </g>
+    </g>
+  </g>
+</svg>

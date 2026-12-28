@@ -72,10 +72,9 @@
     <link rel="stylesheet" href="/landing.css?v=type-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
-    <link rel="stylesheet" href="/technology.css?v=line-2" />
-    <link rel="stylesheet" href="/assembly.css?v=line-1" />
-    <link rel="stylesheet" href="/company.css?v=mission" />
     <link rel="stylesheet" href="/studio.css?v=1" />
+    <link rel="stylesheet" href="/policy.css?v=1" />
+    <link rel="stylesheet" href="/about.css?v=1" />
     <noscript
       ><style>
         .menu-toggle,
@@ -118,7 +117,6 @@
       </style></noscript
     >
     <script src="/site.js?v=inquiry-3" defer></script>
-      <link rel="stylesheet" href="/public-typography.css?v=1" />
   </head>
   <body class="landing-page company-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -147,84 +145,64 @@
 </header>
 <!-- site-header:end -->
 
-    <main id="main" class="company">
-    <header class="company-intro">
-      <div class="mission-copy">
-        <span class="company-kicker">About Yugo Robotics</span>
-        <h1>One cell.<br><em>Many jobs.</em></h1>
-        <p>We bring frontier AI to the robots factories and labs already own. Yugo turns instructions into skills for arms from different brands, with execution entirely on premises.</p>
-        <a href="#mission" class="mission-down">Our mission <span aria-hidden="true">↓</span></a>
-      </div>
-      <svg class="mission-mark" viewBox="0 0 480 396" aria-hidden="true" focusable="false">
-        <defs>
-          <pattern id="field" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".95" fill="#6573aa" opacity=".53"/></pattern>
-          <pattern id="ribs" width="5" height="6" patternUnits="userSpaceOnUse"><rect width="2.7" height="6" fill="white"/></pattern>
-          <linearGradient id="y-light" x2=".95" y2=".64"><stop stop-color="#a7dbff"/><stop offset=".37" stop-color="#456cff"/><stop offset=".72" stop-color="#1742ff"/><stop offset="1" stop-color="#241be9"/></linearGradient>
-          <linearGradient id="pulse"><stop stop-color="#62ffe1" stop-opacity="0"/><stop offset=".65" stop-color="#6fffdc"/><stop offset="1" stop-color="#efffff" stop-opacity="0"/></linearGradient>
-          <mask id="y-ribs"><rect width="480" height="396" fill="url(#ribs)"/></mask>
-          <path id="y-silhouette" d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z" transform="translate(103 40) scale(10.7)"/>
-          <clipPath id="y-window"><use href="#y-silhouette"/></clipPath>
-        </defs>
-        <path fill="url(#field)" d="M0 0H480V396H0Z"/>
-        <g fill="none" stroke="#90a5fc" stroke-width="1"><path d="M18 45V18H45M435 18H462V45M18 351V378H45M435 378H462V351"/></g>
-        <g fill="none" stroke="#3054f8" stroke-width=".08">
-          <use href="#y-silhouette" y="24" opacity=".25"/><use href="#y-silhouette" y="16" opacity=".48"/><use href="#y-silhouette" y="8"/>
-        </g>
-        <use href="#y-silhouette" fill="#101c6a"/>
-        <g clip-path="url(#y-window)" mask="url(#y-ribs)">
-          <rect width="480" height="396" fill="url(#y-light)"/>
-          <path class="mission-sweep" d="M-145 0H-20L-120 396H-245Z" fill="url(#pulse)"/>
-        </g>
-      </svg>
-    </header>
-    <section id="mission" class="mission-statement">
-      <span class="company-kicker">Our mission</span>
-      <h2>Make automation affordable <em>even for short runs.</em></h2>
-      <div class="mission-columns">
-        <p>A small order can take longer to set up than to produce. A new component arrives, the fixture moves a few millimeters, and an engineer has to teach the robot the job again. For a short run, it can be quicker to do the work by hand.</p>
-        <p>We started Yugo to change that calculation. A frontier model can help write a new sequence. Yugo connects that code to real equipment and gives the team a way to test it against the parts they make. Each skill they can reuse cuts the work of setting up the next order.</p>
-      </div>
-    </section>
-    <section class="mission-example" aria-labelledby="example-title">
-      <span class="company-kicker">How it works</span>
-      <h2 id="example-title">How one cell adapts to <em>new work.</em></h2>
-      <p>A factory might switch to a different part. A lab might change its sample trays. We’re designing Yugo so teams can reuse familiar steps each time the work changes.</p>
-      <ol class="mission-steps">
-        <li>
-          <svg viewBox="0 0 300 145" aria-hidden="true">
-            <g stroke-dasharray="3 5"><path d="M24 72H276M87 18V126M213 18V126"/></g>
-            <g class="part-line"><circle cx="87" cy="72" r="44"/><circle cx="87" cy="72" r="30"/></g>
-            <g class="part-blue"><circle cx="213" cy="72" r="32"/><circle cx="213" cy="72" r="18"/><path d="M142 72H166M159 65L166 72L159 79"/></g>
-          </svg>
-          <h3>Identify what changed</h3><p>Compare the new job with the last one. Which parts, positions or handling requirements are different?</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 300 145" aria-hidden="true">
-            <path d="M94 42V105M206 42V105M150 14V129" stroke-dasharray="3 5"/>
-            <g class="part-line"><ellipse cx="150" cy="92" rx="68" ry="20"/><ellipse cx="150" cy="92" rx="44" ry="12"/><path d="M82 92V106A68 20 0 0 0 218 106V92"/></g>
-            <g class="part-blue seat"><ellipse cx="150" cy="40" rx="55" ry="16"/><ellipse cx="150" cy="40" rx="42" ry="11"/><path d="M95 40V48A55 16 0 0 0 205 48V40"/></g>
-          </svg>
-          <h3>Reuse a skill</h3><p>Start with a skill the cell already knows, like picking up a part. Adjust the grip or placement for the new job.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 300 145" aria-hidden="true">
-            <path d="M55 72H245M150 9V136" stroke-dasharray="3 5"/>
-            <g class="part-line"><circle cx="150" cy="72" r="48"/><circle cx="150" cy="72" r="33"/></g>
-            <g class="part-blue"><path d="M85 35V19H101M199 19H215V35M85 109V125H101M199 125H215V109M137 72L146 81L164 62"/><path class="inspect" d="M76 25H224"/></g>
-          </svg>
-          <h3>Verify the result</h3><p>Run a few samples and check them against the team’s quality criteria before approving the full batch.</p>
-        </li>
-      </ol>
-    </section>
-    <section class="company-story">
-      <div><span class="company-kicker">Our direction</span><h2>From one station<br>to <em>a fleet.</em></h2></div>
-      <div><p>When a better model becomes available, we can revisit the jobs that still need human intervention. A fleet can include robotic arms from different manufacturers. Yugo connects reusable Python skills to each arm through a controller interface configured for that robot and its tooling. Teams can adapt a skill from one station, test it on the next and approve it for the new job.</p>
-      <p>Execution stays entirely on premises. Approved Python programs run locally, and production records remain inside your factory network. That local control is central to our goal of running approved jobs overnight, with the lights off.</p>
-      <a class="company-link" href="/technology">Explore the technology →</a><br>
-      <a class="company-link" href="/partners">For investors and industrial partners →</a></div>
-    </section>
-    <section id="founders" class="founders" aria-labelledby="founders-title">
-      <h2 id="founders-title">Meet the <em>co-founders.</em></h2>
+    <main id="main" class="about">
+      <header class="stack-hero t-frame">
+        <div>
+          <p class="t-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="m12 2 10 5.5V17L12 22 2 17V7.5ZM2 7.5 12 13l10-5.5M12 13v9M7 5l10 5.25"/></svg>About Yugo Robotics</p>
+          <h1>New tasks.<br><em>Same robots.</em></h1>
+          <p class="stack-lead">Yugo helps factories and labs teach new tasks to the robotic arms they already own. Our software works across brands and runs entirely on premises.</p>
+          <div class="stack-actions">
+            <a class="button hero-primary" href="#mission">Our mission <span aria-hidden="true">↓</span></a>
+            <a class="t-link" href="#founders">Meet the founders <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <div class="stack-art">
+          <img src="/assets/yugo-mission.svg" width="720" height="580" fetchpriority="high" alt="The blue Yugo emblem suspended above a local controller.">
+        </div>
+      </header>
+
+      <section id="mission" class="t-block" aria-labelledby="mission-title">
+        <div class="t-frame t-split">
+          <div>
+            <p class="t-label">01 / Our mission</p>
+            <h2 id="mission-title">Make short runs <em>worth automating.</em></h2>
+            <p>For a small order, teaching a robot the job can take longer than making the parts. We want teams to reuse what the robot already knows and teach it only what changed.</p>
+            <p>Suppose a supplier switches from two rows of parts to three. The robot can keep the same grip. An engineer updates the pick positions, tests the new layout and approves the next batch.</p>
+          </div>
+          <fieldset class="tray-demo">
+            <legend>Try a tray change</legend>
+            <input id="tray-old" type="radio" name="layout" checked>
+            <label for="tray-old">Original tray</label>
+            <input id="tray-new" type="radio" name="layout">
+            <label for="tray-new">New tray</label>
+            <div class="tray-field" aria-hidden="true">
+              <div class="part-tray">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="tray-status" aria-live="polite">
+              <span class="original">Six parts in two rows</span><span class="changed">Six parts in three rows</span>
+              <strong>Same grip</strong>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="t-frame t-block t-split direction" aria-labelledby="direction-title">
+        <div>
+          <p class="t-label">02 / Our approach</p>
+          <h2 id="direction-title">Teach a skill once. <em>Adapt it across a fleet.</em></h2>
+        </div>
+        <div>
+          <p>We use frontier AI to turn a work instruction into a Python program that engineers can read and test. Each robot connects through its own controller, so a team can adapt the same skill for arms from different manufacturers.</p>
+          <p>At each station, the team checks the tooling, tests the motion and approves the program. The robot runs it locally. Camera images, production data and execution logs stay inside the facility.</p>
+          <a class="t-link" href="/technology">Explore the technology <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section id="founders" class="t-block t-frame" aria-labelledby="founders-title">
+        <p class="t-label">03 / Team</p>
+        <h2 id="founders-title">Meet the <em>co-founders.</em></h2>
       <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
         <clipPath id="peter-outline" clipPathUnits="objectBoundingBox">
           <path transform="scale(.00125)" d="M2 800Q20 680 57 595Q57 567 71 567L161 537L228 509Q259 493 288 488C299 475 283 457 289 446L280 405Q258 402 259 363Q251 310 264 311L258 274Q230 209 262 179L264 159L297 137L321 129Q347 100 387 111L410 108L426 122L454 129L474 128L492 155L506 171L502 181L516 204L511 210L515 232L510 230L501 312Q514 297 512 359Q515 401 490 403L484 444Q488 453 481 473L504 500Q522 502 580 529L686 574L716 582Q724 583 726 605Q750 694 768 800Z"/>
@@ -233,21 +211,30 @@
       <section class="company-people" aria-label="Founder profiles">
       <article>
         <figure class="portrait"><img loading="lazy" src="/assets/peter-nemec.jpeg" width="800" height="800" alt="Peter Nemec"></figure>
-        <div><span class="company-kicker">Co-founder</span><h3>Peter Nemec</h3>
+        <div><span class="founder-role">Co-founder</span><h3>Peter Nemec</h3>
         <p>Ex-Bloomberg Media product consultant and ex-CPO at <a href="https://newsapi.ai">NewsAPI.ai</a>. Peter helped grow the news intelligence platform and led product development for its business customers.</p>
-        <a class="company-link" href="https://peternemec.me">peternemec.me ↗</a></div>
+        <a class="t-link" href="https://peternemec.me">peternemec.me ↗</a></div>
       </article>
       <article>
         <figure class="portrait"><img loading="lazy" src="/assets/rok-benko.png" width="256" height="256" alt="Rok Benko"></figure>
-        <div><span class="company-kicker">Co-founder</span><h3>Rok Benko</h3>
+        <div><span class="founder-role">Co-founder</span><h3>Rok Benko</h3>
         <p>AI engineer and creator of <a href="https://github.com/rokbenko/quackd">quackd</a>, an open-source tool for coordinating multiple robots. Rok built AI workflows at Andiron AI and helps developers use the OpenAI API on Stack Overflow.</p>
-        <a class="company-link" href="https://www.rokbenko.com">rokbenko.com ↗</a></div>
+        <a class="t-link" href="https://www.rokbenko.com">rokbenko.com ↗</a></div>
       </article>
     </section>
     </section>
-    <div class="company-actions"><h2>What changes between <em>your batches?</em></h2><button type="button" class="button blue" data-open-contact>Talk to us ↗</button></div>
-  </main>
 
+      <section class="cx-final tech-final">
+        <div class="cx-final-inner">
+          <h2>What changes <em>between batches?</em></h2>
+          <p>Tell us what your robots do today and what you’d like to teach them next.</p>
+          <div class="hero-actions">
+            <button type="button" class="button" data-open-contact>Talk to us <span aria-hidden="true">↗</span></button>
+            <a class="button" href="/partners">Investors &amp; partners</a>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- site-footer:start -->
 <footer class="site-footer light-sections">
