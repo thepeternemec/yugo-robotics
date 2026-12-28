@@ -6,7 +6,7 @@ if (host) {
   try {
     const [response, cover] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=4') : null
+      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=5') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
     initializeFactory(host, await response.arrayBuffer(), cover);
@@ -119,6 +119,7 @@ function initializeFactory(host,buffer,cover) {
   let offset=0;
   const geometry=Array.from({length:9},()=>{
     const n=data[offset++]*3,k=data[offset++];
+    if(!n||!k||offset+n+k>data.length)throw Error('Incomplete robot geometry');
     const geo=new THREE.BufferGeometry();
     geo.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(data.subarray(offset,offset+n),v=>v/4000),3));
     offset+=n;geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buffer,offset*2,k),1));offset+=k;
@@ -151,16 +152,32 @@ function initializeFactory(host,buffer,cover) {
     });
     const l=2.64,m=Math.hypot(2.45,.6),bias=Math.atan2(.6,2.45);
     // Two-link inverse kinematics. Keep the tool vertical, with jaw travel along X at zero roll.
-    return (p,open,roll=0)=>{
+    let tool, toolLength=2.436;
+    const pose=(p,open,roll=0)=>{
       const dx=p.x-root.position.x,dz=p.z-root.position.z;
-      const r=Math.hypot(dx,dz)-.2,h=p.y+2.436-1.135;
+      const r=Math.hypot(dx,dz)-.2,h=p.y+toolLength-1.135;
       const a=Math.acos(THREE.MathUtils.clamp((r*r+h*h-l*l-m*m)/(2*l*m),-1,1));
       const b=Math.atan2(h,r)+Math.atan2(m*Math.sin(a),l+m*Math.cos(a));
       yaw.rotation.y=-Math.atan2(dz,dx);
       shoulder.rotation.z=b-pi;elbow.rotation.z=pi-a-bias;wrist.rotation.z=-pi/2-b+a+bias;
-      hand.rotation.x=yaw.rotation.y+(side>0?pi:0)+pi/2-roll;
+      hand.rotation.x=yaw.rotation.y+(tool?.visible ? 0 : (side>0?pi:0)+pi/2-roll);
       parts[7].position.z=-.24-.154*open;parts[8].position.z=-parts[7].position.z;
     };
+    // Attach the cover tools to the actual flange and solve to their
+    // contact planes. The product and home studies retain the original jaws.
+    pose.mount=(attachment,length)=>{
+      tool=attachment;
+      hand.add(tool);
+      tool.rotation.z=pi/2;
+      tool.position.x=length;
+    };
+    pose.useTool=enabled=>{
+      if(!tool)return;
+      tool.visible=enabled;
+      for(let i=6;i<parts.length;i++) parts[i].visible=!enabled;
+      toolLength=enabled?hand.position.x+tool.position.x:2.436;
+    };
+    return pose;
   }
   const left=arm(-1),right=arm(1);
   const table=group(scene);
@@ -223,15 +240,17 @@ function initializeFactory(host,buffer,cover) {
   function selectStudy() {
     const onCover = !!coupling && !!host.closest('#vision');
     motionLayer.visible = !onCover;
+    left.useTool(onCover);
+    right.useTool(onCover);
     if (coupling) coupling.layer.visible = onCover;
     // A higher three-quarter view separates the line from the mounting feet.
     const atHome = azimuth === home.azimuth && elevation === home.elevation;
     home.azimuth = onCover ? -.24 : -.074;
-    home.elevation = onCover ? .455 : .3;
+    home.elevation = onCover ? .53 : .3;
     if (atHome) ({azimuth,elevation}=home);
     frameWidth = onCover ? 30.9 : 26.4;
-    start = onCover ? .299 : .335;
-    duration = onCover ? 8600 : 4200;
+    start = onCover ? .318 : .335;
+    duration = onCover ? 8200 : 4200;
     study = onCover ? coupling.draw : motion;
   }
   function drawPose(t) {

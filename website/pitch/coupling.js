@@ -1,64 +1,50 @@
-/* Opening study for the investor deck. One scene unit is 100 mm. */
+/* Indexed assembly of an external-gear oil pump. Units are 100 mm.
+   All dimensions and cycle times are illustrative. */
 import * as THREE from '../assets/three.module.min.js';
 
-const floor=-.27, belt=.16, lane=1.54, pitch=3.52, pickup=-.60;
-const feederX=2.51, feederZ=-.03, feedStep=.95, feedHeight=.52;
-const halfHeight=.34, rest=belt+halfHeight, hubX=.63, gripX=-1.43;
-const seat=.395, travel=.56, lead=.28, tip=.04, tau=2*Math.PI;
+const floor=-.27, belt=.16, lane=1.36, pitch=2.80, station=pitch/2;
+const top=belt+.13+.47, lid=.10, loose=.10, head=.082;
+const magazineX=-1.93, magazineZ=-.76, magazineY=.55;
 const step = (t,a,b) => THREE.MathUtils.smootherstep(t,a,b);
-const mix = THREE.MathUtils.lerp;
+const mix = THREE.MathUtils.lerp, tau=2*Math.PI;
+const bolts=[[.78,-.32],[-.78,.32],[-.78,-.32],[.78,.32]];
+const screwStart=.035, interval=.175, turns=5;
+const drive=(t,i)=>step((t-screwStart)/interval-i,.49,.765);
+const advance=t=>pitch*step(t,.835,.995);
 
-// The line advances one pitch per cycle. Part of that travel happens
-// during fastening. The final index waits for both grippers to retract.
-const clock = t => Math.min(1,t*1.1);
-const index = t => (pitch+pickup)*step(t,.827,1);
-const distance = t => -pickup*step(t,.137,.355)+index(t);
+// Pick the cover from a feed rail, travel above the locating pins,
+// then make a straight approach. Only the cover moves with the vacuum cups.
+function coverPose(t,p) {
+  const across=step(t,.205,.373);
+  const x=mix(magazineX,-station,across), z=mix(magazineZ,lane,across);
+  const y=mix(magazineY,1.37,step(t,.125,.23))-
+    (1.37-top)*step(t,.37,.474);
+  const back=step(t,.593,.797);
+  p.x=x+advance(t);
+  p.z=z;
+  p.y=y;
+  p.toolX=mix(x,magazineX,back);
+  p.toolZ=mix(z,magazineZ,back);
+  p.toolY=y+lid+.62*(1-step(t,.02,.117))+.65*step(t,.493,.607)-
+    (top+.65-magazineY-.62)*back;
+  return p;
+}
 
-// The same frame drives both grips after seating. The screw is modelled from
-// the underside of its washer, the carrier from its centre above the rollers.
-function sample(time, side, p) {
-  const t=clock(time);
-  const base = side<0;
-  const down=base ? .055 : .105, grip=down+.033;
-  const pick = step(t,grip,base ? .295 : .34);
-  const approach = .5-.5*Math.cos(Math.PI*pick);
-  const lift = Math.sin(Math.PI*pick);
-  const engage = step(t,.345,.39);
-  const tighten = step(t,.39,.61);
-  const move = step(t,.635,.805);
-  const carry = .5-.5*Math.cos(Math.PI*move);
-  const swivel = mix(.14,0,carry);
-  const x = mix(-.14,0,carry);
-  const z = mix(-.36,lane,carry);
-  const y = mix(.82,rest,carry)+.47*Math.sin(Math.PI*move);
-  const dx = hubX*Math.cos(swivel), dz = -hubX*Math.sin(swivel);
-  const clearance = .37*(1-engage) + travel*(1-tighten);
-  const startAngle = base ? 0 : .45;
-  const startX = base ? pickup : feederX, startZ = base ? lane : feederZ;
-  const startY = base ? rest : feedHeight;
-  const angle = mix(startAngle,swivel,approach);
-  const partX = mix(startX,base ? x : x+dx,approach);
-  const partZ = mix(startZ,base ? z : z+dz,approach) + (base ? .24 : -.27)*lift;
-  const partY = mix(startY,base ? y : y+seat+clearance,approach) + (base ? 1.01 : .48)*lift;
-  // A right-handed helix advances one lead per clockwise revolution.
-  const roll = angle - (base ? 0 : tau*travel*tighten/lead);
-  const open = 1-step(t,down,grip)+step(t,.811,.844);
-  const retract = step(t,.844,.904);
-  const reset = step(t,.878,1);
-  const hover = base ? .81 : .93;
-  const gripY = base ? .144 : .297;
-  const reachY = hover*(1-step(t,base ? 0 : .025,down)) + (base ? .62 : .53)*retract;
-  const offset = base ? -gripX : 0;
-  p.toolX = mix(partX-offset*Math.cos(angle),startX-offset*Math.cos(startAngle),reset);
-  p.toolZ = mix(partZ+offset*Math.sin(angle),startZ+offset*Math.sin(startAngle),reset);
-  p.toolY = mix(partY+gripY+reachY,startY+gripY+hover,reset) + .21*Math.sin(Math.PI*reset);
-  p.jaw = mix((base ? .31 : .33)-.00025,.394,open);
-  p.roll = mix(roll,startAngle-(base ? 0 : tau*travel/lead),reset);
-
-  p.x = partX+index(time);
-  p.z = partZ;
-  p.y = partY;
-  p.angle = roll;
+// Each captive socket screw is already in its cover. Only the chuck and
+// hex bit turn. The bit stays registered with the head during the feed.
+function driverPose(t,p) {
+  const standbyX=1.37, standbyZ=.48, safe=1.44;
+  const u=(t-screwStart)/interval;
+  const i=THREE.MathUtils.clamp(Math.floor(u),0,3), part=u-i;
+  const [x,z]=bolts[i], last=bolts[i-1];
+  const across=step(part,0,.305), leave=step(t,screwStart+4*interval,.829);
+  p.toolX=mix(mix(last?station+last[0]:standbyX,station+x,across),standbyX,leave);
+  p.toolZ=mix(mix(last?lane+last[1]:standbyZ,lane+z,across),standbyZ,leave);
+  const feed=drive(t,i);
+  const contact=top+lid+loose+head-.036;
+  p.toolY=safe-(safe-contact)*step(part,.305,.49)-loose*feed+
+    (safe-contact+loose)*step(part,.765,1);
+  p.spin=-tau*turns*feed;
   return p;
 }
 
@@ -67,16 +53,15 @@ function sample(time, side, p) {
 function trail(layer, side) {
   const count = 384, points = [], indices = [], time = [], p = {};
   for (let i=0; i<=count; i++) {
-    sample(i/count,side,p);
-    // Trace the rotating pad while threading, then fade back to the centre.
-    const r=side<0 ? 0 : .46*(step(clock(i/count),.31,.39)-step(clock(i/count),.61,.67));
-    points.push(new THREE.Vector3(p.toolX+r*Math.sin(p.roll),p.toolY-.13,p.toolZ+r*Math.cos(p.roll)));
+    if(side<0)coverPose(i/count,p);
+    else driverPose(i/count,p);
+    points.push(new THREE.Vector3(p.toolX,p.toolY+.065,p.toolZ));
   }
   const positions=[], tangent=new THREE.Vector3(), normal=new THREE.Vector3();
   const view=new THREE.Vector3(-.07,.3,1);
   for(let i=0;i<=count;i++) {
     tangent.subVectors(points[Math.min(count,i+1)],points[Math.max(0,i-1)]);
-    normal.crossVectors(tangent,view).normalize().multiplyScalar(.024);
+    normal.crossVectors(tangent,view).normalize().multiplyScalar(.017);
     const a=points[i];
     for(const dir of [-1,1]) {
       positions.push(a.x+dir*normal.x,a.y+dir*normal.y,a.z+dir*normal.z);
@@ -97,7 +82,7 @@ function trail(layer, side) {
     fragmentShader:`varying float pointTime; uniform float progress;
       void main(){
         float age=fract(progress-pointTime+1.);
-        gl_FragColor=vec4(.13,.31,1.,1.-smoothstep(.035,.213,age));
+        gl_FragColor=vec4(.13,.31,1.,1.-smoothstep(.015,.133,age));
       }`
   });
   layer.add(new THREE.Mesh(geo,ink));
@@ -112,30 +97,56 @@ function machined(shape,height,bevel=.018,segments=16) {
   }).translate(0,0,bevel-height/2).rotateX(-Math.PI/2);
 }
 
-// A low carrier leaves a pair of parallel flats for the left gripper.
-// Both shaft seats register to the same centres used by the tooth profiles.
-const moduleSize=.078, wheelTeeth=24, pinionTeeth=11;
-const pinionX=hubX-(wheelTeeth+pinionTeeth)*moduleSize/2;
-function bore(shape,x,z,r) {
-  const opening=new THREE.Path();
-  opening.absarc(x,z,r,0,tau,true);
-  shape.holes.push(opening);
+const centers=[-.35,.35];
+function bore(s,x,z,r) {
+  const h=new THREE.Path();
+  h.absarc(x,-z,r,0,tau,true);
+  s.holes.push(h);
 }
 
-function carrier() {
+function outline(w,d,b) {
   const s=new THREE.Shape();
-  s.moveTo(-1.68,-.25);
-  for(const [x,z] of [[-1.6,-.33],[-1.12,-.33],[-.90,-.43],[-.33,-.43],
-    [.20,-.645],[1.02,-.645],[1.24,-.42],[1.24,.42],[1.02,.645],
-    [.20,.645],[-.33,.43],[-.90,.43],[-1.12,.33],[-1.6,.33],[-1.68,.25]]) s.lineTo(x,z);
+  s.moveTo(-w+b,-d);
+  for(const [x,z] of [[w-b,-d],[w,-d+b],[w,d-b],[w-b,d],[-w+b,d],[-w,d-b],[-w,-d+b]]) s.lineTo(x,z);
   s.closePath();
-  bore(s,hubX,0,.259);
-  return machined(s,.15);
+  return s;
 }
 
-// Sample the involute on each side of a tooth, then sweep the rim along
-// opposite helices. A half-tooth offset on the pinion centres the mesh.
-function gear(teeth,hand,inner,top) {
+function flange() {
+  const s=new THREE.Shape();
+  // Mounting ears surround the fasteners. Relieve the casting at the waist.
+  s.moveTo(-.936,-.32);
+  s.quadraticCurveTo(-.936,-.49,-.766,-.49);
+  s.lineTo(-.205,-.49);
+  s.quadraticCurveTo(0,-.418,.205,-.49);
+  s.lineTo(.766,-.49);
+  s.quadraticCurveTo(.936,-.49,.936,-.32);
+  s.lineTo(.936,.32);
+  s.quadraticCurveTo(.936,.49,.766,.49);
+  s.lineTo(.205,.49);
+  s.quadraticCurveTo(0,.418,-.205,.49);
+  s.lineTo(-.766,.49);
+  s.quadraticCurveTo(-.936,.49,-.936,.32);
+  s.closePath();
+  for(const [x,z] of bolts) bore(s,x,z,.066);
+  return s;
+}
+
+// One continuous figure-eight pocket for the two equal spur gears.
+function casing() {
+  const s=flange(), cavity=new THREE.Path();
+  const r=.423, a=Math.acos(.35/r);
+  cavity.absarc(-.35,0,r,-a,a,true);
+  cavity.absarc(.35,0,r,Math.PI-a,Math.PI+a,true);
+  cavity.closePath();
+  s.holes.push(cavity);
+  return s;
+}
+
+
+// Complementary involute profiles on the two pump rotors.
+function gear(i) {
+  const teeth=14, moduleSize=.05, inner=.158, top=.144;
   const pitchRadius=teeth*moduleSize/2;
   const pressure=.40, baseRadius=pitchRadius*Math.cos(pressure);
   const root=pitchRadius-1.25*moduleSize, tipRadius=pitchRadius+moduleSize;
@@ -144,7 +155,7 @@ function gear(teeth,hand,inner,top) {
     involute(Math.acos(Math.min(1,baseRadius/r)))-.004/pitchRadius;
   const contour=[];
   for(let n=0;n<teeth;n++) {
-    const center=tau*n/teeth+(hand<0 ? Math.PI/teeth : 0);
+    const center=tau*n/teeth+(i ? Math.PI/teeth : 0);
     for(const dir of [-1,1]) {
       for(let j=0;j<=4;j++) {
         const k=dir<0?j:4-j;
@@ -154,14 +165,14 @@ function gear(teeth,hand,inner,top) {
     }
   }
   const positions=[], colors=[], indices=[], count=contour.length;
-  const low=-.146;
+  const low=-.16;
   // Radial chamfers catch the studio strip lights on the tips of the teeth.
-  const rings=[[low,inner],[low,-.017],[low+.018,0],[-.012,0],
-    [top*.5,0],[top-.018,0],[top,-.017],[top,inner]];
+  const rings=[[low,inner],[low,-.009],[low+.018,0],[-.012,0],
+    [top*.5,0],[top-.018,0],[top,-.009],[top,inner]];
   for(let row=0;row<rings.length;row++) {
     const [y,edge]=rings[row];
     for(let i=0;i<count;i++) {
-      const [a,r]=contour[i], angle=a+hand*y*.35/pitchRadius;
+      const [a,r]=contour[i], angle=a;
       const radius=edge>0?edge:r+edge;
       positions.push(radius*Math.cos(angle),y,-radius*Math.sin(angle));
       const v=edge>0 ? .54 : mix(.34,1,(r-root)/(tipRadius-root));
@@ -182,91 +193,146 @@ function gear(teeth,hand,inner,top) {
   return flat;
 }
 
-function wheelWeb() {
-  const s=new THREE.Shape();
-  s.absarc(0,0,.75,0,tau,false);
-  bore(s,0,0,.49);
-  for(let i=0;i<8;i++) {
-    const a=i*tau/8;
-    bore(s,.615*Math.cos(a),.615*Math.sin(a),.093);
-  }
-  return machined(s,.226,.009,9);
-}
-
-// Sweep a trapezoidal thread along the stud. Its pitch also drives the wrist.
-function thread() {
-  const positions=[], indices=[];
-  const profile=[[-.067,.181],[-.015,.232],[.015,.232],[.067,.181]];
-  for(let i=0;i<=112;i++) {
-    const y=-travel+.067+i*(travel-.134)/112;
-    const a=tau*y/lead;
-    for(const [dy,r] of profile) positions.push(r*Math.cos(a),y+dy,-r*Math.sin(a));
-    if(i===112) break;
-    for(let k=i*4;k<i*4+3;k++) indices.push(k,k+4,k+1,k+1,k+4,k+5);
-  }
-  const geo=new THREE.BufferGeometry();
-  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-  geo.setIndex(indices);
-  geo.computeVertexNormals();
-  return geo;
-}
-
 export function createCoupling({scene,group,mesh,material,left,right}) {
   const layer=group(scene);
   const graphite=material('#292d35',.57,.29), carbon=material('#14181e',.38,.29);
   const steel=material('#c5cbd5',.93,.235), gunmetal=material('#565d6a',.82,.31);
-
-  const base=group(layer),bolt=group(layer);
-  function lathe(parent,profile,finish,x=0) {
-    const shape=profile.map(([r,y])=>new THREE.Vector2(r,y));
-    mesh(parent,new THREE.LatheGeometry(shape,48),finish,x);
-  }
-  const milled=material('#abb6c1',.92,.235);
+  const aluminium=material('#939da9',.78,.32);
+  const bronze=material('#c18d47',.86,.31);
+  const blue=new THREE.MeshBasicMaterial({color:'#3c76ff'});
+  const milled=material('#bcc8d2',.89,.26);
   milled.vertexColors=true;
-  const bronze=material('#bd8d4a',.86,.31);
-  mesh(base,carrier(),graphite,0,-.265);
-  mesh(base,new THREE.BoxGeometry(.342,.41,.62),carbon,gripX,.015);
-  lathe(base,[[0,.22],[.155,.22],[.155,.234],[.138,.25],[.088,.25],[.088,.225],[0,.225]],gunmetal,gripX);
-  mesh(base,gear(wheelTeeth,1,.76,.272),milled,hubX);
-  mesh(base,gear(pinionTeeth,-1,.276,.19),milled,pinionX);
-  mesh(base,wheelWeb(),gunmetal,hubX,.03);
-  // Recessed bearing races, thrust ring and through-bore under the retaining bolt.
-  lathe(base,[[.241,-.19],[.48,-.19],[.48,.174],[.458,.211],[.241,.211],[.241,-.19]],carbon,hubX);
-  lathe(base,[[.241,.211],[.395,.211],[.395,.365],[.37,seat],[.259,seat],[.241,.378],[.241,.211]],steel,hubX);
-  lathe(base,[[.397,.211],[.455,.211],[.455,.285],[.446,.3],[.409,.3],[.397,.284],[.397,.211]],bronze,hubX);
-  lathe(base,[[.48,.144],[.511,.144],[.511,.209],[.493,.229],[.48,.229],[.48,.144]],steel,hubX);
-  lathe(base,[[.729,.143],[.76,.143],[.76,.19],[.751,.199],[.729,.199],[.729,.143]],steel,hubX);
-  lathe(base,[[0,-.19],[.276,-.19],[.276,.193],[.249,.217],[.139,.217],[.139,.072],[0,.072]],gunmetal,pinionX);
-  lathe(base,[[.145,.217],[.225,.217],[.225,.255],[.214,.272],[.155,.272],[.145,.26],[.145,.217]],steel,pinionX);
-  lathe(bolt,[[0,-travel-tip],[.136,-travel-tip],[.183,-travel],[.183,0],[0,0]],steel);
-  mesh(bolt,thread(),steel);
-  lathe(bolt,[[0,0],[.365,0],[.398,.022],[.398,.068],[.37,.088],[0,.088]],gunmetal);
-  const hex=new THREE.Shape();
-  for(let i=0;i<6;i++) {
-    const a=i*tau/6, r=(.33-.018)/Math.cos(Math.PI/6);
-    hex[i?'lineTo':'moveTo'](r*Math.cos(a),r*Math.sin(a));
+  const cube=new THREE.BoxGeometry(), cylinder=new THREE.CylinderGeometry(1,1,1,24);
+  function box(parent,x,y,z,w,h,d,m) {
+    const o=mesh(parent,cube,m,x,y,z);
+    o.scale.set(w,h,d);
+    return o;
   }
-  hex.closePath();
-  const recess=new THREE.Path();
-  for(let i=0;i<6;i++) {
-    const a=-i*tau/6;
-    recess[i?'lineTo':'moveTo'](.169*Math.cos(a),.169*Math.sin(a));
+  function round(parent,r,y0,y1,m,x=0,z=0) {
+    const o=mesh(parent,cylinder,m,x,(y0+y1)/2,z);
+    o.scale.set(r,y1-y0,r);
+    return o;
   }
-  recess.closePath();
-  hex.holes.push(recess);
-  mesh(bolt,machined(hex,.47),graphite,0,.323);
-  mesh(bolt,new THREE.CylinderGeometry(.13,.13,.245,6),carbon,0,.211);
-  lathe(bolt,[[.225,.558],[.282,.558],[.274,.571],[.23,.571],[.225,.558]],gunmetal);
-  // A single index mark makes each revolution readable at slide scale.
-  mesh(bolt,new THREE.BoxGeometry(.057,.009,.037),steel,.276,.575);
-  mesh(bolt,new THREE.BoxGeometry(.062,.040,.006),steel,.06,.113,.330);
+  function rim(parent,inner,outer,y,h,m,x=0,z=0) {
+    const b=Math.min(.012,h*.22,(outer-inner)*.26);
+    const section=[[inner,0],[outer,0],[outer,h-b],[outer-b,h],[inner+b,h],[inner,h-b],[inner,0]];
+    const geo=new THREE.LatheGeometry(section.map(([r,u])=>new THREE.Vector2(r,u)),32);
+    return mesh(parent,geo,m,x,y,z);
+  }
 
+  // Bake each rigid subassembly once per finish. All the pallets can
+  // then share those buffers, while individual screws still move.
+  function bake(root) {
+    const batches=new Map();
+    root.updateMatrixWorld(true);
+    root.traverse(node=>{
+      if(!node.isMesh)return;
+      const mat=node.material;
+      if(!batches.has(mat))batches.set(mat,{position:[],normal:[],color:[]});
+      const attrs=batches.get(mat);
+      const geo=node.geometry.index?node.geometry.toNonIndexed():node.geometry.clone();
+      geo.applyMatrix4(node.matrixWorld);
+      for(const key of Object.keys(attrs)) {
+        if(geo.attributes[key])for(const v of geo.attributes[key].array)attrs[key].push(v);
+      }
+      geo.dispose();
+    });
+    root.clear();
+    for(const [mat,attrs] of batches) {
+      const geometry=new THREE.BufferGeometry();
+      for(const [key,values] of Object.entries(attrs)) {
+        if(values.length)geometry.setAttribute(key,new THREE.Float32BufferAttribute(values,3));
+      }
+      mesh(root,geometry,mat);
+    }
+  }
+
+  // Pallet bottom is on the rollers. Locators engage the pump's flange,
+  // leaving the cover and both sides of the screw pattern unobstructed.
+  const tray=group(layer);
+  mesh(tray,machined(outline(1.11,.656,.077),.13,.013),graphite,0,belt+.065);
+  for(const x of [-1.012,1.012]) {
+    box(tray,x,belt+.20,0,.108,.14,.53,gunmetal);
+    for(const z of [-.50,.50]) round(tray,.054,belt+.13,belt+.145,steel,x,z);
+  }
+  for(const z of [-.568,.568]) {
+    for(const x of [-.60,.60]) box(tray,x,belt+.205,z,.22,.15,.105,steel);
+  }
+  mesh(tray,machined(outline(.94,.49,.14),.12,.012),gunmetal,0,top-.41);
+  mesh(tray,machined(casing(),.313,.012,10),gunmetal,0,top-.1935);
+  mesh(tray,machined(casing(),.037,.005,10),steel,0,top-.0185);
+  // A pair of opposing oil ports, with the bores facing the two rails.
+  for(const side of [-1,1]) {
+    const port=group(tray,0,top-.188,side*.46);
+    port.rotation.x=side*Math.PI/2;
+    for(const x of [-.715,-.53,.53,.715]) box(tray,x,top-.196,side*.506,.058,.263,.047,aluminium);
+    round(port,.102,0,.011,carbon);
+    rim(port,.082,.145,0,.102,aluminium);
+    rim(port,.083,.119,.102,.018,steel);
+  }
+  for(const [i,x] of centers.entries()) {
+    const rotor=group(tray,x,top-.183);
+    mesh(rotor,gear(i),milled);
+    round(rotor,.16,-.167,.126,gunmetal);
+    rim(rotor,.077,.14,.126,.024,bronze);
+    round(rotor,.073,.126,i===0 ? .407 : .153,steel);
+  }
+
+  const cover=group(layer);
+  const plate=flange();
+  bore(plate,centers[0],0,.102);
+  mesh(cover,machined(plate,lid,.012,10),aluminium,0,lid/2);
+  rim(cover,.091,.224,lid,.047,gunmetal,centers[0]);
+  rim(cover,.09,.151,lid+.047,.022,bronze,centers[0]);
+  round(cover,.211,lid,lid+.044,gunmetal,centers[1]);
+  round(cover,.148,lid+.044,lid+.059,steel,centers[1]);
+  // Screws are retained in through-holes, flush with the cover underside
+  // until the spindle engages. Their tips enter matching holes in the case.
+  const screw=group(layer);
+  round(screw,.041,-.196,0,gunmetal);
+  rim(screw,.037,.091,0,head,carbon);
+  round(screw,.038,0,head-.04,graphite);
+  box(screw,.061,head+.002,0,.03,.004,.014,steel);
+  bake(tray);
+  bake(cover);
+  bake(screw);
+  const screws=bolts.map(()=>screw.clone());
+  layer.remove(screw);
+  for(const [i,[x,z]] of bolts.entries()) {
+    cover.add(screws[i]);
+    screws[i].name="captive screw";
+    screws[i].position.set(x,lid+loose,z);
+  }
+
+  // Dedicated end effectors mount directly on the two wrist flanges.
+  // Local y=0 is the contact plane, so tool changes also update IK reach.
+  const cups=group(layer), driver=group(layer), chuck=group(driver);
+  const vacuumLength=.91, driverLength=.98;
+  round(cups,.223,.62,vacuumLength,carbon);
+  round(cups,.23,.70,.758,steel);
+  round(cups,.122,.355,.62,gunmetal);
+  box(cups,0,.33,0,.245,.113,.785,graphite);
+  for(const z of [-.25,.25]) {
+    round(cups,.056,.106,.424,steel,0,z);
+    round(cups,.083,.09,.174,gunmetal,0,z);
+    round(cups,.112,0,.048,carbon,0,z);
+    round(cups,.088,.048,.095,carbon,0,z);
+  }
+  round(driver,.205,.80,driverLength,graphite);
+  round(driver,.16,.454,.80,carbon);
+  round(driver,.168,.723,.751,blue);
+  round(driver,.171,.439,.503,gunmetal);
+  round(chuck,.114,.263,.439,steel);
+  round(chuck,.087,.206,.263,graphite);
+  box(chuck,.111,.351,0,.012,.132,.033,carbon);
+  mesh(chuck,new THREE.CylinderGeometry(.034,.034,.206,6),steel,0,.103);
+  bake(cups);
+  left.mount(cups,vacuumLength);
+  right.mount(driver,driverLength);
   // Combine repeated frame hardware and the roller bed into instanced draws.
   const frame=group(layer);
   const rail=material('#333841',.71,.32);
   const alloy=material('#b5bdc6',.81,.32);
-  const blue=new THREE.MeshBasicMaterial({color:'#3c76ff'});
-  const cube=new THREE.BoxGeometry(), cylinder=new THREE.CylinderGeometry(1,1,1,24);
   function block(x,y,z,w,h,d,mat) {
     const o=mesh(frame,cube,mat,x,y,z);
     o.scale.set(w,h,d);
@@ -277,7 +343,7 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
     o.scale.set(r,h,r);
     return o;
   }
-  const span=10.36, radius=pitch/(4*tau);
+  const span=10.72, radius=pitch/(3*tau);
   const count=35, gap=span/count;
   const axle=belt-radius;
   block(0,axle-.168,lane,span-.04,.04,1.47,carbon);
@@ -317,18 +383,28 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
       for(const tilt of [-1,1]) block(x+offset,-.047+tilt*.023,lane+.887,.086,.023,.014,blue).rotation.z=-tilt*.64;
     }
   }
-  // The narrow feed rail supports each bolt by its washer.
-  const feedMid=feederZ-feedStep;
+  // A short magazine feeds the next light cover while the tooling is clear.
+  const feedPitch=1.27;
+  const mid=magazineZ-feedPitch/2;
+  block(magazineX,magazineY-.065,mid,2.025,.13,2.53,rail);
   for(const sign of [-1,1]) {
-    block(feederX+sign*.39,feedHeight-.065,feedMid,.25,.13,2.88,rail);
-    block(feederX+sign*.365,feedHeight-.012,feedMid,.205,.024,2.89,alloy);
-    for(const z of [feedMid-1.22,feedMid+1.22])
-      block(feederX+sign*.39,(feedHeight-.13+floor)/2,z,.17,feedHeight-.13-floor,.24,carbon);
+    const x=magazineX+sign*.99;
+    block(x,magazineY+.022,mid,.057,.044,2.53,alloy);
+    for(const z of [mid-1.08,mid+1.08]) {
+      block(x,(floor+magazineY-.13)/2,z,.138,magazineY-.13-floor,.175,carbon);
+    }
   }
-  block(feederX,floor+.063,feedMid,1.04,.126,2.9,graphite);
-  block(feederX,feedHeight-.185,feederZ+.42,1.02,.134,.112,graphite);
-  block(feederX,feedHeight-.177,feederZ+.48,.53,.031,.009,blue);
-
+  block(magazineX,floor+.054,mid,2.10,.108,2.55,graphite);
+  block(magazineX,magazineY-.054,magazineZ+.64,.55,.033,.016,blue);
+  const clamps=[];
+  for(const x of [-station,station]) for(const sign of [-1,1]) {
+    const clamp=group(layer,x,0,lane);
+    block(x,belt-.018,lane+sign*.821,.47,.105,.211,gunmetal);
+    box(clamp,0,belt+.109,0,.406,.15,.092,graphite);
+    box(clamp,0,belt+.19,0,.406,.064,.186,gunmetal);
+    box(clamp,0,belt+.227,0,.215,.012,.049,blue);
+    clamps.push({clamp,sign});
+  }
   const batches=new Map();
   frame.children.forEach(node=>{
     const key=node.geometry.uuid+node.material.uuid;
@@ -357,79 +433,87 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
     return o;
   }
   shadow(0,floor-.002,lane,11.7,2.60,.20);
-  shadow(feederX,floor-.002,feedMid,1.49,3.67,.2);
+  shadow(magazineX,floor-.002,mid,2.71,3.37,.19);
 
-  // The active pair never fades. Only stock crossing the far ends of
-  // the illustrated line dissolves. Adjacent copies meet at the loop seam.
-  function stock(withBase,withBolt) {
-    const carrier=group(layer);
-    if(withBase) carrier.add(base.clone());
-    if(withBolt) {
-      const fastener=bolt.clone();
-      fastener.position.set(withBase?hubX:0,withBase?seat:0,0);
-      fastener.rotation.y=withBase?0:.45;
-      carrier.add(fastener);
-    }
-    const finishes=new Map();
-    carrier.traverse(node=>{
-      if(!node.isMesh)return;
-      if(!finishes.has(node.material))finishes.set(node.material,node.material.clone());
-      node.material=finishes.get(node.material);
+  // The covers leaving the first station arrive at the second station
+  // with all four screws loose. Only the end pallets fade at the crop.
+  function fadeAtEdge(node) {
+    const mats=new Map();
+    node.traverse(o=>{
+      if(!o.isMesh)return;
+      if(!mats.has(o.material)) mats.set(o.material,o.material.clone());
+      o.material=mats.get(o.material);
     });
-    const contact=withBase?shadow(0,belt+.002,lane,3.8,1.56,.36):null;
-    return (x,z,opacity=1)=>{
-      if(contact) {
-        contact.position.x=x;
-        contact.material.uniforms.opacity.value=.36*opacity;
-      }
-      carrier.position.set(x,withBase?rest:feedHeight,z);
-      carrier.visible=opacity>0;
-      if(!carrier.visible)return;
-      for(const mat of finishes.values()) {
-        if(mat.transparent!==(opacity<1)) {
-          mat.transparent=opacity<1;
-          mat.needsUpdate=true;
+    return alpha=>{
+      node.visible=alpha>0;
+      for(const finish of mats.values()) {
+        if(finish.transparent!==(alpha<1)) {
+          finish.transparent=alpha<1;
+          finish.needsUpdate=true;
         }
-        mat.opacity=opacity;
+        finish.opacity=alpha;
       }
     };
   }
-  const entering=stock(true,false), waiting=stock(true,false), finished=stock(true,true);
-  const queue=Array.from({length:3},()=>stock(false,true));
-  const underPart=shadow(0,belt+.002,lane,3.8,1.56,.36);
-  const halves=[-1,1].map(side=>{
-    const body=side<0?base:bolt;
-    const pose=side<0?left:right,progress=trail(layer,side),p={},tool=new THREE.Vector3();
-    return time=>{
-      sample(time,side,p);
-      body.position.set(p.x,p.y,p.z);
-      body.rotation.y=p.angle;
-      if(side<0) {
-        underPart.position.x=p.x;
-        underPart.material.uniforms.opacity.value=.36*(1-step(p.y,rest,rest+.22));
-      }
-      tool.set(p.toolX,p.toolY,p.toolZ);
-      pose(tool,(p.jaw-.24)/.154,Math.PI/2+p.roll);
-      progress.value=time;
+  const coverAt=(parent,closed)=>{
+    const part=cover.clone();
+    parent.add(part);
+    part.position.y=top;
+    const heads=part.children.filter(node=>node.name==="captive screw");
+    if(closed) for(const h of heads) h.position.y=lid;
+    return heads;
+  };
+  const pallets=[-2,-1,0,1,2].map(n=>{
+    const pallet=tray.clone();
+    layer.add(pallet);
+    if(n>=2) coverAt(pallet,true);
+    const heads=n===1 ? coverAt(pallet,false) : null;
+    const contact=shadow(0,belt+.002,lane,2.68,1.8,.34);
+    const edge=Math.abs(n)===2?fadeAtEdge(pallet):null;
+    return (t,offset)=>{
+      const x=(n-.5)*pitch+offset;
+      pallet.position.set(x,0,lane);
+      if(heads) heads.forEach((head,i)=>{
+        const f=drive(t,i);
+        head.position.y=lid+loose*(1-f);
+        head.rotation.y=-tau*turns*f;
+      });
+      const alpha=1-step(Math.abs(x),4.25,5.4);
+      if(edge) edge(alpha);
+      contact.position.x=x;
+      contact.material.uniforms.opacity.value=.34*alpha;
     };
   });
-  return {layer,draw(time){
-    const t=clock(time),advance=distance(time);
-    const origin=pickup+advance;
-    const raw=origin-pitch;
-    const output=origin+pitch;
-    waiting(raw,lane,step(raw,-4.85,-4.15));
-    entering(raw-pitch,lane,step(raw-pitch,-4.85,-4.15));
-    finished(output,lane,1-step(output,3.61,4.65));
-    const feed=step(t,.39,.723);
-    queue.forEach((put,i)=>put(feederX,feederZ-(i+1-feed)*feedStep,i===2?feed:1));
-    spin.makeRotationZ(-advance/radius);
+  layer.remove(tray);
+  const next=cover.clone();
+  layer.add(next);
+  const reload=fadeAtEdge(next);
+  const traceL=trail(layer,-1), traceR=trail(layer,1);
+  const held={}, tool={}, tip=new THREE.Vector3();
+  return {layer,draw(t){
+    const shift=advance(t);
+    for(const update of pallets)update(t,shift);
+    const lock=step(t,.002,.033)-step(t,.792,.831);
+    for(const {clamp,sign} of clamps) {
+      clamp.position.z=lane+sign*mix(.83,.715,lock);
+      clamp.position.y=-.028*(step(t,.033,.048)-step(t,.77,.792));
+    }
+    const supply=step(t,.39,.682);
+    next.position.set(magazineX,magazineY,magazineZ-(1-supply)*feedPitch);
+    reload(step(supply,0,.30));
+    spin.makeRotationZ(-shift/radius);
     for(let i=0;i<count;i++) {
       spin.setPosition(gap*(i-(count-1)/2),axle,lane);
       rollers.setMatrixAt(i,spin);
     }
     rollers.instanceMatrix.needsUpdate=true;
-    for(const move of halves)move(time);
-    return t<.138?'grasp':t<.39?'align':t<.635?'tighten':t<.805?'carry':t<.91?'place':'advance';
+    coverPose(t,held);
+    cover.position.set(held.x,held.y,held.z);
+    driverPose(t,tool);
+    chuck.rotation.y=tool.spin;
+    left(tip.set(held.toolX,held.toolY,held.toolZ),0);
+    right(tip.set(tool.toolX,tool.toolY,tool.toolZ),0);
+    traceL.value=traceR.value=t;
+    return t<.125?'pickup':t<.373?'transfer':t<.493?'seat':t<.745?'fasten':t<.835?'clear':'advance';
   }};
 }

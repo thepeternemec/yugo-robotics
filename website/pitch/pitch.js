@@ -40,7 +40,7 @@ function showSlide(index, updateHash = true) {
     fallback.src = still.src;
     fallback.alt = still.alt;
     const canvas = studio.querySelector('canvas');
-    const action = active.id === 'vision' ? 'lift a transmission gearset from a conveyor, tighten a retaining bolt and return the finished part to the line' : 'follow mirrored paths in sync';
+    const action = active.id === 'vision' ? 'fit an oil pump cover and tighten four screws at separate stations while the trays stay clamped' : 'follow mirrored paths in sync';
     canvas.setAttribute('aria-label', 'Two simulated arms ' + action + '. Drag to rotate, or use arrow keys. Press Home to reset the view.');
     studio.dispatchEvent(new Event('studychange'));
   }
