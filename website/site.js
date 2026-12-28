@@ -29,13 +29,6 @@
   const pin = () => header.classList.toggle('pinned', window.scrollY > 40);
   window.addEventListener('scroll', pin, { passive: true });
   pin();
-  // Repeat capability links for a continuous narrow-screen track.
-  document.querySelectorAll('.cx-logo-cloud-row').forEach((row) => {
-    const clone = row.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    clone.querySelectorAll('a').forEach((link) => (link.tabIndex = -1));
-    row.after(clone);
-  });
 })();
 
 

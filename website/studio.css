@@ -79,12 +79,12 @@ body.landing-page main .workflow-panel h3 { font-weight: 480 !important; }
 .hero.hero-composio {
   background: #fff;
   color: var(--ink);
-  min-height: clamp(610px, 100svh - 77px, 880px);
-  grid-template-rows: 1fr auto;
+  min-height: clamp(526px, 100svh - 245px, 746px);
+  grid-template-rows: auto;
 }
 .hero-stage {
   width: var(--frame);
-  padding-block: clamp(48px, 6vh, 80px);
+  padding-block: clamp(32px, 4.1vh, 60px);
   grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
 }
 .hero-stage .hero-composio-inner { padding: 0; z-index: 1; }
@@ -137,24 +137,6 @@ body.landing-page .hero-stage .hero-composio-inner h1 {
 .hero-stage .hero-product strong { color: var(--ink); }
 .hero-stage .hero-product + .hero-actions { margin-top: 32px; }
 .hero-stage .hero-actions .button { font-size: 16px; }
-.hero-composio .cx-logo-cloud {
-  border-block: 1px solid var(--line);
-  padding: 25px 0 32px;
-  width: 100%;
-  background: white;
-  mask-image: linear-gradient(90deg, transparent, black 5% 95%, transparent);
-}
-.hero-composio .cx-logo-cloud-label { color: #59647a; letter-spacing: .075em; font-size: 11px; }
-.hero-composio .cx-logo-cloud-label:hover { color: var(--blue); }
-.hero-composio .capability-track { margin-top: 13px; }
-.hero-composio .cx-logo-cloud-row {
-  --feature-gap: clamp(36px, 5vw, 88px);
-  font: 485 clamp(16px, 1.32vw, 21px)/1.3 var(--sans);
-  color: #313a4b;
-  letter-spacing: -.03em;
-}
-.hero-composio .cx-logo-cloud-row a { gap: 11px; }
-.hero-composio .cx-logo-cloud-row svg { color: var(--blue); }
 @media (max-width: 1090px) {
   :root { --frame: 93%; }
   .hero-stage .hero-actions .button { font-size: 14px; padding-inline: 16px; }
@@ -175,25 +157,20 @@ body.landing-page .hero-stage .hero-composio-inner h1 {
   .hero-stage .hero-product { margin: 20px auto 0; max-width: min(95%, 29em); font-size: clamp(16px, 3vw, 18px); }
   .hero-stage .hero-product + .hero-actions { margin-top: 25px; }
   .hero-stage .hero-cell { width: min(102vw, 640px); }
-  .hero-composio .cx-logo-cloud { padding: 20px 0; }
 }
 @media (max-width: 680px) {
   .landing-page .header-actions .button { font-size: 12px; min-height: 36px; padding-inline: 10px; }
   .landing-page .header-actions .button span { display: none; }
   .hero-stage .hero-actions .button { min-height: 45px; font-size: clamp(13px, 3.6vw, 15px); padding-inline: 3.5vw; gap: 8px; }
   .hero-stage { padding-top: 36px; }
-  .hero-composio .cx-logo-cloud-row { font-size: 16px; }
 }
 
 /* Section rhythm and industrial detail. */
-@media (prefers-reduced-motion: reduce) {
-  .hero-composio .cx-logo-cloud { mask-image: none; }
-}
 main > .light-sections, .site-footer, .bench, .company, .journal-shell { border-inline: none; }
-.hero-composio + .light-sections > section:not(#pilot) {
+.hero-composio ~ .light-sections > section:not(#pilot) {
   padding: clamp(68px, 7vw, 104px) clamp(24px, 4vw, 64px);
 }
-.hero-composio + .light-sections .section-heading {
+.hero-composio ~ .light-sections .section-heading {
   text-align: left;
   display: grid;
   align-items: center;
@@ -210,7 +187,7 @@ main > .light-sections, .site-footer, .bench, .company, .journal-shell { border-
   letter-spacing: .07em;
   grid-column: 1 / -1;
 }
-.hero-composio + .light-sections .section-heading h2 {
+.hero-composio ~ .light-sections .section-heading h2 {
   font-size: clamp(40px, 4.1vw, 58px);
   letter-spacing: -.052em;
   line-height: 1.06;
@@ -315,11 +292,11 @@ main > .light-sections, .site-footer, .bench, .company, .journal-shell { border-
 .blog-page .journal-feature { transition: border-color .2s, box-shadow .2s; }
 .blog-page .journal-feature:hover { border-color: #b7c6f4; box-shadow: 0 15px 40px #1f417114; }
 @media (max-width: 900px) {
-  .hero-composio + .light-sections .section-heading, #performance {
+  .hero-composio ~ .light-sections .section-heading, #performance {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
-  .hero-composio + .light-sections .section-heading h2 { font-size: clamp(34px, 7vw, 48px); }
+  .hero-composio ~ .light-sections .section-heading h2 { font-size: clamp(34px, 7vw, 48px); }
   .section-index ~ p { max-width: 36em; }
   .section-index + h2 em { display: inline; }
   #performance .fine { grid-column: 1; }
@@ -328,7 +305,7 @@ main > .light-sections, .site-footer, .bench, .company, .journal-shell { border-
   .tech-hero .hero-actions .button { padding-inline: 10px; font-size: 14px; gap: 6px; min-width: 0; }
 }
 @media (max-width: 580px) {
-  .hero-composio + .light-sections > section:not(#pilot) { padding: 56px 20px; }
+  .hero-composio ~ .light-sections > section:not(#pilot) { padding: 56px 20px; }
   #platform .cx-demo { margin-top: 32px; }
   .tech-hero .hero-actions .button { font-size: clamp(12px, 3.4vw, 14px); }
   .cx-final .hero-actions .button { width: min(100%, 240px); }

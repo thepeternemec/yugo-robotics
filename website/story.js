@@ -189,7 +189,7 @@
     animation.finished.then(() => active.delete(animation), () => active.delete(animation));
   }
   if (landing) {
-    document.querySelectorAll('.hero-first, .hero-second, .hero-product, .hero-composio-inner .hero-actions, .cx-logo-cloud-label')
+    document.querySelectorAll('.hero-first, .hero-second, .hero-product, .hero-composio-inner .hero-actions')
       .forEach((node, i) => reveal(node, i * 95));
   }
   const observer = new IntersectionObserver(entries => {
@@ -264,4 +264,38 @@
   replay.hidden = false;
   replay.addEventListener('click', play);
   reduced.addEventListener('change', stop);
+})();
+
+// Let visitors set the pace. Touch and trackpad gestures use native scroll snap.
+(() => {
+  const section = document.getElementById('use-cases');
+  if (!section) return;
+  const list = section.querySelector('.skills-gallery');
+  const controls = section.querySelector('.skills-nav');
+  const previous = controls.querySelector('[data-prev]');
+  const next = controls.querySelector('[data-next]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function update() {
+    const end = list.scrollWidth - list.clientWidth;
+    controls.hidden = end <= 1;
+    previous.disabled = list.scrollLeft <= 1;
+    next.disabled = list.scrollLeft >= end - 1;
+  }
+  function move(direction) {
+    const [first, second] = list.children;
+    const stride = second.offsetLeft - first.offsetLeft;
+    const index = direction > 0 ? Math.floor((list.scrollLeft + 2) / stride) + 1
+      : Math.ceil((list.scrollLeft - 2) / stride) - 1;
+    list.scrollTo({left: index * stride, behavior: reduced.matches ? 'instant' : 'smooth'});
+  }
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  list.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  list.addEventListener('scroll', update, { passive: true });
+  new ResizeObserver(update).observe(list);
+  update();
 })();

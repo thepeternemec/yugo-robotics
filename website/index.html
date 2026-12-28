@@ -58,7 +58,7 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
-    <link rel="stylesheet" href="/landing.css?v=single-cell" />
+    <link rel="stylesheet" href="/landing.css?v=tasks-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/technology.css?v=line-2" />
@@ -67,12 +67,12 @@
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
-    <script src="/story.js?v=landing-motion-3" defer></script>
+    <script src="/story.js?v=tasks-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <script src="/hero-signal.js?v=skills-2" defer></script>
     <link rel="modulepreload" href="/duet.js?v=1" />
     <script type="module" src="/factory-3d.js?v=skills-1"></script>
-    <link rel="stylesheet" href="/studio.css?v=1" />
+    <link rel="stylesheet" href="/studio.css?v=tasks-1" />
     <link rel="stylesheet" href="/skills-3d.css?v=1" />
     <noscript
       ><style>
@@ -107,11 +107,6 @@
         #main-nav .nav-drop {
           position: static;
         }
-        .capability-track {
-          animation: none;
-          width: 100%;
-          overflow: auto;
-        }
         .cx-demo-rail,
         .cx-feature-tabs {
           display: none;
@@ -121,7 +116,7 @@
         }
       </style></noscript
     >
-    <script src="/site.js?v=inquiry-3" defer></script>
+    <script src="/site.js?v=tasks-1" defer></script>
   </head>
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -180,76 +175,47 @@
             </div>
           </div>
         </div>
-        <div class="cx-logo-cloud">
-          <a href="#applications" class="cx-logo-cloud-label">Built for <span aria-hidden="true">→</span></a>
-          <div class="capability-track">
-            <div class="cx-logo-cloud-row">
-              <a href="#applications">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2 7 12 2l10 5-10 5zM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5v4" />
-                </svg>
-                <span>Sorting</span>
-              </a>
-              <a href="#applications">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M7 12l5-5 5 5-5 5z" />
-                </svg>
-                <span>Pick &amp; place</span>
-              </a>
-              <a href="#applications">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
-                </svg>
-                <span>Machine tending</span>
-              </a>
-              <a href="#applications">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2 3h20v18H2zM5 6h10v11H5zM10 6v5m-2 0h4m-5 4h6M18 7h1m-1 4h1" />
-                </svg>
-                <span>Inspection</span>
-              </a>
-              <a href="#applications">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 2l9 5v10l-9 5-9-5V7zM12 7l4.4 2.5v5L12 17l-4.4-2.5v-5z" />
-                </svg>
-                <span>Line control</span>
-              </a>
-              <a href="#cell">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z"
-                  />
-                </svg>
-                <span>Vision</span>
-              </a>
-              <a href="#cell">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M3 22h12M5 22v-4h8v4M7 18 4 10M11 18 8 10M4 10a2.3 2.3 0 0 1 1-3l9-5a2.3 2.3 0 0 1 2.3 4L7 11a2.3 2.3 0 0 1-3-1ZM17 5l3 5m-2 0 3 1 1 3-1 2m-3-6-2 3 2 3"
-                  />
-                </svg>
-                <span>Six-axis arms</span>
-              </a>
-              <a href="#cell">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 2h6v5H9zM3 7h18v5H3zM4 12v6l4 4v-7m12-3v6l-4 4v-7" />
-                </svg>
-                <span>Grippers</span>
-              </a>
-              <a href="#cell">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2 17h20v4H2zM4 17V6h4v7h8V6h4v11M10 3h4v7h-4z" />
-                </svg>
-                <span>Fixtures</span>
-              </a>
-              <a href="#cell">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3" />
-                </svg>
-                <span>Local compute</span>
-              </a>
-            </div>
-          </div>
+      </section>
+
+      <section id="use-cases" aria-labelledby="use-cases-title">
+        <div class="skills-intro">
+          <h2 id="use-cases-title">What can you teach a robot?</h2>
+          <a href="#applications">Explore motion in 3D <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a>
+        </div>
+        <ul class="skills-gallery" id="robot-skills" tabindex="0" aria-label="Example robot tasks">
+          <li>
+            <h3>Pick and place</h3>
+            <p>Lift a bearing from a tray and seat it in a fixture.</p>
+            <img src="/assets/task-pick.webp" width="960" height="960" alt="Black gripper holding a steel ball bearing" loading="lazy" decoding="async" />
+          </li>
+          <li class="low-key">
+            <h3>Machine tending</h3>
+            <p>Load a shaft into a lathe and unload it when the cycle ends.</p>
+            <img src="/assets/task-chuck.webp" width="960" height="960" alt="Machined shaft held by a three-jaw lathe chuck" loading="lazy" decoding="async" />
+          </li>
+          <li>
+            <h3>Sorting</h3>
+            <p>Use vision to sort parts by color or shape into separate trays.</p>
+            <img src="/assets/task-sort.webp" width="960" height="960" alt="One blue bushing among silver bushings in a precision tray" loading="lazy" decoding="async" />
+          </li>
+          <li class="low-key">
+            <h3>Inspection</h3>
+            <p>Check that each seal is in place before the part moves on.</p>
+            <img src="/assets/task-lens.webp" width="960" height="960" alt="Close-up of an industrial camera lens" loading="lazy" decoding="async" />
+          </li>
+          <li>
+            <h3>Line control</h3>
+            <p>Release the next tray when the station signals it’s ready.</p>
+            <img src="/assets/task-line.webp" width="960" height="960" alt="Tray approaching a sensor on a roller conveyor" loading="lazy" decoding="async" />
+          </li>
+        </ul>
+        <div class="skills-nav" hidden>
+          <button type="button" aria-label="Previous robot task" aria-controls="robot-skills" data-prev disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <button type="button" aria-label="Next robot task" aria-controls="robot-skills" data-next>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
         </div>
       </section>
       <div class="light-sections">
@@ -415,7 +381,7 @@
           <div class="section-heading">
             <span class="section-index">03 / Hardware</span>
             <h2>Your robots. <em>One cell.</em></h2>
-            <p>Yugo connects robotic arms from different brands to the tools, sensors and controllers you already use. The approved program runs on your own network.</p>
+            <p>Yugo works with robotic arms from different brands. Keep your existing grippers, fixtures and vision systems. The approved program runs on your own network.</p>
           </div>
           <div class="cx-integration-grid">
             <div class="cx-integration">
@@ -446,7 +412,7 @@
                   <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm4 7.5L12 15l-4-4.5M4 7.5l8 4.5 8-4.5M12 12v9" /></svg
               ></span>
               <h3>Gripper</h3>
-              <p>The tooling the task requires.</p>
+              <p>Match the grip to the part and its fixture.</p>
             </div>
             <div class="cx-integration">
               <span class="cx-integration-icon"
@@ -463,7 +429,7 @@
                   /></svg
               ></span>
               <h3>Sensors</h3>
-              <p>Cameras and cell signals.</p>
+              <p>Use vision and signals from the cell.</p>
             </div>
             <div class="cx-integration">
               <span class="cx-integration-icon"
@@ -493,7 +459,7 @@
                   <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" /></svg
               ></span>
               <h3>Factory network</h3>
-              <p>On-premises compute.</p>
+              <p>Local compute keeps execution on site.</p>
             </div>
             <div class="cx-integration">
               <span class="cx-integration-icon"

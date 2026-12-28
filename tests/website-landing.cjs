@@ -137,13 +137,23 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.ok(!requests.some(request => request.includes('/api/contact')));
 
     // Content sections are present and labelled.
-    for (const selector of ['#platform','#cell','#technology','#performance','#origin','#applications','#questions','#pilot']) {
+    for (const selector of ['#use-cases','#platform','#cell','#technology','#performance','#origin','#applications','#questions','#pilot']) {
       assert.equal(await page.locator(selector + ' h2').count(), 1, 'Expected one heading in ' + selector);
     }
     assert.deepEqual(await page.locator('#main-nav > a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
       ['/', '/technology', '/benchmarks', '/blog', '/about']);
     assert.equal(await page.locator('.hero-result').getAttribute('href'), '/technology#benchmark');
-    assert.equal(await page.locator('.cx-logo-cloud-row:not([aria-hidden]) a').count(), 10);
+    const gallery=page.locator('#robot-skills');
+    assert.equal(await page.locator('.cx-logo-cloud, .capability-track').count(),0);
+    assert.deepEqual(await gallery.locator('h3').allTextContents(),
+      ['Pick and place','Machine tending','Sorting','Inspection','Line control']);
+    assert.equal(await page.locator('#use-cases .skills-intro a').getAttribute('href'),'#applications');
+    await gallery.scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>[...document.querySelectorAll('#robot-skills img')].every(img=>img.naturalWidth>0));
+    await gallery.press('ArrowRight');
+    await page.waitForFunction(()=>document.querySelector('#robot-skills').scrollLeft>330);
+    await page.locator('#use-cases [data-prev]').click();
+    await page.waitForSelector('#use-cases [data-prev]:disabled');
     assert.equal(await page.locator('.cx-demo-rail [role="tab"]').count(), 6);
     assert.equal(await page.locator('.cx-integration-icon').count(), 6);
     assert.equal(await page.locator('.step-icon').count(), 6);
@@ -191,6 +201,9 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
     assert.ok(await skills.locator('.scene-play').isDisabled());
+    await gallery.scrollIntoViewIfNeeded();
+    await page.locator('#use-cases [data-next]').click();
+    assert.ok(await gallery.evaluate(el=>el.scrollLeft>200));
     await page.emulateMedia({reducedMotion:'no-preference'});
 
     // No JavaScript: static workcell and CSS-only mobile navigation.
@@ -203,6 +216,8 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await fallback.locator('.menu-toggle').evaluate(el => getComputedStyle(el).display), 'none');
     assert.match(await fallback.locator('#workflow-content').innerText(), /Mirror the left arm/);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.equal(await fallback.locator('#robot-skills li').count(),5);
+    assert.ok(await fallback.locator('.skills-nav').isHidden());
     const staticStudy=fallback.locator('#applications');
     await staticStudy.locator('[data-mode="sync"] summary').click();
     assert.ok(await staticStudy.locator('img[src$="study-sync.webp"]').isVisible());
