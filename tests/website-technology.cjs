@@ -28,6 +28,8 @@ const server = http.createServer((request, response) => {
   try {
     const page = await browser.newPage({viewport:{width:1440,height:1000}});
     const webgl = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'));
+    const requests = [];
+    page.on('request', request => requests.push(new URL(request.url()).pathname));
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => {
       if (!webgl && message.text() === 'THREE.WebGLRenderer: Error creating WebGL context.') return;
@@ -47,9 +49,13 @@ const server = http.createServer((request, response) => {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('main h1').count(), 1);
     const view = page.locator('#runtime #example-view');
+    const sketch = page.locator('#sketch');
+    assert.equal(await page.locator('#pipeline + #sketch + #benchmark').count(), 1);
+    assert.equal(await sketch.locator('#sketch-title').count(), 1);
     for (const selector of ['.factory-canvas', '.scene-play']) {
-      assert.equal(await page.locator(selector).count(), 1);
+      assert.equal(await page.locator(selector).count(), 2);
       assert.equal(await view.locator('.skill-art ' + selector).count(), 1);
+      assert.equal(await sketch.locator('.sketch-scene ' + selector).count(), 1);
     }
     assert.equal(await view.locator('.policy-file').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(16, 17, 23)');
     const blocks = page.locator('.software-blocks a');
@@ -59,26 +65,11 @@ const server = http.createServer((request, response) => {
     }
     assert.match(await page.locator('#architecture').innerText(), /across brands.*entirely on premises/i);
     assert.doesNotMatch(await page.locator('main').textContent(), /assembly|scann|housing|insert|gauge|kitting/i);
-    for (const id of ['runtime','architecture','training','foundation','pipeline','boundary','benchmark','deploy','faq']) {
+    for (const id of ['runtime','architecture','training','foundation','pipeline','boundary','sketch','benchmark','deploy','faq']) {
       assert.equal(await page.locator('#' + id).count(), 1, 'Expected one #' + id);
     }
     const nav = page.locator('#main-nav a[href="/technology"]');
     assert.equal(await nav.getAttribute('aria-current'), 'page');
-    const benchmark = page.locator('#benchmark');
-    assert.match(await benchmark.innerText(), /4\.3×/);
-    assert.match(await benchmark.innerText(), /simulat/i);
-    const replay = benchmark.locator('[data-replay]');
-    const bars = benchmark.locator('.speed-scale i');
-    const speedRatio = () => bars.evaluateAll(([baseline, policy]) =>
-      policy.getBoundingClientRect().width / baseline.getBoundingClientRect().width);
-    await replay.click();
-    assert.equal(await bars.evaluateAll(nodes => nodes.filter(bar => bar.getAnimations().length).length), 2);
-    await bars.evaluateAll(nodes => Promise.all(nodes.flatMap(bar =>
-      bar.getAnimations().map(anim => anim.finished))));
-    assert.ok(Math.abs((await speedRatio()) - 4.3) < .02, 'Speed bars must share a linear scale');
-    const ring = await page.locator('.score svg').boundingBox();
-    assert.ok(ring.width >= 90 && Math.abs(ring.width - ring.height) < 1, 'Score ring is square');
-
     // Each example must show its own program and copy the active selection.
     const active = page.locator('[data-example][aria-pressed="true"]');
     const code = page.locator('#policy-code');
@@ -87,7 +78,10 @@ const server = http.createServer((request, response) => {
     const programs = new Set();
     const fault = page.locator('#runtime [data-fault]');
     const outcome = page.locator('#runtime [data-outcome]');
+    const renderState = webgl ? 'ready' : 'fallback';
     await view.scrollIntoViewIfNeeded();
+    await page.waitForSelector('#example-view[data-render="' + renderState + '"]');
+    assert.ok(!requests.includes('/sketch-3d.js'), 'Defer the sketch while using the runtime');
     if (webgl) await page.waitForFunction(() => {
       const canvas = document.querySelector('#example-view[data-render="ready"] .factory-canvas');
       return canvas && getComputedStyle(canvas).opacity === '1';
@@ -138,6 +132,72 @@ const server = http.createServer((request, response) => {
       await play.click();
       assert.equal(await play.getAttribute('aria-pressed'), 'true');
     }
+    async function checkStaticSketch(section) {
+      const preview = section.locator('img.factory-fallback');
+      await preview.scrollIntoViewIfNeeded();
+      assert.ok(await preview.isVisible());
+      await preview.evaluate(img => img.decode());
+      assert.equal(await section.locator('button:visible, .sketch-pad:visible, canvas:visible, .sketch-invite:visible').count(), 0);
+    }
+
+    // The drawing and its simulation use the same path, independent of the Python example.
+    await sketch.scrollIntoViewIfNeeded();
+    await page.waitForSelector('#sketch[data-render="' + renderState + '"]');
+    assert.equal(requests.filter(path => path === '/assets/yam-v1.bin').length, 1, 'Share the robot model');
+    if (webgl) {
+      const play = sketch.locator('.scene-play');
+      await play.click();
+      assert.equal(await sketch.evaluate(el => el.factorySnapshot().paused), true);
+      assert.equal(await view.evaluate(el => el.factorySnapshot().paused), false);
+      await play.click();
+      const line = sketch.locator('.sketch-line');
+      const paths = new Set();
+      assert.equal(await sketch.locator('button[data-pattern]').count(), 3);
+      for (const pattern of ['rosette', 'wave', 'spiral']) {
+        if (pattern !== 'rosette') await sketch.locator('button[data-pattern="' + pattern + '"]').click();
+        assert.equal(await sketch.getAttribute('data-pattern'), pattern);
+        assert.equal(await sketch.locator('button[data-pattern][aria-pressed="true"]').getAttribute('data-pattern'), pattern);
+        const d = await line.getAttribute('d');
+        assert.ok(d && !paths.has(d), 'Distinct path for ' + pattern);
+        paths.add(d);
+      }
+      const pad = sketch.locator('.sketch-pad');
+      await pad.scrollIntoViewIfNeeded();
+      const {x, y, width, height} = await pad.boundingBox();
+      await page.mouse.move(x + width * .25, y + height * .35);
+      await page.mouse.down();
+      await page.mouse.move(x + width * .75, y + height * .65, {steps: 12});
+      await page.mouse.up();
+      assert.equal(await sketch.getAttribute('data-pattern'), 'custom');
+      const stroke = await line.getAttribute('d');
+      assert.ok(stroke && !paths.has(stroke));
+      await page.waitForSelector('#sketch[data-phase="trace"]');
+      await sketch.locator('[data-clear]').click();
+      assert.equal(await sketch.getAttribute('data-pattern'), 'empty');
+      assert.equal(await line.getAttribute('d'), '');
+      assert.ok(await pad.locator('text').isVisible());
+      assert.ok(await play.isDisabled());
+      await sketch.locator('button[data-pattern="rosette"]').click();
+      assert.ok(await play.isEnabled());
+    } else {
+      await checkStaticSketch(sketch);
+    }
+
+    const benchmark = page.locator('#benchmark');
+    assert.match(await benchmark.innerText(), /4\.3×/);
+    assert.match(await benchmark.innerText(), /simulat/i);
+    const replay = benchmark.locator('[data-replay]');
+    const bars = benchmark.locator('.speed-scale i');
+    const speedRatio = () => bars.evaluateAll(([baseline, policy]) =>
+      policy.getBoundingClientRect().width / baseline.getBoundingClientRect().width);
+    await replay.click();
+    assert.equal(await bars.evaluateAll(nodes => nodes.filter(bar => bar.getAnimations().length).length), 2);
+    await bars.evaluateAll(nodes => Promise.all(nodes.flatMap(bar =>
+      bar.getAnimations().map(anim => anim.finished))));
+    assert.ok(Math.abs((await speedRatio()) - 4.3) < .02, 'Speed bars must share a linear scale');
+    const ring = await page.locator('.score svg').boundingBox();
+    assert.ok(ring.width >= 90 && Math.abs(ring.width - ring.height) < 1, 'Score ring is square');
+
     const faq = page.locator('#faq details').first();
     const open = await faq.evaluate(el => el.open);
     await faq.locator('summary').click();
@@ -162,6 +222,14 @@ const server = http.createServer((request, response) => {
 
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.reload();
+    await sketch.scrollIntoViewIfNeeded();
+    await page.waitForSelector('#sketch[data-render="' + renderState + '"]');
+    if (webgl) {
+      await sketch.locator('button[data-pattern="wave"]').click();
+      assert.equal(await sketch.getAttribute('data-pattern'), 'wave');
+      assert.ok(await sketch.locator('.scene-play').isDisabled());
+      assert.equal(await sketch.evaluate(el => el.factorySnapshot().elapsed), 0);
+    }
     await benchmark.scrollIntoViewIfNeeded();
     assert.ok(await benchmark.isVisible());
     assert.equal(await benchmark.evaluate(el => el.getAnimations({subtree:true})
@@ -170,6 +238,9 @@ const server = http.createServer((request, response) => {
     assert.ok(Math.abs((await speedRatio()) - 4.3) < .02);
     await page.locator('[data-example="path"]').click();
     assert.equal(await active.getAttribute('data-example'), 'path');
+    await view.scrollIntoViewIfNeeded();
+    await page.waitForSelector('#example-view[data-render="' + renderState + '"]');
+    assert.ok(await view.locator('.scene-play').isDisabled());
 
     const fallback = await browser.newPage({viewport:{width:390,height:900}, javaScriptEnabled:false});
     await fallback.goto(pageUrl);
@@ -180,9 +251,10 @@ const server = http.createServer((request, response) => {
     assert.equal((await fallback.locator('#example-file').innerText()).trim(), 'mirror.py');
     assert.ok((await fallback.locator('#policy-code').innerText()).trim().length > 0);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await checkStaticSketch(fallback.locator('#sketch'));
     await fallback.close();
     assert.deepEqual(errors, [], 'No uncaught errors or contact submissions');
-    console.log('PASS: technology sections, Python examples and copy, fault handling, benchmark, FAQ, deployment dialog, mobile navigation, responsive widths, reduced motion and static fallback.');
+    console.log('PASS: technology sections, Python examples and copy, fault handling, interactive sketch, shared robot model, benchmark, FAQ, deployment dialog, mobile navigation, responsive widths, reduced motion and static fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

@@ -132,7 +132,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.locator('.hero .factory-viewport').screenshot({path:path.join(artifacts,'factory-restored.png')});
     assert.ok((await snapshot(page)).triangles>20000);
     // Menu, use-case cards, brief dialog, and pitch remain independent of the new renderer.
-    assert.equal(await page.locator('.application-use-cases article').count(),3);assert.equal(await page.locator('#application-illustration').count(),0);
+    assert.equal(await page.locator('#applications .industries input[type=radio]').count(),3);assert.equal(await page.locator('#application-illustration').count(),0);
     await page.locator('[data-open-brief]').first().click();assert.equal(await page.locator('dialog').evaluate(el=>el.open),true);
     await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').evaluate(el=>el.open),false);
     await page.goto(url+'/pitch/');assert.equal(await page.locator('.pitch-page .factory-scene').count()>0,true);

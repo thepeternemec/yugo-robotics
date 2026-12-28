@@ -71,10 +71,11 @@
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <script src="/hero-signal.js?v=skills-2" defer></script>
     <link rel="modulepreload" href="/duet.js?v=1" />
-    <script type="module" src="/factory-3d.js?v=sketch-1"></script>
+    <script type="module" src="/factory-3d.js?v=motion-lab-2"></script>
     <script type="module" src="/lesson-3d.js?v=1"></script>
     <link rel="stylesheet" href="/studio.css?v=tasks-1" />
-    <link rel="stylesheet" href="/sketch.css?v=1" />
+    <link rel="stylesheet" href="/industries.css?v=1" />
+    <script type="module" src="/industries.js?v=1"></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -333,34 +334,38 @@
           <p class="model-credit">3D simulations · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
         </section>
 
-        <section id="applications" data-render="fallback" data-pattern="rosette" aria-labelledby="sketch-title">
+        <section id="applications" aria-labelledby="industries-title">
           <div class="section-heading" data-reveal>
-            <span class="section-index">02 / Teach by drawing</span>
-            <h2 id="sketch-title">You draw. <em>The robot follows.</em></h2>
-            <p><span class="sketch-invite">Draw a line or pick a pattern. </span>Watch a simulated robot trace the path, just as a dispensing tool would follow a seam to apply sealant.</p>
+            <span class="section-index">02 / Our 2030 vision</span>
+            <h2 id="industries-title">New products. <em>Same robots.</em></h2>
+            <p>We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking. <a href="/technology#sketch">Draw a robot path <span aria-hidden="true">↗</span></a></p>
           </div>
-          <div class="sketch-lab" data-reveal>
-            <div class="sketch-editor">
-              <div class="sketch-head">
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15zM14 6l4 4M5 15l4 4"/></svg>Your sketch</span>
-                <button type="button" data-clear>Clear</button>
-              </div>
-              <svg class="sketch-pad" viewBox="0 0 320 240" role="img" aria-label="Drawing area. Draw a continuous line or choose a pattern below.">
-                <path class="sketch-line" d="" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle class="sketch-tip" r="6" fill="currentColor" stroke="white" stroke-width="2"/>
-                <text x="160" y="125" text-anchor="middle">Draw here</text>
-              </svg>
-              <div class="sketch-patterns" role="group" aria-label="Choose a path">
-                <button type="button" data-pattern="rosette" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 320 240"><path/></svg>Bloom</button>
-                <button type="button" data-pattern="wave" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 320 240"><path/></svg>Wave</button>
-                <button type="button" data-pattern="spiral" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 320 240"><path/></svg>Spiral</button>
-              </div>
+          <div class="industry-showcase" data-reveal>
+            <div class="industry-stage">
+              <img src="/assets/vision-auto.webp" width="1170" height="520" loading="lazy" alt="A car sculpted from blue points of light" />
+              <img src="/assets/vision-aero.webp" width="1170" height="520" loading="lazy" alt="A jet engine with curved fan blades" />
+              <img src="/assets/vision-lab.webp" width="1170" height="520" loading="lazy" alt="Sample vials in a lab rack" />
+              <canvas aria-hidden="true"></canvas>
+              <button type="button" data-cycle aria-label="Animate industry examples" aria-pressed="true" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/><path d="M8 5v14l11-7z"/></svg>
+              </button>
             </div>
-            <div class="sketch-scene factory-viewport">
-              <img class="factory-fallback" src="/assets/sketch-robot.webp" width="1440" height="1080" alt="A black robotic arm tracing a blue flower with a dispensing tool" loading="lazy" />
-              <canvas class="factory-canvas" tabindex="0" role="img" aria-label="Robot tracing the selected path. Drag or use arrow keys to rotate. Press Home to reset the view."></canvas>
-              <span class="sketch-caption">3D simulation</span>
-              <button type="button" class="scene-play" disabled aria-label="Pause simulation"></button>
+            <div class="industries" role="radiogroup" aria-label="Explore potential industrial applications">
+              <label>
+                <input type="radio" name="industry" value="auto" checked>
+                <strong>Automotive</strong>
+                <span>Adapt a sealant path to fit the windshield of a new car model.</span>
+              </label>
+              <label>
+                <input type="radio" name="industry" value="aero">
+                <strong>Aerospace</strong>
+                <span>Reuse a polishing routine when the curve of a turbine blade changes.</span>
+              </label>
+              <label>
+                <input type="radio" name="industry" value="lab">
+                <strong>Lab automation</strong>
+                <span>Switch vial sizes between batches by adjusting the grip and rack positions.</span>
+              </label>
             </div>
           </div>
         </section>

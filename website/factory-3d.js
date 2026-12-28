@@ -10,29 +10,40 @@ if (host) {
       host.hasAttribute('data-duet') ? import('./duet.js?v=1') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
-    const models=initializeFactory(host, {buffer:await response.arrayBuffer(), cover, duet});
-    // The below-fold study reuses the decoded meshes. Load its renderer
-    // only as the section approaches the viewport.
-    const panel=document.querySelector('#applications[data-pattern]');
-    if(panel) {
-      panel.dataset.render='pending';
-      const near=new IntersectionObserver(async ([entry])=>{
-        if(!entry.isIntersecting)return;
-        near.disconnect();
-        try {
-          const skills=await import('./sketch-3d.js?v=1');
-          initializeFactory(panel,{skills,models});
-        } catch(error) {
-          panel.dataset.render='fallback';
-          console.warn('Using the still drawing.',error);
-        }
-      },{rootMargin:'350px'});
-      near.observe(panel);
-    }
+    initializeFactory(host, {buffer: await response.arrayBuffer(), cover, duet});
   } catch (error) {
     host.dataset.render = 'fallback';
     console.warn('Using the static workcell.', error);
   }
+}
+
+export function decodeModels(buffer) {
+  // Positions are in 1/40 mm, baked in the Y-up zero pose. One unit = 100 mm.
+  const data=new Int16Array(buffer);
+  let offset=0;
+  return Array.from({length:9},()=>{
+    const n=data[offset++]*3,k=data[offset++];
+    if(!n||!k||offset+n+k>data.length)throw Error('Incomplete robot geometry');
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(data.subarray(offset,offset+n),v=>v/4000),3));
+    offset+=n;geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buffer,offset*2,k),1));offset+=k;
+    // Split sharp edges to preserve the machined flats of the original STL.
+    const flat=geo.toNonIndexed();flat.computeVertexNormals();
+    const normals=flat.attributes.normal,byVertex=new Map(),normal=new THREE.Vector3();
+    for(let i=0;i<k;i++){
+      const id=geo.index.getX(i);
+      if(!byVertex.has(id))byVertex.set(id,[]);
+      normal.fromBufferAttribute(normals,i);
+      const clusters=byVertex.get(id);
+      let c=clusters.find(c=>c.ref.dot(normal)>.72);
+      if(!c){c={ref:normal.clone(),sum:new THREE.Vector3(),ids:[]};clusters.push(c)}
+      c.sum.add(normal);c.ids.push(i);
+    }
+    byVertex.forEach(groups=>groups.forEach(({sum,ids})=>{
+      sum.normalize();for(const i of ids)normals.setXYZ(i,sum.x,sum.y,sum.z);
+    }));
+    geo.dispose();return flat;
+  });
 }
 
 export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
@@ -134,32 +145,7 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
   function screw(parent,x,y,z,r=.04){
     const o=mesh(parent,round,carbon,x,y,z);o.scale.set(r,.012,r);
   }
-  // Positions are in 1/40 mm, baked in the Y-up zero pose. One unit = 100 mm.
-  const data=models ? null : new Int16Array(buffer);
-  let offset=0;
-  const geometry=models ?? Array.from({length:9},()=>{
-    const n=data[offset++]*3,k=data[offset++];
-    if(!n||!k||offset+n+k>data.length)throw Error('Incomplete robot geometry');
-    const geo=new THREE.BufferGeometry();
-    geo.setAttribute('position',new THREE.BufferAttribute(Float32Array.from(data.subarray(offset,offset+n),v=>v/4000),3));
-    offset+=n;geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buffer,offset*2,k),1));offset+=k;
-    // Split sharp edges to preserve the machined flats of the original STL.
-    const flat=geo.toNonIndexed();flat.computeVertexNormals();
-    const normals=flat.attributes.normal,byVertex=new Map(),normal=new THREE.Vector3();
-    for(let i=0;i<k;i++){
-      const id=geo.index.getX(i);
-      if(!byVertex.has(id))byVertex.set(id,[]);
-      normal.fromBufferAttribute(normals,i);
-      const clusters=byVertex.get(id);
-      let c=clusters.find(c=>c.ref.dot(normal)>.72);
-      if(!c){c={ref:normal.clone(),sum:new THREE.Vector3(),ids:[]};clusters.push(c)}
-      c.sum.add(normal);c.ids.push(i);
-    }
-    byVertex.forEach(groups=>groups.forEach(({sum,ids})=>{
-      sum.normalize();for(const i of ids)normals.setXYZ(i,sum.x,sum.y,sum.z);
-    }));
-    geo.dispose();return flat;
-  });
+  const geometry=models ?? decodeModels(buffer);
   const pi=Math.PI;
   function arm(side){
     const root=group(scene,side*3.99,0,-1.23);

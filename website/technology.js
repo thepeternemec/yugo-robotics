@@ -10,30 +10,46 @@
   document.querySelectorAll('.software-blocks').forEach(el => observer.observe(el));
 })();
 
-// One selection drives the motion preview, Python branch and description.
-// Copy reads the visible Python directly from #policy-code via story.js.
+// Each scene loads on approach. Only the renderer and decoded YAM meshes are shared.
 (() => {
-  const view = document.querySelector('#example-view');
-  // Keep the static preview until the shared landing page renderer is ready.
-  if ('IntersectionObserver' in window) {
+  if (!('IntersectionObserver' in window)) return;
+  let factory;
+  async function loadFactory() {
+    const [{initializeFactory, decodeModels}, response] = await Promise.all([
+      import('./factory-3d.js?v=motion-lab-2'),
+      fetch('/assets/yam-v1.bin')
+    ]);
+    if (!response.ok) throw Error('Missing YAM model');
+    return {initializeFactory, models: decodeModels(await response.arrayBuffer())};
+  }
+
+  function observeScene(host, module) {
+    host.dataset.render = 'pending';
     const near = new IntersectionObserver(async ([entry]) => {
       if (!entry.isIntersecting) return;
       near.disconnect();
       try {
-        const [{initializeFactory}, skills, response] = await Promise.all([
-          import('./factory-3d.js?v=motion-lab-1'),
-          import('./skills-3d.js?v=motion-lab-1'),
-          fetch('/assets/yam-v1.bin')
-        ]);
-        if (!response.ok) throw Error('Missing YAM model');
-        initializeFactory(view, {skills, buffer: await response.arrayBuffer()});
+        factory ??= loadFactory().catch(error => {
+          factory = undefined;
+          throw error;
+        });
+        const [{initializeFactory, models}, skills] = await Promise.all([factory, import(module)]);
+        initializeFactory(host, {models, skills});
       } catch (error) {
-        view.dataset.render = 'fallback';
-        console.warn('Using the still toolpaths.', error);
+        host.dataset.render = 'fallback';
+        console.warn('Using the still image for ' + host.id, error);
       }
     }, {rootMargin:'350px'});
-    near.observe(view);
+    near.observe(host);
   }
+  observeScene(document.querySelector('#example-view'), './skills-3d.js?v=motion-lab-1');
+  observeScene(document.querySelector('#sketch'), './sketch-3d.js?v=1');
+})();
+
+// One selection drives the motion preview, Python branch and description.
+// Copy reads the visible Python directly from #policy-code via story.js.
+(() => {
+  const view = document.querySelector('#example-view');
   const code = view.querySelector('#policy-code');
   const programs = { mirror: code.firstElementChild };
   view.querySelectorAll('template').forEach(template => {
