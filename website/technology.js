@@ -1,3 +1,14 @@
+// Start the entrance only when the illustration comes into view.
+(() => {
+  const blocks = document.querySelector('.software-blocks');
+  if (!blocks || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) blocks.classList.remove('in-view');
+    else if (entry.intersectionRatio >= .2) blocks.classList.add('in-view');
+  }, {threshold: [0, .2]});
+  observer.observe(blocks);
+})();
+
 // The examples only change the illustration, highlighted branch and description.
 // Copy reads the visible Python directly from #policy-code via story.js.
 (() => {

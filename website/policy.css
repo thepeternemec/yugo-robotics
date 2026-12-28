@@ -82,7 +82,7 @@
   position: absolute;
   width: 52%;
   height: 22%;
-  background: radial-gradient(ellipse, #203b762e, #516ba311 49%, transparent 71%);
+  background: radial-gradient(ellipse, #25252921, #34343b0c 46%, transparent 70%);
   transform: rotate(-12deg);
   pointer-events: none;
 }
@@ -90,31 +90,37 @@
 .software-blocks::after { left: 36%; bottom: 0; }
 .software-blocks a {
   grid-area: 1 / 1;
-  place-self: start end;
+  place-self: start;
   position: static;
-  margin: calc(var(--line-y) - 1.25em - 2cqw) 2.78cqw 0;
-  padding-block: 1cqw max(1cqw, 12px);
-  color: #354468;
-  font: 500 clamp(10px, 2.15cqw, 16px)/1.25 var(--mono);
-  letter-spacing: -.035em;
-  transition: color .18s;
+  margin: calc(var(--line-y) - 1.25em) 0 0 77.5cqw;
+  padding-block: .65em;
+  color: #56565b;
+  font: 520 clamp(10px, 2.45cqw, 17px)/1.2 var(--sans);
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  transition: color .25s;
 }
 .software-blocks .block-policy {
   --line-y: 9.03cqw;
-  --lift: translateY(-1.6%);
+  --offset: 3% -6%;
+  --delay: 140ms;
   --outline: polygon(35% 10%, 50% 1%, 85% 15%, 85% 37%, 56% 55%, 38% 48%, 38% 34%, 35% 32%);
   z-index: 3;
 }
 .software-blocks .block-runtime {
   --line-y: 14.44cqw;
-  --lift: translate(-1.5%, -.65%);
+  --offset: -6% 1%;
+  --delay: 70ms;
   --outline: polygon(5% 31%, 19% 22%, 53% 39%, 53% 60%, 24% 78%, 5% 70%);
-  justify-self: start;
+  margin-left: 0;
+  margin-right: 76.5cqw;
+  justify-self: end;
   z-index: 1;
 }
 .software-blocks .block-controller {
   --line-y: 75cqw;
-  --lift: translate(1.5%, -.65%);
+  --offset: 4% 5%;
+  --delay: 0ms;
   --outline: polygon(39% 64%, 69% 46%, 87% 55%, 87% 77%, 58% 94%, 39% 86%);
   z-index: 2;
 }
@@ -132,18 +138,31 @@
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: #91a1c3;
-  stroke-width: 1.4;
+  color: #99999f;
+  stroke: currentColor;
+  stroke-width: 1.15;
   pointer-events: none;
-  transition: stroke .18s;
+  transition: color .25s;
 }
-.software-blocks circle { fill: var(--blue); stroke: white; stroke-width: 2.5; }
-.software-blocks a:is(:hover, :focus-visible) { color: var(--blue); }
-.software-blocks a:is(:hover, :focus-visible) svg { stroke: var(--blue); }
+.software-blocks circle { fill: currentColor; stroke: white; stroke-width: 2; }
+.software-blocks a:is(:hover, :focus-visible),
+.software-blocks a:is(:hover, :focus-visible) svg { color: #1d1d1f; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .software-blocks a img { transition: transform .42s cubic-bezier(.2,.7,.25,1); }
-  .software-blocks a:is(:hover, :focus-visible) img { transform: var(--lift); }
+  .software-blocks a img { transition: transform .48s cubic-bezier(.2,.7,.25,1); }
+  .software-blocks a:is(:hover, :focus-visible) img { transform: translateY(-1.6%) scale(1.025); }
+  .software-blocks.in-view img {
+    animation: block-settle .86s cubic-bezier(.18,.73,.23,1) var(--delay) backwards;
+  }
+  .software-blocks.in-view :is(svg, span) {
+    animation: block-caption .5s ease-out calc(var(--delay) + 320ms) backwards;
+  }
 }
+@keyframes block-settle {
+  from { opacity: 0; translate: var(--offset); }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes block-caption { from { opacity: 0; } to { opacity: 1; } }
 
 /* Interactive examples */
 .t-lab { background: #f5f7fb; border-block: 1px solid var(--line); }
