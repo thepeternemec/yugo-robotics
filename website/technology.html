@@ -59,7 +59,7 @@
     <link rel="stylesheet" href="/landing.css?v=type-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
-    <script src="/technology.js?v=pearl-1" defer></script>
+    <script src="/technology.js?v=motion-lab-1" defer></script>
     <link rel="stylesheet" href="/studio.css?v=1" />
     <noscript
       ><style>
@@ -103,7 +103,9 @@
       </style></noscript
     >
     <script src="/site.js?v=inquiry-3" defer></script>
-    <link rel="stylesheet" href="/policy.css?v=pearl-1" />
+    <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
+    <link rel="stylesheet" href="/skills-3d.css?v=1" />
+    <link rel="stylesheet" href="/policy.css?v=motion-lab-1" />
   </head>
   <body class="landing-page technology-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -175,59 +177,40 @@
               <p class="t-label">Python policy</p>
               <h2 id="skill-title">From instruction <em>to Python.</em></h2>
             </div>
-            <p>A policy is the program that tells the robot how to move and when to pause. <span class="example-hint">Choose a skill, then simulate a fault to see which line runs.</span></p>
+            <p>Yugo turns your instructions into Python that runs on premises. <span class="example-hint">Choose a skill, then simulate a fault to see how the program responds.</span></p>
           </div>
-          <div class="example-picker" role="group" aria-label="Example task">
-            <button type="button" data-example="mirror" aria-pressed="true" aria-controls="example-view">Mirror motion</button>
-            <button type="button" data-example="path" aria-pressed="false" aria-controls="example-view">Change a path</button>
-            <button type="button" data-example="transfer" aria-pressed="false" aria-controls="example-view">Reuse a skill</button>
-          </div>
-          <div id="example-view" data-reveal data-task="mirror">
-            <div class="skill-preview">
-              <h3 data-instruction>“Mirror the left arm’s path on the right. Keep them in sync.”</h3>
-              <div class="skill-art" aria-hidden="true">
-                <svg viewBox="0 0 400 160" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <defs>
-                    <g id="waypoint"><circle r="8" fill="white" stroke-width="1" stroke-opacity=".25"/><circle r="4" fill="currentColor" stroke="white"/></g>
-                    <path id="arc" pathLength="100" d="M56 126C56 50 98 12 141 43S158 115 118 130"/>
-                    <path id="turn" pathLength="100" d="M40 124C114 124 98 21 200 21S286 124 360 124"/>
-                    <path id="route" pathLength="100" d="M42 100C73 100 74 47 108 55S131 104 158 104"/>
-                  </defs>
-                  <g class="mirror">
-                    <path class="guide" d="M200 12v136M141 43h118M118 130h164"/>
-                    <g>
-                      <use href="#arc"/><use class="cursor" href="#arc"/>
-                      <use href="#waypoint" x="56" y="126"/><use href="#waypoint" x="118" y="130"/>
-                    </g>
-                    <g transform="translate(400) scale(-1 1)">
-                      <use href="#arc"/><use class="cursor lagging" href="#arc"/>
-                      <use href="#waypoint" x="56" y="126"/><use href="#waypoint" x="118" y="130"/>
-                    </g>
-                  </g>
-                  <g class="path">
-                    <path class="guide" d="M40 124C114 124 130 90 200 90S286 124 360 124"/>
-                    <path class="limit" d="M65 53H335" stroke-dasharray="4 5"/>
-                    <use href="#turn"/><use class="cursor" href="#turn"/>
-                    <use href="#waypoint" x="40" y="124"/><use href="#waypoint" x="360" y="124"/>
-                  </g>
-                  <g class="transfer">
-                    <rect class="guide" x="22" y="22" width="154" height="116" rx="8"/>
-                    <rect class="guide" x="224" y="22" width="154" height="116" rx="32"/>
-                    <use href="#route"/><use class="cursor" href="#route"/>
-                    <path class="link" d="M188 80h24m-8-8 8 8-8 8"/>
-                    <path class="limit" d="m193 73 14 14m-14 0 14-14"/>
-                    <g class="destination" transform="translate(201)">
-                      <use href="#route"/><use class="cursor" href="#route"/>
-                    </g>
-                  </g>
-                </svg>
-              </div>
-              <button type="button" data-fault aria-pressed="false"><span>Simulate a timing delay</span><i aria-hidden="true"></i></button>
-              <p data-outcome role="status">Both arms follow the same timing on mirrored paths.</p>
+          <div class="cx-demo policy-demo" data-reveal>
+            <div class="cx-demo-rail example-picker" role="group" aria-label="Example task">
+              <button type="button" data-example="mirror" aria-pressed="true" aria-controls="example-view">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 6 2 17h6ZM16 6l6 11h-6Z"/></svg>
+                Mirror motion
+              </button>
+              <button type="button" data-example="path" aria-pressed="false" aria-controls="example-view">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="17" r="2"/><circle cx="20" cy="7" r="2"/><path d="M6 17c10 0 2-10 12-10"/></svg>
+                Change a path
+              </button>
+              <button type="button" data-example="transfer" aria-pressed="false" aria-controls="example-view">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4M4 11V9a2 2 0 0 1 2-2h14M8 21l-4-4 4-4m12 0v2a2 2 0 0 1-2 2H4"/></svg>
+                Reuse a skill
+              </button>
             </div>
-            <div class="policy-file">
-              <div><span id="example-file">mirror.py</span><button type="button" data-copy-code aria-live="polite">Copy</button></div>
-              <pre id="policy-code" tabindex="0" aria-label="Illustrative Python policy"><code>path = left.saved_path()
+            <div id="example-view" data-task="mirror" data-policy-scene>
+              <div class="skill-preview">
+                <h3 data-instruction>“Mirror the left arm’s path on the right. Keep them in sync.”</h3>
+                <div class="skill-art skill-view factory-viewport">
+                  <img class="factory-fallback mirror" src="/assets/study-sync.webp" width="1400" height="1000" alt="Two arms following mirrored paths" loading="lazy" />
+                  <img class="factory-fallback path" src="/assets/study-path.webp" width="1400" height="1000" alt="A tool taking a higher arc between fixed endpoints" loading="lazy" />
+                  <img class="factory-fallback transfer" src="/assets/study-frame.webp" width="1400" height="1000" alt="An arm following a path adapted to a second fixture" loading="lazy" />
+                  <canvas class="factory-canvas" tabindex="0" role="img"></canvas>
+                  <span class="skill-label">3D simulation</span>
+                  <button type="button" class="scene-play" disabled aria-label="Pause simulation"></button>
+                </div>
+                <button type="button" data-fault aria-pressed="false"><span>Simulate a timing delay</span><i aria-hidden="true"></i></button>
+                <p data-outcome role="status">Both arms follow the same timing on mirrored paths.</p>
+              </div>
+              <div class="policy-file">
+                <div><span class="filename"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span id="example-file">mirror.py</span></span><button type="button" data-copy-code aria-live="polite">Copy</button></div>
+                <pre id="policy-code" tabindex="0" aria-label="Illustrative Python policy"><code>path = left.saved_path()
 mirror = path.reflect(center)
 plan = sync(left=path, right=mirror)
 
@@ -235,8 +218,8 @@ plan = sync(left=path, right=mirror)
 <mark data-pass>    plan.advance()</mark>
 <b>else</b>:
 <mark data-hold>    plan.pause()</mark></code></pre>
-              <template id="example-path"><code>path = arm.saved_path()
-route = path.widen_turn(
+                <template id="example-path"><code>path = arm.saved_path()
+route = path.raise_arc(
     keep_endpoints=<b>True</b>
 )
 
@@ -244,7 +227,7 @@ route = path.widen_turn(
 <mark data-pass>    plan.use(route)</mark>
 <b>else</b>:
 <mark data-hold>    plan.request_revision()</mark></code></template>
-              <template id="example-transfer"><code>skill = library.load(<i>"sweep"</i>)
+                <template id="example-transfer"><code>skill = library.load(<i>"sweep"</i>)
 target = line_b.controller
 
 <b>if</b> target.supports(skill):
@@ -252,9 +235,11 @@ target = line_b.controller
 <mark data-pass>    plan.submit_for_review()</mark>
 <b>else</b>:
 <mark data-hold>    flag_incompatibility()</mark></code></template>
-              <small>Illustrative Python <span>Simulated inputs</span></small>
+                <small>Illustrative Python <span>Simulated inputs</span></small>
+              </div>
             </div>
           </div>
+          <p class="model-credit">3D simulations · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
         </div>
       </section>
 

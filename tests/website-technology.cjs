@@ -27,8 +27,12 @@ const server = http.createServer((request, response) => {
   const errors = [];
   try {
     const page = await browser.newPage({viewport:{width:1440,height:1000}});
+    const webgl = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'));
     page.on('pageerror', error => errors.push(error.message));
-    page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
+    page.on('console', message => {
+      if (!webgl && message.text() === 'THREE.WebGLRenderer: Error creating WebGL context.') return;
+      if (message.type() === 'error') errors.push('console: ' + message.text());
+    });
     page.setDefaultTimeout(10000);
     // Keep the user's clipboard intact and inspect the actual text passed to Copy.
     await page.addInitScript(() => {
@@ -42,7 +46,12 @@ const server = http.createServer((request, response) => {
     await page.goto(pageUrl);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('main h1').count(), 1);
-    assert.equal(await page.locator('.factory-canvas').count(), 0);
+    const view = page.locator('#runtime #example-view');
+    for (const selector of ['.factory-canvas', '.scene-play']) {
+      assert.equal(await page.locator(selector).count(), 1);
+      assert.equal(await view.locator('.skill-art ' + selector).count(), 1);
+    }
+    assert.equal(await view.locator('.policy-file').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(16, 17, 23)');
     const blocks = page.locator('.software-blocks a');
     assert.deepEqual(await blocks.evaluateAll(items => items.map(a => a.hash)), ['#runtime', '#boundary', '#deploy']);
     for (const block of await blocks.all()) {
@@ -78,6 +87,31 @@ const server = http.createServer((request, response) => {
     const programs = new Set();
     const fault = page.locator('#runtime [data-fault]');
     const outcome = page.locator('#runtime [data-outcome]');
+    await view.scrollIntoViewIfNeeded();
+    if (webgl) await page.waitForFunction(() => {
+      const canvas = document.querySelector('#example-view[data-render="ready"] .factory-canvas');
+      return canvas && getComputedStyle(canvas).opacity === '1';
+    });
+    async function checkBranch(task, hold) {
+      assert.equal(await view.getAttribute('data-task'), task);
+      assert.equal(await fault.getAttribute('aria-pressed'), String(hold));
+      const highlighted = await code.evaluate(el => ['pass', 'hold'].filter(branch => {
+        const mark = el.querySelector('[data-' + branch + ']');
+        return getComputedStyle(mark).backgroundColor !== 'rgba(0, 0, 0, 0)';
+      }));
+      assert.deepEqual(highlighted, [hold ? 'hold' : 'pass']);
+      if (webgl) {
+        await page.waitForSelector('#example-view[data-phase="' + (hold ? 'hold' : task) + '"] .factory-canvas');
+        assert.equal(await view.locator('.scene-play').isDisabled(), hold);
+        if (hold) assert.equal(await view.evaluate(el => el.factorySnapshot().running), false);
+      } else {
+        const image = view.locator('.skill-art img:visible');
+        assert.ok(await image.evaluate(async (img, key) => {
+          await img.decode();
+          return img.classList.contains(key);
+        }, task));
+      }
+    }
     for (const task of ['path', 'transfer', 'mirror']) {
       await page.locator('[data-example="' + task + '"]').click();
       assert.equal(await active.getAttribute('data-example'), task);
@@ -85,19 +119,25 @@ const server = http.createServer((request, response) => {
       const text = (await code.innerText()).trim();
       assert.ok(text.length > 0);
       programs.add(text);
-      assert.equal(await page.locator('.skill-art svg > g:visible').count(), 1);
-      assert.ok(await page.locator('.skill-art .' + task).isVisible());
-      assert.equal(await fault.getAttribute('aria-pressed'), 'false');
+      await checkBranch(task, false);
       const initial = await outcome.innerText();
       await fault.click();
-      assert.equal(await fault.getAttribute('aria-pressed'), 'true');
+      await checkBranch(task, true);
       assert.notEqual(await outcome.innerText(), initial);
       await fault.click();
+      await checkBranch(task, false);
       assert.equal(await outcome.innerText(), initial);
       await page.locator('[data-copy-code]').click();
       assert.equal((await page.evaluate(() => window.copiedText)).trim(), text);
     }
     assert.equal(programs.size, 3);
+    if (webgl) {
+      const play = view.locator('.scene-play');
+      await play.click();
+      assert.equal(await play.getAttribute('aria-pressed'), 'false');
+      await play.click();
+      assert.equal(await play.getAttribute('aria-pressed'), 'true');
+    }
     const faq = page.locator('#faq details').first();
     const open = await faq.evaluate(el => el.open);
     await faq.locator('summary').click();
@@ -136,6 +176,7 @@ const server = http.createServer((request, response) => {
     assert.ok(await fallback.locator('#main-nav a[href="/technology"]').isVisible());
     assert.ok(await fallback.locator('[data-replay]').isHidden());
     assert.ok(await fallback.locator('.score-arc').isVisible());
+    assert.ok(await fallback.locator('.skill-art img.mirror:visible').evaluate(img => img.naturalWidth > 0));
     assert.equal((await fallback.locator('#example-file').innerText()).trim(), 'mirror.py');
     assert.ok((await fallback.locator('#policy-code').innerText()).trim().length > 0);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

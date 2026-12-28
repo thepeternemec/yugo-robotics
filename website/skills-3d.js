@@ -12,6 +12,7 @@ const blue=new THREE.Color('#194cff');
 const V=THREE.Vector3;
 
 export function createSkills({host,scene,target,left,right,group,mesh,box,material,graphite,carbon,plate}) {
+  const policy=host.hasAttribute('data-policy-scene');
   const stage=group(scene);
   const indicator=new THREE.MeshBasicMaterial({color:blue,toneMapped:false});
   const silver=material('#adb5c2',.72,.28);
@@ -84,7 +85,7 @@ export function createSkills({host,scene,target,left,right,group,mesh,box,materi
     fixture.add(drop);
     let lastHeight;
     function rebuild(height,angle) {
-      original.visible=angle!==0;
+      original.visible=angle!==0 || (policy && height!==1.2);
       fixture.rotation.y=angle;
       if(lastHeight===height)return;
       lastHeight=height;
@@ -118,13 +119,52 @@ export function createSkills({host,scene,target,left,right,group,mesh,box,materi
     };
   }
   const first=armStudy(left,-1), second=armStudy(right,1);
+  const position=t=>.5-.5*Math.cos(t*2*Math.PI);
+  let paired;
+  function distance(aspect,elevation,azimuth) {
+    const orbit=Math.max(0,Math.abs(azimuth)-.33);
+    const rise=Math.max(0,elevation-.345);
+    return (paired?Math.max(17,29/aspect):Math.max(17.25,22/aspect))+orbit*2+rise*(paired?14:7);
+  }
+
+  // The Python examples use the same paths and camera as the adjustable
+  // landing page studies. On a fault, hold a representative pose for review.
+  if(policy) {
+    let transfer, arc, held;
+    function selectExample() {
+      const task=host.dataset.task;
+      held=host.classList.contains('on-hold');
+      paired=task==='mirror';
+      transfer=task==='transfer';
+      arc=task==='path'?1.6:1.2;
+      first.show(!transfer);
+      second.show(paired||transfer);
+      first.rebuild(arc,0);
+      second.rebuild(1.2,transfer?-.42:0);
+      target.set(paired?0:transfer?2.45:-2.45,1.9,.45);
+      const description=host.querySelector('img.'+task).alt;
+      host.querySelector('canvas').setAttribute('aria-label',description+'. Drag or use arrow keys to rotate. Press Home to reset.');
+    }
+    host.addEventListener('skillchange',selectExample);
+    selectExample();
+    return {
+      period, distance,
+      get held() { return held; },
+      draw(t) {
+        const u=position(t);
+        if(!transfer)first.move(held ? .5 : u,arc);
+        if(paired||transfer)second.move(held ? (paired ? .24 : 0) : u,1.2);
+        return held?'hold':host.dataset.task;
+      }
+    };
+  }
   const control=host.querySelector('#skill-value');
   const label=host.querySelector('.skill-adjust label');
   const output=host.querySelector('.skill-adjust output');
   const canvas=host.querySelector('canvas');
   const choices=[...host.querySelectorAll('details')];
   const xyz=host.querySelectorAll('.skill-coords b');
-  let height, delay, paired, lastReadout=-Infinity;
+  let height, delay, lastReadout=-Infinity;
   function update() {
     const mode=host.dataset.skill, option=modes[mode];
     const value=Number(control.value);
@@ -155,14 +195,9 @@ export function createSkills({host,scene,target,left,right,group,mesh,box,materi
     item.addEventListener('toggle',()=>{if(item.open)select(item.dataset.mode);});
   }
   select(host.querySelector('details[open]')?.dataset.mode||'path');
-  const position=t=>.5-.5*Math.cos(t*2*Math.PI);
   return {
     period,
-    distance(aspect,elevation,azimuth) {
-      const orbit=Math.max(0,Math.abs(azimuth)-.33);
-      const rise=Math.max(0,elevation-.345);
-      return (paired?Math.max(17,29/aspect):Math.max(17.25,22/aspect))+orbit*2+rise*(paired?14:7);
-    },
+    distance,
     draw(t) {
       const tip=first.move(position(t),height);
       // Display the lead tool in millimetres from its base, Z up.

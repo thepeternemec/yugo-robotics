@@ -34,7 +34,7 @@ if (host) {
   }
 }
 
-function initializeFactory(host,{buffer,cover,duet,skills,models}) {
+export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
   const canvas = host.querySelector('canvas');
   const viewport = host.querySelector('.factory-viewport');
   const play = host.querySelector('.scene-play');
@@ -353,7 +353,7 @@ function initializeFactory(host,{buffer,cover,duet,skills,models}) {
   const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z"/></svg>';
   const pauseIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h3v12H7zm7 0h3v12h-3z"/></svg>';
   function render() {if(!lost&&!disposed){cameraPose();renderer.render(scene,camera);}}
-  function running() {return visible&&!paused&&!document.hidden&&!motionReduced&&!printing&&!lost&&!disposed;}
+  function running() {return visible&&!paused&&!lesson?.held&&!document.hidden&&!motionReduced&&!printing&&!lost&&!disposed;}
   function tick(time) {
     request=0;if(!running())return;
     if(compact&&last&&time-last<1000/30){request=requestAnimationFrame(tick);return;}
@@ -363,8 +363,8 @@ function initializeFactory(host,{buffer,cover,duet,skills,models}) {
   }
   function sync() {
     cancelAnimationFrame(request);request=0;last=0;
-    play.disabled=motionReduced||lost;
-    play.setAttribute('aria-pressed',String(!paused&&!motionReduced&&!lost));
+    play.disabled=motionReduced||lost||!!lesson?.held;
+    play.setAttribute('aria-pressed',String(!paused&&!motionReduced&&!lost&&!lesson?.held));
     play.setAttribute('aria-label',lost?'3D animation unavailable':motionReduced?'Animation disabled by reduced motion preference':paused?'Play workcell animation':'Pause workcell animation');
     if(lesson)play.setAttribute('aria-label',paused?'Play simulation':'Pause simulation');
     play.innerHTML=paused||motionReduced||lost?playIcon:pauseIcon;
@@ -380,7 +380,8 @@ function initializeFactory(host,{buffer,cover,duet,skills,models}) {
   }
   if(lesson)host.addEventListener('skillchange',()=>{
     drawPose((start+elapsed/duration)%1);
-    render();
+    if('held' in lesson)sync();
+    else render();
   });
   if (coupling) host.addEventListener('studychange', () => {
     selectStudy();
@@ -408,7 +409,7 @@ function initializeFactory(host,{buffer,cover,duet,skills,models}) {
       lost=false;resize();sync();host.dataset.render='ready';
     } catch(error) {lost=true;host.dataset.render='fallback';sync();console.warn('3D restoration unavailable; keeping static workcell.',error);}
   });
-  const visibility=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.02});visibility.observe(host);
+  const visibility=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.02});visibility.observe(lesson ? viewport : host);
   const sizing=new ResizeObserver(resize);sizing.observe(viewport);
   const onReducedMotion=event=>{motionReduced=event.matches;sync();};
   const onPrint=event=>{printing=event.matches;sync();};

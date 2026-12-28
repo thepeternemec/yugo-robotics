@@ -1,4 +1,4 @@
-// Only trace paths while the demonstration is visible.
+// Animate the stack only while it is visible.
 (() => {
   if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(entries => {
@@ -7,13 +7,33 @@
       else if (intersectionRatio >= .2) target.classList.add('in-view');
     }
   }, {threshold: [0, .2]});
-  document.querySelectorAll('.software-blocks, #example-view').forEach(el => observer.observe(el));
+  document.querySelectorAll('.software-blocks').forEach(el => observer.observe(el));
 })();
 
-// The examples only change the illustration, highlighted branch and description.
+// One selection drives the motion preview, Python branch and description.
 // Copy reads the visible Python directly from #policy-code via story.js.
 (() => {
   const view = document.querySelector('#example-view');
+  // Keep the static preview until the shared landing page renderer is ready.
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      try {
+        const [{initializeFactory}, skills, response] = await Promise.all([
+          import('./factory-3d.js?v=motion-lab-1'),
+          import('./skills-3d.js?v=motion-lab-1'),
+          fetch('/assets/yam-v1.bin')
+        ]);
+        if (!response.ok) throw Error('Missing YAM model');
+        initializeFactory(view, {skills, buffer: await response.arrayBuffer()});
+      } catch (error) {
+        view.dataset.render = 'fallback';
+        console.warn('Using the still toolpaths.', error);
+      }
+    }, {rootMargin:'350px'});
+    near.observe(view);
+  }
   const code = view.querySelector('#policy-code');
   const programs = { mirror: code.firstElementChild };
   view.querySelectorAll('template').forEach(template => {
@@ -30,10 +50,10 @@
       hold: 'The right arm falls behind. Both arms pause.'
     },
     path: {
-      task: '“Take a wider turn. Keep the start and end points.”',
+      task: '“Raise the arc. Keep the start and end points.”',
       test: 'Simulate a reach limit',
-      pass: 'The wider turn stays within reach. The endpoints stay fixed.',
-      hold: 'The turn exceeds the arm’s reach. The path needs revision.'
+      pass: 'The higher arc stays within reach. The endpoints stay fixed.',
+      hold: 'The arc exceeds the arm’s reach. The path needs revision.'
     },
     transfer: {
       task: '“Adapt this skill for the other line. It uses a different robot brand.”',
@@ -49,6 +69,8 @@
     fault.setAttribute('aria-pressed', String(hold));
     view.classList.toggle('on-hold', hold);
     outcome.textContent = hold ? example.hold : example.pass;
+    view.querySelector('.skill-label').textContent = hold ? 'Simulation paused' : '3D simulation';
+    view.dispatchEvent(new Event('skillchange'));
   }
   fault.addEventListener('click', () => setFault(fault.getAttribute('aria-pressed') !== 'true'));
   for (const button of choices) {
