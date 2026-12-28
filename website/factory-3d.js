@@ -6,7 +6,7 @@ if (host) {
   try {
     const [response, cover] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=2') : null
+      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=3') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
     initializeFactory(host, await response.arrayBuffer(), cover);
@@ -41,9 +41,11 @@ function initializeFactory(host,buffer,cover) {
   let { azimuth, elevation } = home;
   // Reserve space for the nearest table corner when the camera orbits upward.
   const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  const frameWidth = 26.4;
+  let frameWidth = 26.4;
   function frameCell() {
-    const nearEdge = 4.9 * Math.abs(Math.sin(azimuth)) + 2.57 * Math.cos(azimuth);
+    const nearEdge = coupling?.layer.visible
+      ? 5.2 * Math.abs(Math.sin(azimuth)) + 2.95 * Math.cos(azimuth)
+      : 4.9 * Math.abs(Math.sin(azimuth)) + 2.57 * Math.cos(azimuth);
     const drop = target.y + .42;
     const bottom = drop * Math.cos(elevation) + nearEdge * Math.sin(elevation);
     const depth = nearEdge * Math.cos(elevation) - drop * Math.sin(elevation);
@@ -222,8 +224,14 @@ function initializeFactory(host,buffer,cover) {
     const onCover = !!coupling && !!host.closest('#vision');
     motionLayer.visible = !onCover;
     if (coupling) coupling.layer.visible = onCover;
-    start = onCover ? .329 : .335;
-    duration = onCover ? 7800 : 4200;
+    // A higher three-quarter view separates the line from the mounting feet.
+    const atHome = azimuth === home.azimuth && elevation === home.elevation;
+    home.azimuth = onCover ? -.24 : -.074;
+    home.elevation = onCover ? .455 : .3;
+    if (atHome) ({azimuth,elevation}=home);
+    frameWidth = onCover ? 30.9 : 26.4;
+    start = onCover ? .299 : .335;
+    duration = onCover ? 8600 : 4200;
     study = onCover ? coupling.draw : motion;
   }
   function drawPose(t) {
