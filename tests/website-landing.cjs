@@ -86,7 +86,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.keyboard.press('Home'); assert.equal(await activeStep(page), 'task');
     await page.keyboard.press('ArrowUp'); assert.equal(await activeStep(page), 'log');
 
-    assert.match(await workspace.locator('pre').innerText(), /left\.load\(housing\)/);
+    assert.match(await workspace.locator('pre').innerText(), /path\.reflect\(center\)/);
     const operation = page.locator('#applications article').first();
     await operation.locator('summary').click();
     assert.ok(await operation.locator('details[open] p').isVisible());
@@ -187,7 +187,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await fallback.locator('.hero .factory-fallback').evaluate(el => el.complete && el.naturalWidth > 0), true);
     assert.equal(await fallback.locator('#main-nav').evaluate(el => getComputedStyle(el).display), 'flex');
     assert.equal(await fallback.locator('.menu-toggle').evaluate(el => getComputedStyle(el).display), 'none');
-    assert.match(await fallback.locator('#workflow-content').innerText(), /Fit the insert/);
+    assert.match(await fallback.locator('#workflow-content').innerText(), /Mirror the left arm/);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await noJs.close();
 

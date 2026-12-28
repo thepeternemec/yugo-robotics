@@ -2,7 +2,7 @@
 (() => {
   const word = document.querySelector('[data-hero-rotator]');
   if (!word) return;
-  const words = [word.textContent, 'inspect.', 'fit parts.'];
+  const words = [word.textContent, 'new paths.', 'new skills.'];
   const suffix = word.nextElementSibling;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0, visible = false, timer;

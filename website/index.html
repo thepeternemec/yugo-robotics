@@ -12,8 +12,8 @@
     <meta property="og:site_name" content="Yugo Robotics" />
     <meta property="og:title" content="Yugo Robotics | AI Software for Industrial Robot Arms" />
     <meta property="og:description" content="Teach existing robots new tasks quickly. Yugo works with robotic arms across brands and runs entirely on premises." />
-    <meta property="og:image" content="https://yugorobotics.com/assets/flexible-cell.webp" />
-    <meta property="og:image:alt" content="Two robot arms in Yugo’s assembly simulation" />
+    <meta property="og:image" content="https://yugorobotics.com/assets/arm-motion.webp" />
+    <meta property="og:image:alt" content="Two robotic arms following mirrored paths" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
     {
@@ -70,8 +70,8 @@
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=landing-motion-3" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
-    <script src="/hero-signal.js?v=hero-cell-1" defer></script>
-    <script type="module" src="/factory-3d.js?v=single-cell"></script>
+    <script src="/hero-signal.js?v=skills-2" defer></script>
+    <script type="module" src="/factory-3d.js?v=motion-1"></script>
     <link rel="stylesheet" href="/studio.css?v=1" />
     <noscript
       ><style>
@@ -159,11 +159,11 @@
               <span><strong>4.3× faster motion</strong> vs. VLA on one simulated task</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <h1 aria-label="Teach robots to assemble, inspect and fit parts. Fast.">
-              <span class="hero-first">Teach robots to</span>
-              <span class="hero-second"><span class="hero-highlight" data-hero-rotator>assemble.</span> <span>Fast.</span></span>
+            <h1 aria-label="Teach robots new tasks. Fast.">
+              <span class="hero-first">Teach robots</span>
+              <span class="hero-second"><span class="hero-highlight" data-hero-rotator>new tasks.</span> <span>Fast.</span></span>
             </h1>
-            <p class="hero-product">Yugo turns instructions into new skills for the robotic arms you already own. It works across brands and runs <strong>entirely on premises.</strong></p>
+            <p class="hero-product">Yugo turns plain language into new skills for the robots you already own. It works across brands and runs <strong>entirely on premises.</strong></p>
             <div class="hero-actions">
               <a class="button hero-primary" href="#platform">See how it works <span aria-hidden="true">↓</span></a>
               <button type="button" class="button hero-outline" data-open-contact>Talk to us <span aria-hidden="true">↗</span></button>
@@ -171,10 +171,10 @@
           </div>
           <div class="tech-studio factory-scene hero-cell" data-factory-scene data-render="fallback">
             <div class="factory-viewport">
-              <img class="factory-fallback" src="/assets/cell-clear.webp" width="1632" height="1200"
-                alt="Two robotic arms fitting an insert into a housing" fetchpriority="high" />
+              <img class="factory-fallback" src="/assets/arm-motion.webp" width="1632" height="1200"
+                alt="Two robotic arms following mirrored motion paths" fetchpriority="high" />
               <canvas class="factory-canvas" tabindex="0" role="img"
-                aria-label="3D assembly simulation. Drag or use arrow keys to rotate the two robotic arms. Press Home to reset the view."></canvas>
+                aria-label="3D simulation of two arms following mirrored paths. Drag or use arrow keys to rotate the two robotic arms. Press Home to reset the view."></canvas>
               <button type="button" class="scene-play" aria-label="3D animation unavailable" aria-pressed="false" disabled></button>
             </div>
           </div>
@@ -187,7 +187,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M2 7 12 2l10 5-10 5zM2 7v10l10 5 10-5V7M12 12v10M7 4.5l10 5v4" />
                 </svg>
-                <span>Assembly</span>
+                <span>Sorting</span>
               </a>
               <a href="#applications">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -256,7 +256,7 @@
           <div class="section-heading">
             <span class="section-index">01 / Workflow</span>
             <h2>From instruction <em>to motion.</em></h2>
-            <p>Follow a single assembly task from the operator’s instruction to the final quality check.</p>
+            <p>Teach one arm a path. Ask Yugo to adapt it for a second arm.</p>
           </div>
           <div class="cx-demo python-demo">
             <div class="cx-demo-rail" role="tablist" aria-label="Explore the Yugo workflow">
@@ -293,12 +293,12 @@
               </div>
               <div id="workflow-content">
                 <div data-stage="task" data-title="TASK INSTRUCTION">
-                  <h3>“Fit the insert and release the assembly only if it sits flush.”</h3>
-                  <p>The operator describes the job and what counts as a good part.</p>
+                  <h3>“Mirror the left arm’s path on the right. Keep them in sync.”</h3>
+                  <p>The operator starts with a saved motion and describes what should change.</p>
                 </div>
                 <div data-stage="policy" data-title="ON-PREMISES POLICY" aria-hidden="true">
                   <h3>Yugo writes a Python program using this cell’s skills.</h3>
-                  <p>The program gives each arm a job and defines when the line can advance.</p>
+                  <p>Yugo mirrors the path around the center of the workspace and plans the timing for both arms.</p>
                 </div>
                 <div data-stage="review" data-title="REVIEW & VALIDATION" aria-hidden="true">
                   <h3>The operator reviews the sequence before either arm moves.</h3>
@@ -310,14 +310,14 @@
                 </div>
                 <div data-stage="execute" data-title="LOCAL EXECUTION" aria-hidden="true">
                   <h3>Both arms follow the approved policy on premises.</h3>
-                  <p>One arm loads the housing while the other picks the insert. The first arm moves clear before the second fits the insert.</p>
+                  <p>The local controller runs the two paths together. Each arm stays on its own side of the workspace.</p>
                 </div>
                 <div data-stage="verify" data-title="COMPLETION CHECK" aria-hidden="true">
-                  <h3>If the insert sits too high, the line stops for review.</h3>
+                  <h3>If either arm falls out of sync, pause both.</h3>
                   <dl class="workflow-details">
-                    <div><dt>Housing</dt><dd>Located</dd></div>
-                    <div><dt>Insert</dt><dd>Seated</dd></div>
-                    <div><dt>Result</dt><dd>Released</dd></div>
+                    <div><dt>Path</dt><dd>Within limits</dd></div>
+                    <div><dt>Timing</dt><dd>In sync</dd></div>
+                    <div><dt>Result</dt><dd>Complete</dd></div>
                   </dl>
                 </div>
                 <div data-stage="log" data-title="LOCAL RECORD" aria-hidden="true">
@@ -326,9 +326,9 @@
                     <li><time>09:41:02</time>Task received</li>
                     <li><time>09:41:03</time>Policy generated</li>
                     <li><time>09:41:18</time>Operator approved</li>
-                    <li><time>09:41:24</time>Insert fitted</li>
-                    <li><time>09:41:26</time><span>Fit verified</span></li>
-                    <li><time>09:41:27</time><span>Assembly released</span></li>
+                    <li><time>09:41:24</time>Motion started</li>
+                    <li><time>09:41:26</time><span>Timing verified</span></li>
+                    <li><time>09:41:27</time><span>Paths complete</span></li>
                   </ol>
                 </div>
               </div>
@@ -349,18 +349,17 @@
 
             <div class="assembly-code">
               <div class="code-top">
-                <span><svg viewBox="0 0 24 24" role="presentation"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>assembly.py</span>
+                <span><svg viewBox="0 0 24 24" role="presentation"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>mirror.py</span>
                 Example policy
               </div>
-              <pre aria-label="Illustrative two-arm assembly sequence in Python"><code><span class="op-pick">with cell.parallel():</span>
-<span class="op-place">    left.load(housing)</span>
-<span class="op-place">    right.pick(insert)</span>
-<span class="op-clear">left.retract()</span>
-<span class="op-fit">right.fit(insert)</span>
-<span class="op-retract">right.retract()</span>
-<span class="op-scan">if gauge.seated():</span>
-<span class="op-release">    line.advance()</span>
-<span class="op-hold">else: cell.hold()</span></code></pre>
+              <pre aria-label="Illustrative Python policy for mirrored motion"><code><span class="op-pick">path = left.saved_path()</span>
+<span class="op-place">mirror = path.reflect(center)</span>
+<span class="op-fit">plan = sync(left=path, right=mirror)</span>
+<span class="op-clear">cell.check_clearance(plan)</span>
+<span class="op-retract">cell.require_approval(plan)</span>
+<span class="op-fit">with cell.run(plan) as run:</span>
+<span class="op-scan">    run.pause_on_drift()</span>
+<span class="op-release">log.save(run.result)</span></code></pre>
             </div>
           </div>
           <p class="model-credit">Hero simulation · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
@@ -368,34 +367,36 @@
 
         <section id="applications">
           <div class="section-heading">
-            <span class="section-index">02 / Assembly</span>
-            <h2>One cycle, <em>three operations.</em></h2>
-            <p>Explore how the arms handle a part, fit the insert and check the result. Select an operation to see what we’ll measure.</p>
+            <span class="section-index">02 / Adaptability</span>
+            <h2>One skill. <em>Many ways to use it.</em></h2>
+            <p>When the job changes, your team can start from a motion it has already taught.</p>
           </div>
           <div class="application-use-cases">
             <article>
-              <img class="operation-photo" src="/assets/operation-1.webp" width="936" height="624" alt="Robot gripper lifting a housing from the feed belt" loading="lazy" />
-              <h3><span aria-hidden="true">01</span>Parallel loading</h3>
-              <p>Both arms prepare parts at once. The second arm is ready as soon as the first clears the fixture.</p><details><summary aria-label="More about parallel loading"></summary><p>Compare full cycle time against the same operations performed one after another.</p></details>
+              <img class="operation-photo" src="/assets/skill-path.svg" width="600" height="400" alt="A new curved path between the same two endpoints" loading="lazy" />
+              <h3><span aria-hidden="true">01</span>Change the path</h3>
+              <p>Ask the arm to take a wider turn while keeping the same start and end points.</p>
+              <details><summary aria-label="More about changing a path"></summary><p>Review the new route against the arm’s reach and the boundaries of its workspace before approving the change.</p></details>
             </article>
             <article>
-              <img class="operation-photo" src="/assets/operation-2.webp" width="936" height="624" alt="Coordinated assembly in the simulated cell" loading="lazy" />
-              <h3><span aria-hidden="true">02</span>Coordinated assembly</h3>
-              <p>One arm aligns the housing. The second seats the insert in the same fixture.</p><details><summary aria-label="More about coordinated assembly"></summary><p>For a new product, teams can reuse shared motions and test the grip, alignment and tooling for the new geometry.</p></details>
+              <img class="operation-photo" src="/assets/skill-sync.svg" width="600" height="400" alt="Two mirrored paths with matching timing marks" loading="lazy" />
+              <h3><span aria-hidden="true">02</span>Coordinate two arms</h3>
+              <p>Mirror a motion on a second arm and set when the two should move together.</p>
+              <details><summary aria-label="More about coordinating arms"></summary><p>Each arm follows its own path. The shared program defines when to start, when to wait and what to do if either arm falls behind.</p></details>
             </article>
             <article>
-              <img class="operation-photo" src="/assets/operation-3.webp" width="936" height="624" alt="In-line inspection in the simulated cell" loading="lazy" />
-              <h3><span aria-hidden="true">03</span>In-line inspection</h3>
-              <p>The cell checks the fit and pauses a failed assembly for review.</p><details><summary aria-label="More about in-line inspection"></summary><p>For lights-out shifts, track accepted parts per hour, stoppages and how often a person needs to intervene.</p></details>
+              <img class="operation-photo" src="/assets/skill-transfer.svg" width="600" height="400" alt="The same motion mapped onto three different workspaces" loading="lazy" />
+              <h3><span aria-hidden="true">03</span>Reuse a skill</h3>
+              <p>Bring the skill to another workstation, even when the arm is a different brand.</p>
+              <details><summary aria-label="More about reusing skills"></summary><p>Keep the instructions and success criteria. Adapt the path to the new arm’s reach, tooling and controller, then validate it on site.</p></details>
             </article>
           </div>
-          <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">→</span></button>
         </section>
         <section id="cell">
           <div class="section-heading">
             <span class="section-index">03 / Hardware</span>
             <h2>Your robots. <em>One cell.</em></h2>
-            <p>Yugo connects arms from different brands to your tools, sensors and local software. Lights-out operation also needs dedicated lighting, a steady supply of parts and a way to call for help.</p>
+            <p>Yugo connects robotic arms from different brands to the tools, sensors and controllers you already use. The approved program runs on your own network.</p>
           </div>
           <div class="cx-integration-grid">
             <div class="cx-integration">
@@ -613,7 +614,7 @@
                       <span class="cx-feature-status">READY</span>
                     </div>
                     <pre class="cx-feature-code"><code><span class="cx-code-muted"># local policy · cell 01</span>
-if not gauge.seated():
+if not arms.in_sync():
     cell.hold()</code></pre>
                     <div class="cx-feature-checks">
                       <span><b>✓</b> Skill API checks</span><span><b>✓</b> Cell constraints</span
@@ -698,7 +699,7 @@ if not gauge.seated():
                 <path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3" />
               </svg>
               <h3>Define the job</h3>
-              <p>Tell Yugo what to make, which arms and tools are available, and how to check the finished part.</p>
+              <p>Describe the task, the available tools and how to check the result.</p>
               <a href="#cell">Cell hardware →</a>
             </article>
             <article>
@@ -776,7 +777,7 @@ if not gauge.seated():
             </details>
             <details>
               <summary>Can the same arm handle different jobs?</summary>
-              <p>That’s the design goal. Switching from sorting parts to moving sample racks may require a different gripper, a new fixture and a fresh check of the program.</p>
+              <p>Yes, within its reach and payload limits. A new task may need different tooling. Your team checks the motion and approves the new program before it runs.</p>
             </details>
             <details>
               <summary>Do operators need to code?</summary>

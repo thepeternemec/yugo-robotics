@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none">
+  <title>Map one motion to different workspaces</title>
+  <defs>
+    <linearGradient id="wash" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#f8faff"/><stop offset="1" stop-color="#e8effd"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.25" fill="#b5c5e1"/></pattern>
+    <linearGradient id="fade" x2=".2" y2="1">
+      <stop stop-color="#2764ff" stop-opacity=".24"/><stop offset="1" stop-color="#2764ff" stop-opacity="0"/>
+    </linearGradient>
+    <g id="point" fill="#fff" stroke="#2555ff">
+      <circle r="19" fill="#2555ff" fill-opacity=".08" stroke-opacity=".16"/>
+      <circle r="8.5" stroke-width="3"/><circle r="3.5" fill="#2555ff" stroke="none"/>
+    </g>
+    <path id="path" pathLength="100" d="M144 120C195 104 190 66 284 84S350 163 454 117"/>
+    <g id="sheet">
+      <path d="M80 125 270 42 520 99 330 182Z" fill="#fff" fill-opacity=".84" stroke="#96ade6" stroke-width="2" stroke-linejoin="round"/>
+      <path d="m175 83 250 57m-220 14 190-84" stroke="#d7e3fc" stroke-width="2"/>
+      <use href="#path" class="route"/><use href="#path" class="pulse"/>
+      <use href="#point" x="144" y="120"/><use href="#point" x="454" y="117"/>
+    </g>
+  </defs>
+  <style>
+    .route{stroke:#204cff;stroke-width:5;stroke-linecap:round}
+    .guide{stroke:#788eb6;stroke-width:2;stroke-dasharray:6 7}
+    .pulse{stroke:#bbe1ff;stroke-width:3;stroke-linecap:round;stroke-dasharray:8 110}
+    @media(prefers-reduced-motion:no-preference){.pulse{animation:run 3.6s ease-in-out infinite}}
+    @keyframes run{0%,10%{stroke-dashoffset:9}85%,100%{stroke-dashoffset:-109}}
+  </style>
+  <path fill="url(#wash)" d="M0 0H600V400H0Z"/>
+  <path fill="url(#grid)" opacity=".72" d="M0 0H600V400H0Z"/>
+  <path class="guide" d="M80 125V301M520 99V275M330 182V358"/>
+  <use href="#sheet" y="176" opacity=".51"/>
+  <use href="#sheet" y="88" opacity=".8"/>
+  <use href="#sheet"/>
+</svg>
