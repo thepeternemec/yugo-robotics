@@ -7,6 +7,14 @@
 #bench-title em { font-style: normal; }
 .bench .stack-hero { padding-block: clamp(36px, 4vw, 64px); min-height: clamp(530px, 68svh, 720px); }
 .bench .stack-lead { max-width: 25em; }
+.bench .bench-method {
+  margin-top: 16px;
+  max-width: 31em;
+  font-size: clamp(15px, 1.12vw, 17px);
+  line-height: 1.5;
+  color: #53617a;
+}
+.b-context strong svg { flex: none; }
 .b-sculpture { width: 100%; height: auto; overflow: visible; }
 .b-value { font: 610 25px var(--sans); letter-spacing: -.04em; fill: var(--ink); }
 .b-index { font: 16px var(--mono); fill: white; }
@@ -177,6 +185,7 @@
   .bench .stack-hero { min-height: auto; padding-block: 48px 30px; gap: 26px; }
   #bench-title { font-size: min(10.3vw, 62px); }
   .bench .stack-art { max-width: 490px; }
+  .bench .bench-method { margin-inline: auto; }
   .b-study .t-split { grid-template-columns: minmax(0,1fr); gap: 26px; }
   .b-copy { display: contents; }
   .b-copy > h2 { grid-row: 2; }

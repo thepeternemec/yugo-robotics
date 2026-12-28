@@ -4,16 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#ffffff" />
-    <title>Apple AMP1 Robotics Benchmarks and Yugo’s Hardware Test Plan</title>
-    <meta name="description" content="Compare five benchmarks from Apple’s AMP1 research with the physical tests Yugo proposes for sorting, placement and other industrial robot tasks." />
+    <title>Robot Skill Benchmarks and On-Premises Testing | Yugo Robotics</title>
+    <meta name="description" content="Explore five AMP1 benchmarks and how Yugo proposes to test faster task setup and skill reuse on existing robots, entirely on premises." />
     <link rel="canonical" href="https://yugorobotics.com/benchmarks" />
     <meta property="og:url" content="https://yugorobotics.com/benchmarks" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Yugo Robotics" />
-    <meta property="og:title" content="Apple AMP1 Robotics Benchmarks and Yugo’s Hardware Test Plan" />
-    <meta property="og:description" content="Compare five benchmarks from Apple’s AMP1 research with the physical tests Yugo proposes for sorting, placement and other industrial robot tasks." />
-    <meta property="og:image" content="https://yugorobotics.com/assets/flexible-cell.webp" />
-    <meta property="og:image:alt" content="Two robot arms in Yugo’s assembly simulation" />
+    <meta property="og:title" content="Robot Skill Benchmarks and On-Premises Testing | Yugo Robotics" />
+    <meta property="og:description" content="Explore five AMP1 benchmarks and how Yugo proposes to test faster task setup and skill reuse on existing robots, entirely on premises." />
+    <meta property="og:image" content="https://yugorobotics.com/assets/arm-motion.webp" />
+    <meta property="og:image:alt" content="Two robotic arms following mirrored paths in a Yugo simulation" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
     {
@@ -41,8 +41,8 @@
           "@type": "WebPage",
           "@id": "https://yugorobotics.com/benchmarks#webpage",
           "url": "https://yugorobotics.com/benchmarks",
-          "name": "Apple AMP1 Robotics Benchmarks and Yugo’s Hardware Test Plan",
-          "description": "Compare five benchmarks from Apple’s AMP1 research with the physical tests Yugo proposes for sorting, placement and other industrial robot tasks.",
+          "name": "Robot Skill Benchmarks and On-Premises Testing | Yugo Robotics",
+          "description": "Explore five AMP1 benchmarks and how Yugo proposes to test faster task setup and skill reuse on existing robots, entirely on premises.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://yugorobotics.com/#website"
@@ -61,7 +61,7 @@
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
-    <link rel="stylesheet" href="/benchmarks.css?v=lab-1" />
+    <link rel="stylesheet" href="/benchmarks.css?v=skills-2" />
     <script src="/benchmarks.js?v=lab-1" defer></script>
     <noscript
       ><style>
@@ -139,8 +139,9 @@
       <header class="stack-hero t-frame">
         <div>
           <p class="t-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 21h20M5 18V10h3v8m3 0V3h3v15m3 0V7h3v11"/></svg>Benchmarks</p>
-          <h1 id="bench-title">From research<br><em>to the factory.</em></h1>
-          <p class="stack-lead">How well can a robot follow an instruction, coordinate two arms or recover from a mistake? Five benchmarks from Apple’s AMP1 research guide the tests we’re designing for Yugo cells.</p>
+          <h1 id="bench-title">What makes a<br><em>skill reusable?</em></h1>
+          <p class="stack-lead">Yugo adapts saved Python skills to teach existing robots new tasks faster, across brands. Every approved program runs <strong>entirely on premises.</strong></p>
+          <p class="bench-method">Five benchmarks from Apple’s AMP1 research measure task success. Each chart pairs those results with a proposed Yugo test on your hardware.</p>
           <div class="stack-actions">
             <a class="button hero-primary" href="#RoboLab-120">Compare results <span aria-hidden="true">↓</span></a>
             <a class="t-link" href="https://apple-aiml-research.github.io/ml-amp/#benchmarks">Apple research <span aria-hidden="true">↗</span></a>
@@ -270,7 +271,7 @@
               <text class="b-index" transform="translate(22 3) skewY(-15.8)" text-anchor="middle">01</text>
             </g>
           </svg>
-          <p class="sculpture-key">AMP1 / AMP1+ &nbsp;·&nbsp; Task success</p>
+          <p class="sculpture-key">Apple research &nbsp;·&nbsp; AMP1 / AMP1+ task success</p>
         </div>
       </header>
       <nav class="benchmark-jump t-frame" aria-label="Jump to a benchmark. Scores show AMP1 with Gemini 4 Argon under default instructions, or AMP1+ for RoboDojo.">
@@ -285,12 +286,12 @@
           <div class="b-copy">
             <p class="t-label">01 / Following instructions</p>
             <h2 id="RoboLab-120-title">RoboLab-120</h2>
-            <p>Apple tested 120 tasks over 1,200 trials per instruction style. Compare the same tasks with default, vague and specific instructions.</p><small>* Astranomy ran separately with five attempts per task. Missing results are omitted.</small>
+            <p>Can operators describe a task in their own words? Apple tested 120 tasks over 1,200 trials per instruction style. With Gemini 4 Argon, AMP1 succeeded in 84% of trials with vague instructions and 87.1% with specific ones.</p><small>* Astranomy ran separately with five attempts per task. Missing results are omitted.</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
               <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Batch sorting</strong><p>Ask a Yugo arm to load every housing except those marked for inspection. Rephrase the order and count how often the arm leaves the right parts behind.</p><small>Measure · Correctly sorted batches</small>
+        /></svg>Teach a change in plain language</strong><p>Ask several operators to describe a wider turn with the same start and end points. Count how often Yugo proposes the intended path without a second instruction.</p><small>Measure · First drafts that match the request</small>
             </div>
           </div>
           <figure>
@@ -337,14 +338,14 @@
       <section id="LIBERO-PRO" class="b-study t-block" aria-labelledby="LIBERO-PRO-title">
         <div class="t-frame t-split">
           <div class="b-copy">
-            <p class="t-label">02 / Adapting without practice</p>
+            <p class="t-label">02 / Adapting to new tasks</p>
             <h2 id="LIBERO-PRO-title">LIBERO-PRO</h2>
-            <p>AMP1 with Gemini 4 Argon completed 95.2% of 3,000 trials without practicing on these tasks. HarnessPAI reached 96.5% after adapting its code on examples from the evaluation.</p><small>CaP-Gym · 50 trials per task</small>
+            <p>How much practice does a new task need? AMP1 with Gemini 4 Argon succeeded in 95.2% of 3,000 trials without practicing on these tasks. HarnessPAI reached 96.5% after adapting its code on evaluation examples.</p><small>CaP-Gym · 50 trials per task</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
               <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Part changeover</strong><p>Switch to a different tray layout. Can the arm find and seat the first insert without an operator teaching it new positions?</p><small>Measure · First-attempt placements</small>
+        /></svg>Time the first approved run</strong><p>Give the same arm a new route. Compare adapting a saved skill in Yugo with programming the route using the plant’s current tools. Keep the approval criteria identical.</p><small>Measure · Minutes from instruction to approval</small>
             </div>
           </div>
           <figure>
@@ -375,12 +376,12 @@
           <div class="b-copy">
             <p class="t-label">03 / Coordinating two arms</p>
             <h2 id="robosuite-title">robosuite</h2>
-            <p>Seven tasks tested manipulation with one or two arms. AMP1 with Gemini 4 Argon completed all 700 trials, including two tasks that required both arms to work together.</p><small>CaP-Gym · 100 trials per task</small>
+            <p>AMP1 with Gemini 4 Argon completed all 700 trials across seven tasks. Two tasks required both arms to work together. On a factory floor, the challenge is keeping two controllers in sync.</p><small>CaP-Gym · 100 trials per task</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
               <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Two-arm assembly</strong><p>One Yugo arm holds a valve body while the other seats a seal. Check the fit before the first arm releases the valve.</p><small>Measure · Seals seated within tolerance</small>
+        /></svg>Mirror a motion on a second arm</strong><p>Ask Yugo to mirror a saved path on the other arm. Run both arms offline and compare the timestamps in their local controller logs at matching points along the paths.</p><small>Measure · Timing difference in milliseconds</small>
             </div>
           </div>
           <figure>
@@ -412,7 +413,7 @@
               <span>Proposed Yugo test</span>
               <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Station alignment</strong><p>Move a sample rack between runs in a fixed cell. Can the arm locate the rack and place a vial in the correct slot?</p><small>Measure · Placement error in millimeters</small>
+        /></svg>Reuse a skill across brands</strong><p>A different workstation changes the arm’s reach and starting position. Adapt the same path for a second robot brand and compare the setup effort with programming it from scratch.</p><small>Measure · Engineering hours per workstation</small>
             </div>
           </div>
           <figure>
@@ -441,12 +442,12 @@
           <div class="b-copy">
             <p class="t-label">05 / Learning from practice</p>
             <h2 id="RoboDojo-title">RoboDojo</h2>
-            <p>AMP1+ reached 84.1% after practice, 15.2 percentage points ahead of Q0-Preview. This result measures a policy that had opportunities to refine its approach.</p><small>AMP1+ · After practice</small>
+            <p>AMP1+ reached 84.1% after practice, 15.2 percentage points ahead of Q0-Preview. For a factory team, the next question is whether a fix holds up on a new run.</p><small>AMP1+ · After practice</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
               <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Fault recovery</strong><p>Present a tilted insert to the cell. After refining the Python skill, repeat the test with fresh parts and time how long it takes to resume assembly.</p><small>Measure · Time to recover</small>
+        /></svg>Test a fix before deployment</strong><p>Replay a timing fault in a local simulation. Test the revised Python skill against delays it hasn’t seen before. The robot keeps its current program until your team approves the change.</p><small>Measure · Test runs that pause both arms together</small>
             </div>
           </div>
           <figure>
@@ -472,8 +473,8 @@
       </section>
       <aside class="cx-final tech-final">
         <div class="cx-final-inner">
-          <h2>What would you <em>test on your line?</em></h2>
-          <p>Tell us which parts you handle, what changes between batches and how you decide a part passes inspection.</p>
+          <h2>How fast could you <em>switch tasks?</em></h2>
+          <p>Choose a new task for a robot you already own. We’ll compare time to the first approved run with your current process and check that the program runs offline.</p>
           <div class="hero-actions">
             <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
             <a class="button" href="/technology">Explore technology</a>
@@ -498,7 +499,7 @@
     <div><h3>Resources</h3><a href="/partners">Investors &amp; partners</a><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
     <div><h3>Contact</h3><button type="button" data-open-contact>Contact us</button><button type="button" data-open-brief>Plan deployment</button><a href="https://www.linkedin.com/company/yugorobotics/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
   </div>
-  <div class="legal"><span>Robot arms for factories and labs.</span><span>© 2026 Yugo Robotics</span></div>
+  <div class="legal"><span>Robot skills for factories and labs.</span><span>© 2026 Yugo Robotics</span></div>
   <canvas id="halftone" aria-hidden="true"></canvas>
 </footer>
 <!-- site-footer:end -->
@@ -525,19 +526,19 @@
 <button type="submit" class="button blue">Send message <span aria-hidden="true">↗</span></button>
 <p class="form-status" role="status" aria-live="polite"></p>
 </form></section>
-<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us where you’d use Yugo arms and what a successful run looks like.</p><form id="brief-form" data-inquiry="deployment">
+<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us about your existing robots and what you want them to learn.</p><form id="brief-form" data-inquiry="deployment">
 <div class="inquiry-fields">
 <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
 <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
 <label>Company<input name="organization" autocomplete="organization" required maxlength="180"></label>
-<label>Number of Yugo arms<input type="number" name="robots" min="1" max="100000" required></label>
-<label>Workspace and tooling<input name="setup" required maxlength="500" placeholder="Lab bench, parts tray, machine or fixture"></label>
+<label>Number of robot arms<input type="number" name="robots" min="1" max="100000" required></label>
+<label>Workspace and tooling<input name="setup" required maxlength="500" placeholder="Robot brand, controller and tooling"></label>
 <label>Location<input name="location" required maxlength="180" placeholder="Country and factory"></label>
 <label>Deployment timeline<select name="timeline" required><option value="">Select a timeline</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Exploring options</option></select></label>
 <label>Working hours per robot<input name="hours" required maxlength="180" placeholder="Describe your shift schedule"></label>
 </div>
-<label>Task to automate<textarea name="task" required rows="3" maxlength="4000" placeholder="Parts, process and current workflow"></textarea></label>
-<label>Success criteria<textarea name="success" required rows="2" maxlength="2000" placeholder="Target cycle time, placement tolerance, torque or output"></textarea></label>
+<label>Task to automate<textarea name="task" required rows="3" maxlength="4000" placeholder="Current task and what you want the robots to learn"></textarea></label>
+<label>Success criteria<textarea name="success" required rows="2" maxlength="2000" placeholder="Setup time, motion accuracy or timing tolerance"></textarea></label>
 <label class="inquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <p class="inquiry-note">We’ll use these details to respond to your inquiry.</p>
 <button type="submit" class="button blue">Send deployment request <span aria-hidden="true">↗</span></button>

@@ -30,6 +30,10 @@ const server = http.createServer((request, response) => {
     await page.goto(pageUrl);
     const nav = page.locator('#main-nav a[href="/benchmarks"]');
     assert.equal(await nav.getAttribute('aria-current'), 'page');
+    assert.match(await page.locator('.stack-lead').innerText(), /existing robots.*entirely on premises/i);
+    assert.match(await page.locator('.bench-method').innerText(), /AMP1 research.*task success/);
+    assert.equal(await page.locator('.b-study .b-context').count(), 5);
+    assert.doesNotMatch(await page.locator('main').textContent(), /assembly|scanner|housing|insert|seated/i);
     const scores = {
       'RoboLab-120': [85.6,82.8,74.8,57.1,51,49.2,40.2,28],
       'LIBERO-PRO': [96.5,95.2,93.2,87.7,79.3,71.7,34.9,18.2,0,0],
