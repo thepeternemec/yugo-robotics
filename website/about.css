@@ -11,101 +11,9 @@
 .direction .t-link { margin-top: 20px; }
 .about .direction h2 { font-size: clamp(38px, 3.65vw, 54px); }
 
-/* Reposition the same six parts. The diagram is operable without scripts. */
-.tray-demo {
-  position: relative;
-  min-width: 0;
-  margin: 0;
-  padding: clamp(16px, 2.2vw, 32px);
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: white;
-  box-shadow: var(--shadow);
-  text-align: center;
-}
-.tray-demo legend, .tray-demo input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-}
-.tray-demo label {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 43px;
-  padding: 6px 17px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  cursor: pointer;
-  font: 520 15px var(--sans);
-  letter-spacing: -.01em;
-}
-.tray-demo input:checked + label { background: var(--blue); border-color: var(--blue); color: white; }
-.tray-demo input:focus-visible + label { outline: 2px solid var(--blue); outline-offset: 3px; }
-.tray-demo label:hover { border-color: var(--blue); }
-.tray-field {
-  margin-block: 22px;
-  padding: 6% 14%;
-  background: radial-gradient(#bfcee5 .85px, transparent .95px) center / 14px 14px;
-}
-.part-tray {
-  --pin: radial-gradient(circle, #324362 21%, #98a8c0 26%, #dae5ff 38%, transparent 42%);
-  position: relative;
-  aspect-ratio: 1.54;
-  border-radius: 5%;
-  background:
-    var(--pin) top 4% left 2% / 6% 9% no-repeat,
-    var(--pin) top 4% right 2% / 6% 9% no-repeat,
-    var(--pin) bottom 4% left 2% / 6% 9% no-repeat,
-    var(--pin) bottom 4% right 2% / 6% 9% no-repeat,
-    linear-gradient(130deg,#d9e3f3,#fff 40%,#dae4f6);
-  box-shadow: 0 0 0 1px #a0b0c9, inset 0 0 0 3px white, 0 5px #9fabbd, 0 15px 20px #2c497124;
-}
-.part-tray::before {
-  content: '';
-  position: absolute;
-  inset: 8%;
-  border-radius: 4px;
-  border: 1px dashed #9fb3d8;
-}
-.part-tray i {
-  position: absolute;
-  border-radius: 50%;
-  width: 14.5%;
-  aspect-ratio: 1;
-  top: 31%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  transition: left .65s cubic-bezier(.2,.8,.25,1), top .65s cubic-bezier(.2,.8,.25,1);
-  background: radial-gradient(circle, #122b93 0 23%, #96c3ff 24% 26%, #2354fb 28% 50%, #fff 52% 54%, transparent 56%),
-    conic-gradient(#8294b5, white, #bac6d8, #ffffff, #7386a6, white, #8294b5);
-  box-shadow: 0 0 0 1px #8092b0, 0 3px #7689a7, 0 5px 9px #13275752;
-}
-.part-tray i:nth-child(3n+1) { left: 23%; }
-.part-tray i:nth-child(3n) { left: 77%; }
-.part-tray i:nth-child(n+4) { top: 69%; }
-#tray-new:checked ~ .tray-field i { left: 33%; top: 50%; }
-#tray-new:checked ~ .tray-field :is(i:nth-child(2),i:nth-child(3),i:nth-child(6)) { left: 67%; }
-#tray-new:checked ~ .tray-field i:nth-child(-n+2) { top: 22%; }
-#tray-new:checked ~ .tray-field i:nth-child(n+5) { top: 78%; }
-.tray-status {
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  color: #53617a;
-  font: 12px/1.5 var(--mono);
-  text-transform: uppercase;
-}
-.tray-status strong { color: var(--blue); font-weight: 400; }
-#tray-old:checked ~ .tray-status .changed, #tray-new:checked ~ .tray-status .original { display: none; }
+.direction p a { color: var(--blue); text-decoration: underline; text-underline-offset: .15em; }
 
 /* Shared monochrome portrait treatment, independent of the pitch. */
-#founders { border-top: 1px solid var(--line); }
 .company-people {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -141,19 +49,14 @@
 @media (max-width: 900px) {
   .about h1 { font-size: min(11vw, 62px); }
   #mission .t-split { gap: 35px; }
-  .tray-demo { width: min(100%, 545px); justify-self: center; }
 }
 @media (max-width: 680px) {
   .company-people { grid-template-columns: 1fr; gap: 36px; }
   .company-people article { grid-template-columns: 28% 1fr; gap: 20px; }
   .portrait { width: 100%; }
-  .tray-field { padding-inline: 8%; }
-  .tray-demo label { font-size: 14px; padding-inline: 12px; }
-  .tray-status { font-size: 11px; }
 }
 @media (max-width: 500px) {
   .about .direction h2 { font-size: clamp(31px, 8.5vw, 41px); }
   .company-people article { display: block; }
   .portrait { width: 120px; margin-bottom: 20px; }
-  .tray-status { font-size: 10px; }
 }

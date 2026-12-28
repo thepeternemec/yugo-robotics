@@ -33,14 +33,11 @@ const server = http.createServer((request, response) => {
       assert.equal(new URL(page.url()).hash, '#' + id);
       await page.waitForFunction(id => document.getElementById(id).getBoundingClientRect().top < innerHeight, id);
     }
-    for (const [layout, rows] of [['new', 3], ['old', 2]]) {
-      await page.locator('label[for="tray-' + layout + '"]').click();
-      await page.waitForFunction(count => {
-        const parts = [...document.querySelectorAll('.part-tray i')];
-        return parts.length === 6 && new Set(parts.map(part => part.offsetTop)).size === count
-          && !parts.some(part => part.getAnimations().length);
-      }, rows);
-    }
+    const mission = page.locator('#mission');
+    assert.match(await page.locator('.stack-lead').innerText(), /multiple tasks.*entirely on premises/i);
+    assert.ok(await mission.locator('a[href="https://github.com/rokbenko/caap"]').isVisible());
+    assert.match(await mission.innerText(), /Rok Benko[’']s CaaP/);
+    assert.match(await mission.innerText(), /customer interviews/i);
     const people = page.locator('#founders article');
     assert.equal(await people.count(), 2);
     for (const [name, profile, work] of [
