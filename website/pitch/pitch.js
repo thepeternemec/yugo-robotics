@@ -33,7 +33,17 @@ function showSlide(index, updateHash = true) {
   document.body.classList.toggle('deck-dark', active.matches('#next, #milestones'));
   // Keep the same WebGL context, camera and play state between the cover and product slides.
   const slot = active.querySelector('.studio-slot');
-  if (slot && studio.parentElement !== slot) slot.append(studio);
+  if (slot && studio.parentElement !== slot) {
+    slot.append(studio);
+    const still = slot.querySelector('.studio-still');
+    const fallback = studio.querySelector('.factory-fallback');
+    fallback.src = still.src;
+    fallback.alt = still.alt;
+    const canvas = studio.querySelector('canvas');
+    const action = active.id === 'vision' ? 'pick up and join a pin and socket' : 'follow mirrored paths in sync';
+    canvas.setAttribute('aria-label', 'Two simulated arms ' + action + '. Drag to rotate, or use arrow keys. Press Home to reset the view.');
+    studio.dispatchEvent(new Event('studychange'));
+  }
   slides.forEach((s, i) => {
     s.hidden = i !== current;
     if (i === current) s.scrollTop = 0;

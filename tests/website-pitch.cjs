@@ -47,12 +47,17 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
     const studio = page.locator('[data-factory-scene]');
     assert.equal(await studio.count(), 1);
-    assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => i.getAttribute('src'))), ['/assets/arm-motion.webp', '/assets/arm-motion.webp']);
+    assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => i.getAttribute('src'))), ['/assets/arm-coupling.webp', '/assets/arm-motion.webp']);
     assert.doesNotMatch(await page.locator('#presentation').textContent(), /assembly|scanner|housing|insert|fit check/i);
     assert.match(await page.locator('#product').textContent(), /entirely on premises/);
     assert.equal(await studio.locator('.studio-caption').count(), 0);
     assert.equal(await studio.evaluate(el => getComputedStyle(el, '::before').content), 'none');
-    assert.match(await studio.locator('.factory-fallback').getAttribute('src'), /arm-motion\.webp$/);
+    const checkCover = async () => {
+      assert.match(await studio.locator('.factory-fallback').getAttribute('src'), /arm-coupling\.webp$/);
+      assert.match(await studio.locator('canvas').getAttribute('aria-label'), /pin and socket/);
+      assert.match(await studio.getAttribute('data-phase'), /^(grasp|align|join|separate|place)$/);
+    };
+    await checkCover();
     assert.match(await page.locator('#vision .tech-lead').innerText(), /new and existing robots.*entirely on premises/i);
     await page.waitForFunction(() => document.querySelector('#vision .tech-studio').factorySnapshot().elapsed > 200);
     assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The shared 3D studio draws the workcell');
@@ -121,6 +126,7 @@ const server = http.createServer((request, response) => {
     await play.click();
     assert.ok(await studio.evaluate(el => el.factorySnapshot().paused));
     assert.ok(await page.locator('#product .cycle-readout').isVisible());
+    assert.match(await studio.locator('.factory-fallback').getAttribute('src'), /arm-motion\.webp$/);
     assert.match(await studio.getAttribute('data-phase'), /^(lift|inward|return)$/);
     await page.locator('#product summary').click();
     assert.ok(await page.locator('#product .assembly-code').isVisible());
@@ -140,6 +146,7 @@ const server = http.createServer((request, response) => {
     await page.waitForTimeout(200);
     assert.equal(await page.locator('.slide:not([hidden]) .scene-play').isDisabled(), false);
 
+    await checkCover();
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(() => document.querySelector('.scene-play').disabled);
     await page.emulateMedia({reducedMotion:'no-preference'});

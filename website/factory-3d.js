@@ -4,18 +4,19 @@ import * as THREE from './assets/three.module.min.js';
 const host = document.querySelector('[data-factory-scene]');
 if (host) {
   try {
-    const response = await fetch(new URL('./assets/yam-v1.bin', import.meta.url));
+    const [response, cover] = await Promise.all([
+      fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
+      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=1') : null
+    ]);
     if (!response.ok) throw Error('Missing YAM model');
-    initializeFactory(host, await response.arrayBuffer());
+    initializeFactory(host, await response.arrayBuffer(), cover);
   } catch (error) {
     host.dataset.render = 'fallback';
     console.warn('Using the static workcell.', error);
   }
 }
 
-function initializeFactory(host,buffer) {
-  const duration = 4200;
-  const start = .335;
+function initializeFactory(host,buffer,cover) {
   const canvas = host.querySelector('canvas');
   const viewport = host.querySelector('.factory-viewport');
   const play = host.querySelector('.scene-play');
@@ -147,20 +148,21 @@ function initializeFactory(host,buffer) {
       return mesh(parent,geometry[i],i===2||i===3?graphite:carbon,-x,i<2?0:i<4?-1.135:-1.735);
     });
     const l=2.64,m=Math.hypot(2.45,.6),bias=Math.atan2(.6,2.45);
-    // Two-link inverse kinematics. Keep the tool vertical and the jaws parallel to the X axis.
-    return (p,open)=>{
+    // Two-link inverse kinematics. Keep the tool vertical, with jaw travel along X at zero roll.
+    return (p,open,roll=0)=>{
       const dx=p.x-root.position.x,dz=p.z-root.position.z;
       const r=Math.hypot(dx,dz)-.2,h=p.y+2.436-1.135;
       const a=Math.acos(THREE.MathUtils.clamp((r*r+h*h-l*l-m*m)/(2*l*m),-1,1));
       const b=Math.atan2(h,r)+Math.atan2(m*Math.sin(a),l+m*Math.cos(a));
       yaw.rotation.y=-Math.atan2(dz,dx);
       shoulder.rotation.z=b-pi;elbow.rotation.z=pi-a-bias;wrist.rotation.z=-pi/2-b+a+bias;
-      hand.rotation.x=yaw.rotation.y+(side>0?pi:0)+pi/2;
+      hand.rotation.x=yaw.rotation.y+(side>0?pi:0)+pi/2-roll;
       parts[7].position.z=-.24-.154*open;parts[8].position.z=-parts[7].position.z;
     };
   }
   const left=arm(-1),right=arm(1);
   const table=group(scene);
+  const motionLayer=group(scene);
   function motionStudy() {
     // Separate mounting plates leave both work envelopes unobstructed.
     const V = THREE.Vector3;
@@ -193,7 +195,7 @@ function initializeFactory(host,buffer) {
             gl_FragColor=vec4(.13,.31,1.,.17+.83*strength);
           }`
       });
-      const trace = mesh(scene,new THREE.TubeGeometry(path,180,.024,6,true),ink);
+      const trace = mesh(motionLayer,new THREE.TubeGeometry(path,180,.024,6,true),ink);
       trace.castShadow=trace.receiveShadow=false;
       const tool=new V(), pose=side<0 ? left : right;
       return progress=>{
@@ -209,10 +211,26 @@ function initializeFactory(host,buffer) {
       for(const follow of arms)follow(progress);
       // The product slide follows the same distance along the curve as the tools.
       const phase = progress < .20 ? 'lift' : progress < .49 ? 'inward' : 'return';
-      if (host.dataset.phase !== phase) host.dataset.phase = phase;
+      return phase;
     };
   }
-  const drawPose = motionStudy();
+  const motion = motionStudy();
+  const coupling = cover?.createCoupling({scene,group,mesh,material,graphite,carbon,left,right});
+  // Both slides reuse the two articulated arms, camera and WebGL context.
+  let start, duration, study;
+  function selectStudy() {
+    const onCover = !!coupling && !!host.closest('#vision');
+    motionLayer.visible = !onCover;
+    if (coupling) coupling.layer.visible = onCover;
+    start = onCover ? .306 : .335;
+    duration = onCover ? 6600 : 4200;
+    study = onCover ? coupling.draw : motion;
+  }
+  function drawPose(t) {
+    const phase = study(t);
+    if (host.dataset.phase !== phase) host.dataset.phase = phase;
+  }
+  selectStudy();
   // Batch repeated hardware while leaving the moving links independent.
   table.updateMatrixWorld(true);
   const batches=new Map();
@@ -276,6 +294,13 @@ function initializeFactory(host,buffer) {
     camera.updateProjectionMatrix();
     render();
   }
+  if (coupling) host.addEventListener('studychange', () => {
+    selectStudy();
+    elapsed=0;
+    drawPose(start);
+    resize();
+    sync();
+  });
   play.addEventListener('click',()=>{paused=!paused;sync();});
   const renderInteraction=()=>{if(!running())render();};
   let drag=null;
