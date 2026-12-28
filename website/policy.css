@@ -70,19 +70,80 @@
   container-type: inline-size;
 }
 .stack-art img { display: block; width: 100%; height: auto; }
-.stack-art a {
+/* The three renders share a camera and canvas. Clip each hit area to its block. */
+.software-blocks {
+  aspect-ratio: 720 / 600;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  isolation: isolate;
+}
+.software-blocks::before, .software-blocks::after {
+  content: '';
   position: absolute;
+  width: 52%;
+  height: 22%;
+  background: radial-gradient(ellipse, #203b762e, #516ba311 49%, transparent 71%);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.software-blocks::before { left: 8%; bottom: 13%; }
+.software-blocks::after { left: 36%; bottom: 0; }
+.software-blocks a {
+  grid-area: 1 / 1;
+  place-self: start end;
+  position: static;
+  margin: calc(var(--line-y) - 1.25em - 2cqw) 2.78cqw 0;
+  padding-block: 1cqw max(1cqw, 12px);
   color: #354468;
-  font: 500 2.15cqw/1.25 var(--mono);
-  padding: 1.8cqw .6cqw;
+  font: 500 clamp(10px, 2.15cqw, 16px)/1.25 var(--mono);
   letter-spacing: -.035em;
   transition: color .18s;
 }
-.stack-art a::before { content: ''; position: absolute; inset: -10px -2px; }
-.stack-art a:hover, .stack-art a:focus-visible { color: var(--blue); }
-.stack-art a:first-of-type { top: 5.3%; right: 3.2%; }
-.stack-art a:nth-of-type(2) { top: 29.8%; left: .65%; }
-.stack-art a:last-of-type { top: 79.4%; right: 1.4%; }
+.software-blocks .block-policy {
+  --line-y: 9.03cqw;
+  --lift: translateY(-1.6%);
+  --outline: polygon(35% 10%, 50% 1%, 85% 15%, 85% 37%, 56% 55%, 38% 48%, 38% 34%, 35% 32%);
+  z-index: 3;
+}
+.software-blocks .block-runtime {
+  --line-y: 14.44cqw;
+  --lift: translate(-1.5%, -.65%);
+  --outline: polygon(5% 31%, 19% 22%, 53% 39%, 53% 60%, 24% 78%, 5% 70%);
+  justify-self: start;
+  z-index: 1;
+}
+.software-blocks .block-controller {
+  --line-y: 75cqw;
+  --lift: translate(1.5%, -.65%);
+  --outline: polygon(39% 64%, 69% 46%, 87% 55%, 87% 77%, 58% 94%, 39% 86%);
+  z-index: 2;
+}
+.software-blocks a img {
+  position: absolute;
+  left: 11.39%;
+  top: 0;
+  width: 83.3333%;
+  clip-path: var(--outline);
+  animation: none;
+}
+.software-blocks svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #91a1c3;
+  stroke-width: 1.4;
+  pointer-events: none;
+  transition: stroke .18s;
+}
+.software-blocks circle { fill: var(--blue); stroke: white; stroke-width: 2.5; }
+.software-blocks a:is(:hover, :focus-visible) { color: var(--blue); }
+.software-blocks a:is(:hover, :focus-visible) svg { stroke: var(--blue); }
+@media (prefers-reduced-motion: no-preference) {
+  .software-blocks a img { transition: transform .42s cubic-bezier(.2,.7,.25,1); }
+  .software-blocks a:is(:hover, :focus-visible) img { transform: var(--lift); }
+}
 
 /* Interactive examples */
 .t-lab { background: #f5f7fb; border-block: 1px solid var(--line); }
@@ -315,8 +376,6 @@
   #main h2 { font-size: clamp(32px, 8.7vw, 42px); }
   #main .t-label { font-size: 11px; }
   .stack-art { width: 107%; margin-left: -3.5%; }
-  .stack-art a { font-size: max(10px, 2.6cqw); padding-block: 1cqw; }
-  .stack-art a:nth-of-type(2) { left: 0; }
   .stack-hero { padding: 42px 0 16px; gap: 14px; }
   .stack-lead { font-size: 16px; }
   .stack-actions { gap: 4.5vw; white-space: nowrap; }

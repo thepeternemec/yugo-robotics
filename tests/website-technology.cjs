@@ -43,6 +43,11 @@ const server = http.createServer((request, response) => {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('main h1').count(), 1);
     assert.equal(await page.locator('.factory-canvas').count(), 0);
+    const blocks = page.locator('.software-blocks a');
+    assert.deepEqual(await blocks.evaluateAll(items => items.map(a => a.hash)), ['#runtime', '#boundary', '#deploy']);
+    for (const block of await blocks.all()) {
+      assert.ok(await block.locator('img').evaluate(img => img.complete && img.naturalWidth > 0));
+    }
     assert.match(await page.locator('#architecture').innerText(), /across brands.*entirely on premises/i);
     assert.doesNotMatch(await page.locator('main').textContent(), /assembly|scann|housing|insert|gauge|kitting/i);
     for (const id of ['runtime','architecture','training','foundation','pipeline','boundary','benchmark','deploy','faq']) {
