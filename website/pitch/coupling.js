@@ -3,47 +3,90 @@
 import * as THREE from '../assets/three.module.min.js';
 
 const floor=-.27, belt=.16, lane=1.36, pitch=2.80, station=pitch/2;
-const top=belt+.13+.47, lid=.10, loose=.10, head=.082;
+// Only the pump, locating hardware and contact coordinates scale. The
+// rollers, wrist flanges and tray clamps stay at their installed positions.
+const size=.8, deck=belt+.13, caseHeight=.47, top=deck+size*caseHeight;
+const lid=.10, loose=.10, head=.082;
 const magazineX=-1.93, magazineZ=-.76, magazineY=.55;
 const step = (t,a,b) => THREE.MathUtils.smootherstep(t,a,b);
 const mix = THREE.MathUtils.lerp, tau=2*Math.PI;
-const bolts=[[.78,-.32],[-.78,.32],[-.78,-.32],[.78,.32]];
+const bolts=[[-.78,-.32],[.78,.32],[.78,-.32],[-.78,.32]];
 const screwStart=.035, interval=.175, turns=5;
 const drive=(t,i)=>step((t-screwStart)/interval-i,.49,.765);
 const advance=t=>pitch*step(t,.835,.995);
 
-// Pick the cover from a feed rail, travel above the locating pins,
-// then make a straight approach. Only the cover moves with the vacuum cups.
+// The bead and the dispensing tip share this closed centreline. The two
+// straight runs pull in at the casting waist, between the gear pockets.
+const sealX=-3*station, nozzleX=-.315, nozzleDown=-.32, nozzleUp=.155;
+// Short acceleration ramps keep the feed even through both lobes.
+function sealProgress(t) {
+  const u=THREE.MathUtils.clamp((t-.055)/.24,0,1), ramp=.1;
+  const v=Math.min(u,1-u);
+  const distance=(v<ramp ? v*v/(2*ramp) : v-ramp/2)/(1-ramp);
+  return u<.5 ? distance : 1-distance;
+}
+function sealPath(f,p) {
+  const radius=.448, half=Math.PI*radius/2;
+  const d=Math.min(f,1-f)*(1.4+4*half);
+  let x,z;
+  if(d<half) {
+    x=.35+radius*Math.cos(d/radius);
+    z=radius*Math.sin(d/radius);
+  } else if(d<half+.7) {
+    x=.35-(d-half);
+    z=radius-.052*(1-(x/.35)**2)**2;
+  } else {
+    const a=(d-half-.7)/radius;
+    x=-.35-radius*Math.sin(a);
+    z=radius*Math.cos(a);
+  }
+  p.x=x*size;
+  p.z=(f<.5?z:-z)*size;
+  return p;
+}
+
+const homeX=sealX+sealPath(0,{}).x-nozzleX;
+
+// A retractable needle and vacuum cups share a wrist. Seal the incoming
+// pump, then fit a cover to the pump sealed on the preceding index.
 function coverPose(t,p) {
-  const across=step(t,.205,.373);
+  sealPath(sealProgress(t),p);
+  const sealY=top+.027-nozzleDown;
+  const standby=1.37;
+  const across=step(t,.525,.638), toRack=step(t,.331,.442);
   const x=mix(magazineX,-station,across), z=mix(magazineZ,lane,across);
-  const y=mix(magazineY,1.37,step(t,.125,.23))-
-    (1.37-top)*step(t,.37,.474);
-  const back=step(t,.593,.797);
+  const raised=1.26;
+  const y=magazineY+(raised-magazineY)*step(t,.474,.538)-
+    (raised-top)*step(t,.638,.703);
+  const retract=step(t,.717,.79);
+  const back=step(t,.784,.97);
+  const toPart=step(t,.437,.464);
+  const height=standby+(sealY-standby)*(step(t,.012,.055)-step(t,.295,.345));
+  const contact=y+lid*size;
+  p.toolX=mix(mix(sealX+p.x-nozzleX,x,toRack),homeX,back);
+  p.toolZ=mix(mix(lane+p.z,z,toRack),lane,back);
+  p.toolY=mix(mix(height,contact,toPart),standby,retract);
+  p.needle=mix(nozzleUp,nozzleDown,step(t,0,.042)-step(t,.307,.352));
   p.x=x+advance(t);
   p.z=z;
   p.y=y;
-  p.toolX=mix(x,magazineX,back);
-  p.toolZ=mix(z,magazineZ,back);
-  p.toolY=y+lid+.62*(1-step(t,.02,.117))+.65*step(t,.493,.607)-
-    (top+.65-magazineY-.62)*back;
   return p;
 }
 
 // Each captive socket screw is already in its cover. Only the chuck and
 // hex bit turn. The bit stays registered with the head during the feed.
 function driverPose(t,p) {
-  const standbyX=1.37, standbyZ=.48, safe=1.44;
+  const standbyX=1.37, standbyZ=.48, safe=1.34;
   const u=(t-screwStart)/interval;
   const i=THREE.MathUtils.clamp(Math.floor(u),0,3), part=u-i;
   const [x,z]=bolts[i], last=bolts[i-1];
   const across=step(part,0,.305), leave=step(t,screwStart+4*interval,.829);
-  p.toolX=mix(mix(last?station+last[0]:standbyX,station+x,across),standbyX,leave);
-  p.toolZ=mix(mix(last?lane+last[1]:standbyZ,lane+z,across),standbyZ,leave);
+  p.toolX=mix(mix(last?station+size*last[0]:standbyX,station+size*x,across),standbyX,leave);
+  p.toolZ=mix(mix(last?lane+size*last[1]:standbyZ,lane+size*z,across),standbyZ,leave);
   const feed=drive(t,i);
-  const contact=top+lid+loose+head-.036;
-  p.toolY=safe-(safe-contact)*step(part,.305,.49)-loose*feed+
-    (safe-contact+loose)*step(part,.765,1);
+  const contact=top+size*(lid+loose+head-.036);
+  p.toolY=safe-(safe-contact)*step(part,.305,.49)-size*loose*feed+
+    (safe-contact+size*loose)*step(part,.765,1);
   p.spin=-tau*turns*feed;
   return p;
 }
@@ -55,6 +98,7 @@ function trail(layer, side) {
   for (let i=0; i<=count; i++) {
     if(side<0)coverPose(i/count,p);
     else driverPose(i/count,p);
+    // Keep the travel trail away from the bead while the needle is down.
     points.push(new THREE.Vector3(p.toolX,p.toolY+.065,p.toolZ));
   }
   const positions=[], tangent=new THREE.Vector3(), normal=new THREE.Vector3();
@@ -76,13 +120,14 @@ function trail(layer, side) {
   geo.setIndex(indices);
   const ink=new THREE.ShaderMaterial({
     transparent:true,depthWrite:false,side:THREE.DoubleSide,
-    uniforms:{progress:{value:0}},
+    uniforms:{progress:{value:0},vacuum:{value:side<0?1:0}},
     vertexShader:`attribute float stamp; varying float pointTime;
       void main(){pointTime=stamp;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`varying float pointTime; uniform float progress;
+    fragmentShader:`varying float pointTime; uniform float progress, vacuum;
       void main(){
         float age=fract(progress-pointTime+1.);
-        gl_FragColor=vec4(.13,.31,1.,1.-smoothstep(.015,.133,age));
+        float work=smoothstep(.01,.05,pointTime)*(1.-smoothstep(.295,.34,pointTime));
+        gl_FragColor=vec4(.13,.31,1.,(1.-smoothstep(.015,.133,age))*(1.-vacuum*work));
       }`
   });
   layer.add(new THREE.Mesh(geo,ink));
@@ -250,28 +295,31 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
   // Pallet bottom is on the rollers. Locators engage the pump's flange,
   // leaving the cover and both sides of the screw pattern unobstructed.
   const tray=group(layer);
-  mesh(tray,machined(outline(1.11,.656,.077),.13,.013),graphite,0,belt+.065);
+  mesh(tray,machined(outline(.961,.656,.077),.13,.013),graphite,0,belt+.065);
+  for(const x of [-.867,.867]) for(const z of [-.54,.54])
+    round(tray,.048,deck,deck+.013,steel,x,z);
+  const pump=group(tray,0,deck);
+  pump.scale.setScalar(size);
   for(const x of [-1.012,1.012]) {
-    box(tray,x,belt+.20,0,.108,.14,.53,gunmetal);
-    for(const z of [-.50,.50]) round(tray,.054,belt+.13,belt+.145,steel,x,z);
+    box(pump,x,.07,0,.108,.14,.53,gunmetal);
   }
   for(const z of [-.568,.568]) {
-    for(const x of [-.60,.60]) box(tray,x,belt+.205,z,.22,.15,.105,steel);
+    for(const x of [-.60,.60]) box(pump,x,.075,z,.22,.15,.105,steel);
   }
-  mesh(tray,machined(outline(.94,.49,.14),.12,.012),gunmetal,0,top-.41);
-  mesh(tray,machined(casing(),.313,.012,10),gunmetal,0,top-.1935);
-  mesh(tray,machined(casing(),.037,.005,10),steel,0,top-.0185);
+  mesh(pump,machined(outline(.94,.49,.14),.12,.012),gunmetal,0,caseHeight-.41);
+  mesh(pump,machined(casing(),.313,.012,10),gunmetal,0,caseHeight-.1935);
+  mesh(pump,machined(casing(),.037,.005,10),steel,0,caseHeight-.0185);
   // A pair of opposing oil ports, with the bores facing the two rails.
   for(const side of [-1,1]) {
-    const port=group(tray,0,top-.188,side*.46);
+    const port=group(pump,0,caseHeight-.188,side*.46);
     port.rotation.x=side*Math.PI/2;
-    for(const x of [-.715,-.53,.53,.715]) box(tray,x,top-.196,side*.506,.058,.263,.047,aluminium);
+    for(const x of [-.715,-.53,.53,.715]) box(pump,x,caseHeight-.196,side*.506,.058,.263,.047,aluminium);
     round(port,.102,0,.011,carbon);
     rim(port,.082,.145,0,.102,aluminium);
     rim(port,.083,.119,.102,.018,steel);
   }
   for(const [i,x] of centers.entries()) {
-    const rotor=group(tray,x,top-.183);
+    const rotor=group(pump,x,caseHeight-.183);
     mesh(rotor,gear(i),milled);
     round(rotor,.16,-.167,.126,gunmetal);
     rim(rotor,.077,.14,.126,.024,bronze);
@@ -295,6 +343,7 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
   box(screw,.061,head+.002,0,.03,.004,.014,steel);
   bake(tray);
   bake(cover);
+  cover.scale.setScalar(size);
   bake(screw);
   const screws=bolts.map(()=>screw.clone());
   layer.remove(screw);
@@ -304,20 +353,24 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
     screws[i].position.set(x,lid+loose,z);
   }
 
-  // Dedicated end effectors mount directly on the two wrist flanges.
+  // Tool origins are measured from the wrist flanges.
   // Local y=0 is the contact plane, so tool changes also update IK reach.
   const cups=group(layer), driver=group(layer), chuck=group(driver);
   const vacuumLength=.91, driverLength=.98;
   round(cups,.223,.62,vacuumLength,carbon);
   round(cups,.23,.70,.758,steel);
   round(cups,.122,.355,.62,gunmetal);
-  box(cups,0,.33,0,.245,.113,.785,graphite);
-  for(const z of [-.25,.25]) {
+  box(cups,0,.33,0,.226,.113,.647,graphite);
+  for(const z of [-.25*size,.25*size]) {
     round(cups,.056,.106,.424,steel,0,z);
     round(cups,.083,.09,.174,gunmetal,0,z);
-    round(cups,.112,0,.048,carbon,0,z);
-    round(cups,.088,.048,.095,carbon,0,z);
+    round(cups,.112*size,0,.048,carbon,0,z);
+    round(cups,.088*size,.048,.095,carbon,0,z);
   }
+  // Guide bushing on the vacuum head, with a sliding metering cartridge.
+  box(cups,-.173,.343,0,.33,.109,.133,graphite);
+  round(cups,.098,.216,.426,gunmetal,nozzleX);
+  round(cups,.101,.372,.398,blue,nozzleX);
   round(driver,.205,.80,driverLength,graphite);
   round(driver,.16,.454,.80,carbon);
   round(driver,.168,.723,.751,blue);
@@ -325,8 +378,12 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
   round(chuck,.114,.263,.439,steel);
   round(chuck,.087,.206,.263,graphite);
   box(chuck,.111,.351,0,.012,.132,.033,carbon);
-  mesh(chuck,new THREE.CylinderGeometry(.034,.034,.206,6),steel,0,.103);
+  mesh(chuck,new THREE.CylinderGeometry(.034*size,.034*size,.206,6),steel,0,.103);
   bake(cups);
+  const needle=group(cups,nozzleX);
+  round(needle,.072,.163,.634,steel);
+  round(needle,.082,.14,.208,bronze);
+  mesh(needle,new THREE.CylinderGeometry(.051,.017,.14,16),steel,0,.07);
   left.mount(cups,vacuumLength);
   right.mount(driver,driverLength);
   // Combine repeated frame hardware and the roller bed into instanced draws.
@@ -384,20 +441,20 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
     }
   }
   // A short magazine feeds the next light cover while the tooling is clear.
-  const feedPitch=1.27;
+  const feedPitch=1.27*size;
   const mid=magazineZ-feedPitch/2;
-  block(magazineX,magazineY-.065,mid,2.025,.13,2.53,rail);
+  block(magazineX,magazineY-.065,mid,2.025*size,.13,2.53*size,rail);
   for(const sign of [-1,1]) {
-    const x=magazineX+sign*.99;
-    block(x,magazineY+.022,mid,.057,.044,2.53,alloy);
-    for(const z of [mid-1.08,mid+1.08]) {
+    const x=magazineX+sign*.99*size;
+    block(x,magazineY+.022,mid,.057,.044,2.53*size,alloy);
+    for(const z of [mid-1.08*size,mid+1.08*size]) {
       block(x,(floor+magazineY-.13)/2,z,.138,magazineY-.13-floor,.175,carbon);
     }
   }
-  block(magazineX,floor+.054,mid,2.10,.108,2.55,graphite);
-  block(magazineX,magazineY-.054,magazineZ+.64,.55,.033,.016,blue);
+  block(magazineX,floor+.054,mid,2.10*size,.108,2.55*size,graphite);
+  block(magazineX,magazineY-.054,magazineZ+.64*size,.55,.033,.016,blue);
   const clamps=[];
-  for(const x of [-station,station]) for(const sign of [-1,1]) {
+  for(const x of [sealX,-station,station]) for(const sign of [-1,1]) {
     const clamp=group(layer,x,0,lane);
     block(x,belt-.018,lane+sign*.821,.47,.105,.211,gunmetal);
     box(clamp,0,belt+.109,0,.406,.15,.092,graphite);
@@ -433,7 +490,7 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
     return o;
   }
   shadow(0,floor-.002,lane,11.7,2.60,.20);
-  shadow(magazineX,floor-.002,mid,2.71,3.37,.19);
+  shadow(magazineX,floor-.002,mid,2.71*size,3.37*size,.19);
 
   // The covers leaving the first station arrive at the second station
   // with all four screws loose. Only the end pallets fade at the crop.
@@ -463,16 +520,38 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
     if(closed) for(const h of heads) h.position.y=lid;
     return heads;
   };
+  // An indexed draw range grows a real tube behind the tip. It stays
+  // with the pallet until the cover makes contact at the next station.
+  const path=new THREE.Curve(), pathPoint={};
+  path.getPoint=path.getPointAt=(f,v=new THREE.Vector3())=>{
+    sealPath(f,pathPoint);
+    return v.set(pathPoint.x,top+.011,pathPoint.z);
+  };
+  const slices=192;
+  const bead=new THREE.TubeGeometry(path,slices,.0155,8,true);
+  const gasketInk=new THREE.MeshBasicMaterial({color:'#1352ff',toneMapped:false});
   const pallets=[-2,-1,0,1,2].map(n=>{
     const pallet=tray.clone();
     layer.add(pallet);
+    const wet=n===-1?mesh(pallet,bead,gasketInk):null;
+    const sealed=n===0?mesh(pallet,bead.clone(),gasketInk):null;
     if(n>=2) coverAt(pallet,true);
     const heads=n===1 ? coverAt(pallet,false) : null;
-    const contact=shadow(0,belt+.002,lane,2.68,1.8,.34);
+    const contact=shadow(0,belt+.002,lane,2.32,1.8,.34);
     const edge=Math.abs(n)===2?fadeAtEdge(pallet):null;
     return (t,offset)=>{
       const x=(n-.5)*pitch+offset;
       pallet.position.set(x,0,lane);
+      if(wet) {
+        const drawn=Math.floor(slices*sealProgress(t));
+        wet.visible=drawn>0;
+        bead.setDrawRange(0,drawn*8*6);
+      }
+      if(sealed) {
+        sealed.scale.y=1-step(t,.691,.703);
+        sealed.position.y=top*(1-sealed.scale.y);
+        sealed.visible=t<.703;
+      }
       if(heads) heads.forEach((head,i)=>{
         const f=drive(t,i);
         head.position.y=lid+loose*(1-f);
@@ -498,7 +577,7 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
       clamp.position.z=lane+sign*mix(.83,.715,lock);
       clamp.position.y=-.028*(step(t,.033,.048)-step(t,.77,.792));
     }
-    const supply=step(t,.39,.682);
+    const supply=step(t,.643,.826);
     next.position.set(magazineX,magazineY,magazineZ-(1-supply)*feedPitch);
     reload(step(supply,0,.30));
     spin.makeRotationZ(-shift/radius);
@@ -509,11 +588,12 @@ export function createCoupling({scene,group,mesh,material,left,right}) {
     rollers.instanceMatrix.needsUpdate=true;
     coverPose(t,held);
     cover.position.set(held.x,held.y,held.z);
+    needle.position.y=held.needle;
     driverPose(t,tool);
     chuck.rotation.y=tool.spin;
     left(tip.set(held.toolX,held.toolY,held.toolZ),0);
     right(tip.set(tool.toolX,tool.toolY,tool.toolZ),0);
     traceL.value=traceR.value=t;
-    return t<.125?'pickup':t<.373?'transfer':t<.493?'seat':t<.745?'fasten':t<.835?'clear':'advance';
+    return t<.295?'seal':t<.474?'pickup':t<.638?'transfer':t<.717?'seat':t<.835?'clear':'advance';
   }};
 }

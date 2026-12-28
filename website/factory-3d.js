@@ -6,7 +6,7 @@ if (host) {
   try {
     const [response, cover] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=5') : null
+      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=6') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
     initializeFactory(host, await response.arrayBuffer(), cover);
@@ -249,8 +249,8 @@ function initializeFactory(host,buffer,cover) {
     home.elevation = onCover ? .53 : .3;
     if (atHome) ({azimuth,elevation}=home);
     frameWidth = onCover ? 30.9 : 26.4;
-    start = onCover ? .318 : .335;
-    duration = onCover ? 8200 : 4200;
+    start = onCover ? .641 : .335;
+    duration = onCover ? 9600 : 4200;
     study = onCover ? coupling.draw : motion;
   }
   function drawPose(t) {

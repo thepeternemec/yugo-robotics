@@ -1,5 +1,5 @@
 const speakerNotes = {
-  vision: "Yugo makes it faster for factories to teach multiple tasks to a robot they already own or one they are about to install. The work stays on site.",
+  vision: "Watch the left arm lay a gasket on one pump, retract its nozzle and use its vacuum cups to fit a cover on the next. The right arm fastens four screws in parallel. Yugo helps factories teach new and existing arms multiple tasks on site.",
   problem: "Customer interviews changed our focus. If a robot already does one job well, the plant leaves it alone. The opening comes when the plant needs a second job or a new arm. Automotive teams also told us they cannot depend on cloud AI.",
   solution: "An engineer describes what should change. Yugo adapts a skill in Python, keeping the original program available. The team tests the change on site before approving it for the controller.",
   product: "Here the instruction is to mirror a motion. Watch the arms stay in sync. This is a simulation. The Python view illustrates the steps an engineer would review.",
@@ -40,7 +40,7 @@ function showSlide(index, updateHash = true) {
     fallback.src = still.src;
     fallback.alt = still.alt;
     const canvas = studio.querySelector('canvas');
-    const action = active.id === 'vision' ? 'fit an oil pump cover and tighten four screws at separate stations while the trays stay clamped' : 'follow mirrored paths in sync';
+    const action = active.id === 'vision' ? 'share a production line. The left arm dispenses a gasket on one oil pump and fits a cover on the next. The right arm tightens four screws while the trays stay clamped' : 'follow mirrored paths in sync';
     canvas.setAttribute('aria-label', 'Two simulated arms ' + action + '. Drag to rotate, or use arrow keys. Press Home to reset the view.');
     studio.dispatchEvent(new Event('studychange'));
   }
