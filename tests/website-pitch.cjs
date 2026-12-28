@@ -42,7 +42,7 @@ const server = http.createServer((request, response) => {
     assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Mission');
     assert.equal(await page.locator('.deck-overview a').count(), 14);
     assert.match(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
-    assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '610');
+    assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '700');
     assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /JetBrains/);
     assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
     const studio = page.locator('[data-factory-scene]');
@@ -53,7 +53,7 @@ const server = http.createServer((request, response) => {
     assert.equal(await studio.locator('.studio-caption').count(), 0);
     assert.equal(await studio.evaluate(el => getComputedStyle(el, '::before').content), 'none');
     assert.match(await studio.locator('.factory-fallback').getAttribute('src'), /arm-motion\.webp$/);
-    assert.match(await page.locator('#vision .tech-lead').innerText(), /new tasks quickly.*entirely on premises/i);
+    assert.match(await page.locator('#vision .tech-lead').innerText(), /new and existing robots.*entirely on premises/i);
     await page.waitForFunction(() => document.querySelector('#vision .tech-studio').factorySnapshot().elapsed > 200);
     assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The shared 3D studio draws the workcell');
     assert.equal(await page.locator('.slide:has-text("AMP1")').count(), 1);
@@ -73,8 +73,14 @@ const server = http.createServer((request, response) => {
     assert.match(await page.locator('#next h2').textContent(), /raising a pre-seed round/i);
     assert.equal(await page.locator('#next .round-plan li').count(), 3);
     assert.match(await page.locator('#next .contact').getAttribute('href'), /^mailto:contact@yugorobotics\.com/);
-    assert.deepEqual(await page.locator('#market meter').evaluateAll(ms => ms.map(m => m.value)), [390000,712000]);
-    assert.match(await page.locator('#market a').getAttribute('href'), /^https:\/\/ifr\.org/);
+    assert.match(await page.locator('#problem').textContent(), /Customer interviews[\s\S]*second job[\s\S]*cloud AI/i);
+    assert.doesNotMatch(await page.locator('#presentation').textContent(), /CaaP/i);
+    assert.match(await page.locator('#milestones').textContent(), /working simulation[\s\S]*founder-reported/i);
+    assert.deepEqual(await page.locator('#market .market-stat strong').allTextContents(), ['≈850,000','73,054','14,900']);
+    assert.match(await page.locator('#market').textContent(), /EU automotive plants/);
+    const sources = await page.locator('#market a').evaluateAll(as => as.map(a => a.href));
+    assert.equal(sources.length, 2);
+    assert.ok(sources.every(url => new URL(url).hostname === 'ifr.org'));
     assert.match(await page.locator('#performance').textContent(), /RoboDK/);
     assert.doesNotMatch(await page.locator('#presentation').textContent(), /pre-revenue|[$€£]\s*\d/i);
 
