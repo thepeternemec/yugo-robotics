@@ -58,7 +58,7 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
-    <link rel="stylesheet" href="/landing.css?v=lesson-1" />
+    <link rel="stylesheet" href="/landing.css?v=lesson-3d-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/technology.css?v=line-2" />
@@ -72,6 +72,7 @@
     <script src="/hero-signal.js?v=skills-2" defer></script>
     <link rel="modulepreload" href="/duet.js?v=1" />
     <script type="module" src="/factory-3d.js?v=skills-1"></script>
+    <script type="module" src="/lesson-3d.js?v=1"></script>
     <link rel="stylesheet" href="/studio.css?v=tasks-1" />
     <link rel="stylesheet" href="/skills-3d.css?v=1" />
     <noscript
@@ -189,37 +190,32 @@
               <label><input type="radio" name="lesson" value="kits"> Make two identical kits.</label>
             </fieldset>
           </div>
-          <div class="lesson-preview" data-reveal role="status" aria-atomic="true">
-            <div class="lesson-result" data-result="color">
-              <figure>
-                <div class="lesson-tray" aria-hidden="true"><i class="round"></i><i></i><i class="round"></i><i></i></div>
-                <figcaption>Blue parts</figcaption>
+          <div class="lesson-preview" data-reveal>
+            <div class="lesson-stage" role="status" aria-atomic="true">
+              <canvas aria-hidden="true"></canvas>
+              <figure class="lesson-result" data-result="color" data-slots="01234567">
+                <img src="/assets/lesson-color.webp" width="1440" height="810" loading="lazy"
+                  alt="Two round and two square parts of each color, sorted into separate trays." />
+                <figcaption><span>Blue parts</span><span>Graphite parts</span></figcaption>
               </figure>
-              <figure>
-                <div class="lesson-tray" aria-hidden="true"><i class="warm round"></i><i class="warm"></i><i class="warm round"></i><i class="warm"></i></div>
-                <figcaption>Orange parts</figcaption>
+              <figure class="lesson-result" data-result="shape" data-slots="04261537">
+                <img src="/assets/lesson-shape.webp" width="1440" height="810" loading="lazy"
+                  alt="Four round parts on the left and four square parts on the right, two of each color." />
+                <figcaption><span>Circles</span><span>Squares</span></figcaption>
               </figure>
-            </div>
-            <div class="lesson-result" data-result="shape">
-              <figure>
-                <div class="lesson-tray" aria-hidden="true"><i class="round"></i><i class="warm round"></i><i class="round"></i><i class="warm round"></i></div>
-                <figcaption>Circles</figcaption>
-              </figure>
-              <figure>
-                <div class="lesson-tray" aria-hidden="true"><i></i><i class="warm"></i><i></i><i class="warm"></i></div>
-                <figcaption>Squares</figcaption>
+              <figure class="lesson-result" data-result="kits" data-slots="01452367">
+                <img src="/assets/lesson-kits.webp" width="1440" height="810" loading="lazy"
+                  alt="Each kit has a blue circle, a blue square, a graphite circle and a graphite square." />
+                <figcaption><span>Kit 1</span><span>Kit 2</span></figcaption>
               </figure>
             </div>
-            <div class="lesson-result" data-result="kits">
-              <figure>
-                <div class="lesson-tray" aria-hidden="true"><i class="round"></i><i></i><i class="warm round"></i><i class="warm"></i></div>
-                <figcaption>Kit 1</figcaption>
-              </figure>
-              <figure>
-                <div class="lesson-tray" aria-hidden="true"><i class="round"></i><i></i><i class="warm round"></i><i class="warm"></i></div>
-                <figcaption>Kit 2</figcaption>
-              </figure>
-            </div>
+            <button type="button" class="lesson-view" data-top-view aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+              Top view
+            </button>
           </div>
         </div>
       </section>

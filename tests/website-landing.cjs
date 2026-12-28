@@ -150,14 +150,25 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await results.getAttribute('data-result'), 'color');
     await lesson.getByRole('radio').first().press('ArrowDown');
     assert.equal(await results.getAttribute('data-result'), 'shape');
-    assert.equal(await results.locator('figure:first-child .round').count(), 4);
-    assert.equal(await results.locator('figure:last-child .round').count(), 0);
+    await lesson.locator('.lesson-stage.live canvas').waitFor();
+    assert.doesNotMatch(await lesson.innerText(), /orange/i);
+    const arrangement = async () => {
+      const slots = await results.getAttribute('data-slots');
+      assert.equal([...slots].sort().join(''), '01234567', 'Keep the same eight parts');
+      return [...slots].map(id => (id < 4 ? 'blue' : 'graphite') + (id % 2 ? ' square' : ' circle'));
+    };
+    const shapes = await arrangement();
+    assert.ok(shapes.slice(0,4).every(part => part.endsWith('circle')));
+    assert.ok(shapes.slice(4).every(part => part.endsWith('square')));
     await lesson.locator('[value="kits"]').check();
-    const kits = await results.locator('.lesson-tray').evaluateAll(trays =>
-      trays.map(tray => [...tray.children].map(piece => piece.className)));
-    assert.equal(kits.length, 2);
-    assert.equal(new Set(kits[0]).size, 4);
-    assert.deepEqual(kits[0], kits[1]);
+    const kits = await arrangement();
+    assert.equal(new Set(kits.slice(0,4)).size, 4);
+    assert.deepEqual(kits.slice(0,4), kits.slice(4));
+    const camera = lesson.locator('[data-top-view]');
+    await camera.click();
+    assert.equal(await camera.getAttribute('aria-pressed'), 'true');
+    await camera.press('Enter');
+    assert.equal(await camera.getAttribute('aria-pressed'), 'false');
     assert.equal(await page.locator('.cx-demo-rail [role="tab"]').count(), 6);
     assert.equal(await page.locator('.cx-integration-icon').count(), 6);
     assert.equal(await page.locator('.step-icon').count(), 6);
@@ -206,7 +217,9 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
     assert.ok(await skills.locator('.scene-play').isDisabled());
     await lesson.locator('[value="color"]').check();
-    assert.equal(await results.locator('figure:last-child .warm').count(), 4);
+    const colors = await arrangement();
+    assert.ok(colors.slice(0,4).every(part => part.startsWith('blue')));
+    assert.ok(colors.slice(4).every(part => part.startsWith('graphite')));
     assert.equal(await results.evaluate(el => el.getAnimations({subtree:true}).length), 0);
     await page.emulateMedia({reducedMotion:'no-preference'});
 
@@ -223,6 +236,8 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await fallback.locator('#teach [value="shape"]').check();
     assert.ok(await fallback.locator('[data-result="shape"]').isVisible());
     assert.ok(await fallback.locator('[data-result="color"]').isHidden());
+    await fallback.locator('[data-result="shape"] img').evaluate(img => img.decode());
+    assert.ok(await fallback.locator('[data-top-view]').isHidden());
     const staticStudy=fallback.locator('#applications');
     await staticStudy.locator('[data-mode="sync"] summary').click();
     assert.ok(await staticStudy.locator('img[src$="study-sync.webp"]').isVisible());
