@@ -58,7 +58,7 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
-    <link rel="stylesheet" href="/landing.css?v=tasks-1" />
+    <link rel="stylesheet" href="/landing.css?v=lesson-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/technology.css?v=line-2" />
@@ -67,7 +67,7 @@
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
-    <script src="/story.js?v=tasks-1" defer></script>
+    <script src="/story.js?v=pearl-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <script src="/hero-signal.js?v=skills-2" defer></script>
     <link rel="modulepreload" href="/duet.js?v=1" />
@@ -161,7 +161,7 @@
             </h1>
             <p class="hero-product">Yugo turns plain language into new skills for the robots you already own. It works across brands and runs <strong>entirely on premises.</strong></p>
             <div class="hero-actions">
-              <a class="button hero-primary" href="#platform">See how it works <span aria-hidden="true">↓</span></a>
+              <a class="button hero-primary" href="#teach">See how it works <span aria-hidden="true">↓</span></a>
               <button type="button" class="button hero-outline" data-open-contact>Talk to us <span aria-hidden="true">↗</span></button>
             </div>
           </div>
@@ -177,45 +177,50 @@
         </div>
       </section>
 
-      <section id="use-cases" aria-labelledby="use-cases-title">
-        <div class="skills-intro">
-          <h2 id="use-cases-title">What can you teach a robot?</h2>
-          <a href="#applications">Explore motion in 3D <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a>
-        </div>
-        <ul class="skills-gallery" id="robot-skills" tabindex="0" aria-label="Example robot tasks">
-          <li>
-            <h3>Pick and place</h3>
-            <p>Lift a bearing from a tray and seat it in a fixture.</p>
-            <img src="/assets/task-pick.webp" width="960" height="960" alt="Black gripper holding a steel ball bearing" loading="lazy" decoding="async" />
-          </li>
-          <li class="low-key">
-            <h3>Machine tending</h3>
-            <p>Load a shaft into a lathe and unload it when the cycle ends.</p>
-            <img src="/assets/task-chuck.webp" width="960" height="960" alt="Machined shaft held by a three-jaw lathe chuck" loading="lazy" decoding="async" />
-          </li>
-          <li>
-            <h3>Sorting</h3>
-            <p>Use vision to sort parts by color or shape into separate trays.</p>
-            <img src="/assets/task-sort.webp" width="960" height="960" alt="One blue bushing among silver bushings in a precision tray" loading="lazy" decoding="async" />
-          </li>
-          <li class="low-key">
-            <h3>Inspection</h3>
-            <p>Check that each seal is in place before the part moves on.</p>
-            <img src="/assets/task-lens.webp" width="960" height="960" alt="Close-up of an industrial camera lens" loading="lazy" decoding="async" />
-          </li>
-          <li>
-            <h3>Line control</h3>
-            <p>Release the next tray when the station signals it’s ready.</p>
-            <img src="/assets/task-line.webp" width="960" height="960" alt="Tray approaching a sensor on a roller conveyor" loading="lazy" decoding="async" />
-          </li>
-        </ul>
-        <div class="skills-nav" hidden>
-          <button type="button" aria-label="Previous robot task" aria-controls="robot-skills" data-prev disabled>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
-          </button>
-          <button type="button" aria-label="Next robot task" aria-controls="robot-skills" data-next>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-          </button>
+      <section id="teach" aria-labelledby="teach-title">
+        <div class="lesson">
+          <div class="lesson-copy" data-reveal>
+            <h2 id="teach-title">Change the task <em>in a sentence.</em></h2>
+            <p>Teach a robot to move one part. Then tell Yugo how to organize the whole batch. Yugo reuses that skill and prepares a new program for your team to review on site.</p>
+            <fieldset>
+              <legend>Try an instruction</legend>
+              <label><input type="radio" name="lesson" value="color" checked> Sort by color.</label>
+              <label><input type="radio" name="lesson" value="shape"> Sort by shape.</label>
+              <label><input type="radio" name="lesson" value="kits"> Make two identical kits.</label>
+            </fieldset>
+          </div>
+          <div class="lesson-preview" data-reveal role="status" aria-atomic="true">
+            <div class="lesson-result" data-result="color">
+              <figure>
+                <div class="lesson-tray" aria-hidden="true"><i class="round"></i><i></i><i class="round"></i><i></i></div>
+                <figcaption>Blue parts</figcaption>
+              </figure>
+              <figure>
+                <div class="lesson-tray" aria-hidden="true"><i class="warm round"></i><i class="warm"></i><i class="warm round"></i><i class="warm"></i></div>
+                <figcaption>Orange parts</figcaption>
+              </figure>
+            </div>
+            <div class="lesson-result" data-result="shape">
+              <figure>
+                <div class="lesson-tray" aria-hidden="true"><i class="round"></i><i class="warm round"></i><i class="round"></i><i class="warm round"></i></div>
+                <figcaption>Circles</figcaption>
+              </figure>
+              <figure>
+                <div class="lesson-tray" aria-hidden="true"><i></i><i class="warm"></i><i></i><i class="warm"></i></div>
+                <figcaption>Squares</figcaption>
+              </figure>
+            </div>
+            <div class="lesson-result" data-result="kits">
+              <figure>
+                <div class="lesson-tray" aria-hidden="true"><i class="round"></i><i></i><i class="warm round"></i><i class="warm"></i></div>
+                <figcaption>Kit 1</figcaption>
+              </figure>
+              <figure>
+                <div class="lesson-tray" aria-hidden="true"><i class="round"></i><i></i><i class="warm round"></i><i class="warm"></i></div>
+                <figcaption>Kit 2</figcaption>
+              </figure>
+            </div>
+          </div>
         </div>
       </section>
       <div class="light-sections">

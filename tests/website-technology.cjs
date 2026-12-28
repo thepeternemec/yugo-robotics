@@ -58,7 +58,17 @@ const server = http.createServer((request, response) => {
     const benchmark = page.locator('#benchmark');
     assert.match(await benchmark.innerText(), /4\.3×/);
     assert.match(await benchmark.innerText(), /simulat/i);
-    await benchmark.locator('[data-replay]').click();
+    const replay = benchmark.locator('[data-replay]');
+    const bars = benchmark.locator('.speed-scale i');
+    const speedRatio = () => bars.evaluateAll(([baseline, policy]) =>
+      policy.getBoundingClientRect().width / baseline.getBoundingClientRect().width);
+    await replay.click();
+    assert.equal(await bars.evaluateAll(nodes => nodes.filter(bar => bar.getAnimations().length).length), 2);
+    await bars.evaluateAll(nodes => Promise.all(nodes.flatMap(bar =>
+      bar.getAnimations().map(anim => anim.finished))));
+    assert.ok(Math.abs((await speedRatio()) - 4.3) < .02, 'Speed bars must share a linear scale');
+    const ring = await page.locator('.score svg').boundingBox();
+    assert.ok(ring.width >= 90 && Math.abs(ring.width - ring.height) < 1, 'Score ring is square');
 
     // Each example must show its own program and copy the active selection.
     const active = page.locator('[data-example][aria-pressed="true"]');
@@ -116,12 +126,16 @@ const server = http.createServer((request, response) => {
     assert.ok(await benchmark.isVisible());
     assert.equal(await benchmark.evaluate(el => el.getAnimations({subtree:true})
       .filter(anim => anim.playState === 'running' && anim.effect.getTiming().duration > 1).length), 0);
+    assert.ok(await replay.isHidden());
+    assert.ok(Math.abs((await speedRatio()) - 4.3) < .02);
     await page.locator('[data-example="path"]').click();
     assert.equal(await active.getAttribute('data-example'), 'path');
 
     const fallback = await browser.newPage({viewport:{width:390,height:900}, javaScriptEnabled:false});
     await fallback.goto(pageUrl);
     assert.ok(await fallback.locator('#main-nav a[href="/technology"]').isVisible());
+    assert.ok(await fallback.locator('[data-replay]').isHidden());
+    assert.ok(await fallback.locator('.score-arc').isVisible());
     assert.equal((await fallback.locator('#example-file').innerText()).trim(), 'mirror.py');
     assert.ok((await fallback.locator('#policy-code').innerText()).trim().length > 0);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

@@ -130,7 +130,7 @@
   function resize() {
     w = canvas.clientWidth;
     h = Math.round(w / 6);
-    if (!w) return;
+    if (!w || !h) return;
     const dpr = Math.min(2, devicePixelRatio || 1);
     canvas.width = base.width = Math.round(w * dpr);
     canvas.height = base.height = Math.round(h * dpr);
@@ -193,10 +193,16 @@
       .forEach((node, i) => reveal(node, i * 95));
   }
   const observer = new IntersectionObserver(entries => {
+    let order = 0;
     entries.forEach(({target, isIntersecting}) => {
       if (!isIntersecting) return;
       observer.unobserve(target);
       if (reduced.matches) return;
+      if (target.hasAttribute('data-reveal')) {
+        // Stagger only items that came into view together.
+        reveal(target, Math.min(75 * order++, 225), 20);
+        return;
+      }
       const items = target.querySelectorAll(':scope > .section-heading, :scope > .tech-copy, :scope > .tech-code-card, :scope > .rank-chart, :scope > .motion-plot, :scope > .foundation-detail, :scope > .tech-steps, :scope > .tech-flow, :scope > .cx-demo, :scope > .origin-grid, :scope > .application-use-cases, :scope > .architecture-flow');
       const cards = landing ? target.querySelectorAll(':scope > .application-use-cases > article, :scope > .cx-integration-grid > .cx-integration, :scope > .origin-grid > article') : [];
       if (landing && cards.length) {
@@ -225,7 +231,11 @@
     ...document.querySelectorAll('main > section:not(.hero)')
   ]);
   sections.forEach(section => {
-    if (section.getBoundingClientRect().top > innerHeight * .9) observer.observe(section);
+    // Reveal independent columns as they enter, including when stacked on mobile.
+    const parts = section.querySelectorAll('[data-reveal]');
+    for (const part of parts.length ? parts : [section]) {
+      if (part.getBoundingClientRect().top > innerHeight * .9) observer.observe(part);
+    }
   });
   reduced.addEventListener('change', () => {
     if (reduced.matches) active.forEach(animation => animation.cancel());
@@ -264,38 +274,4 @@
   replay.hidden = false;
   replay.addEventListener('click', play);
   reduced.addEventListener('change', stop);
-})();
-
-// Let visitors set the pace. Touch and trackpad gestures use native scroll snap.
-(() => {
-  const section = document.getElementById('use-cases');
-  if (!section) return;
-  const list = section.querySelector('.skills-gallery');
-  const controls = section.querySelector('.skills-nav');
-  const previous = controls.querySelector('[data-prev]');
-  const next = controls.querySelector('[data-next]');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  function update() {
-    const end = list.scrollWidth - list.clientWidth;
-    controls.hidden = end <= 1;
-    previous.disabled = list.scrollLeft <= 1;
-    next.disabled = list.scrollLeft >= end - 1;
-  }
-  function move(direction) {
-    const [first, second] = list.children;
-    const stride = second.offsetLeft - first.offsetLeft;
-    const index = direction > 0 ? Math.floor((list.scrollLeft + 2) / stride) + 1
-      : Math.ceil((list.scrollLeft - 2) / stride) - 1;
-    list.scrollTo({left: index * stride, behavior: reduced.matches ? 'instant' : 'smooth'});
-  }
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  list.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    move(event.key === 'ArrowLeft' ? -1 : 1);
-  });
-  list.addEventListener('scroll', update, { passive: true });
-  new ResizeObserver(update).observe(list);
-  update();
 })();

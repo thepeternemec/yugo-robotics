@@ -137,23 +137,27 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.ok(!requests.some(request => request.includes('/api/contact')));
 
     // Content sections are present and labelled.
-    for (const selector of ['#use-cases','#platform','#cell','#technology','#performance','#origin','#applications','#questions','#pilot']) {
+    for (const selector of ['#teach','#platform','#cell','#technology','#performance','#origin','#applications','#questions','#pilot']) {
       assert.equal(await page.locator(selector + ' h2').count(), 1, 'Expected one heading in ' + selector);
     }
     assert.deepEqual(await page.locator('#main-nav > a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
       ['/', '/technology', '/benchmarks', '/blog', '/about']);
     assert.equal(await page.locator('.hero-result').getAttribute('href'), '/technology#benchmark');
-    const gallery=page.locator('#robot-skills');
-    assert.equal(await page.locator('.cx-logo-cloud, .capability-track').count(),0);
-    assert.deepEqual(await gallery.locator('h3').allTextContents(),
-      ['Pick and place','Machine tending','Sorting','Inspection','Line control']);
-    assert.equal(await page.locator('#use-cases .skills-intro a').getAttribute('href'),'#applications');
-    await gallery.scrollIntoViewIfNeeded();
-    await page.waitForFunction(()=>[...document.querySelectorAll('#robot-skills img')].every(img=>img.naturalWidth>0));
-    await gallery.press('ArrowRight');
-    await page.waitForFunction(()=>document.querySelector('#robot-skills').scrollLeft>330);
-    await page.locator('#use-cases [data-prev]').click();
-    await page.waitForSelector('#use-cases [data-prev]:disabled');
+    const lesson = page.locator('#teach');
+    assert.equal(await page.locator('.hero-stage .hero-primary').getAttribute('href'), '#teach');
+    assert.equal(await page.locator('.cx-logo-cloud, .capability-track, #robot-skills, .skills-gallery').count(), 0);
+    const results = lesson.locator('.lesson-result:visible');
+    assert.equal(await results.getAttribute('data-result'), 'color');
+    await lesson.getByRole('radio').first().press('ArrowDown');
+    assert.equal(await results.getAttribute('data-result'), 'shape');
+    assert.equal(await results.locator('figure:first-child .round').count(), 4);
+    assert.equal(await results.locator('figure:last-child .round').count(), 0);
+    await lesson.locator('[value="kits"]').check();
+    const kits = await results.locator('.lesson-tray').evaluateAll(trays =>
+      trays.map(tray => [...tray.children].map(piece => piece.className)));
+    assert.equal(kits.length, 2);
+    assert.equal(new Set(kits[0]).size, 4);
+    assert.deepEqual(kits[0], kits[1]);
     assert.equal(await page.locator('.cx-demo-rail [role="tab"]').count(), 6);
     assert.equal(await page.locator('.cx-integration-icon').count(), 6);
     assert.equal(await page.locator('.step-icon').count(), 6);
@@ -201,9 +205,9 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
     assert.ok(await skills.locator('.scene-play').isDisabled());
-    await gallery.scrollIntoViewIfNeeded();
-    await page.locator('#use-cases [data-next]').click();
-    assert.ok(await gallery.evaluate(el=>el.scrollLeft>200));
+    await lesson.locator('[value="color"]').check();
+    assert.equal(await results.locator('figure:last-child .warm').count(), 4);
+    assert.equal(await results.evaluate(el => el.getAnimations({subtree:true}).length), 0);
     await page.emulateMedia({reducedMotion:'no-preference'});
 
     // No JavaScript: static workcell and CSS-only mobile navigation.
@@ -216,8 +220,9 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await fallback.locator('.menu-toggle').evaluate(el => getComputedStyle(el).display), 'none');
     assert.match(await fallback.locator('#workflow-content').innerText(), /Mirror the left arm/);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    assert.equal(await fallback.locator('#robot-skills li').count(),5);
-    assert.ok(await fallback.locator('.skills-nav').isHidden());
+    await fallback.locator('#teach [value="shape"]').check();
+    assert.ok(await fallback.locator('[data-result="shape"]').isVisible());
+    assert.ok(await fallback.locator('[data-result="color"]').isHidden());
     const staticStudy=fallback.locator('#applications');
     await staticStudy.locator('[data-mode="sync"] summary').click();
     assert.ok(await staticStudy.locator('img[src$="study-sync.webp"]').isVisible());
@@ -226,7 +231,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: six workflow steps, keyboard navigation, interactive toolpaths, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
+    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, interactive toolpaths, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

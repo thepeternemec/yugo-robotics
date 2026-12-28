@@ -1,12 +1,13 @@
-// Start the entrance only when the illustration comes into view.
+// Only trace paths while the demonstration is visible.
 (() => {
-  const blocks = document.querySelector('.software-blocks');
-  if (!blocks || !('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) blocks.classList.remove('in-view');
-    else if (entry.intersectionRatio >= .2) blocks.classList.add('in-view');
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting, intersectionRatio} of entries) {
+      if (!isIntersecting) target.classList.remove('in-view');
+      else if (intersectionRatio >= .2) target.classList.add('in-view');
+    }
   }, {threshold: [0, .2]});
-  observer.observe(blocks);
+  document.querySelectorAll('.software-blocks, #example-view').forEach(el => observer.observe(el));
 })();
 
 // The examples only change the illustration, highlighted branch and description.
@@ -68,23 +69,58 @@
 
 (() => {
   const chart = document.querySelector('.race');
-  const bars = chart.querySelectorAll('.speed-scale i');
+  const replay = chart.querySelector('[data-replay]');
+  const score = document.querySelector('.score');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  function play() {
-    if (reduced.matches) return;
-    bars.forEach(bar => {
-      bar.getAnimations().forEach(animation => animation.cancel());
-      bar.animate([{transform:'scaleX(0)'}, {transform:'scaleX(1)'}],
-        {duration:1250, easing:'cubic-bezier(.27,.5,.5,1)'});
-    });
+  if (!('IntersectionObserver' in window) || !Element.prototype.animate) {
+    replay.hidden = true;
+    return;
   }
-  if ('IntersectionObserver' in window && Element.prototype.animate) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      observer.disconnect();
-      play();
-    }, {threshold:.5});
-    observer.observe(chart);
-    chart.querySelector('[data-replay]').addEventListener('click', play);
-  } else chart.querySelector('[data-replay]').hidden = true;
+
+  // Use one easing and duration for both bars to preserve the measured ratio.
+  const ease = 'cubic-bezier(.22,.72,.24,1)';
+  function draw(target) {
+    if (reduced.matches) return;
+    if (target === score) {
+      score.querySelector('.score-arc').animate(
+        [{strokeDashoffset: '96'}, {strokeDashoffset: '0'}],
+        {duration: 1350, easing: ease}
+      );
+      return;
+    }
+    const plot = chart.querySelector('.speed-plot');
+    plot.getAnimations({subtree:true}).forEach(animation => animation.cancel());
+    for (const bar of plot.querySelectorAll('.speed-scale i')) {
+      bar.animate([{transform:'scaleX(0)'}, {transform:'scaleX(1)'}],
+        {duration: 1450, easing: ease});
+    }
+    for (const value of plot.querySelectorAll('strong')) {
+      value.animate([{opacity: 0, transform: 'translateY(6px)'}, {opacity: 1, transform: 'none'}],
+        {duration: 520, delay: 410, easing: ease, fill: 'backwards'});
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || entry.intersectionRatio < .3) continue;
+      observer.unobserve(entry.target);
+      draw(entry.target);
+    }
+  }, {threshold: .3});
+  observer.observe(chart);
+  observer.observe(score);
+  replay.addEventListener('click', () => {
+    observer.unobserve(chart);
+    draw(chart);
+    if (!reduced.matches) replay.querySelector('svg').animate(
+      [{transform:'rotate(-360deg)'}, {transform:'rotate(0deg)'}],
+      {duration: 640, easing: ease}
+    );
+  });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      for (const target of [chart, score]) {
+        target.getAnimations({subtree:true}).forEach(animation => animation.cancel());
+      }
+    }
+  });
 })();

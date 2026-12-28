@@ -59,7 +59,7 @@
     <link rel="stylesheet" href="/landing.css?v=type-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
-    <script src="/technology.js?v=white-1" defer></script>
+    <script src="/technology.js?v=pearl-1" defer></script>
     <link rel="stylesheet" href="/studio.css?v=1" />
     <noscript
       ><style>
@@ -103,7 +103,7 @@
       </style></noscript
     >
     <script src="/site.js?v=inquiry-3" defer></script>
-    <link rel="stylesheet" href="/policy.css?v=white-1" />
+    <link rel="stylesheet" href="/policy.css?v=pearl-1" />
   </head>
   <body class="landing-page technology-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -170,10 +170,10 @@
 
       <section id="runtime" class="t-lab t-block" aria-labelledby="skill-title">
         <div class="t-frame">
-          <div class="t-intro">
+          <div class="t-intro" data-reveal>
             <div>
-              <p class="t-label">01 / Python policy</p>
-              <h2 id="skill-title">From instruction<br><em>to Python.</em></h2>
+              <p class="t-label">Python policy</p>
+              <h2 id="skill-title">From instruction <em>to Python.</em></h2>
             </div>
             <p>A policy is the program that tells the robot how to move and when to pause. <span class="example-hint">Choose a skill, then simulate a fault to see which line runs.</span></p>
           </div>
@@ -182,13 +182,13 @@
             <button type="button" data-example="path" aria-pressed="false" aria-controls="example-view">Change a path</button>
             <button type="button" data-example="transfer" aria-pressed="false" aria-controls="example-view">Reuse a skill</button>
           </div>
-          <div id="example-view" data-task="mirror">
+          <div id="example-view" data-reveal data-task="mirror">
             <div class="skill-preview">
               <h3 data-instruction>“Mirror the left arm’s path on the right. Keep them in sync.”</h3>
               <div class="skill-art" aria-hidden="true">
                 <svg viewBox="0 0 400 160" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <defs>
-                    <g id="waypoint"><circle r="7" stroke-width="1" opacity=".3"/><circle r="4" fill="white"/></g>
+                    <g id="waypoint"><circle r="8" fill="white" stroke-width="1" stroke-opacity=".25"/><circle r="4" fill="currentColor" stroke="white"/></g>
                     <path id="arc" pathLength="100" d="M56 126C56 50 98 12 141 43S158 115 118 130"/>
                     <path id="turn" pathLength="100" d="M40 124C114 124 98 21 200 21S286 124 360 124"/>
                     <path id="route" pathLength="100" d="M42 100C73 100 74 47 108 55S131 104 158 104"/>
@@ -226,7 +226,7 @@
               <p data-outcome role="status">Both arms follow the same timing on mirrored paths.</p>
             </div>
             <div class="policy-file">
-              <div><span id="example-file">mirror.py</span><button type="button" data-copy-code>Copy</button></div>
+              <div><span id="example-file">mirror.py</span><button type="button" data-copy-code aria-live="polite">Copy</button></div>
               <pre id="policy-code" tabindex="0" aria-label="Illustrative Python policy"><code>path = left.saved_path()
 mirror = path.reflect(center)
 plan = sync(left=path, right=mirror)
@@ -259,24 +259,24 @@ target = line_b.controller
       </section>
 
       <section id="pipeline" class="t-block t-frame t-split" aria-labelledby="network-title">
-        <div id="boundary">
-          <p class="t-label">02 / Local runtime</p>
+        <div id="boundary" data-reveal>
+          <p class="t-label">Local runtime</p>
           <h2 id="network-title">Every run stays <em>on premises.</em></h2>
           <p>Yugo generates and checks the Python program on your network. Once your team approves it, the robot controller runs the motion without a cloud connection. Instructions, code and logs stay inside the plant.</p>
           <button type="button" class="t-link" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
         </div>
         <ol class="t-steps" id="deploy">
-          <li>
+          <li data-reveal>
             <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="3"/><path d="M11 1v4m10-4v4M11 27v4m10-4v4M1 11h4m-4 10h4m22-10h4m-4 10h4M11 11h10v10H11z"/></svg>
             <h3>Connect once</h3>
             <p>Engineers connect Yugo to each supported controller and map the robot’s reach and tooling. The next task reuses that setup.</p>
           </li>
-          <li>
+          <li data-reveal>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 12 5v8q0 9-12 15Q4 24 4 15V7zM10 15l4 4 8-8"/></svg>
             <h3>Review what changed</h3>
             <p>An operator describes the new task. Yugo proposes a change to the saved skill. Engineers review the code and test the path, timing and recovery before approval.</p>
           </li>
-          <li>
+          <li data-reveal>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13a12 12 0 0 1 22-4l2 4m0-8v8h-8M28 19A12 12 0 0 1 6 23l-2-4m0 8v-8h8"/><circle cx="16" cy="16" r="3"/></svg>
             <h3>Run and verify</h3>
             <p>The local program checks the controller’s feedback against the approved plan. Yugo records each run and flags exceptions for review.</p>
@@ -286,48 +286,63 @@ target = line_b.controller
 
       <section id="benchmark" class="t-block t-speed" aria-labelledby="motion-title">
         <div class="t-frame t-split">
-          <div>
-            <p class="t-label">03 / Motion test</p>
-            <h2 id="motion-title"><em>4.3× faster</em> robot motion.</h2>
+          <div data-reveal>
+            <p class="t-label">Motion test</p>
+            <h2 id="motion-title"><span>4.3×</span> faster robot motion.</h2>
             <p>On one simulated task, Yugo’s Python policy ran the motion 4.3 times as fast as a vision-language-action (VLA) model. The program can call the controller directly without waiting for a model to predict each move.</p>
           </div>
-          <figure class="race">
-            <figcaption>Relative motion speed <button type="button" data-replay><span aria-hidden="true">↻</span> Replay</button></figcaption>
-            <div class="speed-row">VLA baseline <strong>1×</strong></div>
-            <div class="speed-scale"><i></i></div>
-            <div class="speed-row">Yugo Python policy <strong>4.3×</strong></div>
-            <div class="speed-scale"><i></i></div>
+          <figure class="race" data-reveal>
+            <figcaption>Relative motion speed
+              <button type="button" data-replay>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10a8.25 8.25 0 1 1 .8 6M4 4.5V10h5.5"/>
+                </svg>Replay
+              </button>
+            </figcaption>
+            <div class="speed-plot">
+              <div class="speed-row">VLA baseline <strong>1×</strong></div>
+              <div class="speed-scale"><i></i></div>
+              <div class="speed-row">Yugo Python policy <strong>4.3×</strong></div>
+              <div class="speed-scale policy-speed"><i></i></div>
+              <div class="speed-axis" aria-hidden="true"><span>0</span><span>1×</span><span>2×</span><span>3×</span><span>4×</span></div>
+            </div>
             <p>Yugo simulation · Motion only. Hardware accuracy, full cycle time and output per shift still need testing on the physical cell.</p>
           </figure>
         </div>
       </section>
 
       <section id="training" class="t-block t-frame t-split" aria-labelledby="research-title">
-        <div>
-          <p class="t-label">04 / Frontier AI and training</p>
+        <div data-reveal>
+          <p class="t-label">Frontier AI and training</p>
           <h2 id="research-title">How a skill <em>improves.</em></h2>
           <p>We use <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> to develop and evaluate robot skills. For a mirrored motion, engineers can replay a timing delay and check that both arms pause together. They compare the new code with the approved version before testing it on hardware.</p>
           <p>Your team decides when to adopt a new skill. A model update can’t change an approved program on the line.</p>
         </div>
         <div class="t-evidence">
-          <div id="foundation">
+          <div id="foundation" data-reveal>
             <h3>Code as policy</h3>
             <p><a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1 research</a> shows how a model can express a robot policy in Python. Yugo builds on that approach with controller integration, on-site execution and operator approval.</p>
             <a class="t-link" href="/benchmarks">Explore five benchmarks <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="score">
-            <strong>96<small>/100</small></strong>
+          <div class="score" data-reveal>
+            <strong>
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="55"/>
+                <circle class="score-arc" cx="60" cy="60" r="55" pathLength="100" stroke-dasharray="96 100" transform="rotate(-90 60 60)"/>
+              </svg>
+              96<small>/100</small>
+            </strong>
             <p>GPT-6.3 Astra’s score on <a href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics">AA-Robotics v0.1 ↗</a>. This measures the model. We test each robot cell separately.</p>
           </div>
         </div>
       </section>
 
       <section id="faq" class="t-frame t-block t-split" aria-labelledby="questions-title">
-        <div>
-          <p class="t-label">05 / Deployment</p>
+        <div data-reveal>
+          <p class="t-label">Deployment</p>
           <h2 id="questions-title">Before you <em>deploy.</em></h2>
         </div>
-        <div class="t-answers">
+        <div class="t-answers" data-reveal>
           <details>
             <summary>Can we keep our current robotic arms?</summary>
             <p>Yugo works with robotic arms from different brands. We check your arm model, controller interface, reach and tooling against the new task to confirm compatibility.</p>
@@ -346,13 +361,13 @@ target = line_b.controller
           </details>
         </div>
       </section>
-      <section class="cx-final tech-final">
-        <div class="cx-final-inner">
+      <section class="tech-final">
+        <div class="t-frame" data-reveal>
           <h2>What should your <em>robots do next?</em></h2>
           <p>Hardware demos are coming soon. Tell us about your equipment and the task you want to automate.</p>
           <div class="hero-actions">
-            <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
-            <a class="button" href="/partners">Investors &amp; partners</a>
+            <button type="button" class="button hero-primary" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
+            <a class="t-link" href="/partners">Investors &amp; partners <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -379,7 +394,7 @@ target = line_b.controller
 </footer>
 <!-- site-footer:end -->
 
-    <script src="/story.js?v=motion-2" defer></script>
+    <script src="/story.js?v=pearl-1" defer></script>
     <!-- site-dialog:start -->
 <dialog id="brief-dialog" class="light-sections" aria-labelledby="brief-title">
 <div class="dialog-header"><span class="eyebrow">LET’S BUILD YOUR NEXT CELL</span><button class="close-dialog" aria-label="Close inquiry">×</button></div>
