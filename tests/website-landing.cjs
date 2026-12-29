@@ -23,6 +23,68 @@ const server = http.createServer((request, response) => {
 });
 const activeStep = page => page.locator('[data-step][aria-selected="true"]').getAttribute('data-step');
 
+async function checkLesson(page, { fallback = false, reducedMotion = false } = {}) {
+  const lesson = page.locator('#teach');
+  const choices = lesson.locator('input[type="radio"][name="lesson"]');
+  const checked = lesson.locator('input[name="lesson"]:checked');
+  const result = lesson.locator('.lesson-result:visible');
+  const values = await choices.evaluateAll(inputs => inputs.map(input => input.value));
+  assert.equal(values.length, 3);
+  assert.equal(new Set(values).size, 3, 'Each lesson has a distinct value');
+  assert.equal(await lesson.locator('.lesson-result[data-result]').count(), values.length);
+  const images = new Set(), captions = new Set();
+  const checkChoice = async index => {
+    assert.match(values[index], /\S/);
+    assert.equal(await checked.inputValue(), values[index]);
+    assert.equal(await result.count(), 1);
+    assert.equal(await result.getAttribute('data-result'), values[index]);
+    const caption = (await result.locator('figcaption:visible').innerText()).trim();
+    assert.match(caption, /\S/);
+    captions.add(caption);
+    const image = result.locator('img');
+    const src = await image.getAttribute('src');
+    assert.match(src, /\S/);
+    assert.match(await image.getAttribute('alt'), /\S/);
+    images.add(src);
+    if (fallback) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img => img.decode());
+      assert.ok(await image.isVisible());
+      assert.equal(await image.evaluate(img => getComputedStyle(img).opacity), '1');
+    }
+    if (reducedMotion) {
+      assert.equal(await result.evaluate(el => el.getAnimations({subtree:true}).length), 0);
+    }
+  };
+  const start = values.indexOf(await checked.inputValue());
+  await checkChoice(start);
+  await choices.nth(start).press('ArrowDown');
+  await checkChoice((start + 1) % values.length);
+  const last = (start + 2) % values.length;
+  await choices.nth(last).click();
+  await checkChoice(last);
+  assert.equal(images.size, values.length, 'Each lesson has its own fallback image');
+  assert.equal(captions.size, values.length, 'Each lesson has its own caption');
+  const camera = lesson.locator('[data-top-view]');
+  const replay = lesson.locator('[data-replay]');
+  if (fallback) {
+    assert.ok(await replay.isHidden());
+    assert.ok(await camera.isHidden());
+    return;
+  }
+  await lesson.locator('.lesson-stage.live canvas').waitFor();
+  if (reducedMotion) {
+    assert.ok(await replay.isHidden());
+  } else {
+    await replay.click();
+    assert.equal(await checked.inputValue(), values[last], 'Replay keeps the selected path');
+  }
+  await camera.click();
+  assert.equal(await camera.getAttribute('aria-pressed'), 'true');
+  await camera.press('Enter');
+  assert.equal(await camera.getAttribute('aria-pressed'), 'false');
+}
+
 async function checkChangeovers(page) {
   const section = page.locator('#applications');
   assert.equal(await section.locator('canvas, details, button[aria-expanded]').count(), 0);
@@ -161,32 +223,9 @@ async function checkChangeovers(page) {
     assert.deepEqual(await page.locator('#main-nav > a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
       ['/', '/technology', '/benchmarks', '/blog', '/about']);
     assert.equal(await page.locator('.hero-result').getAttribute('href'), '/technology#benchmark');
-    const lesson = page.locator('#teach');
     assert.equal(await page.locator('.hero-stage .hero-primary').getAttribute('href'), '#teach');
     assert.equal(await page.locator('.cx-logo-cloud, .capability-track, #robot-skills, .skills-gallery').count(), 0);
-    const results = lesson.locator('.lesson-result:visible');
-    assert.equal(await results.getAttribute('data-result'), 'color');
-    await lesson.getByRole('radio').first().press('ArrowDown');
-    assert.equal(await results.getAttribute('data-result'), 'shape');
-    await lesson.locator('.lesson-stage.live canvas').waitFor();
-    assert.doesNotMatch(await lesson.innerText(), /orange/i);
-    const arrangement = async () => {
-      const slots = await results.getAttribute('data-slots');
-      assert.equal([...slots].sort().join(''), '01234567', 'Keep the same eight parts');
-      return [...slots].map(id => (id < 4 ? 'blue' : 'graphite') + (id % 2 ? ' square' : ' circle'));
-    };
-    const shapes = await arrangement();
-    assert.ok(shapes.slice(0,4).every(part => part.endsWith('circle')));
-    assert.ok(shapes.slice(4).every(part => part.endsWith('square')));
-    await lesson.locator('[value="kits"]').check();
-    const kits = await arrangement();
-    assert.equal(new Set(kits.slice(0,4)).size, 4);
-    assert.deepEqual(kits.slice(0,4), kits.slice(4));
-    const camera = lesson.locator('[data-top-view]');
-    await camera.click();
-    assert.equal(await camera.getAttribute('aria-pressed'), 'true');
-    await camera.press('Enter');
-    assert.equal(await camera.getAttribute('aria-pressed'), 'false');
+    await checkLesson(page);
     assert.equal(await page.locator('.cx-demo-rail [role="tab"]').count(), 6);
     assert.equal(await page.locator('.cx-integration-icon').count(), 6);
     assert.equal(await page.locator('.step-icon').count(), 6);
@@ -233,11 +272,7 @@ async function checkChangeovers(page) {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
     assert.ok(await page.locator('#applications fieldset').isVisible());
-    await lesson.locator('[value="color"]').check();
-    const colors = await arrangement();
-    assert.ok(colors.slice(0,4).every(part => part.startsWith('blue')));
-    assert.ok(colors.slice(4).every(part => part.startsWith('graphite')));
-    assert.equal(await results.evaluate(el => el.getAnimations({subtree:true}).length), 0);
+    await checkLesson(page, {reducedMotion:true});
     await page.emulateMedia({reducedMotion:'no-preference'});
 
     // No JavaScript: static workcell and CSS-only mobile navigation.
@@ -250,11 +285,7 @@ async function checkChangeovers(page) {
     assert.equal(await fallback.locator('.menu-toggle').evaluate(el => getComputedStyle(el).display), 'none');
     assert.match(await fallback.locator('#workflow-content').innerText(), /Mirror the left arm/);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await fallback.locator('#teach [value="shape"]').check();
-    assert.ok(await fallback.locator('[data-result="shape"]').isVisible());
-    assert.ok(await fallback.locator('[data-result="color"]').isHidden());
-    await fallback.locator('[data-result="shape"] img').evaluate(img => img.decode());
-    assert.ok(await fallback.locator('[data-top-view]').isHidden());
+    await checkLesson(fallback, {fallback:true});
     await checkChangeovers(fallback);
     await noJs.close();
 

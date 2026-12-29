@@ -473,7 +473,7 @@ h1 {
   min-width: 256px;
   background: #242424;
 }
-/* One saved motion, three instructions. The stills use the same camera as the live view. */
+/* Toolpath preview. Static frames use the same geometry as the interactive view. */
 #teach {
   background: white;
   color: var(--ink);
@@ -544,42 +544,60 @@ h1 {
 .lesson input:checked { border: 5px solid var(--blue); }
 .lesson input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
-.lesson-preview { position: relative; }
+.lesson-preview { position: relative; min-width: 0; }
 .lesson-stage { position: relative; }
 .lesson-stage canvas,
-.lesson-stage img { display: block; width: 100%; aspect-ratio: 16/9; height: auto; }
+.lesson-stage img { display: block; width: 100%; aspect-ratio: 8/5; height: auto; }
 .lesson-stage canvas { position: absolute; top: 0; visibility: hidden; }
 .lesson-stage.live canvas { visibility: visible; }
 .landing-page main .lesson-stage img { animation: none; }
 .lesson-stage.live img { opacity: 0; }
 .lesson-result { display: none; margin: 0; }
-.lesson:has([value="color"]:checked) [data-result="color"],
-.lesson:has([value="shape"]:checked) [data-result="shape"],
-.lesson:has([value="kits"]:checked) [data-result="kits"] { display: block; }
+.lesson:has([value="profile"]:checked) [data-result="profile"],
+.lesson:has([value="windows"]:checked) [data-result="windows"],
+.lesson:has([value="bores"]:checked) [data-result="bores"] { display: block; }
 .lesson-result figcaption {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  text-align: center;
-  font: 510 clamp(14px, 1.24vw, 18px)/1.4 var(--sans);
-  letter-spacing: -.025em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
   color: var(--text);
+  font: 12px/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
 }
-.lesson-view:not([hidden]) {
-  display: inline-flex;
+.lesson-result figcaption::before {
+  content: "";
+  background: var(--blue);
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+}
+.lesson-caption {
+  display: block;
+  color: var(--text);
+  font: 12px/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.lesson-controls {
   position: absolute;
+  bottom: 0;
   right: 0;
-  top: -10px;
-  min-height: 42px;
+  display: flex;
   align-items: center;
   gap: 8px;
-  padding-inline: 12px;
-  font: 510 14px var(--sans);
-  letter-spacing: -.02em;
-  border: 1px solid var(--line);
-  background: #fff;
-  border-radius: 24px;
+  min-height: 48px;
 }
-.lesson-view svg { width: 16px; height: 16px; }
+.lesson-view {
+  min-height: 40px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: white;
+  font: 510 15px var(--sans);
+  color: var(--text);
+}
 .lesson-view:is(:hover, [aria-pressed="true"]) { color: var(--blue); border-color: currentColor; }
 @media (prefers-reduced-motion: no-preference) {
   .lesson input { transition: border .2s ease; }
@@ -592,8 +610,14 @@ h1 {
   #teach-title { font-size: clamp(34px, 8.7vw, 48px); }
   .lesson-copy p { margin-top: 16px; max-width: none; font-size: 16px; }
   .lesson fieldset { margin-top: 20px; }
-  .lesson-preview { text-align: center; }
-  .lesson-view:not([hidden]) { position: static; margin-top: 16px; }
+  .lesson-preview { margin-top: 12px; }
+  .lesson-view { font-size: 14px; padding: 0 10px; }
+  .lesson-result figcaption { font-size: 11px; gap: 6px; }
+}
+@media (max-width: 370px) {
+  .lesson-result figcaption::before { display: none; }
+  .lesson-controls { gap: 4px; }
+  .lesson-view { font-size: 13px; padding: 0 7px; }
 }
 @media (max-width: 1060px) {
   .header-inner {

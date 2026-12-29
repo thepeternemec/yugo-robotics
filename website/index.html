@@ -58,7 +58,7 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
-    <link rel="stylesheet" href="/landing.css?v=lesson-3d-1" />
+    <link rel="stylesheet" href="/landing.css?v=finishing-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/technology.css?v=line-2" />
@@ -72,7 +72,7 @@
     <script src="/hero-signal.js?v=skills-2" defer></script>
     <link rel="modulepreload" href="/duet.js?v=1" />
     <script type="module" src="/factory-3d.js?v=motion-lab-2"></script>
-    <script type="module" src="/lesson-3d.js?v=1"></script>
+    <script type="module" src="/lesson-3d.js?v=finishing-1"></script>
     <link rel="stylesheet" href="/studio.css?v=tasks-1" />
     <link rel="stylesheet" href="/industries.css?v=housing-1" />
     <noscript
@@ -182,40 +182,38 @@
         <div class="lesson">
           <div class="lesson-copy" data-reveal>
             <h2 id="teach-title">Change the task <em>in a sentence.</em></h2>
-            <p>Teach a robot to move one part. Then tell Yugo how to organize the whole batch. Yugo reuses that skill and prepares a new program for your team to review on site.</p>
+            <p>Teach a robot to smooth one sharp edge. Then tell Yugo which edges to finish on the next batch. Your team can review the updated path and run it entirely on premises.</p>
             <fieldset>
               <legend>Try an instruction</legend>
-              <label><input type="radio" name="lesson" value="color" checked> Sort by color.</label>
-              <label><input type="radio" name="lesson" value="shape"> Sort by shape.</label>
-              <label><input type="radio" name="lesson" value="kits"> Make two identical kits.</label>
+              <label><input type="radio" name="lesson" value="profile" checked> Follow the outer edge.</label>
+              <label><input type="radio" name="lesson" value="windows"> Switch to the two cutouts.</label>
+              <label><input type="radio" name="lesson" value="bores"> Finish only the bolt holes.</label>
             </fieldset>
           </div>
           <div class="lesson-preview" data-reveal>
+            <span class="lesson-caption">Precision finishing / Simulation</span>
             <div class="lesson-stage" role="status" aria-atomic="true">
               <canvas aria-hidden="true"></canvas>
-              <figure class="lesson-result" data-result="color" data-slots="01234567">
-                <img src="/assets/lesson-color.webp" width="1440" height="810" loading="lazy"
-                  alt="Two round and two square parts of each color, sorted into separate trays." />
-                <figcaption><span>Blue parts</span><span>Graphite parts</span></figcaption>
+              <figure class="lesson-result" data-result="profile">
+                <img src="/assets/lesson-profile.webp" width="1440" height="900" loading="lazy"
+                  alt="A blue toolpath follows the outside of a machined linkage." />
+                <figcaption>Outer profile</figcaption>
               </figure>
-              <figure class="lesson-result" data-result="shape" data-slots="04261537">
-                <img src="/assets/lesson-shape.webp" width="1440" height="810" loading="lazy"
-                  alt="Four round parts on the left and four square parts on the right, two of each color." />
-                <figcaption><span>Circles</span><span>Squares</span></figcaption>
+              <figure class="lesson-result" data-result="windows">
+                <img src="/assets/lesson-windows.webp" width="1440" height="900" loading="lazy"
+                  alt="The toolpath now follows both internal cutouts between the mounting points." />
+                <figcaption>Internal cutouts</figcaption>
               </figure>
-              <figure class="lesson-result" data-result="kits" data-slots="01452367">
-                <img src="/assets/lesson-kits.webp" width="1440" height="810" loading="lazy"
-                  alt="Each kit has a blue circle, a blue square, a graphite circle and a graphite square." />
-                <figcaption><span>Kit 1</span><span>Kit 2</span></figcaption>
+              <figure class="lesson-result" data-result="bores">
+                <img src="/assets/lesson-bores.webp" width="1440" height="900" loading="lazy"
+                  alt="The toolpath follows the rim of each of the ten bolt holes." />
+                <figcaption>Bolt holes</figcaption>
               </figure>
             </div>
-            <button type="button" class="lesson-view" data-top-view aria-pressed="false" hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
-                <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
-              </svg>
-              Top view
-            </button>
+            <div class="lesson-controls">
+              <button type="button" class="lesson-view" data-replay hidden>Replay</button>
+              <button type="button" class="lesson-view" data-top-view aria-pressed="false" hidden>Top view</button>
+            </div>
           </div>
         </div>
       </section>
