@@ -115,7 +115,7 @@ body.landing-page main .workflow-panel h3 { font-weight: 480 !important; }
 .hero-result:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .hero-result span:last-child { font-size: 17px; }
 body.landing-page .hero-stage .hero-composio-inner h1 {
-  font-size: min(5.04vw, 75px);
+  font-size: min(4.32vw, 64px);
   line-height: 1.055;
   letter-spacing: -.062em;
   font-weight: 640 !important;
@@ -134,7 +134,10 @@ body.landing-page .hero-stage .hero-composio-inner h1 {
   letter-spacing: -.019em;
   margin-top: 24px;
 }
-.hero-stage .hero-product strong { color: var(--ink); }
+.hero-stage .hero-product strong { color: var(--ink); white-space: nowrap; }
+.hero-stage .hero-example { display: block; }
+.hero-example > span { display: inline-block; }
+.hero-example [data-hero-rotator] { color: var(--blue); font-weight: 560; }
 .hero-stage .hero-product + .hero-actions { margin-top: 32px; }
 .hero-stage .hero-actions .button { font-size: 16px; }
 @media (max-width: 1090px) {
@@ -153,7 +156,7 @@ body.landing-page .hero-stage .hero-composio-inner h1 {
   .hero-stage { grid-template-columns: minmax(0,1fr); padding: 50px 0 20px; gap: 12px; }
   .hero-result { margin-bottom: 17px; font-size: clamp(11px, 3.27vw, 14px); gap: 6px; }
   .hero-result svg { width: 19px; }
-  body.landing-page .hero-stage .hero-composio-inner h1 { font-size: min(11.45vw, 64px); }
+  body.landing-page .hero-stage .hero-composio-inner h1 { font-size: min(10.3vw, 60px); }
   .hero-stage .hero-product { margin: 20px auto 0; max-width: min(95%, 29em); font-size: clamp(16px, 3vw, 18px); }
   .hero-stage .hero-product + .hero-actions { margin-top: 25px; }
   .hero-stage .hero-cell { width: min(102vw, 640px); }

@@ -1,8 +1,8 @@
-// Keep the headline transition independent of the WebGL renderer.
+// Keep the example transition independent of the WebGL renderer.
 (() => {
   const word = document.querySelector('[data-hero-rotator]');
   if (!word) return;
-  const words = [word.textContent, 'new paths.', 'new skills.'];
+  const words = [word.textContent, 'Change a routine', 'Adapt a skill'];
   const suffix = word.nextElementSibling;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0, visible = false, timer;

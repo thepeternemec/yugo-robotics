@@ -107,7 +107,14 @@ async function checkChangeovers(page) {
     assert.equal(await activeStep(page), 'task');
     assert.equal(await page.locator('.hero-cell .factory-canvas').count(), 1);
     assert.equal(await page.locator('[data-hero-rotator]').count(), 1);
-    assert.ok((await page.locator('.hero-composio .hero-product').innerText()).includes('on premises'));
+    async function checkHeroCopy() {
+      const readText = async selector => (await page.locator(selector).innerText()).replace(/\s+/g, ' ').trim();
+      assert.match(await readText('h1'), /^Yugo makes industrial robots easy to reprogram\.$/i);
+      const product = await readText('.hero-composio .hero-product');
+      assert.match(product, /\bacross robot brands\b/i);
+      assert.match(product, /\bentirely on premises\b/i);
+    }
+    await checkHeroCopy();
     assert.equal(await page.locator('.hero-highlight').isVisible(), true);
     assert.ok(await page.locator('.light-sections').count() >= 2);
     assert.equal(await page.locator('[data-factory-scene]').count(), 1);
@@ -127,7 +134,9 @@ async function checkChangeovers(page) {
     await page.locator('h1').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('.hero-cell').factorySnapshot().elapsed > 200);
     const first = await page.locator('[data-hero-rotator]').innerText();
+    await checkHeroCopy();
     await page.waitForFunction(text => document.querySelector('[data-hero-rotator]').innerText !== text, first, {timeout: 6000});
+    await checkHeroCopy();
 
     const heading = page.locator('#applications .section-heading');
     assert.match(await heading.innerText(), /2030/);
