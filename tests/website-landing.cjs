@@ -62,33 +62,21 @@ async function checkLesson(page, { reducedMotion = false } = {}) {
   await checkChoice(0);
 }
 
-async function checkChangeovers(page) {
+async function checkSkillStudy(page, { reducedMotion = false } = {}) {
   const section = page.locator('#applications');
-  assert.equal(await section.locator('canvas, details, button[aria-expanded]').count(), 0);
-  const examples = section.locator('article.changeover-example');
-  assert.equal(await examples.count(), 3);
-  const products = section.locator('fieldset input[type="radio"][name="product"]');
-  assert.deepEqual(await products.evaluateAll(inputs => inputs.map(input => input.value)), ['a', 'b']);
-  const checkProduct = async value => {
-    assert.equal(await section.locator('input[name="product"]:checked').inputValue(), value);
-    for (const example of await examples.all()) {
-      assert.match(await example.locator('h3:visible').innerText(), /\S/);
-      assert.match(await example.locator('p:visible').innerText(), /\S/);
-      assert.ok(await example.locator('svg[aria-hidden="true"]').isVisible());
-    }
-    const previous = value === 'a' ? 'b' : 'a';
-    for (const example of await examples.all()) {
-      await example.locator('svg .variant-' + previous).waitFor({state: 'hidden'});
-      assert.ok(await example.locator('svg .variant-' + value).isVisible());
-      assert.ok(await example.locator('p .variant-' + value).isVisible());
-      assert.ok(await example.locator('p .variant-' + previous).isHidden());
-    }
-  };
-  await checkProduct('a');
-  await products.first().press('ArrowRight');
-  await checkProduct('b');
-  await products.last().press('ArrowLeft');
-  await checkProduct('a');
+  assert.equal(await section.locator('canvas, details, button[aria-expanded], input[name="product"], .changeover-example, img, image, [class*="logo"], [id*="housing"]').count(), 0);
+  assert.equal(await section.locator('svg').count(), 1);
+  const study = section.locator('figure.skill-study');
+  assert.ok(await study.isVisible());
+  assert.match(await study.locator('figcaption:visible').innerText(), /\S/);
+  assert.ok(await study.locator('svg[aria-hidden="true"]').isVisible());
+  // Both outlines render via SVG use elements even when scripting is disabled.
+  assert.ok(await study.locator('use[href="#study-saved"]').isVisible());
+  assert.ok(await study.locator('use[href="#study-new"]').last().isVisible());
+  assert.ok(await section.evaluate(el => el.scrollWidth <= el.clientWidth), 'Motion study fits the applications section');
+  if (reducedMotion) {
+    assert.equal(await study.evaluate(el => el.getAnimations({subtree:true}).filter(a => a.playState === 'running').length), 0);
+  }
 }
 
 (async () => {
@@ -143,7 +131,18 @@ async function checkChangeovers(page) {
     assert.match(await heading.locator('h2').textContent(), /New products\.\s+Same robots\./);
     assert.ok((await heading.locator('p').innerText()).includes('We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking.'));
     assert.ok(await heading.locator('a[href="/technology#sketch"]').isVisible());
-    await checkChangeovers(page);
+    await checkSkillStudy(page);
+    const replay = page.getByRole('button', {name:'Replay the path change'});
+    await replay.click();
+    await page.waitForFunction(() => {
+      const t = Number(document.querySelector('.study-traces').getAttribute('opacity'));
+      return t > 0 && t < 1;
+    });
+    const endpoints = await page.locator('#study-new').evaluate(path => [0,path.getTotalLength()].map(length => {
+      const point = path.getPointAtLength(length);
+      return [Math.round(point.x),Math.round(point.y)];
+    }));
+    assert.deepEqual(endpoints, [[56,306],[787,158]], 'New seam keeps both endpoints fixed');
 
     // Six-step workflow and keyboard navigation.
     const workflow = [
@@ -223,6 +222,7 @@ async function checkChangeovers(page) {
       await page.setViewportSize({width,height:1000});
       await page.waitForTimeout(120);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
+      await checkSkillStudy(page);
       const tabs = await page.locator('[data-step]').evaluateAll(items =>
         items.map(tab => ({top: tab.offsetTop, fits: tab.scrollWidth <= tab.clientWidth && tab.clientHeight >= 44}))
       );
@@ -257,7 +257,8 @@ async function checkChangeovers(page) {
     // Reduced motion keeps a still 3D view and disables the motion control.
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
-    assert.ok(await page.locator('#applications fieldset').isVisible());
+    await checkSkillStudy(page, {reducedMotion:true});
+    assert.ok(await page.locator('.study-key button').isHidden());
     await checkLesson(page, {reducedMotion:true});
     await page.emulateMedia({reducedMotion:'no-preference'});
 
@@ -272,12 +273,13 @@ async function checkChangeovers(page) {
     assert.match(await fallback.locator('#workflow-content').innerText(), /Mirror the left arm/);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await checkLesson(fallback);
-    await checkChangeovers(fallback);
+    await checkSkillStudy(fallback);
+    assert.ok(await fallback.locator('.study-key button').isHidden());
     await noJs.close();
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, product changeovers, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
+    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, motion study, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

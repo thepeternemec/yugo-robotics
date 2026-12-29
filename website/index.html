@@ -73,7 +73,8 @@
     <link rel="modulepreload" href="/duet.js?v=1" />
     <script type="module" src="/factory-3d.js?v=motion-lab-2"></script>
     <link rel="stylesheet" href="/studio.css?v=reprogram-1" />
-    <link rel="stylesheet" href="/industries.css?v=housing-1" />
+    <link rel="stylesheet" href="/industries.css?v=seam-1" />
+    <script defer src="/skill-study.js?v=1"></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -336,147 +337,48 @@
             <h2 id="industries-title">New products. <em>Same robots.</em></h2>
             <p>We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking. <a href="/technology#sketch">Draw a robot path <span aria-hidden="true">↗</span></a></p>
           </div>
-          <div class="changeover" data-reveal>
-            <fieldset class="changeover-switch">
-              <legend>Change the housing</legend>
-              <div>
-                <label><input type="radio" name="product" value="a" checked><span>Round</span></label>
-                <label><input type="radio" name="product" value="b"><span>Rectangular</span></label>
+          <figure class="skill-study" data-reveal>
+            <figcaption>
+              <span class="study-label">Seam welding / Concept</span>
+              <h3>“Keep both endpoints. Follow the new seam.”</h3>
+              <p>Yugo adapts the saved torch path to the new part. Your team tests and approves the change on site.</p>
+              <div class="study-key">
+                <span>Saved path</span><span>New path</span>
+                <button type="button" aria-label="Replay the path change" hidden>Replay</button>
               </div>
-            </fieldset>
-
-            <!-- Shared geometry keeps the same housing in all three operations. -->
-            <svg class="changeover-defs" width="0" height="0" aria-hidden="true">
+            </figcaption>
+            <svg viewBox="0 0 840 490" fill="none" aria-hidden="true">
               <defs>
-                <linearGradient id="case-wall">
-                  <stop stop-color="#98a7be"/><stop offset=".08" stop-color="#c5cee0"/>
-                  <stop offset=".26" stop-color="#f8faff"/><stop offset=".42" stop-color="#dfe6f3"/>
-                  <stop offset=".76" stop-color="#b3bfd5"/><stop offset=".96" stop-color="#8f9fb9"/><stop offset="1" stop-color="#adbbd1"/>
+                <linearGradient id="study-light">
+                  <stop stop-color="#98afff"/><stop offset=".18" stop-color="#2e62fc"/>
+                  <stop offset=".43" stop-color="#b3d5ff"/><stop offset=".62" stop-color="#416afa"/>
+                  <stop offset=".85" stop-color="#6285ff"/><stop offset="1" stop-color="#c5e0ff"/>
                 </linearGradient>
-                <linearGradient id="case-top" x2=".28" y2="1">
-                  <stop stop-color="#e4ebf9"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#f6f9ff"/>
-                </linearGradient>
-                <linearGradient id="case-inset" x2=".18" y2="1">
-                  <stop stop-color="#98a8c4"/><stop offset=".32" stop-color="#d3ddf0"/><stop offset=".95" stop-color="#eef3fc"/>
-                </linearGradient>
-                <linearGradient id="case-blue">
-                  <stop stop-color="#1539d0"/><stop offset=".25" stop-color="#528eff"/>
-                  <stop offset=".56" stop-color="#204cf6"/><stop offset="1" stop-color="#0925ad"/>
-                </linearGradient>
-                <filter id="case-blur" x="-35%" y="-80%" width="170%" height="260%">
-                  <feGaussianBlur stdDeviation="9"/>
-                </filter>
-                <ellipse id="round-face" rx="112" ry="67.2"/>
-                <rect id="long-face" x="-114" y="-71" width="228" height="142" rx="26" transform="matrix(.866 -.3 .5 .52 0 0)"/>
-                <g id="round-body">
-                  <path fill="url(#case-wall)" d="M-112 0v36a112 67.2 0 0 0 224 0V0Z"/>
-                  <use href="#round-face" fill="url(#case-top)" stroke="#fff" stroke-width="1.5"/>
-                </g>
-                <g id="long-body">
-                  <path fill="url(#case-wall)" d="M-124.71 3v36q0 4 3.48 7.8l45 46.8a26 15.6 0 0 0 35.52 5.7l152.42-52.8a26 15.6 0 0 0 13-13.5V-3Z"/>
-                  <use href="#long-face" fill="url(#case-top)" stroke="#fff" stroke-width="1.5"/>
-                </g>
-                <g id="case-mark" transform="matrix(1.3 -.45 .75 .78 -29 -5)" fill="#b3c1dc">
-                  <path d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"/>
-                </g>
-                <g id="round-lid">
-                  <use href="#round-body"/>
-                  <path d="M-112 10a112 67.2 0 0 0 224 0" fill="none" stroke="url(#case-blue)" stroke-width="4"/>
-                  <use href="#case-mark"/>
-                </g>
-                <g id="long-lid">
-                  <use href="#long-body"/>
-                  <path d="M-124.71 13q0 4 3.48 7.8l45 46.8a26 15.6 0 0 0 35.52 5.7l152.42-52.8a26 15.6 0 0 0 13-13.5" fill="none" stroke="url(#case-blue)" stroke-width="4"/>
-                  <use href="#case-mark"/>
-                </g>
-                <g id="case-screw">
-                  <ellipse rx="9" ry="5.4" cy="1" fill="#435374" stroke="#c3cee2" stroke-width="3"/>
-                  <path d="M0 0v-20" stroke="#204cf6" stroke-dasharray="3 2" stroke-width="1.6"/>
-                  <path d="M-5-35v17q5 4 10 0v-17" fill="url(#case-wall)"/>
-                  <path d="M-5-29l10 2m-10 2 10 2m-10 2 10 2" stroke="#63789b"/>
-                  <path d="M-12-40v9a12 7 0 0 0 24 0v-9" fill="url(#case-blue)"/>
-                  <ellipse cy="-40" rx="12" ry="7" fill="#3868ff" stroke="#a9cbff"/>
-                  <path d="M-6-40l3-3h6l3 3-3 3h-6Z" fill="#0b278e"/>
-                </g>
-                <rect id="tray-face" x="-114" y="-100" width="228" height="200" rx="26" transform="matrix(.866 -.3 .5 .52 0 0)"/>
-                <g id="packing-tray">
-                  <use class="case-shadow" href="#tray-face" y="34"/>
-                  <path fill="url(#case-wall)" d="M-139.21-12.08v24q0 4 3.48 7.8l74 76.96a26 15.6 0 0 0 35.52 5.7l152.42-52.8a26 15.6 0 0 0 13-13.5v-24Z"/>
-                  <use href="#tray-face" fill="url(#case-top)" stroke="#fff" stroke-width="1.5"/>
-                  <use href="#tray-face" transform="scale(.92 .91)" fill="url(#case-inset)" stroke="#d4dfef" stroke-width="2"/>
+                <radialGradient id="study-halo">
+                  <stop stop-color="#e4faff"/><stop offset=".08" stop-color="#a1d5ff" stop-opacity=".85"/>
+                  <stop offset=".32" stop-color="#4586ff" stop-opacity=".46"/><stop offset="1" stop-color="#1751fe" stop-opacity="0"/>
+                </radialGradient>
+                <path id="study-saved" d="M56 306 C181 306 232 420 366 394 C493 369 512 168 621 128 C688 103 742 158 787 158"/>
+                <path id="study-new" d="M56 306 C179 306 168 68 325 68 C504 68 489 360 640 329 C737 309 708 158 787 158"/>
+                <g id="study-anchor">
+                  <circle r="24" fill="url(#study-halo)"/>
+                  <circle r="10" stroke="#fff" stroke-opacity=".46"/>
+                  <circle r="4" fill="white"/>
                 </g>
               </defs>
+              <g class="study-traces" stroke="url(#study-light)"></g>
+              <use href="#study-saved" stroke="#d8e2ee" stroke-width="2.4" stroke-dasharray="6 6"/>
+              <use href="#study-new" stroke="#285dff" stroke-width="12" opacity=".52" class="study-glow"/>
+              <use href="#study-new" stroke="#447dff" stroke-width="4.5"/>
+              <use href="#study-new" stroke="#c7e9ff" stroke-width="1.5"/>
+              <g class="study-pulse" opacity="0">
+                <circle r="69" fill="url(#study-halo)"/>
+                <circle r="6" fill="white"/>
+              </g>
+              <use href="#study-anchor" x="56" y="306"/>
+              <use href="#study-anchor" x="787" y="158"/>
             </svg>
-
-            <div class="changeover-line" aria-live="polite">
-              <article class="changeover-example">
-                <svg viewBox="0 0 360 252" aria-hidden="true">
-                  <g transform="translate(180 107)">
-                    <g class="variant-a">
-                      <use class="case-shadow" href="#round-face" y="46"/>
-                      <use href="#round-body"/>
-                      <use href="#round-face" transform="scale(.73)" fill="url(#case-inset)"/>
-                      <ellipse class="case-bead" rx="97" ry="58.2" pathLength="1"/>
-                    </g>
-                    <g class="variant-b">
-                      <use class="case-shadow" href="#long-face" y="46"/>
-                      <use href="#long-body"/>
-                      <rect x="-84" y="-41" width="168" height="82" rx="12" transform="matrix(.866 -.3 .5 .52 0 0)" fill="url(#case-inset)"/>
-                      <rect class="case-bead" x="-99" y="-56" width="198" height="112" rx="18" transform="matrix(.866 -.3 .5 .52 0 0)" pathLength="1"/>
-                    </g>
-                  </g>
-                </svg>
-                <h3>Dispensing</h3>
-                <p><span class="variant-a">Lay a continuous bead of sealant around the circular rim.</span><span class="variant-b">Follow the longer edges and slow down at each rounded corner.</span></p>
-              </article>
-              <article class="changeover-example">
-                <svg viewBox="0 0 360 252" aria-hidden="true">
-                  <g transform="translate(180 117)">
-                    <g class="variant-a">
-                      <use class="case-shadow" href="#round-face" y="46"/>
-                      <use href="#round-lid"/>
-                      <g class="case-screws">
-                        <use href="#case-screw" x="48" y="-41"/>
-                        <use href="#case-screw" x="-81" y="-5"/>
-                        <use href="#case-screw" x="34" y="45"/>
-                      </g>
-                    </g>
-                    <g class="variant-b">
-                      <use class="case-shadow" href="#long-face" y="46"/>
-                      <use href="#long-lid"/>
-                      <g class="case-screws">
-                        <use href="#case-screw" x="51" y="-49"/>
-                        <use href="#case-screw" x="-96" y="2"/>
-                        <use href="#case-screw" x="96" y="-2"/>
-                        <use href="#case-screw" x="-51" y="49"/>
-                      </g>
-                    </g>
-                  </g>
-                </svg>
-                <h3>Fastening</h3>
-                <p><span class="variant-a">Tighten three screws spaced evenly around the lid.</span><span class="variant-b">Move to four corner screws and tighten opposite pairs in turn.</span></p>
-              </article>
-              <article class="changeover-example">
-                <svg viewBox="0 0 360 252" aria-hidden="true">
-                  <g transform="translate(180 113)">
-                    <use href="#packing-tray"/>
-                    <g class="variant-a">
-                      <use href="#round-lid" transform="translate(21 -45) scale(.34)"/>
-                      <use href="#round-lid" transform="translate(-64 -16) scale(.34)"/>
-                      <use href="#round-lid" transform="translate(64 -1) scale(.34)"/>
-                      <use href="#round-lid" transform="translate(-21 29) scale(.34)"/>
-                    </g>
-                    <g class="variant-b">
-                      <use href="#long-lid" transform="translate(-22 -38) scale(.56)"/>
-                      <use href="#long-lid" transform="translate(22 6) scale(.56)"/>
-                    </g>
-                  </g>
-                </svg>
-                <h3>Packing</h3>
-                <p><span class="variant-a">Place four finished units in a tray, two per row.</span><span class="variant-b">Fit two wider units in the same tray by changing the spacing.</span></p>
-              </article>
-            </div>
-          </div>
+          </figure>
         </section>
 
         <section id="cell">
