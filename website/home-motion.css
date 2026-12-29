@@ -20,10 +20,6 @@
   from { opacity: .14; transform: translateY(44px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes lesson-tilt {
-  from { opacity: .3; transform: perspective(1400px) translate(6%, 45px) rotateY(-12deg) scale(.87); }
-  to { opacity: 1; transform: perspective(1400px) translate(0) rotateY(0) scale(1); }
-}
 @keyframes panel-open {
   from { transform: perspective(1500px) rotateX(10deg) scale(.86); }
   to { transform: perspective(1500px) rotateX(0) scale(1); }
@@ -79,11 +75,6 @@
     }
     :is(.cx-integration-grid, .origin-grid) > :nth-child(3n) {
       animation-range: entry 0% cover 35%;
-    }
-    .lesson-preview {
-      animation: lesson-tilt ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 38%;
     }
     .cx-demo, .motion-chart, .cx-feature-stage {
       animation: panel-open ease-out both;

@@ -23,7 +23,7 @@ const server = http.createServer((request, response) => {
 });
 const activeStep = page => page.locator('[data-step][aria-selected="true"]').getAttribute('data-step');
 
-async function checkLesson(page, { reducedMotion = false } = {}) {
+async function checkLesson(page, { reducedMotion = false, noJs = false } = {}) {
   const lesson = page.locator('#teach');
   assert.equal(await lesson.locator('canvas, model-viewer, img, picture, [data-top-view], [data-replay]').count(), 0);
   assert.equal(await page.locator('script[src*="lesson-3d.js"]').count(), 0);
@@ -34,6 +34,12 @@ async function checkLesson(page, { reducedMotion = false } = {}) {
   assert.equal(values.length, 3);
   assert.equal(new Set(values).size, 3, 'Each lesson has a distinct value');
   assert.equal(await lesson.locator('.lesson-result[data-result]').count(), values.length);
+  if (!reducedMotion && !noJs) {
+    await lesson.locator('.lesson-plot').scrollIntoViewIfNeeded();
+    await lesson.locator('.lesson-plot[data-ready]').waitFor();
+  }
+  const enhanced = await lesson.locator('.lesson-plot[data-ready]').count() > 0;
+  const poses = [];
   const headings = new Set(), explanations = new Set();
   const checkChoice = async index => {
     assert.match(values[index], /\S/);
@@ -47,6 +53,16 @@ async function checkLesson(page, { reducedMotion = false } = {}) {
     assert.match(explanation, /\S/);
     headings.add(heading);
     explanations.add(explanation);
+    if (enhanced) {
+      const settled = lesson.locator(`.lesson-plot[data-pose="${values[index]}"]`);
+      await settled.waitFor({state:'attached'});
+      const targets = await settled.locator('g[data-target]').evaluateAll(nodes =>
+        nodes.map(node => node.getAttribute('transform')).sort());
+      assert.equal(targets.length, 12);
+      assert.ok(targets.every(Boolean), 'Each target has a transform');
+      assert.equal(new Set(targets).size, 12, 'All fastening points are distinct');
+      poses.push(JSON.stringify(targets));
+    }
     if (reducedMotion) {
       assert.equal(await result.evaluate(el => el.getAnimations({subtree:true}).length), 0);
     }
@@ -60,6 +76,10 @@ async function checkLesson(page, { reducedMotion = false } = {}) {
   assert.equal(explanations.size, values.length, 'Each lesson has its own explanation');
   await choices.last().press('ArrowDown');
   await checkChoice(0);
+  if (enhanced) {
+    assert.equal(new Set(poses).size, 3, 'Each instruction produces a different layout');
+    assert.equal(poses.at(-1), poses[0], 'The first instruction restores the original layout');
+  }
 }
 
 async function checkSkillStudy(page, { reducedMotion = false } = {}) {
@@ -272,7 +292,7 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.equal(await fallback.locator('.menu-toggle').evaluate(el => getComputedStyle(el).display), 'none');
     assert.match(await fallback.locator('#workflow-content').innerText(), /Mirror the left arm/);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await checkLesson(fallback);
+    await checkLesson(fallback, {noJs:true});
     await checkSkillStudy(fallback);
     assert.ok(await fallback.locator('.study-key button').isHidden());
     await noJs.close();
