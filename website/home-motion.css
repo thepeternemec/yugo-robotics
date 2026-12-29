@@ -63,7 +63,7 @@
     .hero-stage .hero-composio-inner > .hero-actions { animation-delay: 255ms; }
 
     /* Entry ranges end while the reader still has most of the viewport ahead. */
-    .lesson-copy, .section-heading > :is(h2, p, .section-index), .cx-feature-copy,
+    .section-heading > :is(h2, p, .section-index), .cx-feature-copy,
     .cx-integration-grid > div, .origin-grid > article, #questions > h2, .faq-list details {
       animation: copy-arrive linear both;
       animation-timeline: view();

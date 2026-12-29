@@ -58,7 +58,7 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
-    <link rel="stylesheet" href="/landing.css?v=patterns-1" />
+    <link rel="stylesheet" href="/landing.css?v=skills-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/technology.css?v=line-2" />
@@ -74,8 +74,8 @@
     <script type="module" src="/factory-3d.js?v=orbit-1"></script>
     <link rel="stylesheet" href="/studio.css?v=reprogram-1" />
     <link rel="stylesheet" href="/industries.css?v=seam-1" />
-    <link rel="stylesheet" href="/home-motion.css?v=2" />
-    <script defer src="/fastening.js?v=1"></script>
+    <link rel="stylesheet" href="/home-motion.css?v=3" />
+    <script defer src="/jobs.js?v=1"></script>
     <script defer src="/skill-study.js?v=1"></script>
     <noscript
       ><style>
@@ -187,119 +187,44 @@
       </section>
 
       <section id="teach" aria-labelledby="teach-title">
-        <div class="lesson">
-          <div class="lesson-copy" data-reveal>
-            <h2 id="teach-title">Change the task <em>in a sentence.</em></h2>
-            <p>Teach one fastening move. Yugo adapts it to a new layout, entirely on premises.</p>
-            <fieldset>
-              <legend>Try an instruction</legend>
-              <label>
-                <input type="radio" name="lesson" value="ring" checked>
-                <span aria-hidden="true">01</span> Fasten in a circle.
-              </label>
-              <label>
-                <input type="radio" name="lesson" value="grid">
-                <span aria-hidden="true">02</span> Switch to a grid.
-              </label>
-              <label>
-                <input type="radio" name="lesson" value="pair">
-                <span aria-hidden="true">03</span> Split into two rings.
-              </label>
-            </fieldset>
-          </div>
-
-          <figure class="lesson-preview" data-reveal aria-label="Fastening simulation">
-            <div class="lesson-instrument">
-              <svg class="lesson-plot" viewBox="0 0 760 450" fill="none" aria-hidden="true">
-                <defs>
-                  <pattern id="teach-grid" patternUnits="userSpaceOnUse" width="48" height="48"
-                    patternTransform="matrix(.95 -.165 .312 .504 380 256)">
-                    <path d="M48 0H0V48" stroke="#92a9cf" stroke-width="1.2"/>
-                    <path d="M5 0H0V5M43 0H48V5M0 43V48H5M43 48H48V43" stroke="#758fb9" stroke-width="1.6"/>
-                  </pattern>
-                  <radialGradient id="teach-fade">
-                    <stop stop-color="white"/>
-                    <stop offset=".62" stop-color="white" stop-opacity=".68"/>
-                    <stop offset="1" stop-color="white" stop-opacity="0"/>
-                  </radialGradient>
-                  <mask id="teach-plane"><rect width="760" height="450" fill="url(#teach-fade)"/></mask>
-                  <linearGradient id="teach-beam" x2="0" y2="1">
-                    <stop stop-color="#104aff" stop-opacity=".25"/>
-                    <stop offset=".62" stop-color="#448bff" stop-opacity=".06"/>
-                    <stop offset="1" stop-color="#73adff" stop-opacity=".02"/>
-                  </linearGradient>
-                  <radialGradient id="teach-pulse">
-                    <stop stop-color="#336aff" stop-opacity=".76"/>
-                    <stop offset="1" stop-color="#3374ff" stop-opacity="0"/>
-                  </radialGradient>
-                  <g id="teach-mark">
-                    <circle r="17" fill="white" stroke="#6086f0" stroke-width="1.5"/>
-                    <circle r="10" fill="#204cf6"/>
-                    <circle r="3" fill="white"/>
-                  </g>
-                  <marker id="teach-pin" markerUnits="userSpaceOnUse" markerWidth="44" markerHeight="44" refX="22" refY="22">
-                    <use href="#teach-mark" x="22" y="22"/>
-                  </marker>
-                </defs>
-                <g mask="url(#teach-plane)">
-                  <rect width="760" height="450" fill="url(#teach-grid)"/>
-                  <path d="M0 322 760 190M232 17 528 495" stroke="#8195b8" stroke-dasharray="6 6"/>
-                </g>
-                <g class="lesson-guides" transform="matrix(.95 -.165 .312 .504 380 256)" stroke="#7595d1" stroke-width="1.5">
-                  <g data-guide="ring">
-                    <circle r="286" stroke-dasharray="1.5 6" stroke-width="10"/>
-                    <circle r="272"/>
-                    <circle r="252" stroke-dasharray="5 6"/>
-                    <path d="M-45 0H45M0 -45V45"/>
-                  </g>
-                  <g data-guide="grid">
-                    <path d="M-244 -172H244V172H-244ZM-72 -172V172M72 -172V172M-244 0H244" stroke-dasharray="5 6"/>
-                    <path d="M-244 -186H244M-258 -172V172" stroke-dasharray="1.5 6" stroke-width="10"/>
-                  </g>
-                  <g data-guide="pair">
-                    <g id="teach-dial" transform="translate(-159 0)">
-                      <circle r="151" stroke-dasharray="1.5 6" stroke-width="9"/>
-                      <circle r="139"/>
-                      <path d="M-36 0H36M0 -36V36"/>
-                    </g>
-                    <use href="#teach-dial" x="318"/>
-                  </g>
-                </g>
-                <g class="lesson-layouts" transform="matrix(.95 -.165 .312 .504 380 256)"
-                  stroke="#204cf6" stroke-width="3" marker-start="url(#teach-pin)" marker-mid="url(#teach-pin)" marker-end="url(#teach-pin)">
-                  <polyline data-layout="ring" points="-252,0 -218,-126 -126,-218 0,-252 126,-218 218,-126 252,0 218,126 126,218 0,252 -126,218 -218,126"/>
-                  <polyline data-layout="grid" points="-216,-144 -72,-144 72,-144 216,-144 216,0 72,0 -72,0 -216,0 -216,144 -72,144 72,144 216,144"/>
-                  <polyline data-layout="pair" points="-96,109 -222,109 -285,0 -222,-109 -96,-109 -33,0 33,0 96,-109 222,-109 285,0 222,109 96,109"/>
-                </g>
-                <g class="lesson-paths"></g>
-                <g class="lesson-tool" visibility="hidden">
-                  <circle r="36" fill="url(#teach-pulse)"/>
-                  <circle r="13" stroke="#336aff" stroke-width="1.2"/>
-                  <circle r="7" stroke="#1649f6" stroke-width="3" fill="white"/>
-                </g>
-              </svg>
-              <div class="lesson-caption">Tool path <span aria-hidden="true">/</span> Simulation</div>
-              <button type="button" class="lesson-play" aria-label="Pause motion preview" hidden>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M4 3h3v10H4zm5 0h3v10H9z"/><path d="M4 2v12l10-6z"/>
-                </svg>
-              </button>
+        <div class="job-stage">
+          <div class="job-photos" aria-hidden="true">
+            <div class="job-camera">
+              <div class="job-frame" data-job="weld">
+                <img src="/assets/robot-skills.webp" width="1983" height="793" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="job-frame" data-job="paint">
+                <img src="/assets/robot-skills.webp" width="1983" height="793" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="job-frame" data-job="assemble">
+                <img src="/assets/robot-skills.webp" width="1983" height="793" alt="" loading="lazy" decoding="async">
+              </div>
             </div>
-            <figcaption class="lesson-stage" role="status" aria-label="Illustrative Python" aria-atomic="true">
-              <div class="lesson-result" data-result="ring">
-                <h3><span>fasten</span>(circle(<b>12</b>))</h3>
-                <p>12 positions · 30° apart</p>
-              </div>
-              <div class="lesson-result" data-result="grid">
-                <h3><span>fasten</span>(grid(<b>4</b>, <b>3</b>))</h3>
-                <p>4 columns · 3 rows</p>
-              </div>
-              <div class="lesson-result" data-result="pair">
-                <h3><span>fasten</span>(rings(<b>2</b>, <b>6</b>))</h3>
-                <p>6 positions per ring</p>
-              </div>
-            </figcaption>
-          </figure>
+          </div>
+          <div class="job-copy">
+            <h2 id="teach-title">Teach it to
+              <span class="job-verbs">
+                <span class="job-verb" data-job="weld">weld.</span>
+                <span class="job-verb" data-job="paint">paint.</span>
+                <span class="job-verb" data-job="assemble">assemble.</span>
+              </span>
+            </h2>
+            <p>Swap the tool and describe the job. Yugo writes a new program for the same arm, entirely on site.</p>
+            <div class="job-picker" role="radiogroup" aria-label="Explore the same arm with different tools">
+              <label data-job="weld">
+                <input type="radio" name="lesson" value="weld" aria-label="Weld a steel joint" checked>
+                <span></span>
+              </label>
+              <label data-job="paint">
+                <input type="radio" name="lesson" value="paint" aria-label="Paint a body panel">
+                <span></span>
+              </label>
+              <label data-job="assemble">
+                <input type="radio" name="lesson" value="assemble" aria-label="Assemble a motor">
+                <span></span>
+              </label>
+            </div>
+          </div>
         </div>
       </section>
       <div class="light-sections">

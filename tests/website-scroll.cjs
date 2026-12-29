@@ -50,6 +50,33 @@ async function checkScroll(page, reduced = false) {
   const returned = await hero.boundingBox();
   assert.ok(Math.abs(returned.width - start.width) < 1, 'Hero returns to its original size');
 
+  // The selected third of the shared photo must actually cover the stage.
+  // A page-wide image transform can shift the tool off screen even when the
+  // correct radio and heading are visible.
+  const scene = page.locator('#teach');
+  assert.equal(await scene.evaluate(el => el.hasAttribute('data-scroll')), !reduced);
+  if (!reduced) {
+    const {start, length} = await scene.evaluate(el => {
+      const stage = el.querySelector('.job-stage');
+      return {
+        start: scrollY + el.getBoundingClientRect().top - parseFloat(getComputedStyle(stage).top),
+        length: el.offsetHeight - stage.offsetHeight
+      };
+    });
+    const jobs = ['weld', 'paint', 'assemble'];
+    for (const index of [0, 1, 2, 0]) {
+      await scroll(page, start + length * index / 2);
+      assert.equal(await scene.locator('input:checked').inputValue(), jobs[index]);
+      const frame = scene.locator('.job-frame[data-job="' + jobs[index] + '"]');
+      const photo = frame.locator('img');
+      await photo.evaluate(img => img.decode());
+      const box = await frame.boundingBox(), image = await photo.boundingBox();
+      const left = image.x + image.width * index / 3;
+      assert.ok(left <= box.x + 1 && left + image.width / 3 >= box.x + box.width - 1);
+      assert.ok(image.y <= box.y + 1 && image.y + image.height >= box.y + box.height - 1);
+    }
+  }
+
   const study = page.locator('#applications .skill-study');
   async function studyWidth(anchor, viewportY) {
     const box = await study.boundingBox();
@@ -90,6 +117,6 @@ async function checkScroll(page, reduced = false) {
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.setViewportSize({width:390,height:900});
     await checkScroll(page);
-    console.log('PASS: reversible hero and study zoom, reduced motion, mobile overflow, footer and hero actions.');
+    console.log('PASS: reversible hero and study zoom, job changes and photo alignment, reduced motion, mobile overflow, footer and hero actions.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

@@ -23,62 +23,45 @@ const server = http.createServer((request, response) => {
 });
 const activeStep = page => page.locator('[data-step][aria-selected="true"]').getAttribute('data-step');
 
-async function checkLesson(page, { reducedMotion = false, noJs = false } = {}) {
-  const lesson = page.locator('#teach');
-  assert.equal(await lesson.locator('canvas, model-viewer, img, picture, [data-top-view], [data-replay]').count(), 0);
-  assert.equal(await page.locator('script[src*="lesson-3d.js"]').count(), 0);
-  const choices = lesson.locator('input[type="radio"][name="lesson"]');
-  const checked = lesson.locator('input[type="radio"][name="lesson"]:checked');
-  const result = lesson.locator('.lesson-result:visible');
-  const values = await choices.evaluateAll(inputs => inputs.map(input => input.value));
-  assert.equal(values.length, 3);
-  assert.equal(new Set(values).size, 3, 'Each lesson has a distinct value');
-  assert.equal(await lesson.locator('.lesson-result[data-result]').count(), values.length);
-  if (!reducedMotion && !noJs) {
-    await lesson.locator('.lesson-plot').scrollIntoViewIfNeeded();
-    await lesson.locator('.lesson-plot[data-ready]').waitFor();
-  }
-  const enhanced = await lesson.locator('.lesson-plot[data-ready]').count() > 0;
-  const poses = [];
-  const headings = new Set(), explanations = new Set();
-  const checkChoice = async index => {
-    assert.match(values[index], /\S/);
-    assert.equal(await checked.count(), 1);
-    assert.equal(await checked.inputValue(), values[index]);
-    assert.equal(await result.count(), 1);
-    assert.equal(await result.getAttribute('data-result'), values[index]);
-    const heading = (await result.locator('h3:visible').innerText()).trim();
-    const explanation = (await result.locator('p:visible').innerText()).trim();
-    assert.match(heading, /\S/);
-    assert.match(explanation, /\S/);
-    headings.add(heading);
-    explanations.add(explanation);
-    if (enhanced) {
-      const settled = lesson.locator(`.lesson-plot[data-pose="${values[index]}"]`);
-      await settled.waitFor({state:'attached'});
-      const targets = await settled.locator('g[data-target]').evaluateAll(nodes =>
-        nodes.map(node => node.getAttribute('transform')).sort());
-      assert.equal(targets.length, 12);
-      assert.ok(targets.every(Boolean), 'Each target has a transform');
-      assert.equal(new Set(targets).size, 12, 'All fastening points are distinct');
-      poses.push(JSON.stringify(targets));
-    }
+async function checkLesson(page, { reducedMotion = false } = {}) {
+  const section = page.locator('#teach');
+  const choices = section.locator('input[type="radio"][name="lesson"]');
+  const checked = section.locator('input[name="lesson"]:checked');
+  const jobs = ['weld', 'paint', 'assemble'];
+  assert.equal(await section.locator('.lesson-plot').count(), 0);
+  assert.equal(await page.locator('script[src*="fastening.js"], script[src*="lesson-3d.js"]').count(), 0);
+  assert.deepEqual(await choices.evaluateAll(inputs => inputs.map(input => input.value)), jobs);
+  assert.equal(await section.locator('.job-frame[data-job] img').count(), jobs.length);
+  assert.equal(await section.locator('#teach-title .job-verb[data-job]').count(), jobs.length);
+
+  // The initial job depends on scroll position. Bring the controls into view
+  // once and make an explicit selection before cycling through the jobs.
+  await choices.nth(1).evaluate(input => input.scrollIntoView({block:'center', behavior:'instant'}));
+  const first = (jobs.indexOf(await checked.inputValue()) + 1) % jobs.length;
+  await choices.nth(first).check();
+  for (let step = 0; step <= jobs.length; step++) {
+    const index = (first + step) % jobs.length;
+    const job = jobs[index];
+    if (step) await checked.press('ArrowDown');
+    assert.equal(await checked.inputValue(), job);
+
+    const frame = section.locator(`.job-frame[data-job="${job}"]`);
+    const verb = section.locator(`#teach-title .job-verb[data-job="${job}"]`);
+    await frame.waitFor({state:'visible'});
+    await verb.waitFor({state:'visible'});
+    // During the crossfade the outgoing photo and verb can still be visible.
+    await section.locator(`.job-frame:not([data-job="${job}"]):visible, .job-verb:not([data-job="${job}"]):visible`)
+      .first().waitFor({state:'hidden'});
+    assert.match((await verb.innerText()).trim(), new RegExp(job, 'i'));
+    const image = frame.locator('img');
+    await image.evaluate(img => img.decode());
+    assert.ok(await image.evaluate(img => img.complete && img.naturalWidth > 0), 'Loaded photo for ' + job);
     if (reducedMotion) {
-      assert.equal(await result.evaluate(el => el.getAnimations({subtree:true}).length), 0);
+      for (const element of [frame, verb]) {
+        assert.equal(await element.evaluate(el =>
+          el.getAnimations({subtree:true}).filter(animation => animation.playState === 'running').length), 0);
+      }
     }
-  };
-  await checkChoice(0);
-  await choices.nth(1).check();
-  await checkChoice(1);
-  await choices.nth(1).press('ArrowDown');
-  await checkChoice(2);
-  assert.equal(headings.size, values.length, 'Each lesson has its own heading');
-  assert.equal(explanations.size, values.length, 'Each lesson has its own explanation');
-  await choices.last().press('ArrowDown');
-  await checkChoice(0);
-  if (enhanced) {
-    assert.equal(new Set(poses).size, 3, 'Each instruction produces a different layout');
-    assert.equal(poses.at(-1), poses[0], 'The first instruction restores the original layout');
   }
 }
 
