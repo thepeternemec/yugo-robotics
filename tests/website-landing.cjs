@@ -23,66 +23,43 @@ const server = http.createServer((request, response) => {
 });
 const activeStep = page => page.locator('[data-step][aria-selected="true"]').getAttribute('data-step');
 
-async function checkLesson(page, { fallback = false, reducedMotion = false } = {}) {
+async function checkLesson(page, { reducedMotion = false } = {}) {
   const lesson = page.locator('#teach');
+  assert.equal(await lesson.locator('canvas, model-viewer, img, picture, [data-top-view], [data-replay]').count(), 0);
+  assert.equal(await page.locator('script[src*="lesson-3d.js"]').count(), 0);
   const choices = lesson.locator('input[type="radio"][name="lesson"]');
-  const checked = lesson.locator('input[name="lesson"]:checked');
+  const checked = lesson.locator('input[type="radio"][name="lesson"]:checked');
   const result = lesson.locator('.lesson-result:visible');
   const values = await choices.evaluateAll(inputs => inputs.map(input => input.value));
   assert.equal(values.length, 3);
   assert.equal(new Set(values).size, 3, 'Each lesson has a distinct value');
   assert.equal(await lesson.locator('.lesson-result[data-result]').count(), values.length);
-  const images = new Set(), captions = new Set();
+  const headings = new Set(), explanations = new Set();
   const checkChoice = async index => {
     assert.match(values[index], /\S/);
+    assert.equal(await checked.count(), 1);
     assert.equal(await checked.inputValue(), values[index]);
     assert.equal(await result.count(), 1);
     assert.equal(await result.getAttribute('data-result'), values[index]);
-    const caption = (await result.locator('figcaption:visible').innerText()).trim();
-    assert.match(caption, /\S/);
-    captions.add(caption);
-    const image = result.locator('img');
-    const src = await image.getAttribute('src');
-    assert.match(src, /\S/);
-    assert.match(await image.getAttribute('alt'), /\S/);
-    images.add(src);
-    if (fallback) {
-      await image.scrollIntoViewIfNeeded();
-      await image.evaluate(img => img.decode());
-      assert.ok(await image.isVisible());
-      assert.equal(await image.evaluate(img => getComputedStyle(img).opacity), '1');
-    }
+    const heading = (await result.locator('h3:visible').innerText()).trim();
+    const explanation = (await result.locator('p:visible').innerText()).trim();
+    assert.match(heading, /\S/);
+    assert.match(explanation, /\S/);
+    headings.add(heading);
+    explanations.add(explanation);
     if (reducedMotion) {
       assert.equal(await result.evaluate(el => el.getAnimations({subtree:true}).length), 0);
     }
   };
-  const start = values.indexOf(await checked.inputValue());
-  await checkChoice(start);
-  await choices.nth(start).press('ArrowDown');
-  await checkChoice((start + 1) % values.length);
-  const last = (start + 2) % values.length;
-  await choices.nth(last).click();
-  await checkChoice(last);
-  assert.equal(images.size, values.length, 'Each lesson has its own fallback image');
-  assert.equal(captions.size, values.length, 'Each lesson has its own caption');
-  const camera = lesson.locator('[data-top-view]');
-  const replay = lesson.locator('[data-replay]');
-  if (fallback) {
-    assert.ok(await replay.isHidden());
-    assert.ok(await camera.isHidden());
-    return;
-  }
-  await lesson.locator('.lesson-stage.live canvas').waitFor();
-  if (reducedMotion) {
-    assert.ok(await replay.isHidden());
-  } else {
-    await replay.click();
-    assert.equal(await checked.inputValue(), values[last], 'Replay keeps the selected path');
-  }
-  await camera.click();
-  assert.equal(await camera.getAttribute('aria-pressed'), 'true');
-  await camera.press('Enter');
-  assert.equal(await camera.getAttribute('aria-pressed'), 'false');
+  await checkChoice(0);
+  await choices.nth(1).check();
+  await checkChoice(1);
+  await choices.nth(1).press('ArrowDown');
+  await checkChoice(2);
+  assert.equal(headings.size, values.length, 'Each lesson has its own heading');
+  assert.equal(explanations.size, values.length, 'Each lesson has its own explanation');
+  await choices.last().press('ArrowDown');
+  await checkChoice(0);
 }
 
 async function checkChangeovers(page) {
@@ -285,7 +262,7 @@ async function checkChangeovers(page) {
     assert.equal(await fallback.locator('.menu-toggle').evaluate(el => getComputedStyle(el).display), 'none');
     assert.match(await fallback.locator('#workflow-content').innerText(), /Mirror the left arm/);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await checkLesson(fallback, {fallback:true});
+    await checkLesson(fallback);
     await checkChangeovers(fallback);
     await noJs.close();
 

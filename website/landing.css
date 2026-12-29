@@ -473,7 +473,7 @@ h1 {
   min-width: 256px;
   background: #242424;
 }
-/* Toolpath preview. Static frames use the same geometry as the interactive view. */
+/* Plain-language examples of adapting an existing skill. */
 #teach {
   background: white;
   color: var(--ink);
@@ -485,7 +485,7 @@ h1 {
   width: var(--frame);
   margin: auto;
   display: grid;
-  grid-template-columns: minmax(0, .74fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
   align-items: center;
   gap: 5%;
 }
@@ -544,80 +544,64 @@ h1 {
 .lesson input:checked { border: 5px solid var(--blue); }
 .lesson input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
-.lesson-preview { position: relative; min-width: 0; }
-.lesson-stage { position: relative; }
-.lesson-stage canvas,
-.lesson-stage img { display: block; width: 100%; aspect-ratio: 8/5; height: auto; }
-.lesson-stage canvas { position: absolute; top: 0; visibility: hidden; }
-.lesson-stage.live canvas { visibility: visible; }
-.landing-page main .lesson-stage img { animation: none; }
-.lesson-stage.live img { opacity: 0; }
-.lesson-result { display: none; margin: 0; }
-.lesson:has([value="profile"]:checked) [data-result="profile"],
-.lesson:has([value="windows"]:checked) [data-result="windows"],
-.lesson:has([value="bores"]:checked) [data-result="bores"] { display: block; }
-.lesson-result figcaption {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  color: var(--text);
-  font: 12px/1.45 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-.lesson-result figcaption::before {
-  content: "";
-  background: var(--blue);
-  width: 20px;
-  height: 3px;
-  border-radius: 2px;
+.lesson-preview {
+  background: linear-gradient(125deg, #f8faff, #f1f5ff);
+  border: 1px solid #dfe6f5;
+  border-radius: 20px;
+  min-width: 0;
+  padding: clamp(26px, 3.65vw, 52px);
 }
 .lesson-caption {
-  display: block;
-  color: var(--text);
-  font: 12px/1.45 var(--mono);
+  font: 12px/1.5 var(--mono);
+  color: var(--blue);
   text-transform: uppercase;
   letter-spacing: .06em;
 }
-.lesson-controls {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 48px;
+.lesson-stage { display: grid; margin: 22px 0 30px; }
+.lesson-result {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(5px);
 }
-.lesson-view {
-  min-height: 40px;
-  padding: 0 15px;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background: white;
-  font: 510 15px var(--sans);
+.lesson:has([value="transfer"]:checked) [data-result="transfer"],
+.lesson:has([value="extend"]:checked) [data-result="extend"],
+.lesson:has([value="pause"]:checked) [data-result="pause"] { visibility: visible; opacity: 1; transform: none; }
+.lesson-result h3 {
+  font-size: clamp(26px, 2.45vw, 36px);
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  text-wrap: balance;
+  margin: 0 0 14px;
+}
+.lesson-preview p, .lesson-approval {
+  margin: 0;
   color: var(--text);
+  font-size: clamp(16px, 1.3vw, 19px);
+  letter-spacing: -.015em;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
-.lesson-view:is(:hover, [aria-pressed="true"]) { color: var(--blue); border-color: currentColor; }
+.lesson-approval { border-top: 1px solid #d2ddef; padding-top: 24px; }
+.lesson-approval strong { display: block; color: var(--ink); font-weight: 580; margin-bottom: 4px; }
+
 @media (prefers-reduced-motion: no-preference) {
   .lesson input { transition: border .2s ease; }
-  .lesson label, .lesson-view { transition: color .2s ease, border-color .2s ease; }
+  .lesson label { transition: color .2s ease; }
+  .lesson-result { transition: opacity .24s, transform .24s; }
 }
 @media (forced-colors: active) { .lesson input { appearance: auto; } }
 @media (max-width: 850px) {
   #teach { padding-block: 48px; }
-  .lesson { width: min(89%, 570px); grid-template-columns: 1fr; gap: 15px; }
+  .lesson { width: min(89%, 570px); grid-template-columns: 1fr; gap: 20px; }
   #teach-title { font-size: clamp(34px, 8.7vw, 48px); }
   .lesson-copy p { margin-top: 16px; max-width: none; font-size: 16px; }
   .lesson fieldset { margin-top: 20px; }
-  .lesson-preview { margin-top: 12px; }
-  .lesson-view { font-size: 14px; padding: 0 10px; }
-  .lesson-result figcaption { font-size: 11px; gap: 6px; }
-}
-@media (max-width: 370px) {
-  .lesson-result figcaption::before { display: none; }
-  .lesson-controls { gap: 4px; }
-  .lesson-view { font-size: 13px; padding: 0 7px; }
+  .lesson label { padding-block: 10px; }
+  .lesson input { flex-shrink: 0; }
+  .lesson-preview { padding: clamp(18px, 5vw, 27px); }
+  .lesson-stage { margin: 14px 0 20px; }
+  .lesson-approval { padding-top: 16px; }
 }
 @media (max-width: 1060px) {
   .header-inner {
