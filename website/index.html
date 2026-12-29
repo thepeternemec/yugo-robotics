@@ -67,13 +67,14 @@
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
-    <script src="/story.js?v=pearl-1" defer></script>
+    <script src="/story.js?v=scroll-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <script src="/hero-signal.js?v=reprogram-1" defer></script>
     <link rel="modulepreload" href="/duet.js?v=1" />
-    <script type="module" src="/factory-3d.js?v=motion-lab-2"></script>
+    <script type="module" src="/factory-3d.js?v=orbit-1"></script>
     <link rel="stylesheet" href="/studio.css?v=reprogram-1" />
     <link rel="stylesheet" href="/industries.css?v=seam-1" />
+    <link rel="stylesheet" href="/home-motion.css?v=1" />
     <script defer src="/skill-study.js?v=1"></script>
     <noscript
       ><style>
@@ -170,13 +171,15 @@
               <button type="button" class="button hero-outline" data-open-contact>Talk to us <span aria-hidden="true">↗</span></button>
             </div>
           </div>
-          <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-render="fallback">
-            <div class="factory-viewport">
-              <img class="factory-fallback" src="/assets/arm-duet.webp" width="1632" height="1142"
-                alt="Two black robotic arms tracing blue ribbons in sync" fetchpriority="high" />
-              <canvas class="factory-canvas" tabindex="0" role="img"
-                aria-label="Two simulated arms sweep, twist and roll in sync, tracing blue ribbons. Drag or use arrow keys to rotate the view. Press Home to reset the view."></canvas>
-              <button type="button" class="scene-play" aria-label="3D animation unavailable" aria-pressed="false" disabled></button>
+          <div class="hero-camera">
+            <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-render="fallback">
+              <div class="factory-viewport">
+                <img class="factory-fallback" src="/assets/arm-duet.webp" width="1632" height="1142"
+                  alt="Two black robotic arms tracing blue ribbons in sync" fetchpriority="high" />
+                <canvas class="factory-canvas" tabindex="0" role="img"
+                  aria-label="Two simulated arms sweep, twist and roll in sync, tracing blue ribbons. Drag or use arrow keys to rotate the view. Press Home to reset the view."></canvas>
+                <button type="button" class="scene-play" aria-label="3D animation unavailable" aria-pressed="false" disabled></button>
+              </div>
             </div>
           </div>
         </div>

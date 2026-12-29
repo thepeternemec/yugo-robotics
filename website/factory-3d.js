@@ -72,20 +72,28 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
   // Reserve space for the nearest table corner when the camera orbits upward.
   const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   let frameWidth = 26.4;
-  function frameCell() {
+  function frameCell(yaw, pitch) {
     const nearEdge = coupling?.layer.visible
-      ? 5.2 * Math.abs(Math.sin(azimuth)) + 2.95 * Math.cos(azimuth)
-      : 4.9 * Math.abs(Math.sin(azimuth)) + 2.57 * Math.cos(azimuth);
+      ? 5.2 * Math.abs(Math.sin(yaw)) + 2.95 * Math.cos(yaw)
+      : 4.9 * Math.abs(Math.sin(yaw)) + 2.57 * Math.cos(yaw);
     const drop = target.y + .42;
-    const bottom = drop * Math.cos(elevation) + nearEdge * Math.sin(elevation);
-    const depth = nearEdge * Math.cos(elevation) - drop * Math.sin(elevation);
+    const bottom = drop * Math.cos(pitch) + nearEdge * Math.sin(pitch);
+    const depth = nearEdge * Math.cos(pitch) - drop * Math.sin(pitch);
     return Math.max(19.8, frameWidth / camera.aspect, depth + bottom / (.93 * halfFov));
   }
+
+  // Orbit the physical camera during the homepage close-up. The manual
+  // orbit stays independent, so reverse scrolling restores the user's view.
+  const entrance = host.closest('.hero-camera');
   function cameraPose() {
-    const distance = lesson ? lesson.distance(camera.aspect,elevation,azimuth) : frameCell();
-    camera.position.set(target.x + Math.sin(azimuth) * Math.cos(elevation) * distance,
-      target.y + Math.sin(elevation) * distance,
-      target.z + Math.cos(azimuth) * Math.cos(elevation) * distance);
+    const progress = entrance && !motionReduced && !printing
+      ? THREE.MathUtils.smoothstep(window.scrollY, 0, window.innerHeight * .74) : 0;
+    const yaw = azimuth + .40 * progress;
+    const pitch = elevation + .07 * progress;
+    const distance = lesson ? lesson.distance(camera.aspect,pitch,yaw) : frameCell(yaw,pitch);
+    camera.position.set(target.x + Math.sin(yaw) * Math.cos(pitch) * distance,
+      target.y + Math.sin(pitch) * distance,
+      target.z + Math.cos(yaw) * Math.cos(pitch) * distance);
     camera.lookAt(target);
   }
 

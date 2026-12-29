@@ -178,7 +178,9 @@
   if (!('IntersectionObserver' in window)) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const active = new Set();
-  const landing = location.pathname === '/' || location.pathname === '/index.html';
+  const landing = !!document.querySelector('.hero-camera');
+  // The homepage stylesheet follows scroll position in supporting browsers.
+  if (landing && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: cover 30% cover 70%')) return;
   function reveal(node, delay = 0, distance = 22) {
     if (reduced.matches || !node.animate) return;
     const animation = node.animate([
@@ -189,7 +191,7 @@
     animation.finished.then(() => active.delete(animation), () => active.delete(animation));
   }
   if (landing) {
-    document.querySelectorAll('.hero-first, .hero-second, .hero-product, .hero-composio-inner .hero-actions')
+    document.querySelectorAll('.hero-first, .hero-second, .hero-highlight, .hero-product, .hero-composio-inner .hero-actions')
       .forEach((node, i) => reveal(node, i * 95));
   }
   const observer = new IntersectionObserver(entries => {

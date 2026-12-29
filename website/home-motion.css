@@ -1,0 +1,186 @@
+/* A normal two-column hero is the baseline, including print and reduced motion. */
+.hero-camera { display: contents; }
+
+@keyframes hero-approach {
+  0% { transform: translateX(0) scale(1); }
+  46%, 55% { transform: translateX(-33.6%) scale(var(--close-up)); }
+  100% { transform: translateX(-33.6%) scale(1); }
+}
+@keyframes hero-depart {
+  from { transform: none; opacity: 1; }
+  to { transform: translate(-11%, -36svh) scale(.88); opacity: 0; }
+}
+@keyframes handheld-approach {
+  0% { transform: translateY(3%) scale(1); }
+  42% { transform: none; }
+  67% { transform: scale(1.04); }
+  100% { transform: translateY(8%) scale(1); }
+}
+@keyframes copy-arrive {
+  from { opacity: .14; transform: translateY(44px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lesson-tilt {
+  from { opacity: .3; transform: perspective(1400px) translate(6%, 45px) rotateY(-12deg) scale(.87); }
+  to { opacity: 1; transform: perspective(1400px) translate(0) rotateY(0) scale(1); }
+}
+@keyframes panel-open {
+  from { transform: perspective(1500px) rotateX(10deg) scale(.86); }
+  to { transform: perspective(1500px) rotateX(0) scale(1); }
+}
+@keyframes study-zoom {
+  0% { transform: scale(.79); border-radius: 48px; }
+  37%, 66% { transform: scale(1); border-radius: 16px; }
+  100% { transform: scale(.86); border-radius: 40px; }
+}
+@keyframes arc-depth {
+  0% { transform: translateY(14%) scale(1.19); }
+  47%, 57% { transform: none; }
+  100% { transform: translateY(-12%) scale(1.12); }
+}
+@keyframes metric-focus {
+  from { opacity: .2; transform: translateY(24px) scale(1.32); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stage-depth {
+  0% { transform: translateY(10%) scale(.84); }
+  45%, 60% { transform: none; }
+  100% { transform: translateY(-9%) scale(1.06); }
+}
+@keyframes close-in {
+  from { transform: scale(.85); border-radius: 40px; }
+  to { transform: scale(1); border-radius: 0; }
+}
+
+@supports (animation-timeline: view()) and (animation-range: cover 30% cover 70%) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* Use separate layers for the initial title reveal and scroll transforms. */
+    .hero-stage .hero-composio-inner > h1,
+    .hero-stage .factory-fallback,
+    #technology .cx-feature-window { animation: none; }
+    .hero-stage h1 > span {
+      animation: yugo-rise-in .85s cubic-bezier(.16,1,.3,1) backwards;
+    }
+    .hero-stage h1 > span:nth-child(2) { animation-delay: 65ms; }
+    .hero-stage h1 > span:last-child { animation-delay: 130ms; }
+    .hero-stage .hero-composio-inner > p { animation-delay: 195ms; }
+    .hero-stage .hero-composio-inner > .hero-actions { animation-delay: 255ms; }
+
+    /* Entry ranges end while the reader still has most of the viewport ahead. */
+    .lesson-copy, .section-heading > :is(h2, p, .section-index), .cx-feature-copy,
+    .cx-integration-grid > div, .origin-grid > article, #questions > h2, .faq-list details {
+      animation: copy-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 27%;
+    }
+    .section-heading > p,
+    :is(.cx-integration-grid, .origin-grid) > :nth-child(3n+2) {
+      animation-range: entry 0% cover 31%;
+    }
+    :is(.cx-integration-grid, .origin-grid) > :nth-child(3n) {
+      animation-range: entry 0% cover 35%;
+    }
+    .lesson-preview {
+      animation: lesson-tilt ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    .cx-demo, .motion-chart, .cx-feature-stage {
+      animation: panel-open ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+      transform-origin: 50% 35%;
+    }
+    .skill-study {
+      view-timeline-name: --study;
+      animation: study-zoom ease-in-out both;
+      animation-timeline: view();
+    }
+    .skill-study svg {
+      animation: arc-depth linear both;
+      animation-timeline: --study;
+    }
+    #performance .section-heading h2 {
+      transform-origin: left center;
+      animation: metric-focus ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    #technology .cx-feature-stage { view-timeline-name: --feature; }
+    #technology .cx-feature-window {
+      animation: stage-depth ease-in-out both;
+      animation-timeline: --feature;
+    }
+    .cx-final-inner {
+      view-timeline-name: --closing;
+      animation: close-in ease-in-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    .cx-final-inner > h2, .cx-final-inner > p, .cx-final-inner > .hero-actions {
+      animation: copy-arrive ease-out both;
+      animation-timeline: --closing;
+      animation-range: entry 0% cover 30%;
+    }
+  }
+
+  /* Only the camera stays put. The copy and links scroll normally past it. */
+  @media screen and (prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 640px) {
+    .hero.hero-composio {
+      --bar: 77px;
+      --stage-height: min(100svh - var(--bar), 990px);
+      --close-up: 1.4;
+      display: block;
+      overflow: clip;
+    }
+    .hero .hero-stage { align-items: start; padding-block: 0; }
+    .hero-stage .hero-composio-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: var(--stage-height);
+      margin-bottom: 60svh;
+      transform-origin: left center;
+      animation: hero-depart ease-in both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 40svh;
+    }
+    .hero-stage .hero-composio-inner:has(:focus-visible) {
+      opacity: 1 !important;
+    }
+    .hero-camera {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      height: var(--stage-height);
+      position: sticky;
+      top: var(--bar);
+    }
+    .hero-camera .hero-cell {
+      animation: hero-approach cubic-bezier(.42,0,.26,1) both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 120svh;
+    }
+    @media (max-width: 940px) { .hero.hero-composio { --bar: 65px; } }
+    @media (min-aspect-ratio: 5/3) { .hero.hero-composio { --close-up: 1.23; } }
+    @media (min-aspect-ratio: 19/10) { .hero.hero-composio { --close-up: 1.13; } }
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+    .hero.hero-composio { overflow: clip; }
+    .hero-stage .hero-cell .scene-play { right: clamp(16px, 4vw, 25px); }
+    .hero-stage .hero-cell {
+      width: min(100vw, 640px);
+      animation: handheld-approach ease-in-out both;
+      animation-timeline: view();
+    }
+    .hero-stage .hero-composio-inner {
+      animation: mobile-depart ease-in both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes mobile-depart { to { opacity: .18; transform: translateY(32px) scale(.93); } }
+  }
+}
