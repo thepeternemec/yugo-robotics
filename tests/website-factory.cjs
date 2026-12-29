@@ -131,9 +131,9 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.waitForSelector('.hero [data-render="ready"]');
     await page.locator('.hero .factory-viewport').screenshot({path:path.join(artifacts,'factory-restored.png')});
     assert.ok((await snapshot(page)).triangles>20000);
-    // Menu, use-case cards, brief dialog, and pitch remain independent of the new renderer.
-    assert.equal(await page.locator('#applications .task-grid details:has(summary svg)').count(),12);
-    assert.equal(await page.locator('#applications canvas, #application-illustration').count(),0);
+    // Menu, changeover examples, brief dialog, and pitch remain independent of the new renderer.
+    assert.equal(await page.locator('#applications article.changeover-example svg[aria-hidden="true"]:visible').count(),3);
+    assert.equal(await page.locator('#applications canvas, #applications details').count(),0);
     await page.locator('[data-open-brief]').first().click();assert.equal(await page.locator('dialog').evaluate(el=>el.open),true);
     await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').evaluate(el=>el.open),false);
     await page.goto(url+'/pitch/');assert.equal(await page.locator('.pitch-page .factory-scene').count()>0,true);
@@ -161,7 +161,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     console.log('Mobile rendering:',await mobile.locator('.hero-cell').evaluate(el=>el.factorySnapshot()));await mobileContext.close();
     assert.deepEqual(errors,[],'No uncaught page exceptions');
     assert.ok(requests.every(request=>request.startsWith(url)),'No remote runtime dependencies');
-    console.log('PASS: responsive rendering, controls, pause/resume, reduced motion, offscreen/visibility/print suspension, GPU restoration, no-JS/no-WebGL/module-failure fallback, use-case cards, pitch, and mobile animation.');
+    console.log('PASS: responsive rendering, controls, pause/resume, reduced motion, offscreen/visibility/print suspension, GPU restoration, no-JS/no-WebGL/module-failure fallback, changeover examples, pitch, and mobile animation.');
     console.log('Artifacts:',artifacts);
   } catch(error) {
     console.error('Page exceptions:',errors);

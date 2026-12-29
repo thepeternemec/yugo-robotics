@@ -22,6 +22,36 @@ const server = http.createServer((request, response) => {
   fs.createReadStream(file).pipe(response);
 });
 const activeStep = page => page.locator('[data-step][aria-selected="true"]').getAttribute('data-step');
+
+async function checkChangeovers(page) {
+  const section = page.locator('#applications');
+  assert.equal(await section.locator('canvas, details, button[aria-expanded]').count(), 0);
+  const examples = section.locator('article.changeover-example');
+  assert.equal(await examples.count(), 3);
+  const products = section.locator('fieldset input[type="radio"][name="product"]');
+  assert.deepEqual(await products.evaluateAll(inputs => inputs.map(input => input.value)), ['a', 'b']);
+  const checkProduct = async value => {
+    assert.equal(await section.locator('input[name="product"]:checked').inputValue(), value);
+    for (const example of await examples.all()) {
+      assert.match(await example.locator('h3:visible').innerText(), /\S/);
+      assert.match(await example.locator('p:visible').innerText(), /\S/);
+      assert.ok(await example.locator('svg[aria-hidden="true"]').isVisible());
+    }
+    const previous = value === 'a' ? 'b' : 'a';
+    for (const example of await examples.all()) {
+      await example.locator('svg .variant-' + previous).waitFor({state: 'hidden'});
+      assert.ok(await example.locator('svg .variant-' + value).isVisible());
+      assert.ok(await example.locator('p .variant-' + value).isVisible());
+      assert.ok(await example.locator('p .variant-' + previous).isHidden());
+    }
+  };
+  await checkProduct('a');
+  await products.first().press('ArrowRight');
+  await checkProduct('b');
+  await products.last().press('ArrowLeft');
+  await checkProduct('a');
+}
+
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const url = process.env.SITE_URL || `http://127.0.0.1:${server.address().port}/`;
@@ -60,35 +90,12 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     const first = await page.locator('[data-hero-rotator]').innerText();
     await page.waitForFunction(text => document.querySelector('[data-hero-rotator]').innerText !== text, first, {timeout: 6000});
 
-    // Individual task disclosures and the expand/collapse-all control.
-    const applications = page.locator('#applications');
-    assert.match(await applications.innerText(), /2030/);
-    assert.ok((await applications.innerText()).includes('We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking.'));
-    assert.ok(await applications.locator('a[href="/technology#sketch"]').isVisible());
-    assert.equal(await applications.locator('canvas, .sketch-pad, .factory-fallback, input[type=radio]').count(), 0);
-    const tasks = applications.locator('.task-grid details');
-    const toggleTasks = applications.locator('button[data-toggle-tasks]');
-    assert.equal(await tasks.count(), 12);
-    assert.ok(await tasks.evaluateAll(items => items.every(item =>
-      item.querySelector('summary svg') && item.querySelector('summary').innerText.trim() && item.querySelector('p')?.textContent.trim()
-    )), 'Each task has an icon, title and description');
-    const checkOpenTasks = async count => {
-      assert.equal(await applications.locator('.task-grid details[open]').count(), count);
-      await applications.locator(`button[data-toggle-tasks][aria-expanded="${count === 12}"]`).waitFor();
-    };
-    const summary = tasks.first().locator('summary');
-    await checkOpenTasks(0);
-    await summary.click();
-    await checkOpenTasks(1);
-    assert.ok(await tasks.first().locator('p').isVisible());
-    await toggleTasks.click();
-    await checkOpenTasks(12);
-    await summary.press('Enter');
-    await checkOpenTasks(11);
-    await summary.press('Enter');
-    await checkOpenTasks(12);
-    await toggleTasks.click();
-    await checkOpenTasks(0);
+    const heading = page.locator('#applications .section-heading');
+    assert.match(await heading.innerText(), /2030/);
+    assert.match(await heading.locator('h2').textContent(), /New products\.\s+Same robots\./);
+    assert.ok((await heading.locator('p').innerText()).includes('We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking.'));
+    assert.ok(await heading.locator('a[href="/technology#sketch"]').isVisible());
+    await checkChangeovers(page);
 
     // Six-step workflow and keyboard navigation.
     const workflow = [
@@ -225,7 +232,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     // Reduced motion keeps a still 3D view and disables the motion control.
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
-    assert.ok(await toggleTasks.isVisible());
+    assert.ok(await page.locator('#applications fieldset').isVisible());
     await lesson.locator('[value="color"]').check();
     const colors = await arrangement();
     assert.ok(colors.slice(0,4).every(part => part.startsWith('blue')));
@@ -248,17 +255,12 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.ok(await fallback.locator('[data-result="color"]').isHidden());
     await fallback.locator('[data-result="shape"] img').evaluate(img => img.decode());
     assert.ok(await fallback.locator('[data-top-view]').isHidden());
-    const staticTasks = fallback.locator('#applications .task-grid details');
-    assert.equal(await staticTasks.count(), 12);
-    assert.ok(await fallback.locator('#applications button[data-toggle-tasks]').isHidden());
-    await staticTasks.first().locator('summary').click();
-    assert.ok(await staticTasks.first().locator('p').isVisible());
-    assert.ok(await staticTasks.nth(1).locator('p').isHidden());
+    await checkChangeovers(fallback);
     await noJs.close();
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, task grid, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
+    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, product changeovers, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

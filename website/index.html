@@ -74,8 +74,7 @@
     <script type="module" src="/factory-3d.js?v=motion-lab-2"></script>
     <script type="module" src="/lesson-3d.js?v=1"></script>
     <link rel="stylesheet" href="/studio.css?v=tasks-1" />
-    <link rel="stylesheet" href="/industries.css?v=tasks-1" />
-    <script type="module" src="/industries.js?v=tasks-1"></script>
+    <link rel="stylesheet" href="/industries.css?v=housing-1" />
     <noscript
       ><style>
         .menu-toggle,
@@ -340,127 +339,146 @@
             <h2 id="industries-title">New products. <em>Same robots.</em></h2>
             <p>We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking. <a href="/technology#sketch">Draw a robot path <span aria-hidden="true">↗</span></a></p>
           </div>
-          <div class="task-panel" data-reveal>
-            <div class="task-heading">
+          <div class="changeover" data-reveal>
+            <fieldset class="changeover-switch">
+              <legend>Change the housing</legend>
               <div>
-                <h3 id="tasks-title">Industrial applications</h3>
-                <p>Choose a task to see how it could adapt.</p>
+                <label><input type="radio" name="product" value="a" checked><span>Round</span></label>
+                <label><input type="radio" name="product" value="b"><span>Rectangular</span></label>
               </div>
-              <button type="button" data-toggle-tasks aria-expanded="false" aria-controls="task-list" hidden>
-                <span>Expand all</span>
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-              </button>
+            </fieldset>
+
+            <!-- Shared geometry keeps the same housing in all three operations. -->
+            <svg class="changeover-defs" width="0" height="0" aria-hidden="true">
+              <defs>
+                <linearGradient id="case-wall">
+                  <stop stop-color="#98a7be"/><stop offset=".08" stop-color="#c5cee0"/>
+                  <stop offset=".26" stop-color="#f8faff"/><stop offset=".42" stop-color="#dfe6f3"/>
+                  <stop offset=".76" stop-color="#b3bfd5"/><stop offset=".96" stop-color="#8f9fb9"/><stop offset="1" stop-color="#adbbd1"/>
+                </linearGradient>
+                <linearGradient id="case-top" x2=".28" y2="1">
+                  <stop stop-color="#e4ebf9"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#f6f9ff"/>
+                </linearGradient>
+                <linearGradient id="case-inset" x2=".18" y2="1">
+                  <stop stop-color="#98a8c4"/><stop offset=".32" stop-color="#d3ddf0"/><stop offset=".95" stop-color="#eef3fc"/>
+                </linearGradient>
+                <linearGradient id="case-blue">
+                  <stop stop-color="#1539d0"/><stop offset=".25" stop-color="#528eff"/>
+                  <stop offset=".56" stop-color="#204cf6"/><stop offset="1" stop-color="#0925ad"/>
+                </linearGradient>
+                <filter id="case-blur" x="-35%" y="-80%" width="170%" height="260%">
+                  <feGaussianBlur stdDeviation="9"/>
+                </filter>
+                <ellipse id="round-face" rx="112" ry="67.2"/>
+                <rect id="long-face" x="-114" y="-71" width="228" height="142" rx="26" transform="matrix(.866 -.3 .5 .52 0 0)"/>
+                <g id="round-body">
+                  <path fill="url(#case-wall)" d="M-112 0v36a112 67.2 0 0 0 224 0V0Z"/>
+                  <use href="#round-face" fill="url(#case-top)" stroke="#fff" stroke-width="1.5"/>
+                </g>
+                <g id="long-body">
+                  <path fill="url(#case-wall)" d="M-124.71 3v36q0 4 3.48 7.8l45 46.8a26 15.6 0 0 0 35.52 5.7l152.42-52.8a26 15.6 0 0 0 13-13.5V-3Z"/>
+                  <use href="#long-face" fill="url(#case-top)" stroke="#fff" stroke-width="1.5"/>
+                </g>
+                <g id="case-mark" transform="matrix(1.3 -.45 .75 .78 -29 -5)" fill="#b3c1dc">
+                  <path d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"/>
+                </g>
+                <g id="round-lid">
+                  <use href="#round-body"/>
+                  <path d="M-112 10a112 67.2 0 0 0 224 0" fill="none" stroke="url(#case-blue)" stroke-width="4"/>
+                  <use href="#case-mark"/>
+                </g>
+                <g id="long-lid">
+                  <use href="#long-body"/>
+                  <path d="M-124.71 13q0 4 3.48 7.8l45 46.8a26 15.6 0 0 0 35.52 5.7l152.42-52.8a26 15.6 0 0 0 13-13.5" fill="none" stroke="url(#case-blue)" stroke-width="4"/>
+                  <use href="#case-mark"/>
+                </g>
+                <g id="case-screw">
+                  <ellipse rx="9" ry="5.4" cy="1" fill="#435374" stroke="#c3cee2" stroke-width="3"/>
+                  <path d="M0 0v-20" stroke="#204cf6" stroke-dasharray="3 2" stroke-width="1.6"/>
+                  <path d="M-5-35v17q5 4 10 0v-17" fill="url(#case-wall)"/>
+                  <path d="M-5-29l10 2m-10 2 10 2m-10 2 10 2" stroke="#63789b"/>
+                  <path d="M-12-40v9a12 7 0 0 0 24 0v-9" fill="url(#case-blue)"/>
+                  <ellipse cy="-40" rx="12" ry="7" fill="#3868ff" stroke="#a9cbff"/>
+                  <path d="M-6-40l3-3h6l3 3-3 3h-6Z" fill="#0b278e"/>
+                </g>
+                <rect id="tray-face" x="-114" y="-100" width="228" height="200" rx="26" transform="matrix(.866 -.3 .5 .52 0 0)"/>
+                <g id="packing-tray">
+                  <use class="case-shadow" href="#tray-face" y="34"/>
+                  <path fill="url(#case-wall)" d="M-139.21-12.08v24q0 4 3.48 7.8l74 76.96a26 15.6 0 0 0 35.52 5.7l152.42-52.8a26 15.6 0 0 0 13-13.5v-24Z"/>
+                  <use href="#tray-face" fill="url(#case-top)" stroke="#fff" stroke-width="1.5"/>
+                  <use href="#tray-face" transform="scale(.92 .91)" fill="url(#case-inset)" stroke="#d4dfef" stroke-width="2"/>
+                </g>
+              </defs>
+            </svg>
+
+            <div class="changeover-line" aria-live="polite">
+              <article class="changeover-example">
+                <svg viewBox="0 0 360 252" aria-hidden="true">
+                  <g transform="translate(180 107)">
+                    <g class="variant-a">
+                      <use class="case-shadow" href="#round-face" y="46"/>
+                      <use href="#round-body"/>
+                      <use href="#round-face" transform="scale(.73)" fill="url(#case-inset)"/>
+                      <ellipse class="case-bead" rx="97" ry="58.2" pathLength="1"/>
+                    </g>
+                    <g class="variant-b">
+                      <use class="case-shadow" href="#long-face" y="46"/>
+                      <use href="#long-body"/>
+                      <rect x="-84" y="-41" width="168" height="82" rx="12" transform="matrix(.866 -.3 .5 .52 0 0)" fill="url(#case-inset)"/>
+                      <rect class="case-bead" x="-99" y="-56" width="198" height="112" rx="18" transform="matrix(.866 -.3 .5 .52 0 0)" pathLength="1"/>
+                    </g>
+                  </g>
+                </svg>
+                <h3>Dispensing</h3>
+                <p><span class="variant-a">Lay a continuous bead of sealant around the circular rim.</span><span class="variant-b">Follow the longer edges and slow down at each rounded corner.</span></p>
+              </article>
+              <article class="changeover-example">
+                <svg viewBox="0 0 360 252" aria-hidden="true">
+                  <g transform="translate(180 117)">
+                    <g class="variant-a">
+                      <use class="case-shadow" href="#round-face" y="46"/>
+                      <use href="#round-lid"/>
+                      <g class="case-screws">
+                        <use href="#case-screw" x="48" y="-41"/>
+                        <use href="#case-screw" x="-81" y="-5"/>
+                        <use href="#case-screw" x="34" y="45"/>
+                      </g>
+                    </g>
+                    <g class="variant-b">
+                      <use class="case-shadow" href="#long-face" y="46"/>
+                      <use href="#long-lid"/>
+                      <g class="case-screws">
+                        <use href="#case-screw" x="51" y="-49"/>
+                        <use href="#case-screw" x="-96" y="2"/>
+                        <use href="#case-screw" x="96" y="-2"/>
+                        <use href="#case-screw" x="-51" y="49"/>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+                <h3>Fastening</h3>
+                <p><span class="variant-a">Tighten three screws spaced evenly around the lid.</span><span class="variant-b">Move to four corner screws and tighten opposite pairs in turn.</span></p>
+              </article>
+              <article class="changeover-example">
+                <svg viewBox="0 0 360 252" aria-hidden="true">
+                  <g transform="translate(180 113)">
+                    <use href="#packing-tray"/>
+                    <g class="variant-a">
+                      <use href="#round-lid" transform="translate(21 -45) scale(.34)"/>
+                      <use href="#round-lid" transform="translate(-64 -16) scale(.34)"/>
+                      <use href="#round-lid" transform="translate(64 -1) scale(.34)"/>
+                      <use href="#round-lid" transform="translate(-21 29) scale(.34)"/>
+                    </g>
+                    <g class="variant-b">
+                      <use href="#long-lid" transform="translate(-22 -38) scale(.56)"/>
+                      <use href="#long-lid" transform="translate(22 6) scale(.56)"/>
+                    </g>
+                  </g>
+                </svg>
+                <h3>Packing</h3>
+                <p><span class="variant-a">Place four finished units in a tray, two per row.</span><span class="variant-b">Fit two wider units in the same tray by changing the spacing.</span></p>
+              </article>
             </div>
-            <ul id="task-list" class="task-grid" aria-labelledby="tasks-title">
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 4h26v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM13 13v5l2 2h6l2-2v-5M18 20v4M12 32v-3h12v3M14 29v-2h8v2M3 32h30"/></svg>
-                    Assembly
-                  </summary>
-                  <p>Fit a second bearing size by adapting the grip and insertion depth.</p>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="24" y="3" width="8" height="29" rx="1"/><path d="M24 6H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h19M7 12v11a2 2 0 0 0 2 2h4V12m0 7h4v4h-4m4-2h4m-1-2v4M3 32h21"/></svg>
-                    Machine tending
-                  </summary>
-                  <p>Load a longer shaft into the same lathe by changing where the gripper holds it.</p>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 19v-5a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v5M10 10l2-6h12l2 6M4 32h28"/><rect x="10" y="14" width="16" height="13" rx="2"/><path d="M16 14v6l2-1.5 2 1.5v-6"/></svg>
-                    Pick and place
-                  </summary>
-                  <p>Move parts into a redesigned tray by updating the destination slots.</p>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M26 16a10 10 0 1 1-6-10M12 15l4 4L29 6M3 31h30M8 28v3m5-2v2m5-3v3m5-2v2m5-3v3"/></svg>
-                    Quality inspection
-                  </summary>
-                  <p>Check a revised housing for missing screws using the new hole positions.</p>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="17" width="13" height="11" rx="2"/><rect x="20" y="17" width="13" height="11" rx="2"/><rect x="11.5" y="3" width="13" height="11" rx="2"/><path d="M16.5 3v4h3V3M8 17v4h3v-4m14 0v4h3v-4M3 32h30"/></svg>
-                    Palletizing
-                  </summary>
-                  <p>Build a new stacking pattern when a customer changes the carton size.</p>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 32h28M8 32v-4h21v4M31 12l-9 4 3 6 6-2zM22 17l-5 2 2 4 5-2m-6 1-4 3M5 10l5 4m1-10 2 7m6-6-1 4M3 18l5 1m5-2h.1M8 23h.1"/></svg>
-                    Welding
-                  </summary>
-                  <p>Follow a revised seam on the next version of a sheet metal bracket.</p>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="13" cy="21" r="8"/><circle cx="13" cy="21" r="4"/><path d="M17 14l9-8 6 6-11 11M22 10l6 6M4 32h28M7 3v7M3.5 6.5h7M14 8v3m-1.5-1.5h3"/></svg>
-                    Surface finishing
-                  </summary>
-                  <p>Adapt a polishing pass to the curves of a new blade profile.</p>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 12l14 7 14-7-14-7zM4 12v13l14 7 14-7V12M18 19v13M11 8.5l14 7V21M25 8.5l-14 7"/></svg>
-                    Kitting
-                  </summary>
-                  <p>Prepare different product kits from the same bins by changing the parts list.</p>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M19 4l13 9M24 7l2-4m-4 3-4 6 9 6 4-6M18 12l-7 10 7 5 7-10M12 23l-3 3 4 3 3-3M11 28l-2 3M4 32h28"/></svg>
-                    Dispensing
-                  </summary>
-                  <p>Trace a new sealant path when the outline of an enclosure changes.</p>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M12 3h12v15l-3 4h-6l-3-4zM12 8h12m-12 8h12M18 22v5M9 32v-2h18v2M4 32h28M15 30v-3h6v3m6-19q6 2 1 7m0-4v4h4"/></svg>
-                    Fastening
-                  </summary>
-                  <p>Reuse a fastening sequence on a cover with a different bolt pattern.</p>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 4h8m-7 0v20a3 3 0 0 0 6 0V4M21 4h8m-7 0v20a3 3 0 0 0 6 0V4M8 13h6m8 5h6M3 32h30M5 32V16h3m6 0h8m6 0h3v16"/></svg>
-                    Lab automation
-                  </summary>
-                  <p>Switch vial formats between batches by changing the grip and rack positions.</p>
-                </details>
-              </li>
-              <li>
-                <details>
-                  <summary>
-                    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 12V6a2 2 0 0 1 2-2h6m12 0h6a2 2 0 0 1 2 2v6m0 12v6a2 2 0 0 1-2 2h-6m-12 0H6a2 2 0 0 1-2-2v-6M3 18q15-20 30 0-15 20-30 0z"/><circle cx="18" cy="18" r="5"/></svg>
-                    Machine vision
-                  </summary>
-                  <p>Locate a part in a new orientation and guide the gripper to its pickup point.</p>
-                </details>
-              </li>
-            </ul>
           </div>
         </section>
 
