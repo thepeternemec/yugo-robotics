@@ -1,32 +1,51 @@
 .partner-options {
-  padding-block: var(--space);
-  background: var(--panel);
-  border-top: 1px solid var(--line);
-}
-.partner-options .t-frame {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
   gap: 7%;
+  padding-bottom: var(--space);
 }
 .partner-options article {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
-#main .partner-options h2 { font-size: clamp(29px, 2.8vw, 40px); }
-.partner-options p {
+.partner-options article::before {
+  content: "";
+  width: 100%;
+  height: 1px;
+  margin-bottom: clamp(24px, 2.5vw, 40px);
+  background: var(--line);
+  transform-origin: left;
+}
+#main .partner-options h2 { font-size: clamp(30px, 2.8vw, 40px); }
+.partner-options p:not(.t-label) {
   max-width: 46ch;
-  margin-block: 18px 26px;
+  margin-block: 16px 18px;
   color: var(--text);
   font-size: var(--body-size);
   line-height: 1.56;
   letter-spacing: -.016em;
   text-wrap: pretty;
 }
-.partner-options button { margin-top: auto; }
+.partner-options button {
+  margin-top: auto;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
 @media (max-width: 900px) {
-  .partner-options { padding-block: 46px; }
-  .partner-options .t-frame { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .partner-options article + article { padding-top: 36px; border-top: 1px solid var(--line); }
-  .partner-options p { max-width: 60ch; margin-block: 12px 20px; }
+  .partner-options { grid-template-columns: 1fr; gap: 34px; padding-bottom: 48px; }
+  .partner-options p:not(.t-label) { max-width: 60ch; margin-block: 12px; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 55%) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .partner-options article { view-timeline-name: --option; }
+    .partner-options article::before {
+      animation: partner-rule linear both;
+      animation-timeline: --option;
+      animation-range: entry 0% cover 50%;
+    }
+    @keyframes partner-rule { from { transform: scaleX(.24); } to { transform: scaleX(1); } }
+  }
 }

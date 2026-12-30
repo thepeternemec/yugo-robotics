@@ -53,11 +53,16 @@ const server = http.createServer((request, response) => {
       await page.setViewportSize({width,height:900});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width);
     }
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.reload();
+    await page.locator('article[data-reveal]').last().scrollIntoViewIfNeeded();
+    assert.equal(await main.evaluate(el => el.getAnimations({subtree:true})
+      .filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length), 0);
     const fallback = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:900}});
     await fallback.goto(partners);
     assert.ok(await fallback.locator('main a[href="mailto:contact@yugorobotics.com"]').isVisible());
     assert.equal(await fallback.locator('main [data-partner]:visible').count(), 0);
     assert.deepEqual(errors, []);
-    console.log('PASS: Dark text-only Partners page, contact prompts, responsive layout and no-JS email fallback.');
+    console.log('PASS: Dark text-only Partners page, contact prompts, responsive layout, reduced motion and no-JS email fallback.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

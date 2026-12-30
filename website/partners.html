@@ -59,7 +59,6 @@
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
-    <link rel="stylesheet" href="/partners.css?v=type-2" />
     <noscript
       ><style>
         .menu-toggle,
@@ -97,9 +96,10 @@
     >
     <script src="/site.js?v=inquiry-3" defer></script>
     <script src="/partners.js?v=1" defer></script>
-    <link rel="stylesheet" href="/editorial-dark.css?v=type-2" />
+    <link rel="stylesheet" href="/editorial-dark.css?v=company-1" />
     <link rel="stylesheet" href="/chrome.css?v=1" />
-    <link rel="stylesheet" href="/halftone.css?v=portraits-2" />
+    <link rel="stylesheet" href="/halftone.css?v=people-1" />
+    <link rel="stylesheet" href="/partners.css?v=company-1" />
   </head>
   <body class="landing-page partners-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -129,34 +129,35 @@
 <!-- site-header:end -->
 
     <main id="main">
-      <header class="editorial-intro t-frame">
+      <header class="editorial-intro company-intro t-frame">
         <div>
           <p class="t-label">Partnerships</p>
-          <h1>Partner with<br><em>Yugo Robotics.</em></h1>
+          <h1><span>Partner with</span> <em>Yugo Robotics.</em></h1>
         </div>
         <div>
-          <p class="stack-lead">We’re looking for our first partners to test how quickly existing robots can learn new tasks, <strong>entirely on premises.</strong></p>
+          <p class="stack-lead">We’re looking for our first partners to test how quickly teams can teach existing robots new tasks, <strong>entirely on premises.</strong></p>
           <div class="stack-actions">
+            <button type="button" class="button hero-primary" data-open-contact>Get in touch <span aria-hidden="true">↗</span></button>
             <a class="t-link" href="/technology">How Yugo works <span aria-hidden="true">↗</span></a>
             <noscript><a class="t-link" href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a></noscript>
           </div>
         </div>
       </header>
 
-      <div class="partner-options">
-        <div class="t-frame">
-          <article>
-            <h2>For manufacturers</h2>
-            <p>Choose a changeover that slows your line. We’ll measure how much setup time you could save by reusing a robot skill.</p>
-            <button type="button" class="button" data-open-contact data-partner="manufacturer">Discuss a changeover <span aria-hidden="true">↗</span></button>
-          </article>
-          <article>
-            <h2>For integrators</h2>
-            <p>Bring a skill that works on one robot. We’ll adapt it to a different brand and see how much code your team can reuse.</p>
-            <button type="button" class="button" data-open-contact data-partner="integrator">Discuss an integration <span aria-hidden="true">↗</span></button>
-          </article>
-        </div>
-      </div>
+      <section class="partner-options t-frame" aria-label="Partnership opportunities">
+        <article data-reveal>
+          <p class="t-label">01 / Manufacturers</p>
+          <h2>Shorter changeovers.</h2>
+          <p>Choose a product change that slows your line. We’ll compare your usual setup time with the time it takes to adapt an existing robot skill.</p>
+          <button type="button" class="t-link" data-open-contact data-partner="manufacturer">Discuss a changeover <span aria-hidden="true">↗</span></button>
+        </article>
+        <article data-reveal>
+          <p class="t-label">02 / Integrators</p>
+          <h2>One skill across brands.</h2>
+          <p>Bring a skill that works on one robot. We’ll adapt it to a different brand and measure how much code your team can reuse.</p>
+          <button type="button" class="t-link" data-open-contact data-partner="integrator">Discuss an integration <span aria-hidden="true">↗</span></button>
+        </article>
+      </section>
     </main>
 
     <!-- site-footer:start -->
