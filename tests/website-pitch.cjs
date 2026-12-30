@@ -93,8 +93,10 @@ async function checkJobs(page, {animated = false} = {}) {
     assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Mission');
     assert.equal(await page.locator('.deck-overview a').count(), 14);
     assert.match(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
-    assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '700');
-    assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /JetBrains/);
+    assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '440');
+    assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
+    assert.equal(await page.locator('#vision').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(3, 4, 5)');
+    assert.ok(await page.locator('#vision .motion-field path').count() > 0);
     assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
     const studio = page.locator('.slide:not([hidden]) [data-factory-scene]');
     assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => i.getAttribute('src'))), ['/assets/arm-duet.webp', '/assets/arm-motion.webp']);

@@ -30,7 +30,6 @@ function closeOverview() {
 function showSlide(index, updateHash = true) {
   current = Math.max(0, Math.min(slides.length - 1, index));
   const active = slides[current];
-  document.body.classList.toggle('deck-dark', active.matches('#next, #milestones'));
   // Keep the same WebGL context, camera and play state between the cover and product slides.
   const slot = active.querySelector('.studio-slot');
   if (slot && studio.parentElement !== slot) {

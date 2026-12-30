@@ -82,6 +82,8 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
   // Orbit the physical camera during the homepage close-up. The manual
   // orbit stays independent, so reverse scrolling restores the user's view.
   const entrance = host.closest('.hero-camera');
+  const presentation = host.hasAttribute('data-pitch-studies');
+  const darkStage = Boolean(entrance) || presentation;
   function cameraPose() {
     const progress = entrance && !motionReduced && !printing
       ? THREE.MathUtils.smoothstep(window.scrollY, 0, window.innerHeight * .74) : 0;
@@ -120,9 +122,9 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
   }
   let environment = buildEnvironment();
   scene.environment = environment.texture;
-  // Cool edge lights separate the graphite links from the homepage stage.
-  const daylight = entrance ? { environment: 1.26, key: 3.7, rim: 7.5 } : { environment: .78, key: 2.45, rim: 4.1 };
-  if (entrance) {
+  // Cool edge lights separate the graphite links on dark stages.
+  const daylight = darkStage ? { environment: 1.26, key: 3.7, rim: 7.5 } : { environment: .78, key: 2.45, rim: 4.1 };
+  if (darkStage) {
     const strip = new THREE.DirectionalLight('#629fff', 7);
     strip.position.set(-6, 2, -3);
     scene.add(strip);
@@ -255,10 +257,10 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
           void main(){
             float age=fract(progress-distanceAlong+1.);
             float strength=1.-smoothstep(.05,.56,age);
-            gl_FragColor=vec4(.13,.31,1.,.17+.83*strength);
+            gl_FragColor=vec4(mix(vec3(.18,.34,1.),vec3(.54,.87,1.),strength),.4+.6*strength);
           }`
       });
-      const trace = mesh(motionLayer,new THREE.TubeGeometry(path,180,.024,6,true),ink);
+      const trace = mesh(motionLayer,new THREE.TubeGeometry(path,180,.036,8,true),ink);
       trace.castShadow=trace.receiveShadow=false;
       const tool=new V(), pose=side<0 ? left : right;
       return progress=>{
@@ -280,10 +282,9 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
   const lesson=skills?.createSkills({host,scene,target,left,right,group,mesh,box,material,graphite,carbon,plate});
   // The pitch reuses the same joints and WebGL context for the opening
   // duet and the mirrored Python example. Only the trails need two layers.
-  const presentation = host.hasAttribute('data-pitch-studies');
   if (!lesson) mountArms();
   const ribbons = duet && group(scene);
-  const dance = duet?.createDuet(ribbons,left,right,Boolean(entrance));
+  const dance = duet?.createDuet(ribbons,left,right,darkStage);
   const mirror = !lesson && (!duet || presentation) ? mirrorStudy() : null;
   let start, duration, study;
   function selectStudy() {
