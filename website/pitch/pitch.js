@@ -1,7 +1,7 @@
 const speakerNotes = {
-  vision: "Watch the left arm lay a gasket on one pump, retract its nozzle and use its vacuum cups to fit a cover on the next. The right arm fastens four screws in parallel. Yugo helps factories teach new and existing arms multiple tasks on site.",
+  vision: "Yugo makes industrial robots easy to reprogram. These two arms trace different paths and come back into sync. We help teams teach new tasks across robot brands, entirely on premises.",
   problem: "Customer interviews changed our focus. If a robot already does one job well, the plant leaves it alone. The opening comes when the plant needs a second job or a new arm. Automotive teams also told us they cannot depend on cloud AI.",
-  solution: "An engineer describes what should change. Yugo adapts a skill in Python, keeping the original program available. The team tests the change on site before approving it for the controller.",
+  solution: "The same arm can take a welding torch, a paint nozzle or a gripper. Choose a job to hold that simulation on screen. Yugo adapts an existing skill into Python. Engineers test it with the new tool and approve it on site before the robot runs.",
   product: "Here the instruction is to mirror a motion. Watch the arms stay in sync. This is a simulation. The Python view illustrates the steps an engineer would review.",
   performance: "Cross-brand programming tools like RoboDK already exist. Our bet is that frontier models can make a plant’s own library of tested code easier to adapt. The production robot executes approved Python locally.",
   milestones: "One pilot is in progress. Separately, we have a working simulation and a founder-reported comparison on one simulated motion. The buyer’s test is engineering time to approve a new job on real hardware. That result is still ahead.",
@@ -37,10 +37,11 @@ function showSlide(index, updateHash = true) {
     slot.append(studio);
     const still = slot.querySelector('.studio-still');
     const fallback = studio.querySelector('.factory-fallback');
-    fallback.src = still.src;
+    fallback.src = still.getAttribute('src');
+    fallback.height = Number(still.getAttribute('height'));
     fallback.alt = still.alt;
     const canvas = studio.querySelector('canvas');
-    const action = active.id === 'vision' ? 'share a production line. The left arm dispenses a gasket on one oil pump and fits a cover on the next. The right arm tightens four screws while the trays stay clamped' : 'follow mirrored paths in sync';
+    const action = active.id === 'vision' ? 'sweep, twist and roll in sync, tracing blue ribbons' : 'follow mirrored paths in sync';
     canvas.setAttribute('aria-label', 'Two simulated arms ' + action + '. Drag to rotate, or use arrow keys. Press Home to reset the view.');
     studio.dispatchEvent(new Event('studychange'));
   }

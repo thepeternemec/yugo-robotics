@@ -6,7 +6,8 @@ import { createAssembly } from './job-assemble.js';
 
 const builders = { weld: createWeld, paint: createPaint, assemble: createAssembly };
 
-export function startStudio(container, selected, reduced) {
+export function startStudio(container, selected, reduced, advance) {
+  const print = matchMedia('print');
   const canvas = container.querySelector('canvas');
   const control = container.querySelector('button');
   const options = { alpha: false, antialias: true, powerPreference: 'low-power' };
@@ -30,13 +31,19 @@ export function startStudio(container, selected, reduced) {
     if (now - last >= 1000/30 - 1) {
       time += Math.min(now - last, 150) / 1000;
       last = now;
+      // Use animation time so the bearing seats and the jaws fully retract
+      // before advancing, even after a pause or a hidden slide.
+      if (time >= 5.3 && advance?.()) {
+        sync();
+        return;
+      }
       draw();
     }
     frame = requestAnimationFrame(tick);
   }
   function sync() {
     cancelAnimationFrame(frame);
-    const fallback = reduced.matches || context.isContextLost();
+    const fallback = reduced.matches || print.matches || context.isContextLost();
     if (fallback) {
       canvas.hidden = control.hidden = true;
       return;
@@ -80,6 +87,7 @@ export function startStudio(container, selected, reduced) {
   }).observe(container);
   new ResizeObserver(sync).observe(container);
   reduced.addEventListener('change', sync);
+  print.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   canvas.addEventListener('webglcontextlost', sync);
   canvas.addEventListener('webglcontextrestored', () => {

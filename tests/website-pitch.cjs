@@ -21,6 +21,57 @@ const server = http.createServer((request, response) => {
   response.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
   fs.createReadStream(file).pipe(response);
 });
+
+async function checkJobs(page, {animated = false} = {}) {
+  const slide = page.locator('#solution');
+  const choices = slide.locator('.job-picker input[type="radio"]');
+  const checked = slide.locator('.job-picker input:checked');
+  const canvas = slide.locator('.job-photos canvas');
+  const playback = slide.locator('.job-playback');
+  const jobs = ['weld', 'paint', 'assemble'];
+  assert.deepEqual(await choices.evaluateAll(inputs => inputs.map(input => input.value)), jobs);
+
+  if (animated) {
+    // Let the slide demonstrate a job change before taking manual control.
+    await canvas.waitFor({state:'visible'});
+    const initial = await checked.inputValue();
+    const next = jobs[(jobs.indexOf(initial) + 1) % jobs.length];
+    await slide.locator(`.job-photos canvas[data-job="${next}"]`).waitFor({timeout:12000});
+    assert.equal(await checked.inputValue(), next);
+    await playback.press('Space');
+    assert.equal(await playback.getAttribute('aria-label'), 'Play job animation');
+    await playback.click();
+    assert.equal(await playback.getAttribute('aria-label'), 'Pause job animation');
+  } else {
+    await canvas.waitFor({state:'hidden'});
+    assert.ok(await playback.isHidden());
+  }
+
+  const first = (jobs.indexOf(await checked.inputValue()) + 1) % jobs.length;
+  await choices.nth(first).check();
+  for (let step = 0; step < jobs.length; step++) {
+    const job = jobs[(first + step) % jobs.length];
+    if (step) await checked.press('ArrowRight');
+    assert.ok(await slide.isVisible(), 'Arrow keys on job controls must stay on slide 3');
+    assert.equal(await checked.inputValue(), job);
+    const verb = slide.locator(`.job-verb[data-job="${job}"]`);
+    const photo = slide.locator(`.job-frame[data-job="${job}"] img`);
+    await verb.waitFor({state:'visible'});
+    await photo.waitFor({state:'visible'});
+    assert.equal(await photo.getAttribute('src'), '/assets/robot-skills.webp');
+    await photo.evaluate(img => img.decode());
+    if (animated) {
+      await slide.locator(`.job-photos canvas[data-job="${job}"]`).waitFor({state:'visible'});
+      assert.match(await canvas.getAttribute('aria-label'), new RegExp(job, 'i'));
+    } else {
+      assert.ok(await canvas.isHidden() && await playback.isHidden());
+      // The outgoing photo can remain visible during the CSS-only crossfade.
+      await slide.locator(`.job-frame:not([data-job="${job}"]):visible`).first().waitFor({state:'hidden'});
+    }
+  }
+  await page.locator('#presentation').focus();
+}
+
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const url = process.env.SITE_URL || `http://127.0.0.1:${server.address().port}/`;
@@ -32,7 +83,7 @@ const server = http.createServer((request, response) => {
     page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
     page.on('request', request => requests.push(request.url()));
     await page.goto(url + 'pitch/');
-    await page.waitForSelector('[data-render="ready"]', {timeout:30000});
+    await page.waitForSelector('#vision .factory-scene[data-duet][data-render="ready"]', {timeout:30000});
     assert.equal(await page.locator('.slide:not(.appendix)').count(), 10);
     assert.equal(await page.locator('.slide.appendix').count(), 4);
     assert.deepEqual(await page.locator('.slide:not(.appendix)').evaluateAll(slides => slides.map(s => s.id)),
@@ -45,22 +96,25 @@ const server = http.createServer((request, response) => {
     assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '700');
     assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /JetBrains/);
     assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
-    const studio = page.locator('[data-factory-scene]');
-    assert.equal(await studio.count(), 1);
-    assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => i.getAttribute('src'))), ['/assets/arm-coupling.webp?v=6', '/assets/arm-motion.webp']);
+    const studio = page.locator('.slide:not([hidden]) [data-factory-scene]');
+    assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => i.getAttribute('src'))), ['/assets/arm-duet.webp', '/assets/arm-motion.webp']);
     assert.doesNotMatch(await page.locator('#presentation').textContent(), /assembly|scanner|housing|insert|fit check/i);
     assert.match(await page.locator('#product').textContent(), /entirely on premises/);
     assert.equal(await studio.locator('.studio-caption').count(), 0);
     assert.equal(await studio.evaluate(el => getComputedStyle(el, '::before').content), 'none');
     const checkCover = async () => {
-      assert.match(await studio.locator('.factory-fallback').getAttribute('src'), /arm-coupling\.webp\?v=6$/);
-      assert.match(await studio.locator('canvas').getAttribute('aria-label'), /dispenses.*cover.*four screws.*trays stay clamped/i);
-      assert.match(await studio.getAttribute('data-phase'), /^(seal|pickup|transfer|seat|clear|advance)$/);
+      assert.equal(await studio.locator('.factory-fallback').getAttribute('src'), '/assets/arm-duet.webp');
+      assert.match(await studio.locator('canvas').getAttribute('aria-label'), /two simulated arms.*in sync.*blue ribbons/i);
+      assert.match(await studio.getAttribute('data-phase'), /^(sweep|twist|unison)$/);
     };
     await checkCover();
     assert.match(await page.locator('#vision .tech-lead').innerText(), /new and existing robots.*entirely on premises/i);
     await page.waitForFunction(() => document.querySelector('#vision .tech-studio').factorySnapshot().elapsed > 200);
-    assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The shared 3D studio draws the workcell');
+    assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The duet renders on slide 1');
+    await studio.locator('.scene-play').click();
+    assert.ok(await studio.evaluate(el => el.factorySnapshot().paused && !el.factorySnapshot().running));
+    await studio.locator('.scene-play').click();
+    await page.locator('#presentation').focus();
     assert.equal(await page.locator('.slide:has-text("AMP1")').count(), 1);
     assert.match(await page.locator('#foundation').innerText(), /AMP1/);
     assert.match(await page.locator('#performance').innerText(), /GPT-6\.3 Astra.*Python/);
@@ -105,6 +159,7 @@ const server = http.createServer((request, response) => {
       const slide = page.locator('.slide:not([hidden])');
       const fit = await slide.evaluate(el => ({scroll:el.scrollHeight, client:el.clientHeight, overflow:el.scrollHeight - el.clientHeight}));
       assert.ok(fit.overflow <= 4, `Slide ${index + 1} overflows by ${fit.overflow}px`);
+      if (index === 2) await checkJobs(page, {animated:true});
       await slide.screenshot({path:path.join(artifacts, `slide-${index + 1}.png`)});
     }
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A4 / 04');
@@ -148,8 +203,14 @@ const server = http.createServer((request, response) => {
 
     await checkCover();
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.waitForFunction(() => document.querySelector('.scene-play').disabled);
+    await page.waitForFunction(() => document.querySelector('#vision .scene-play').disabled);
+    assert.equal(await studio.evaluate(el => el.factorySnapshot().running), false);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await checkJobs(page);
     await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.locator('#solution .job-photos canvas').waitFor({state:'visible'});
+    await page.keyboard.press('Home');
     await page.locator('#vision .pilot-link').click();
     assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'milestones');
     await page.keyboard.press('End');
@@ -159,9 +220,6 @@ const server = http.createServer((request, response) => {
     await page.getByRole('button', {name:'Appendix'}).click();
     assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'foundation');
     await page.keyboard.press('Home');
-    for (let i=0; i<3; i++) {
-      assert.equal(await page.locator('#solution .p-use-preview img').nth(i).getAttribute('src'), '/assets/skill-' + ['path','sync','transfer'][i] + '.svg');
-    }
 
     // Fit every slide on a standard laptop and allow vertical scrolling on phones.
     await page.setViewportSize({width:1280,height:720});
@@ -213,15 +271,24 @@ const server = http.createServer((request, response) => {
       slides.filter(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1).map(el => el.id));
     assert.deepEqual(clipped, [], 'No print clipping in the wide layout');
     assert.equal(await page.locator('.studio-still:visible').count(), 2);
+    assert.ok(await page.locator('#solution .job-photos canvas').isHidden());
+    assert.ok(await page.locator('#solution .job-playback').isHidden());
+    assert.ok(await page.locator('#solution .job-frame img:visible').count() > 0);
     assert.ok(await page.locator('#next .round-plan').isVisible());
     assert.ok(await page.locator('.path-study svg').evaluate(svg => svg.clientHeight > 160));
     const pdf = await page.pdf({preferCSSPageSize:true, printBackground:true, path:path.join(artifacts,'pitch.pdf')});
     assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 10);
     await page.emulateMedia({media:'screen'});
 
+    const staticPage = await browser.newPage({javaScriptEnabled:false});
+    await staticPage.goto(url + 'pitch/');
+    assert.ok(await staticPage.locator('#vision img[src="/assets/arm-duet.webp"]:visible').count() > 0);
+    await checkJobs(staticPage);
+    await staticPage.close();
+
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: 10 main slides, 4 appendix slides, navigation, slide fit at 1440×900, overview, notes, 3D control, responsive widths, mobile slide, and no remote runtime dependencies.');
+    console.log('PASS: 10 main slides, 4 appendix slides, navigation, slide fit, overview, notes, duet and mirrored scenes, job controls, reduced motion, no-JS fallback, print, responsive widths, and no remote runtime dependencies.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

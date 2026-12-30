@@ -287,12 +287,38 @@
   letter-spacing: -.06em;
 }
 .slide .tech-steps article { padding-top: 28px; }
-.slide .use-cases article { border: 0; padding: 0; }
-.p-use-preview img {
-  width: 100%;
-  height: clamp(120px, 21dvh, 220px);
-  object-fit: contain;
-  border-radius: 9px;
+/* Keep the landing page skill controls, framed to fit one slide. */
+#solution .job-stage {
+  --sans: Geist, Helvetica, Arial, sans-serif;
+  --text: #535c6d;
+  --line: #e0e5ee;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: 0;
+}
+#solution .job-photos {
+  width: min(100%, 74dvh);
+  max-height: none;
+  justify-self: center;
+}
+#solution .job-picker { width: fit-content; margin-top: 28px; }
+#solution .job-copy > p:not(.tech-label) { color: var(--text); max-width: 37ch; }
+@media screen and (max-width: 900px) {
+  #solution .job-stage { max-width: 530px; gap: 20px; }
+  #solution .job-copy { text-align: center; }
+  #solution .tech-label { margin-bottom: 12px; justify-content: center; }
+  #solution .job-verb { justify-self: center; }
+  #solution .job-copy > p:not(.tech-label) { margin: 14px auto 0; font-size: 16px; }
+  #solution .job-picker { margin: 18px auto 0; }
+  #solution .job-photos { width: min(100%, 48dvh); }
+}
+@media screen and (max-width: 580px) {
+  #solution .job-picker { width: 100%; }
+}
+@media print {
+  #solution .job-stage { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 48px; }
+  #solution .job-photos { width: 100%; aspect-ratio: 1.16; }
+  #solution .job-motion, #solution .job-playback { display: none; }
 }
 .detail-list { margin: 0; }
 .detail-list div { padding: clamp(20px, 3dvh, 32px) 0; border-top: 1px solid var(--line); }
@@ -386,13 +412,11 @@
   .slide > div { max-width: 640px; margin-inline: auto; }
   .slide .tech-steps, .slide .tech-flow, .reuse-table { margin-top: 28px; }
   .slide .tech-steps article { padding-top: 18px; }
-  .slide .use-cases article { padding-top: 0; }
   .slide .tech-hero-inner { gap: 28px; }
   .slide .tech-lead { max-width: 34em; }
   .slide .tech-flow { padding: 22px; }
   .slide .tech-steps h3 { margin-top: 12px; }
   .reuse-table th, .reuse-table td { padding: 14px; }
-  .p-use-preview img { max-height: 172px; }
 }
 @media screen and (max-width: 680px) {
   :root { --deck-header: 56px; --deck-footer: 60px; }
@@ -430,7 +454,8 @@
   #product .tech-lead { margin-top: 10px; }
   #product .tech-code-card { margin-top: 14px; }
   #product .code-top { min-height: 36px; padding-block: 6px; }
-  #product .studio-slot, #vision .studio-slot { max-width: 38dvh; }
+  #product .studio-slot { max-width: 38dvh; }
+  #vision .studio-slot { max-width: 47dvh; }
 }
 .no-js .pitch-page, .no-js .pitch-stage { height: auto; overflow: visible; }
 .no-js .pitch-header button, .no-js .deck-footer { display: none; }
@@ -669,7 +694,9 @@
 #vision .tech-lead, #product .tech-lead { color: #505968; }
 #vision .tech-lead strong { color: var(--ink); font-weight: 600; }
 #product .local-note { font-size: clamp(15px, 1.24vw, 18px); margin-top: 12px; }
-:is(#vision, #product) .studio-slot {
+#vision .tech-studio { width: min(100%, 87dvh); }
+#vision .factory-viewport { aspect-ratio: 1.43; }
+#product .studio-slot {
   background: radial-gradient(ellipse at center, #eaf0ff 0, transparent 70%);
 }
 .slide .pilot-link {
@@ -745,16 +772,7 @@
 @media screen and (max-width: 680px) {
   #vision .tech-lead { font-size: 17px; }
   .slide:not(.tech-hero, .appendix) { padding-block: 22px; }
-  #solution .use-cases article {
-    display: grid;
-    grid-template-columns: 32% minmax(0, 1fr);
-    gap: 4px 14px;
-    align-items: start;
-  }
-  #solution .p-use-preview { grid-row: 1 / 3; align-self: center; padding: 3px; }
-  #solution .p-use-preview img { height: auto; }
-  #solution .use-cases h3 { align-self: end; margin: 0; font-size: 19px; }
-  #solution .use-cases p, #revenue .commercial-path p { margin: 0; font-size: 15px; line-height: 1.4; }
+  #revenue .commercial-path p { margin: 0; font-size: 15px; line-height: 1.4; }
   #revenue .commercial-path { margin-top: 20px; }
   #revenue .commercial-path article { padding: 16px 14px 16px 64px; }
   #revenue .commercial-path .p-ic { left: 15px; top: 16px; width: 32px; height: 32px; }

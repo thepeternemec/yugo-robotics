@@ -4,13 +4,12 @@ import * as THREE from './assets/three.module.min.js';
 const host = document.querySelector('[data-factory-scene]');
 if (host) {
   try {
-    const [response, cover, duet] = await Promise.all([
+    const [response, duet] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-pitch-studies') ? import('./pitch/coupling.js?v=6') : null,
       host.hasAttribute('data-duet') ? import('./duet.js?v=1') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
-    initializeFactory(host, {buffer: await response.arrayBuffer(), cover, duet});
+    initializeFactory(host, {buffer: await response.arrayBuffer(), duet});
   } catch (error) {
     host.dataset.render = 'fallback';
     console.warn('Using the static workcell.', error);
@@ -46,7 +45,7 @@ export function decodeModels(buffer) {
   });
 }
 
-export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
+export function initializeFactory(host,{buffer,duet,skills,models}) {
   const canvas = host.querySelector('canvas');
   const viewport = host.querySelector('.factory-viewport');
   const play = host.querySelector('.scene-play');
@@ -71,11 +70,9 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
   let { azimuth, elevation } = home;
   // Reserve space for the nearest table corner when the camera orbits upward.
   const halfFov = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  let frameWidth = 26.4;
+  const frameWidth = 26.4;
   function frameCell(yaw, pitch) {
-    const nearEdge = coupling?.layer.visible
-      ? 5.2 * Math.abs(Math.sin(yaw)) + 2.95 * Math.cos(yaw)
-      : 4.9 * Math.abs(Math.sin(yaw)) + 2.57 * Math.cos(yaw);
+    const nearEdge = 4.9 * Math.abs(Math.sin(yaw)) + 2.57 * Math.cos(yaw);
     const drop = target.y + .42;
     const bottom = drop * Math.cos(pitch) + nearEdge * Math.sin(pitch);
     const depth = nearEdge * Math.cos(pitch) - drop * Math.sin(pitch);
@@ -175,11 +172,12 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
       parts[7].position.z=-.24-.154*open;
       parts[8].position.z=-parts[7].position.z;
     }
-    // Vertical tools and mirrored grippers on the pitch slides.
+    // The vertical tool pose also clears any wrist bank from the duet.
     let tool, toolLength=2.436;
     const pose=(p,open,roll=0)=>{
       const dx=p.x-root.position.x,dz=p.z-root.position.z;
       yaw.rotation.y=-Math.atan2(dz,dx);
+      swivel.rotation.y=0;
       solve(Math.hypot(dx,dz)-.2,p.y+toolLength-1.135,-pi/2,open);
       hand.rotation.x=yaw.rotation.y+(tool?.visible ? 0 : (side>0?pi:0)+pi/2-roll);
     };
@@ -200,8 +198,7 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
       v.set(tipDistance-flange,0,parts[sign<0?7:8].position.z);
       return hand.localToWorld(v);
     };
-    // Attach the cover tools to the actual flange and solve to their
-    // contact planes. The product and home studies retain the original jaws.
+    // Attach the technology demos’ tools at the physical flange.
     pose.mount=(attachment,length)=>{
       tool=attachment;
       hand.add(tool);
@@ -220,7 +217,7 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
   const left=arm(-1),right=arm(1);
   const table=group(scene);
   const motionLayer=group(scene);
-  function motionStudy() {
+  function mountArms() {
     // Separate mounting plates leave both work envelopes unobstructed.
     for(const side of [-1,1]) {
       const mount = group(table, side*3.99, 0, -1.23);
@@ -229,8 +226,8 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
       for (const x of [-.61,.61]) for (const z of [-1.06,1.06]) screw(mount,x,0,z,.055);
       box(mount,0,-.14,1.191,.57,.032,.006,indicator);
     }
-    if(duet)return duet.createDuet(motionLayer,left,right);
-
+  }
+  function mirrorStudy() {
     const V = THREE.Vector3;
     const arms = [-1, 1].map(side => {
       // The wrist and its trace share the same arc-length parameter, including
@@ -275,9 +272,13 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
     };
   }
   const lesson=skills?.createSkills({host,scene,target,left,right,group,mesh,box,material,graphite,carbon,plate});
-  const motion=lesson ? lesson.draw : motionStudy();
-  const coupling = cover?.createCoupling({scene,group,mesh,material,graphite,carbon,left,right});
-  // Both slides reuse the two articulated arms, camera and WebGL context.
+  // The pitch reuses the same joints and WebGL context for the opening
+  // duet and the mirrored Python example. Only the trails need two layers.
+  const presentation = host.hasAttribute('data-pitch-studies');
+  if (!lesson) mountArms();
+  const ribbons = duet && group(scene);
+  const dance = duet?.createDuet(ribbons,left,right);
+  const mirror = !lesson && (!duet || presentation) ? mirrorStudy() : null;
   let start, duration, study;
   function selectStudy() {
     if(lesson) {
@@ -288,20 +289,16 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
       study=lesson.draw;
       return;
     }
-    const onCover = !!coupling && !!host.closest('#vision');
-    motionLayer.visible = !onCover;
-    left.useTool(onCover);
-    right.useTool(onCover);
-    if (coupling) coupling.layer.visible = onCover;
-    // A higher three-quarter view separates the line from the mounting feet.
+    const showDuet = !!dance && (!presentation || !!host.closest('#vision'));
+    motionLayer.visible = !showDuet;
+    if (ribbons) ribbons.visible = showDuet;
     const atHome = azimuth === home.azimuth && elevation === home.elevation;
-    home.azimuth = onCover ? -.24 : -.074;
-    home.elevation = onCover ? .53 : duet ? .24 : .3;
-    if (atHome) ({azimuth,elevation}=home);
-    frameWidth = onCover ? 30.9 : 26.4;
-    start = onCover ? .641 : duet ? .258 : .335;
-    duration = onCover ? 9600 : duet ? 8550 : 4200;
-    study = onCover ? coupling.draw : motion;
+    target.y = showDuet ? 2.45 : 2.02;
+    home.elevation = showDuet ? .24 : .3;
+    if (atHome) elevation = home.elevation;
+    start = showDuet ? .258 : .335;
+    duration = showDuet ? 8550 : 4200;
+    study = showDuet ? dance : mirror;
   }
   function drawPose(t) {
     const phase = study(t);
@@ -383,7 +380,7 @@ export function initializeFactory(host,{buffer,cover,duet,skills,models}) {
     if('held' in lesson)sync();
     else render();
   });
-  if (coupling) host.addEventListener('studychange', () => {
+  if (presentation) host.addEventListener('studychange', () => {
     selectStudy();
     elapsed=0;
     drawPose(start);
