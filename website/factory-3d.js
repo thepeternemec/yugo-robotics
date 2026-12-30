@@ -48,7 +48,7 @@ export function decodeModels(buffer) {
 
 // Shade the opaque metal in its existing pass so the ribbons, shadows and
 // transparent stage stay intact. The pitch reuses these materials on slide 4.
-function duetFinish(materials, pitch) {
+function metalFinish(materials, pitch) {
   const strength = {value: 0};
   for (const material of materials) {
     material.onBeforeCompile = shader => {
@@ -72,7 +72,7 @@ function duetFinish(materials, pitch) {
   return strength;
 }
 
-export function initializeFactory(host,{buffer,duet,skills,models}) {
+export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=false}) {
   const canvas = host.querySelector('canvas');
   const viewport = host.querySelector('.factory-viewport');
   const play = host.querySelector('.scene-play');
@@ -110,7 +110,7 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
   // orbit stays independent, so reverse scrolling restores the user's view.
   const entrance = host.closest('.hero-camera');
   const presentation = host.hasAttribute('data-pitch-studies');
-  const darkStage = Boolean(entrance) || presentation;
+  const darkStage = Boolean(entrance) || presentation || studioFinish;
   function cameraPose() {
     const progress = entrance && !motionReduced && !printing
       ? THREE.MathUtils.smoothstep(window.scrollY, 0, window.innerHeight * .74) : 0;
@@ -170,7 +170,7 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
   const material = (color, metalness = 0, roughness = .5) => new THREE.MeshStandardMaterial({color,metalness,roughness});
   const graphite=material('#2c3037',.54,.285), carbon=material('#17191e',.32,.34);
   const plate=material('#989fa7',.65,.48);
-  const finish = duet && duetFinish([graphite, carbon, plate], renderer.getPixelRatio() * (compact ? 2.85 : 3.65));
+  const finish = (duet || studioFinish) && metalFinish([graphite, carbon, plate], renderer.getPixelRatio() * (compact ? 2.85 : 3.65));
   const indicator=new THREE.MeshBasicMaterial({color:'#3a7eff'});
   const cube=new THREE.BoxGeometry(),round=new THREE.CylinderGeometry(1,1,1,24);
   function group(parent,x=0,y=0,z=0){
@@ -317,6 +317,7 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
   let start, duration, study;
   function selectStudy() {
     if(lesson) {
+      if (finish) finish.value = .32;
       azimuth=home.azimuth=lesson.azimuth ?? -.33;
       elevation=home.elevation=lesson.elevation ?? .345;
       start=lesson.start ?? .22;

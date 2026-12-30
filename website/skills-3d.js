@@ -8,7 +8,7 @@ const modes = {
   frame: { label:'Fixture angle', min:-35, max:35, step:1, value:25, unit:'°' }
 };
 const period=4400, half=1.38, centre=-2.31, depth=1.32, datum=.16;
-const blue=new THREE.Color('#194cff');
+const blue=new THREE.Color('#7da8ff');
 const V=THREE.Vector3;
 
 export function createSkills({host,scene,target,left,right,group,mesh,box,material,graphite,carbon,plate}) {
@@ -16,6 +16,7 @@ export function createSkills({host,scene,target,left,right,group,mesh,box,materi
   const stage=group(scene);
   const indicator=new THREE.MeshBasicMaterial({color:blue,toneMapped:false});
   const silver=material('#adb5c2',.72,.28);
+  const steel=material('#424f66',.55,.42);
   const ring=new THREE.TorusGeometry(.164,.019,8,48);
   const drum=new THREE.CylinderGeometry(1,1,1,40);
   function cylinder(parent,x,y,z,r,h,mat) {
@@ -28,7 +29,7 @@ export function createSkills({host,scene,target,left,right,group,mesh,box,materi
   const grid=new THREE.GridHelper(16,32,0x7183ae,0xadbfdd);
   grid.position.y=floor;
   grid.material.transparent=true;
-  grid.material.opacity=.32;
+  grid.material.opacity=.17;
   grid.material.depthWrite=false;
   stage.add(grid);
   const shade=new THREE.Mesh(new THREE.PlaneGeometry(18,18),new THREE.ShadowMaterial({opacity:.105}));
@@ -65,7 +66,7 @@ export function createSkills({host,scene,target,left,right,group,mesh,box,materi
     const mount=group(stage,-side*centre,0,depth);
     const fixture=group(mount);
     box(fixture,0,-.175,0,3.54,.19,.81,graphite);
-    box(fixture,0,-.055,0,3.58,.05,.84,silver);
+    box(fixture,0,-.055,0,3.58,.05,.84,steel);
     for(const x of [-half,half]) {
       cylinder(fixture,x,-.03,0,.255,.11,carbon);
       cylinder(fixture,x,.08,0,.222,.08,silver);

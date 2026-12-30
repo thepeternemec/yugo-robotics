@@ -17,9 +17,9 @@ export function createSkills({host,scene,target,left,right,group,mesh,material,g
   const dot = pad.querySelector('.sketch-tip');
   const clear = host.querySelector('[data-clear]');
   const choices = [...host.querySelectorAll('button[data-pattern]')];
-  const blue = new THREE.MeshBasicMaterial({color:'#204cf6',toneMapped:false});
+  const blue = new THREE.MeshBasicMaterial({color:'#83aeff',toneMapped:false});
   const silver = material('#c0c6d1',.79,.27);
-  const white = material('#fafbff',.09,.38);
+  const slate = new THREE.MeshLambertMaterial({color:'#0d1526'});
   const centerX=-.54, centerZ=.60, top=.08;
   const toWorld = ([x,y]) => new THREE.Vector3(centerX+(x-160)/100,top+.018,centerZ+(y-120)/100);
   const drum = new THREE.CylinderGeometry(1,1,1,48);
@@ -40,7 +40,7 @@ export function createSkills({host,scene,target,left,right,group,mesh,material,g
   const floor=-.24;
   slab(3.84,3.04,floor,.14,.16,graphite);
   slab(3.96,3.16,-.10,.10,.20,silver);
-  slab(3.96,3.16,0,top,.20,white);
+  slab(3.96,3.16,0,top,.20,slate);
   for(const x of [-1.78,1.78]) for(const z of [-1.38,1.38]) {
     cylinder(scene,centerX+x,top,centerZ+z,.05,.004,silver);
     cylinder(scene,centerX+x,top+.004,centerZ+z,.023,.002,graphite);
@@ -67,7 +67,7 @@ export function createSkills({host,scene,target,left,right,group,mesh,material,g
   right.useTool(true);
   target.set(.04,1.33,-.18);
 
-  const guide=mesh(scene,new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({color:'#c6d6ff',toneMapped:false}));
+  const guide=mesh(scene,new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({color:'#4a6395',toneMapped:false}));
   const bead=mesh(scene,new THREE.BufferGeometry(),blue);
   const tip=mesh(scene,new THREE.SphereGeometry(.041,20,12),blue);
   const glow=new THREE.PointLight('#2c6aff',.08,.34,1.5);

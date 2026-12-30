@@ -16,7 +16,7 @@
   let factory;
   async function loadFactory() {
     const [{initializeFactory, decodeModels}, response] = await Promise.all([
-      import('./factory-3d.js?v=motion-lab-2'),
+      import('./factory-3d.js?v=tech-field-1'),
       fetch('/assets/yam-v1.bin')
     ]);
     if (!response.ok) throw Error('Missing YAM model');
@@ -34,7 +34,7 @@
           throw error;
         });
         const [{initializeFactory, models}, skills] = await Promise.all([factory, import(module)]);
-        initializeFactory(host, {models, skills});
+        initializeFactory(host, {models, skills, studioFinish: true});
       } catch (error) {
         host.dataset.render = 'fallback';
         console.warn('Using the still image for ' + host.id, error);
@@ -42,8 +42,8 @@
     }, {rootMargin:'350px'});
     near.observe(host);
   }
-  observeScene(document.querySelector('#example-view'), './skills-3d.js?v=motion-lab-1');
-  observeScene(document.querySelector('#sketch'), './sketch-3d.js?v=1');
+  observeScene(document.querySelector('#example-view'), './skills-3d.js?v=tech-field-1');
+  observeScene(document.querySelector('#sketch'), './sketch-3d.js?v=tech-field-1');
 })();
 
 // One selection drives the motion preview, Python branch and description.
