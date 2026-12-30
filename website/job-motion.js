@@ -1,6 +1,7 @@
 import * as T from './assets/three.module.min.js';
 import { environment, shot } from './job-studio.js';
-import { createWeld } from './job-weld.js';
+import { createWeld } from './job-weld.js?v=field-1';
+import { createField } from './job-field.js?v=field-1';
 import { createPaint } from './job-paint.js';
 import { createAssembly } from './job-assemble.js';
 
@@ -10,7 +11,7 @@ export function startStudio(container, selected, reduced, advance) {
   const print = matchMedia('print');
   const canvas = container.querySelector('canvas');
   const control = container.querySelector('button');
-  const options = { alpha: false, antialias: true, powerPreference: 'low-power' };
+  const options = { alpha: false, antialias: false, powerPreference: 'low-power' };
   const context = canvas.getContext('webgl2', options);
   if (!context) return;
 
@@ -18,6 +19,7 @@ export function startStudio(container, selected, reduced, advance) {
   const renderer = new T.WebGLRenderer({canvas, context, ...options});
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
+  const field = createField(renderer);
   let reflection = environment(renderer);
   const shots = {};
   let current, frame, last, visible = false, paused = false, time = 0;
@@ -25,7 +27,7 @@ export function startStudio(container, selected, reduced, advance) {
 
   function draw() {
     current.animate(time);
-    renderer.render(current.scene, current.camera);
+    field.render(current, canvas.dataset.job, time);
   }
   function tick(now) {
     if (now - last >= 1000/30 - 1) {
@@ -66,6 +68,7 @@ export function startStudio(container, selected, reduced, advance) {
     const ratio = Math.min(devicePixelRatio, 1.75, 1100/width);
     const w = Math.round(width * ratio), h = Math.round(height * ratio);
     if (canvas.width !== w || canvas.height !== h) renderer.setSize(w,h,false);
+    field.resize(width, height);
     const aspect = width/height;
     const x = Math.max(332, 240*aspect), y = x/aspect;
     Object.assign(current.camera, {left:-x, right:x, top:y, bottom:-y});

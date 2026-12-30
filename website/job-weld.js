@@ -128,13 +128,11 @@ export function createWeld({scene, camera, mesh, metal, wrist}) {
     arc.add(s);
     return s;
   }
-  const corona = lightSprite(150,145,6,.83);
-  lightSprite(244,16,5,.88);
-  lightSprite(52,147,14,1);
+  const corona = lightSprite(94,90,6,.96);
   const wire = mesh(torch, new T.CylinderGeometry(3,6,25,12),
     new T.MeshBasicMaterial({color:0xffffff,toneMapped:false}),0,12,0);
   wire.renderOrder = 2;
-  const arcLight = new T.PointLight(0x789fff, 8100, 215);
+  const arcLight = new T.PointLight(0x789fff, 2300, 150);
   arcLight.position.set(-7, 24, 19);
   arc.add(arcLight);
   const sparks = sparkTrails(random);
@@ -147,9 +145,9 @@ export function createWeld({scene, camera, mesh, metal, wrist}) {
     torch.position.addScaledVector(direction, 5);
     torch.quaternion.setFromUnitVectors(up,direction);
     arc.position.copy(torch.position);
-    const pulse = .9 + .063*Math.sin(79*time) + .038*Math.sin(133*time);
-    corona.scale.set(151*pulse,145*pulse,1);
-    arcLight.intensity = 6900*pulse;
+    const pulse = 1 + .048*Math.sin(12*time) + .022*Math.sin(19*time);
+    corona.scale.set(94*pulse,90*pulse,1);
+    arcLight.intensity = 2300*pulse;
     sparks.material.uniforms.clock.value = time;
   };
 }
@@ -157,15 +155,15 @@ export function createWeld({scene, camera, mesh, metal, wrist}) {
 // Instanced tapered trails. Reconstruct the torch position at emission so
 // particles remain in world space even as the arm advances along the weld.
 function sparkTrails(random) {
-  const count = 520;
+  const count = 72;
   const geometry = new T.InstancedBufferGeometry().copy(new T.PlaneGeometry(1,1));
   const launch = [], life = [];
   for (let i=0; i<count; i++) {
     const fan = random();
     const angle = fan < .74 ? 1.21+random()*1.79 : fan < .9 ? random()*.94 : 3.09+random()*1.03;
-    const speed = 510 + random()**1.4 * 1420;
-    launch.push(Math.cos(angle)*speed, Math.sin(angle)*speed, 40+random()*830);
-    life.push(random(), .21+random()*.56, .75+random()**2*1.68, .012+random()*.038);
+    const speed = 395 + random()**1.4 * 720;
+    launch.push(Math.cos(angle)*speed, Math.sin(angle)*speed, 40+random()*420);
+    life.push(random(), .15+random()*.29, .75+random()**2*.98, .012+random()*.019);
   }
   geometry.setAttribute('launch',new T.InstancedBufferAttribute(new Float32Array(launch),3));
   geometry.setAttribute('life',new T.InstancedBufferAttribute(new Float32Array(life),4));
@@ -198,8 +196,8 @@ function sparkTrails(random) {
         float d = abs(v.y-.5)*2.;
         float radiance = exp(-30.*d*d)+.18*exp(-4.*d*d);
         float alpha = radiance * smoothstep(0.,.75,v.x) * (1.-smoothstep(.48,1.,v.z));
-        vec3 hot = mix(vec3(1.,.56,.31),vec3(1.,.175,.028),v.z);
-        gl_FragColor = vec4(hot*1.47,alpha);
+        vec3 hot = mix(vec3(1.,.62,.31),vec3(1.,.22,.058),v.z);
+        gl_FragColor = vec4(hot*1.28,alpha);
       }`
   });
   const emitter = new T.Mesh(geometry,material);

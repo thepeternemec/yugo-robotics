@@ -201,7 +201,15 @@
 }
 #teach .job-picker input:checked + span { background: white; color: #0e1016; box-shadow: none; }
 #teach .job-picker input:focus-visible + span { outline-offset: 3px; }
-#teach .job-photos { background: black; border-radius: 18px; box-shadow: 0 0 0 1px #ffffff12; }
+/* The skill studies fade into the page, including their static posters. */
+:is(#main #teach, #presentation #solution) .job-photos {
+  background: var(--studio);
+  box-shadow: none;
+}
+.job-camera .job-frame {
+  filter: saturate(.5);
+  mask-image: radial-gradient(ellipse closest-side, #000 55%, transparent 100%);
+}
 #main #platform .cx-demo {
   --active-ink: #afcdff;
   --active-fill: #122347;

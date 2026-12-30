@@ -25,7 +25,7 @@
     function load() {
       if (reduced.matches) return;
       reduced.removeEventListener('change', load);
-      import('./job-motion.js?v=skills-1').then(({ startStudio }) => {
+      import('./job-motion.js?v=field-1').then(({ startStudio }) => {
         updateShot = startStudio(photos, selected, reduced, stage.hasAttribute('data-cycle') ? advance : null);
       }).catch(() => { /* Keep the native photo picker. */ });
     }
