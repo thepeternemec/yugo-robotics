@@ -1,7 +1,71 @@
+// Decide before importing Three.js or allocating a GPU context. X sometimes
+// supplies only the standard mobile WebView UA, or a t.co referrer.
+window.yugoScenes = (() => {
+  const ua = navigator.userAgent;
+  const compact = matchMedia('(pointer: coarse), (max-width: 600px)').matches;
+  const embedded = /\bTwitter\b|TwitterAndroid|TwitteriPhone|\bX for (iPhone|iPad|Android)\b/i.test(ua)
+    || /iPhone|iPad|iPod/.test(ua) && /AppleWebKit/.test(ua) && !/Safari\//.test(ua)
+    || /Android.*;\s*wv\b/.test(ua)
+    || compact && /^https?:\/\/(?:[\w.-]+\.)?(?:t\.co|x\.com|twitter\.com)(?:\/|$)/i.test(document.referrer);
+  const network = navigator.connection;
+  let lite = embedded || !!network?.saveData || /^(slow-)?[23]g$/.test(network?.effectiveType)
+    || navigator.deviceMemory <= 2 || !window.WebGL2RenderingContext
+    || !window.IntersectionObserver || !window.ResizeObserver;
+  const host = document.querySelector('[data-factory-scene]');
+  const poster = host?.querySelector('.factory-fallback');
+  const scenes = {
+    compact,
+    get lite() { return lite; },
+    canRender(canvas) {
+      if (lite || !canvas) return false;
+      // Use the real canvas, never allocate a throwaway context to probe support.
+      const studio = canvas.classList.contains('job-motion');
+      try {
+        return !!canvas.getContext('webgl2', {
+          alpha: !studio, antialias: !studio && !compact, powerPreference: 'low-power'
+        });
+      } catch { return false; }
+    }
+  };
+
+  async function loadCover() {
+    if (!poster || lite) return;
+    // Safari doesn't expose Network Information. Let the poster paint first
+    // and keep it when even that small image takes several seconds.
+    if (!poster.complete) await new Promise(resolve => {
+      poster.addEventListener('load', resolve, {once:true});
+      poster.addEventListener('error', resolve, {once:true});
+    });
+    const timing = performance.getEntriesByName(poster.currentSrc).pop();
+    if (timing?.duration > 2400 || !scenes.canRender(host.querySelector('canvas'))) {
+      lite = true;
+      return;
+    }
+    await new Promise(requestAnimationFrame);
+    return import('./factory-3d.js?v=adaptive-1');
+  }
+  // Recovery reuses the cover's decoded geometry and stays readable if it failed.
+  scenes.recovery = async host => {
+    const factory = await scenes.cover;
+    if (!factory?.studioModels || !scenes.canRender(host.querySelector('canvas'))) {
+      host.dataset.render = 'fallback';
+      return;
+    }
+    try {
+      const skills = await import('./recovery-3d.js?v=1');
+      factory.initializeFactory(host, {models:factory.studioModels, skills, studioFinish:true});
+    } catch {
+      host.dataset.render = 'fallback';
+    }
+  };
+  scenes.cover = loadCover().catch(() => undefined);
+  return scenes;
+})();
+
 // Keep the example transition independent of the WebGL renderer.
 (() => {
   const word = document.querySelector('[data-hero-rotator]');
-  if (!word) return;
+  if (!word || !window.IntersectionObserver) return;
   const words = [word.textContent, 'Change a routine', 'Adapt a skill'];
   const suffix = word.nextElementSibling;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,7 +95,7 @@
 // Generate the linework once. The browser only moves the finished layers.
 (() => {
   const field = document.querySelector('.motion-field');
-  if (!field) return;
+  if (!field || window.yugoScenes.lite) return;
   const ns = field.namespaceURI;
   const appendSvg = (parent, tag, attributes) => {
     const node = document.createElementNS(ns, tag);
@@ -45,14 +109,14 @@
   });
   for (let layer = 0; layer < 3; layer++) {
     const group = appendSvg(field, 'g', {fill:'none', stroke:'url(#signal)'});
-    const count = 64;
+    const count = window.yugoScenes.compact ? 16 : 40;
     for (let i=0; i<=count; i++) {
       const t = (i/count + layer) / 3;
       const weight = Math.sin(i / count * Math.PI);
       const d = 'M-60 566 C 261 ' + (740-360*t) + ', 405 ' + (209+330*t) + ', 647 ' + (298+108*t)
         + ' S 1010 ' + (-195+465*t) + ', 1200 ' + (-270+625*t)
         + ' S 1470 40, 1810 -400';
-      appendSvg(group,'path',{d, 'stroke-width': i%16 === 0 ? 1.6 : 1,
+      appendSvg(group,'path',{d, 'stroke-width': i % (count / 4) === 0 ? 1.6 : 1,
         opacity: .25 + .66*weight**3});
     }
   }

@@ -30,24 +30,15 @@ function closeOverview() {
 }
 // Load the recovery study only on its first appearance. The cover has already
 // fetched and decoded the same robot, including on direct links to this slide.
-async function showRecovery(slide) {
+function showRecovery(slide) {
   if (slide.dataset.render === 'ready') {
     slide.querySelector('[data-replay-recovery]').click();
     return;
   }
   if (slide.dataset.render === 'pending') return;
+  if (!window.yugoScenes || window.yugoScenes.lite) return;
   slide.dataset.render = 'pending';
-  try {
-    const [{initializeFactory, studioModels}, skills] = await Promise.all([
-      import('/factory-3d.js?v=pitch-recovery-1'),
-      import('/recovery-3d.js?v=1')
-    ]);
-    if (!studioModels) throw Error('Arm model unavailable');
-    initializeFactory(slide, {models:studioModels, skills, studioFinish:true});
-  } catch (error) {
-    slide.dataset.render = 'fallback';
-    console.warn('Using the static recovery example.', error);
-  }
+  window.yugoScenes.recovery(slide);
 }
 
 function showSlide(index, updateHash = true) {

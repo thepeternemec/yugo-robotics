@@ -19,7 +19,7 @@ if (location.hash === '#sketch') location.replace('#recovery');
   let factory;
   async function loadFactory() {
     const [{initializeFactory, decodeModels}, response] = await Promise.all([
-      import('./factory-3d.js?v=recovery-1'),
+      import('./factory-3d.js?v=adaptive-1'),
       fetch('/assets/yam-v1.bin')
     ]);
     if (!response.ok) throw Error('Missing YAM model');
@@ -27,10 +27,18 @@ if (location.hash === '#sketch') location.replace('#recovery');
   }
 
   function observeScene(host, module) {
+    if (!window.yugoScenes || window.yugoScenes.lite) {
+      host.dataset.render = 'fallback';
+      return;
+    }
     host.dataset.render = 'pending';
     const near = new IntersectionObserver(async ([entry]) => {
       if (!entry.isIntersecting) return;
       near.disconnect();
+      if (!window.yugoScenes.canRender(host.querySelector('canvas'))) {
+        host.dataset.render = 'fallback';
+        return;
+      }
       try {
         factory ??= loadFactory().catch(error => {
           factory = undefined;

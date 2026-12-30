@@ -48,7 +48,9 @@
   overflow: visible;
 }
 .motion-field g { transform-origin: 60% 48%; }
-@media (prefers-reduced-motion:no-preference) {
+/* Pan the camera over static linework on handhelds. Moving individual SVG
+   paths under a transformed canvas forces another paint in WebKit. */
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
   .hero-cell .motion-field g {
     animation: drift 11s ease-in-out infinite alternate;
   }
@@ -299,4 +301,22 @@
   #teach .job-picker span { padding-inline: 5px; font-size: 14px; }
   #main .light-sections .section-heading h2 { font-size: clamp(31px,8.5vw,39px); }
   #main #platform .cx-demo { border-radius: 12px; }
+}
+
+/* Let WebKit composite the linework as one layer while the camera moves. */
+@supports (-webkit-hyphens:none) {
+  #main .hero-cell .motion-field g { animation:none; }
+  #top .site-header { backdrop-filter:none; background:var(--chrome-bg); }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #main .hero-cell[data-render="ready"] .factory-fallback {
+    opacity:0;
+    transition: opacity .3s, visibility 0s .3s;
+  }
+}
+@media (pointer:coarse), (max-width:600px) {
+  #main .hero-cell .scene-play { backdrop-filter:none; }
+  #main .job-frame { animation-name:none; transition:none; }
+  #main .job-verb { animation-name:yugo-verb; }
+  @keyframes yugo-verb { from { opacity:0; transform:translateY(.16em); } }
 }

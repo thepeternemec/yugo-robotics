@@ -9,6 +9,7 @@ const builders = { weld: createWeld, paint: createPaint, assemble: createAssembl
 
 export function startStudio(container, selected, reduced, advance) {
   const print = matchMedia('print');
+  const compact = window.yugoScenes?.compact;
   const canvas = container.querySelector('canvas');
   const control = container.querySelector('button');
   const options = { alpha: false, antialias: false, powerPreference: 'low-power' };
@@ -62,10 +63,10 @@ export function startStudio(container, selected, reduced, advance) {
       canvas.setAttribute('aria-label', input.getAttribute('aria-label') + ' — 3D simulation');
       transition?.cancel();
       transition = canvas.animate([
-        {filter:'brightness(.5)', transform:'scale(1.045)'}, {filter:'brightness(1)', transform:'scale(1)'}
+        {opacity:.65, transform:'scale(1.025)'}, {opacity:1, transform:'scale(1)'}
       ], {duration:380, easing:'cubic-bezier(.2,.7,.25,1)'});
     }
-    const ratio = Math.min(devicePixelRatio, 1.75, 1100/width);
+    const ratio = Math.min(devicePixelRatio, compact ? 1.25 : 1.75, (compact ? 720 : 1100)/width);
     const w = Math.round(width * ratio), h = Math.round(height * ratio);
     if (canvas.width !== w || canvas.height !== h) renderer.setSize(w,h,false);
     field.resize(width, height);

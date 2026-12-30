@@ -80,10 +80,11 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   const print = matchMedia('print');
   // Cache media state from events, rather than querying live MQL getters in every animation frame.
   let motionReduced = reduced.matches, printing = print.matches;
-  const compact = matchMedia('(max-width: 600px)').matches;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  renderer.setPixelRatio(THREE.MathUtils.clamp(devicePixelRatio, 1.5, compact ? 1.5 : 2));
-  renderer.shadowMap.enabled = true;
+  const compact = window.yugoScenes?.compact ?? matchMedia('(max-width: 600px)').matches;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !compact, alpha: true, powerPreference: 'low-power' });
+  // Use the existing contact shadows on phones instead of a second depth pass.
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, compact ? 1.25 : 1.75));
+  renderer.shadowMap.enabled = !compact;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -159,8 +160,8 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   scene.environmentIntensity = daylight.environment;
   scene.add(new THREE.HemisphereLight('#ffffff', '#888888', .55));
   const key = new THREE.DirectionalLight('#fffefa', daylight.key);
-  key.position.set(-4,10,5); key.castShadow = true;
-  const shadowSize=compact || skills ? 1024 : 2048;
+  key.position.set(-4,10,5); key.castShadow = !compact;
+  const shadowSize = 1024;
   key.shadow.mapSize.set(shadowSize,shadowSize);
   Object.assign(key.shadow.camera, {left:-7,right:7,top:7,bottom:-7,near:.5,far:24});
   key.shadow.normalBias = .007; key.shadow.bias = -.00015; key.shadow.radius = 3;
@@ -385,7 +386,7 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   function running() {return visible&&!paused&&!lesson?.held&&!document.hidden&&!motionReduced&&!printing&&!lost&&!disposed;}
   function tick(time) {
     request=0;if(!running())return;
-    if(compact&&last&&time-last<1000/30){request=requestAnimationFrame(tick);return;}
+    if(last && time-last < 1000/(compact ? 30 : 60) - 1){request=requestAnimationFrame(tick);return;}
     if(last)elapsed+=Math.min(time-last,80);last=time;
     drawPose((start+elapsed/duration)%1);
     if (lesson?.held) { sync(); return; }
@@ -402,11 +403,15 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
     if(motionReduced) {elapsed=0;drawPose(lesson?.still ?? start);}
     render();if(running())request=requestAnimationFrame(tick);
   }
+  let lastWidth=0, lastHeight=0;
   function resize() {
-    const {width,height}=viewport.getBoundingClientRect();if(!width||!height)return;
+    // CSS zoom affects boundingClientRect, but must never resize a drawing buffer.
+    const width=viewport.clientWidth, height=viewport.clientHeight;
+    if(!width || !height || (width===lastWidth && height===lastHeight))return;
+    lastWidth=width;lastHeight=height;
     renderer.setSize(width,height,false);camera.aspect=width/height;
     camera.updateProjectionMatrix();
-    render();
+    if(!running() && host.dataset.render==='ready')render();
   }
   if(lesson)host.addEventListener('skillchange',event=>{
     if(event.detail?.restart) {
@@ -450,7 +455,7 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   const onReducedMotion=event=>{motionReduced=event.matches;sync();};
   const onPrint=event=>{printing=event.matches;sync();};
   document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',onReducedMotion);print.addEventListener('change',onPrint);
-  drawPose(start);resize();render();host.dataset.render='ready';sync();
+  drawPose(start);resize();sync();host.dataset.render='ready';
   // Expose read-only rendering facts for smoke tests, not production telemetry.
   host.factorySnapshot=()=>({phase:host.dataset.phase,elapsed,paused,running:running(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,azimuth,elevation,geometries:renderer.info.memory.geometries});
   window.addEventListener('pagehide',event=>{

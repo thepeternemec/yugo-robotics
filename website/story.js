@@ -90,6 +90,7 @@
   const dots = base.getContext('2d');
   const mask = document.createElement('canvas');
   const ink = mask.getContext('2d', { willReadFrequently: true });
+  if (!ink || !dots) return;
   const wordmark = document.querySelector('.footer-lead .brand').textContent.trim();
   let w = 0, h = 0, visible = false, frame = 0, start = 0, last = 0;
   function paint(time = 0) {
@@ -159,13 +160,16 @@
     paint();
   }
   const sizing = new ResizeObserver(resize);
-  sizing.observe(canvas);
   const visibility = new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
+    if (visible && !w) {
+      resize();
+      sizing.observe(canvas);
+      if (document.fonts.status === 'loading') document.fonts.ready.then(resize);
+    }
     sync();
   });
   visibility.observe(canvas);
-  document.fonts.ready.then(resize);
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
   printing.addEventListener('change', sync);
@@ -281,22 +285,12 @@
 // Use the cover's decoded geometry with an independent camera and playback state.
 (() => {
   const section = document.querySelector('.light-sections #recovery');
-  if (!section || !('IntersectionObserver' in window)) return;
+  if (!section || !window.yugoScenes || window.yugoScenes.lite) return;
   section.dataset.render = 'pending';
-  const near = new IntersectionObserver(async ([entry]) => {
+  const near = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     near.disconnect();
-    try {
-      const [{initializeFactory, studioModels}, skills] = await Promise.all([
-        import('/factory-3d.js?v=pitch-recovery-1'),
-        import('/recovery-3d.js?v=1')
-      ]);
-      if (!studioModels) throw Error('Arm model unavailable');
-      initializeFactory(section, {models:studioModels, skills, studioFinish:true});
-    } catch (error) {
-      section.dataset.render = 'fallback';
-      console.warn('Using the static recovery example.', error);
-    }
+    window.yugoScenes.recovery(section);
   }, {rootMargin:'350px'});
   near.observe(section);
 })();
