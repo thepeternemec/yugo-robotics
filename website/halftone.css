@@ -56,11 +56,33 @@
                 radial-gradient(ellipse at 48% 49%,#000 9%,#000b 45%,#0007 70%);
     mask-size: var(--pitch) var(--pitch), 100% 100%;
   }
-  /* The same fine dot screen on both founder pages. Keep faces legible. */
-  #founders .portrait img {
-    mask-image: radial-gradient(circle, #000 .8px, transparent 1.35px),
-                radial-gradient(ellipse at 50% 40%, #000c 8%, #0008 65%, #0006);
-    mask-size: 3px 3px, 100% 100%;
+  /* Let the original show through around the eyes and mouth. */
+  #founders .portrait canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    image-rendering: pixelated;
+    filter: grayscale(1);
+    mask-image: radial-gradient(ellipse at 50% 40%, #0006 8%, #000d 44%, #000e 75%);
+  }
+  #founders .portrait { isolation: isolate; }
+  /* Exclude bright background pixels along the clipped jacket edge. */
+  #founders article:first-child .portrait canvas {
+    clip-path: url(#peter-outline);
+    left: 2%;
+    mix-blend-mode: darken;
+  }
+  #founders article:last-child .portrait canvas { filter: grayscale(1) contrast(1.13); }
+  .pitch-page #founders article .portrait canvas { width: 114%; left: -7%; }
+  #founders .portrait::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle, #05081060 .65px, transparent .95px) center / 3px 3px;
   }
   .motion-field g path:nth-child(3n), .study-traces path:nth-child(3n) {
     stroke-dasharray: 1.15 3;
@@ -92,6 +114,7 @@
   }
 }
 @media (forced-colors: active), print {
+  #founders .portrait canvas, #founders .portrait::after { display: none; }
   #main .stack-hero h1 em {
     -webkit-text-fill-color: currentColor;
   }
