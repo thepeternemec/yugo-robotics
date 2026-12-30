@@ -63,7 +63,7 @@ function performer(pose,side) {
 
 // A swept strip joins the two actual jaw tips. Sample the articulated
 // rig once, then expose only its recent history with a single uniform.
-function ribbon(layer,pose,move) {
+function ribbon(layer,pose,move,darkStage) {
   const count=480, positions=[], coords=[], indices=[];
   const tip=new THREE.Vector3();
   for(let i=0;i<=count;i++) {
@@ -83,6 +83,7 @@ function ribbon(layer,pose,move) {
   const progress={value:0};
   const ink=new THREE.ShaderMaterial({
     transparent:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,
+    defines: darkStage ? { DARK_STAGE: 1 } : {},
     uniforms:{progress},
     vertexShader:`varying vec2 coord;
       void main(){
@@ -100,6 +101,11 @@ function ribbon(layer,pose,move) {
         float thread=pow(.5+.5*cos(coord.y*20.),10.);
         vec3 blue=mix(vec3(.045,.065,1.),vec3(.01,.76,1.),smoothstep(-.64,1.,coord.y));
         blue=mix(blue,vec3(.07,.21,1.),line);
+        #ifdef DARK_STAGE
+          blue=mix(vec3(.15,.23,1.),vec3(.31,.89,1.),smoothstep(-.86,1.,coord.y));
+          blue+=vec3(.48,.33,.06)*max(line,thread);
+          fade=sqrt(fade)*1.24;
+        #endif
         gl_FragColor=vec4(blue,fade*(.55+.10*edge+.26*line+.14*thread));
       }`
   });
@@ -107,9 +113,9 @@ function ribbon(layer,pose,move) {
   return t=>{move(t);progress.value=t;};
 }
 
-export function createDuet(layer,left,right) {
-  const lead=ribbon(layer,left,performer(left,-1));
-  const reply=ribbon(layer,right,performer(right,1));
+export function createDuet(layer,left,right,darkStage=false) {
+  const lead=ribbon(layer,left,performer(left,-1),darkStage);
+  const reply=ribbon(layer,right,performer(right,1),darkStage);
   return t=>{
     lead(t);
     reply(t);

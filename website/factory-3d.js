@@ -6,7 +6,7 @@ if (host) {
   try {
     const [response, duet] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-duet') ? import('./duet.js?v=1') : null
+      host.hasAttribute('data-duet') ? import('./duet.js?v=2') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
     initializeFactory(host, {buffer: await response.arrayBuffer(), duet});
@@ -87,7 +87,7 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
       ? THREE.MathUtils.smoothstep(window.scrollY, 0, window.innerHeight * .74) : 0;
     const yaw = azimuth + .40 * progress;
     const pitch = elevation + .07 * progress;
-    const distance = lesson ? lesson.distance(camera.aspect,pitch,yaw) : frameCell(yaw,pitch);
+    const distance = lesson ? lesson.distance(camera.aspect,pitch,yaw) : frameCell(yaw,pitch) * (entrance ? .94 : 1);
     camera.position.set(target.x + Math.sin(yaw) * Math.cos(pitch) * distance,
       target.y + Math.sin(pitch) * distance,
       target.z + Math.cos(yaw) * Math.cos(pitch) * distance);
@@ -120,7 +120,13 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
   }
   let environment = buildEnvironment();
   scene.environment = environment.texture;
-  const daylight = { environment: .78, key: 2.45, rim: 4.1 };
+  // Cool edge lights separate the graphite links from the homepage stage.
+  const daylight = entrance ? { environment: 1.26, key: 3.7, rim: 7.5 } : { environment: .78, key: 2.45, rim: 4.1 };
+  if (entrance) {
+    const strip = new THREE.DirectionalLight('#629fff', 7);
+    strip.position.set(-6, 2, -3);
+    scene.add(strip);
+  }
   scene.environmentIntensity = daylight.environment;
   scene.add(new THREE.HemisphereLight('#ffffff', '#888888', .55));
   const key = new THREE.DirectionalLight('#fffefa', daylight.key);
@@ -277,7 +283,7 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
   const presentation = host.hasAttribute('data-pitch-studies');
   if (!lesson) mountArms();
   const ribbons = duet && group(scene);
-  const dance = duet?.createDuet(ribbons,left,right);
+  const dance = duet?.createDuet(ribbons,left,right,Boolean(entrance));
   const mirror = !lesson && (!duet || presentation) ? mirrorStudy() : null;
   let start, duration, study;
   function selectStudy() {

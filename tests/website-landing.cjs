@@ -123,8 +123,8 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.equal(await page.locator('.hero-highlight').isVisible(), true);
     assert.ok(await page.locator('.light-sections').count() >= 2);
     assert.equal(await page.locator('[data-factory-scene]').count(), 1);
-    assert.equal(await page.locator('#cell').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
-    assert.equal(await page.locator('.hero-composio').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+    assert.equal(await page.locator('#cell').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(3, 4, 5)');
+    assert.equal(await page.locator('.hero-composio').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(3, 4, 5)');
     assert.ok((await page.locator('.cx-feature-sky').evaluate(el => getComputedStyle(el).backgroundImage)).includes('gradient'));
     assert.ok((await page.locator('.cx-final-inner').evaluate(el => getComputedStyle(el).backgroundImage)).includes('gradient'));
     await page.locator('[data-feature-tab="review"]').click();

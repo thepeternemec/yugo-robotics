@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#030405" />
     <title>Yugo Robotics | AI Software for Industrial Robot Arms</title>
     <meta name="description" content="Yugo makes industrial robots easy to reprogram. Teach new tasks in plain language across robot brands, entirely on premises." />
     <link rel="canonical" href="https://yugorobotics.com/" />
@@ -69,9 +69,9 @@
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=scroll-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
-    <script src="/hero-signal.js?v=reprogram-1" defer></script>
-    <link rel="modulepreload" href="/duet.js?v=1" />
-    <script type="module" src="/factory-3d.js?v=orbit-1"></script>
+    <script src="/hero-signal.js?v=studio-2" defer></script>
+    <link rel="modulepreload" href="/duet.js?v=2" />
+    <script type="module" src="/factory-3d.js?v=studio-2"></script>
     <link rel="stylesheet" href="/studio.css?v=jobs-2" />
     <link rel="stylesheet" href="/industries.css?v=seam-1" />
     <link rel="stylesheet" href="/home-motion.css?v=3" />
@@ -120,6 +120,8 @@
       </style></noscript
     >
     <script src="/site.js?v=tasks-1" defer></script>
+    <link rel="stylesheet" href="/home-dark.css?v=1" />
+    <link rel="stylesheet" href="/chrome.css?v=1" />
   </head>
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -151,13 +153,6 @@
       <section class="hero hero-composio">
         <div class="hero-stage">
           <div class="hero-composio-inner">
-            <a class="hero-result" href="/technology#benchmark">
-              <svg width="23" height="16" viewBox="0 0 23 16" fill="currentColor" aria-hidden="true">
-                <path d="M6 1h4L4 15H0z" opacity=".32"/><path d="M12.5 1h4l-6 14h-4z" opacity=".65"/><path d="M19 1h4l-6 14h-4z"/>
-              </svg>
-              <span><strong>4.3× faster motion</strong> vs. VLA on one simulated task</span>
-              <span aria-hidden="true">↗</span>
-            </a>
             <h1>
               <span class="hero-first">Yugo makes</span>
               <span class="hero-second">industrial robots</span>
@@ -174,6 +169,7 @@
           </div>
           <div class="hero-camera">
             <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-render="fallback">
+              <svg class="motion-field" viewBox="0 0 1000 800" aria-hidden="true" focusable="false"></svg>
               <div class="factory-viewport">
                 <img class="factory-fallback" src="/assets/arm-duet.webp" width="1632" height="1142"
                   alt="Two black robotic arms tracing blue ribbons in sync" fetchpriority="high" />
@@ -182,6 +178,22 @@
                 <button type="button" class="scene-play" aria-label="3D animation unavailable" aria-pressed="false" disabled></button>
               </div>
             </div>
+          </div>
+        </div>
+        <div class="hero-rail">
+          <div class="rail-links">
+            <a href="/technology" class="rail-intro">
+              <small>Technology</small>
+              <span>From plain language to Python</span>
+            </a>
+            <a class="hero-result" href="/technology#benchmark">
+              <small>Motion benchmark</small>
+              <span><strong>4.3× faster motion</strong> vs. VLA on one simulated task</span>
+            </a>
+            <a href="/partners">
+              <small>Partnerships</small>
+              <span>Build with Yugo</span>
+            </a>
           </div>
         </div>
       </section>
