@@ -1,95 +1,32 @@
-/* A short introduction followed by the two ways to work together. */
-.partner-intro {
-  padding: clamp(50px, 4.7vw, 78px) 0 clamp(36px, 3.4vw, 52px);
-  text-align: center;
-}
-.partner-intro h1 {
-  font-size: clamp(49px, 5.1vw, 76px);
-  line-height: 1.05;
-  letter-spacing: -.062em;
-  text-wrap: balance;
-}
-.partner-intro em { font-style: normal; white-space: nowrap; }
-.partner-intro p {
-  margin: 21px auto 0;
-  max-width: 33em;
-  color: var(--text);
-  font-size: clamp(17px, 1.42vw, 21px);
-  line-height: 1.5;
-  letter-spacing: -.019em;
-  text-wrap: balance;
-}
 .partner-options {
+  padding-block: var(--space);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.partner-options .t-frame {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: clamp(20px, 2vw, 32px);
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  gap: 7%;
 }
 .partner-options article {
   display: flex;
   flex-direction: column;
-  position: relative;
-  border: 1px solid var(--line);
-  overflow: hidden;
-  border-radius: 20px;
-}
-.partner-art {
-  background: linear-gradient(160deg, #f8faff, #edf2fb);
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.partner-art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, #97aed966 .8px, transparent .95px) center / 15px 15px;
-  mask-image: radial-gradient(ellipse at center, transparent 26%, black 70%, transparent 115%);
-}
-.partner-art img { width: 100%; height: auto; position: relative; }
-.partner-copy {
-  display: flex;
-  flex-direction: column;
   align-items: flex-start;
-  flex: 1;
-  padding: clamp(24px, 2.45vw, 38px) clamp(24px, 2.8vw, 42px) clamp(18px, 1.8vw, 28px);
 }
-#main .partner-copy h2 { font-size: clamp(29px, 2.52vw, 40px); letter-spacing: -.045em; }
-.partner-copy p {
-  margin-block: 14px 15px;
-  letter-spacing: -.016em;
-  font-size: clamp(16px, 1.28vw, 19px);
-  line-height: 1.52;
-  text-wrap: pretty;
+#main .partner-options h2 { font-size: clamp(29px, 2.8vw, 40px); }
+.partner-options p {
+  max-width: 46ch;
+  margin-block: 18px 26px;
   color: var(--text);
+  font-size: var(--body-size);
+  line-height: 1.56;
+  letter-spacing: -.016em;
+  text-wrap: pretty;
 }
-.partner-copy button { margin-top: auto; }
-.partner-copy button::after { content: ""; position: absolute; inset: 0; }
-.partner-options article:focus-within { outline: 2px solid var(--blue); outline-offset: 3px; }
-.partner-more {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px 26px;
-  margin: clamp(24px, 2.6vw, 40px) 0 clamp(46px, 5vw, 80px);
-}
-#main .partner-more a { color: var(--ink); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .partner-options article { transition: box-shadow .35s, border-color .35s; }
-  .partner-options article:hover { border-color: #b7cafa; box-shadow: 0 15px 35px -22px #213b8d44; }
-  .partner-art img { transition: transform .68s cubic-bezier(.2,.72,.28,1); }
-  .partner-options article:hover img { transform: scale(1.045) translateY(-2px); }
-}
-@media (max-width: 800px) {
-  .partner-options { grid-template-columns: 1fr; max-width: 570px; margin-inline: auto; }
-  .partner-intro { padding-block: 46px 32px; }
-  .partner-intro h1 { font-size: min(10.3vw, 56px); }
-  .partner-intro p { margin-top: 16px; max-width: 28em; }
-  .partner-options article { border-radius: 15px; }
-  .partner-copy p { margin-block: 12px; }
-}
-@media (max-width: 490px) {
-  .partner-intro p { font-size: 16px; }
-  .partner-art img { width: 116%; margin: 0 -8%; }
-  .partner-copy { padding: 22px 20px 14px; }
-  #main .partner-copy h2 { font-size: clamp(24px, 7vw, 30px); }
+.partner-options button { margin-top: auto; }
+@media (max-width: 900px) {
+  .partner-options { padding-block: 46px; }
+  .partner-options .t-frame { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .partner-options article + article { padding-top: 36px; border-top: 1px solid var(--line); }
+  .partner-options p { max-width: 60ch; margin-block: 12px 20px; }
 }
