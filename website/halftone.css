@@ -1,0 +1,96 @@
+/* Match the product stage on pages with editorial or technical content. */
+:is(.technology-page,.benchmarks-page,.blog-page,.company-page,.partners-page) #main {
+  --ink: #f5f6fa;
+  --body-size: clamp(16px,1.2vw,18px);
+  --space: clamp(62px,7vw,112px);
+}
+#main :is(.stack-hero,.partner-intro,.journal-mast,.journal-lead) h1 {
+  font: 440 clamp(38px,4vw,54px)/1.07 var(--sans) !important;
+  letter-spacing: -.05em;
+}
+#main :is(.stack-hero,.partner-intro,.journal-mast,.journal-lead) h1 em {
+  color: #80a4ff;
+  background: linear-gradient(110deg,#adcfff,#648cff 75%,#5681ff) text;
+  -webkit-text-fill-color: transparent;
+}
+#main :is(.stack-hero .stack-lead,.journal-mast p,.partner-intro p) {
+  font-size: clamp(17px,1.33vw,19px);
+  line-height: 1.47;
+  letter-spacing: -.017em;
+}
+#main .stack-hero .stack-lead { margin-top: 23px; }
+#main :is(.t-block,.journal-feature) h2, #main #motion-title {
+  font-size: clamp(34px,3vw,44px);
+  line-height: 1.1;
+  letter-spacing: -.042em;
+}
+#main :is(.t-block,.journal-feature,.cx-final,.tech-final) h2 em { color: #90b0ff; }
+#main .tech-final {
+  background: radial-gradient(ellipse at 50% 140%,#265ff44a,transparent 58%);
+}
+#main .tech-final h2 { font-size: clamp(36px,3.8vw,56px); letter-spacing: -.048em; }
+#main :focus-visible { outline-color: #84a8ff; }
+
+@media (max-width: 900px) {
+  #main :is(.stack-hero,.partner-intro,.journal-mast,.journal-lead) h1 {
+    font-size: min(9.55vw,54px) !important;
+  }
+  #main :is(.stack-hero .stack-lead,.journal-mast p,.partner-intro p) { font-size: clamp(16px,3vw,18px); }
+}
+@media (max-width: 600px) {
+  #main :is(.t-block,.journal-feature) h2, #main #motion-title { font-size: clamp(31px,8.5vw,39px); }
+}
+@media (max-width: 500px) {
+  #main :is(.stack-hero .stack-lead,.journal-mast p,.partner-intro p) { font-size: clamp(14px,4.14vw,17px); margin-top: 18px; }
+}
+
+/* Fade the moving illustrations into fine dots around a clear focal area.
+   Keep the raster on the artwork so it never covers a label or control. */
+@media screen {
+  .about .stack-art, .journal-art, .bench .stack-art {
+    background: radial-gradient(ellipse closest-side,#254fd333,#101c3f4a 62%,transparent);
+  }
+  :is(.software-blocks,.about .stack-art,.partner-art) img, .journal-art {
+    --pitch: clamp(2.85px,.62cqw,3.65px);
+    mask-image: radial-gradient(circle,black .76px,transparent 1.35px),
+                radial-gradient(ellipse at 48% 49%,#000 9%,#000b 45%,#0007 70%);
+    mask-size: var(--pitch) var(--pitch), 100% 100%;
+  }
+  .partner-art img, .journal-art {
+    --pitch: clamp(2.85px,.3vw,3.65px);
+    filter: brightness(.91) saturate(.86);
+  }
+  .motion-field g path:nth-child(3n), .study-traces path:nth-child(3n) {
+    stroke-dasharray: 1.15 3;
+    stroke-linecap: round;
+  }
+
+  /* Chart widths, labels, replay timing and data are independent of the fill. */
+  #main .motion-chart .bar-label, #main .motion-chart .bar-label span, #main .score strong {
+    font-weight: 470;
+    font-variant-numeric: tabular-nums;
+  }
+  #main .motion-chart .track { background: #20232a; }
+  #main .motion-chart .track:last-child i, #main .b-study .amp i::before {
+    background: linear-gradient(90deg,#2759ff,#78a5ff);
+  }
+  .motion-chart .track i, .speed-scale i, .trial-track i, .b-study li i::before,
+  .score svg, .cx-feature-progress i, .pitch-page .slide-progress {
+    mask-image: radial-gradient(circle,#000 1px,transparent 1.5px),
+                linear-gradient(90deg,#0009,#000c 65%,#000);
+    mask-size: 4px 4px, 100% 100%;
+  }
+  .pitch-page .tech-step:not(:last-child) .tech-map-node::after {
+    height: 2px;
+    background-image: linear-gradient(90deg,#415477 30%,#9ac7ff 50%,#415477 70%);
+    mask-image: repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 5px);
+  }
+  .pitch-page .path-study, .pitch-page .motion-plot {
+    background-image: radial-gradient(ellipse at 50% 90%,#12244777,transparent 75%);
+  }
+}
+@media (forced-colors: active), print {
+  #main :is(.stack-hero,.partner-intro,.journal-mast,.journal-lead) h1 em {
+    -webkit-text-fill-color: currentColor;
+  }
+}

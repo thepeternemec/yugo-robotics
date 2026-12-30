@@ -48,11 +48,10 @@ export function decodeModels(buffer) {
 
 // Shade the opaque metal in its existing pass so the ribbons, shadows and
 // transparent stage stay intact. The pitch reuses these materials on slide 4.
-function metalFinish(materials, pitch) {
-  const strength = {value: 0};
+function metalFinish(materials, pitch, strength) {
   for (const material of materials) {
     material.onBeforeCompile = shader => {
-      shader.uniforms.dotStrength = strength;
+      shader.uniforms.dotStrength = {value: strength};
       shader.uniforms.dotPitch = {value: pitch};
       shader.fragmentShader = `
         uniform float dotStrength, dotPitch;
@@ -69,7 +68,6 @@ function metalFinish(materials, pitch) {
       `);
     };
   }
-  return strength;
 }
 
 export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=false}) {
@@ -170,7 +168,9 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   const material = (color, metalness = 0, roughness = .5) => new THREE.MeshStandardMaterial({color,metalness,roughness});
   const graphite=material('#2c3037',.54,.285), carbon=material('#17191e',.32,.34);
   const plate=material('#989fa7',.65,.48);
-  const finish = (duet || studioFinish) && metalFinish([graphite, carbon, plate], renderer.getPixelRatio() * (compact ? 2.85 : 3.65));
+  if (darkStage) {
+    metalFinish([graphite, carbon, plate], renderer.getPixelRatio() * (compact ? 2.85 : 3.65), studioFinish ? .32 : .36);
+  }
   const indicator=new THREE.MeshBasicMaterial({color:'#3a7eff'});
   const cube=new THREE.BoxGeometry(),round=new THREE.CylinderGeometry(1,1,1,24);
   function group(parent,x=0,y=0,z=0){
@@ -317,7 +317,6 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   let start, duration, study;
   function selectStudy() {
     if(lesson) {
-      if (finish) finish.value = .32;
       azimuth=home.azimuth=lesson.azimuth ?? -.33;
       elevation=home.elevation=lesson.elevation ?? .345;
       start=lesson.start ?? .22;
@@ -326,7 +325,6 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
       return;
     }
     const showDuet = !!dance && (!presentation || !!host.closest('#vision'));
-    if (finish) finish.value = showDuet ? .36 : 0;
     motionLayer.visible = !showDuet;
     if (ribbons) ribbons.visible = showDuet;
     const atHome = azimuth === home.azimuth && elevation === home.elevation;

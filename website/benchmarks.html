@@ -107,8 +107,9 @@
       </style></noscript
     >
     <script src="/site.js?v=inquiry-3" defer></script>
-    <link rel="stylesheet" href="/engineering-dark.css?v=1" />
+    <link rel="stylesheet" href="/engineering-dark.css?v=field-2" />
     <link rel="stylesheet" href="/chrome.css?v=1" />
+    <link rel="stylesheet" href="/halftone.css?v=1" />
   </head>
   <body class="landing-page benchmarks-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -159,7 +160,7 @@
                 <stop stop-color="#899bb6"/><stop offset=".04" stop-color="#eef4ff"/><stop offset=".17" stop-color="#9caec9"/><stop offset=".184" stop-color="#eef2ff"/>
                 <stop offset=".21" stop-color="#a8b8cf"/><stop offset=".94" stop-color="#e4ecfa"/><stop offset="1" stop-color="#93a3be"/>
               </linearGradient>
-              <linearGradient id="b-top" x2="1" y2=".9"><stop stop-color="#c5d5f1"/><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="#e3ebff"/></linearGradient>
+              <linearGradient id="b-top" x2="1" y2=".9"><stop stop-color="#657899"/><stop offset=".48" stop-color="#293755"/><stop offset="1" stop-color="#101b33"/></linearGradient>
               <linearGradient id="b-glass" x2=".28" y2="1">
                 <stop stop-color="#8fceff"/><stop offset=".055" stop-color="#447dff"/><stop offset=".45" stop-color="#214dfc"/><stop offset="1" stop-color="#0b32e1"/>
               </linearGradient>
@@ -167,7 +168,9 @@
                 <stop stop-color="#4f98ff"/><stop offset=".18" stop-color="#2a55ed"/><stop offset=".67" stop-color="#102cba"/><stop offset="1" stop-color="#0b207a"/>
               </linearGradient>
               <linearGradient id="b-cap" x2=".9" y2=".5"><stop stop-color="#adcfff"/><stop offset="1" stop-color="#4987ff"/></linearGradient>
-              <pattern id="b-lines" width="5" height="12" patternUnits="userSpaceOnUse"><path d="M1 0v12" stroke="white" stroke-opacity=".16"/></pattern>
+              <pattern id="b-pixels" width="4.25" height="4.25" patternUnits="userSpaceOnUse">
+                <circle cx="2.125" cy="2.125" r="1.12" fill="#c6e1ff"/>
+              </pattern>
               <pattern id="b-vents" width="6" height="11" patternUnits="userSpaceOnUse"><path d="M2 0v11" stroke="#3a4b67" stroke-width="2.4"/></pattern>
               <filter id="b-shadow" x="-.2" y="-.45" width="1.4" height="2"><feGaussianBlur stdDeviation="13"/></filter>
               <path id="b-plate" d="M26 376 567 223q9-2 16 3l111 84q9 7-1 10L154 472q-9 3-17-2L25 386q-8-7 1-10Z"/>
@@ -179,10 +182,11 @@
               </g>
               <g id="b-left">
                 <rect x="-60" y="-218" width="47" height="218" fill="url(#b-side)"/>
-                <rect x="-60" y="-218" width="47" height="218" fill="url(#b-lines)"/>
+                <rect x="-60" y="-218" width="47" height="218" fill="url(#b-pixels)" opacity=".40"/>
               </g>
               <g id="b-front">
                 <rect x="-13" y="-218" width="73" height="218" fill="url(#b-glass)"/>
+                <rect x="-13" y="-218" width="73" height="218" fill="url(#b-pixels)" opacity=".29"/>
                 <path d="M-12-218V0M59-218V0" stroke="#a3d8ff" stroke-width="1.6" opacity=".8"/>
               </g>
               <path id="b-lid" d="M-60-7 13-27.65 60 7.8-13 28.45Z"/>
@@ -197,7 +201,8 @@
             <use href="#b-rim" y="13" fill="#1e293e"/>
             <use href="#b-rim" fill="url(#b-metal)" stroke="#8192af"/>
             <use href="#b-plate" fill="url(#b-top)" stroke="#9eafcb" stroke-width="1.25"/>
-            <use href="#b-plate" transform="translate(7 7) scale(.98)" stroke="white" stroke-width="2"/>
+            <use href="#b-plate" fill="url(#b-pixels)" opacity=".32"/>
+            <use href="#b-plate" transform="translate(7 7) scale(.98)" stroke="#829ac8" stroke-width="2"/>
             <path d="m145 457 529-150M55 386l530-150" stroke="#8fa4c5" stroke-dasharray="1 6" stroke-width="8"/>
             <rect width="86" height="9" fill="url(#b-vents)" transform="matrix(1 .75 0 1 36 397)"/>
             <path d="M157 493 692 341" stroke="#7296ff" stroke-width="1.8" stroke-dasharray="4 10"/>
