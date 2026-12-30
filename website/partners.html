@@ -12,8 +12,8 @@
     <meta property="og:site_name" content="Yugo Robotics" />
     <meta property="og:title" content="Partners | Yugo Robotics" />
     <meta property="og:description" content="Yugo Robotics is looking for its first partners to test how quickly manufacturers and integrators can teach existing robots new tasks entirely on premises." />
-    <meta property="og:image" content="https://yugorobotics.com/assets/arm-duet.webp" />
-    <meta property="og:image:alt" content="Two black robotic arms tracing blue ribbons in sync" />
+    <meta property="og:image" content="https://yugorobotics.com/assets/partner-network.png" />
+    <meta property="og:image:alt" content="A factory and a modular controller drawn in blue and silver." />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
     {
@@ -61,6 +61,7 @@
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
+    <link rel="stylesheet" href="/partners.css?v=1" />
     <noscript
       ><style>
         .menu-toggle,
@@ -94,10 +95,11 @@
         #main-nav .nav-drop {
           position: static;
         }
-        .stack-actions { flex-wrap: wrap; }
+        .partner-options article { cursor: auto; }
       </style></noscript
     >
     <script src="/site.js?v=inquiry-3" defer></script>
+    <script src="/partners.js?v=1" defer></script>
   </head>
   <body class="landing-page partners-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -126,21 +128,38 @@
 </header>
 <!-- site-header:end -->
 
-    <main id="main">
-      <header class="stack-hero t-frame">
-        <div>
-          <h1 id="tech-title">Partner with<br><em>Yugo Robotics.</em></h1>
-          <p class="stack-lead"><strong>We’re looking for our first partners.</strong> If you’re a manufacturer or robotics integrator, let’s test how quickly your team can teach an existing robot a new task, entirely on premises.</p>
-          <div class="stack-actions">
-            <button type="button" class="button hero-primary" data-open-contact>Get in touch <span aria-hidden="true">↗</span></button>
-            <noscript><a class="t-link" href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a></noscript>
-            <a class="t-link" href="/technology">How Yugo works <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="stack-art">
-          <img src="/assets/arm-duet.webp" width="1632" height="1142" fetchpriority="high" alt="Two black robotic arms tracing blue ribbons in sync">
-        </div>
+    <main id="main" class="t-frame">
+      <header class="partner-intro">
+        <h1>Partner with <em>Yugo Robotics.</em></h1>
+        <p>We’re looking for our first partners to test how quickly existing robots can learn new tasks, entirely on premises.</p>
       </header>
+
+      <div class="partner-options">
+        <article>
+          <div class="partner-art">
+            <img src="/assets/partner-factory.svg" alt="" width="640" height="300">
+          </div>
+          <div class="partner-copy">
+            <h2>For manufacturers</h2>
+            <p>Choose a changeover that slows your line. Let’s measure how much setup time you could save by reusing a robot skill.</p>
+            <button type="button" class="t-link" data-open-contact data-partner="manufacturer">Discuss a changeover <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+        <article>
+          <div class="partner-art">
+            <img src="/assets/partner-controls.svg" alt="" width="640" height="300">
+          </div>
+          <div class="partner-copy">
+            <h2>For integrators</h2>
+            <p>Bring a skill that works on one robot. Let’s adapt it to a different brand and see how much code your team can reuse.</p>
+            <button type="button" class="t-link" data-open-contact data-partner="integrator">Discuss an integration <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+      </div>
+      <div class="partner-more">
+        <noscript><a class="t-link" href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a></noscript>
+        <a class="t-link" href="/technology">How Yugo works <span aria-hidden="true">↗</span></a>
+      </div>
     </main>
 
     <!-- site-footer:start -->

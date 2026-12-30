@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none" stroke="#7186ac" stroke-width=".8" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="porcelain" x2=".95" y2=".38">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e4ecfc"/>
+    </linearGradient>
+    <linearGradient id="alloy" x2="1" y2=".1">
+      <stop stop-color="#a7bbdf"/><stop offset="1" stop-color="#dae5fb"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#78b8ff"/><stop offset=".45" stop-color="#386bff"/><stop offset="1" stop-color="#193edd"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="1" y2=".1">
+      <stop stop-color="#415880"/><stop offset="1" stop-color="#7f99c8"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-70%" width="180%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <!-- A DIN rail with a controller, communication ports and I/O slices. -->
+    <pattern id="fins" width="4" height="42" patternUnits="userSpaceOnUse">
+      <path d="M1 0V42" stroke="#7189b4" stroke-width="1.7"/>
+      <path d="M2.4 0V42" stroke="#fff"/>
+    </pattern>
+    <pattern id="pins" width="8" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="3.5" r="1.85" fill="#334c78" stroke="#b9caf1"/>
+    </pattern>
+    <pattern id="slits" width="18" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 1H18" stroke="#6882b2" stroke-width="1.8"/>
+    </pattern>
+    <pattern id="led" width="7" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.35" fill="#c6f7ff" stroke="none"/>
+    </pattern>
+    <g id="top" transform="matrix(1 .36 1 -.43 0 -105)">
+      <path d="M0 0H30V82H0Z" fill="url(#porcelain)"/>
+      <path d="M3 27H27V65H3Z" fill="url(#fins)" stroke="none"/>
+      <path d="M3 3H27V19H3Z" fill="#829bc3"/>
+      <path d="M3 4H27V18H3Z" fill="url(#pins)" stroke="none"/>
+      <path d="M2 71H28" stroke="#b2c3dd"/>
+    </g>
+    <g id="side" transform="matrix(1 -.43 0 1 30 10.8)">
+      <path d="M0 0H82V-105H0Z" fill="url(#alloy)"/>
+      <path d="M23-93H69V-15H23Z" fill="url(#slits)" stroke="none"/>
+      <path d="M9 0V-105M74 0V-105" stroke="#9eb4d7"/>
+      <path d="M13-11v-83" stroke="white" opacity=".8"/>
+    </g>
+    <g id="slice">
+      <use href="#side"/>
+      <use href="#top"/>
+      <g transform="skewY(19.7989)">
+        <path d="M0 0V-105H30V0Z" fill="url(#porcelain)"/>
+        <path d="M1 0V-104M29 0V-104" stroke="white"/>
+        <path d="M3-100H27V-56H3Z" fill="#5778ae"/>
+        <rect x="5" y="-98" width="20" height="40" fill="url(#led)" stroke="none"/>
+        <path d="M1-53H29M1-8H29" stroke="#acbed9"/>
+        <path d="M6-47H24V-39H6Z" fill="currentColor" stroke="none"/>
+        <path d="M7-28H23M7-25H20" stroke="#b4c5dc"/>
+        <path d="M10-4H20" stroke-width="2"/>
+      </g>
+    </g>
+    <g id="port">
+      <rect x="-12" y="-16" width="24" height="26" rx="1" fill="#96add5"/>
+      <path d="M-9-13H9V3H4V7H-4V3H-9Z" fill="#162e62" stroke="#fff"/>
+      <path d="M-5-11H5" stroke="#98b9ff" stroke-width="2"/>
+    </g>
+    <g id="plug">
+      <path d="M-8-8L-26 0V15L-8 7Z" fill="#a2c2ff"/>
+      <path d="M8-2L-10 6V21L8 13Z" fill="url(#steel)"/>
+      <path d="M-8-8L8-2L-10 6L-26 0Z" fill="white"/>
+      <path d="M-26 0L-10 6V21L-26 15Z" fill="url(#alloy)"/>
+      <path d="M-20 1L-14 3L-2-2L-8-4Z" fill="#4874e3" stroke="none"/>
+      <path d="M-28 15L-18 10" stroke="#2144ce" stroke-width="11"/>
+      <path d="M-28 13L-18 8" stroke="#6086ff" stroke-width="5"/>
+      <path d="M-28 9L-25 20M-25 8L-22 19M-22 6L-19 18" stroke="#183fae"/>
+    </g>
+  </defs>
+  <g transform="translate(149 164)">
+    <path d="M-179 11L135 124M-144-128L430 79M-122 53L270-116M75 132L468-37" stroke="#c5d5ef" stroke-dasharray="3 4"/>
+    <path d="M-19 3L240 97L349 49L90-44Z" fill="#6581b3" opacity=".37" stroke="none" filter="url(#shadow)"/>
+    <g transform="skewY(19.7989)">
+      <path d="M-38-72H335V-36H-38Z" fill="url(#alloy)"/>
+      <path d="M-38-69H335V-40H-38Z" fill="#98acd0"/>
+      <path d="M-38-72l11-8H346L335-72Z" fill="white"/>
+      <path d="M335-36l11-8V-80L335-72Z" fill="url(#steel)"/>
+      <path d="M-29-54h10M311-54h10" stroke="#5b75a5" stroke-linecap="round" stroke-width="6"/>
+    </g>
+    <g transform="translate(0 0)">
+      <use href="#side" x="80" y="28.8"/>
+      <g transform="matrix(1 .36 1 -.43 0 -105)">
+        <path d="M0 0H110V82H0Z" fill="url(#porcelain)"/>
+        <path d="M6 22H104V64H6Z" fill="url(#fins)" stroke="none"/>
+        <path d="M1 12H109M1 71H109" stroke="#b2c1dc"/>
+        <path d="M10 5H30M35 5H49" stroke="#83a4e0" stroke-width="3"/>
+      </g>
+      <g transform="skewY(19.7989)">
+        <rect y="-105" width="110" height="105" fill="url(#porcelain)"/>
+        <rect y="-101" x="4" width="102" height="52" rx="2" fill="#d9e3f7" stroke="#aabbdb"/>
+        <rect y="-96" x="9" width="78" height="42" rx="2" fill="#182f61"/>
+        <path d="M17-87H49M23-81H59M23-75H41M46-75H70M17-68H31" stroke="#6b9bff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M17-87H26M33-81H43M23-75H31M17-68H24" stroke="#c2eaff" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="96" cy="-89" r="3" fill="#214ffd" stroke="#fff"/>
+        <circle cx="96" cy="-78" r="3" fill="#5f92ff" stroke="#fff"/>
+        <circle cx="96" cy="-67" r="3" fill="#9bb6ee" stroke="#fff"/>
+        <path d="M4-44H106V-5H4Z" fill="url(#alloy)"/>
+        <use href="#port" x="22" y="-22"/>
+        <use href="#port" x="54" y="-22"/>
+        <path d="M78-40H101V-11H78Z" fill="#5f75a4"/>
+        <path d="M78-39H101V-11H78Z" fill="url(#pins)"/>
+      </g>
+    </g>
+    <g transform="translate(113 40.68)">
+      <use href="#side" x="28" y="10.08"/>
+      <g transform="matrix(1 .36 1 -.43 0 -105)">
+        <path d="M0 0H58V82H0Z" fill="#689bff"/>
+        <path d="M4 20H54V65H4Z" fill="url(#fins)" opacity=".7"/>
+        <path d="M2 10H56M2 71H56" stroke="#c4dbff"/>
+      </g>
+      <g transform="skewY(19.7989)">
+        <path d="M0-105H58V0H0Z" stroke="#1340d1" fill="url(#glass)"/>
+        <path d="M1-104H57M1-103V-2" stroke="#bfdcff"/>
+        <rect x="8" y="-95" width="7" height="41" rx="3" fill="#1d44c6" stroke="#80b1ff"/>
+        <path d="M11.5-91V-61" stroke="#d7faff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+        <path d="M22-89H49M22-84H40M22-79H47" stroke="#afd0ff" stroke-width="1.5"/>
+        <path d="M0-48H58M0-6H58" stroke="#1535b4"/>
+        <use href="#port" x="29" y="-23"/>
+      </g>
+    </g>
+    <use href="#slice" x="174" y="62.64" color="#487aff"/>
+    <use href="#slice" x="206" y="74.16" color="#487aff"/>
+    <use href="#slice" x="238" y="85.68" color="#6382b5"/>
+    <use href="#slice" x="270" y="97.2" color="#6382b5"/>
+    <g stroke-linecap="round">
+      <path id="a" d="M-167 61L0-10"/>
+      <path id="b" d="M33 1L-50 37C-92 55-88 65-48 80L151 151"/>
+      <path id="c" d="M118 39L72 59Q43 72 77 84L264 151"/>
+      <g stroke="#c4d2ec" stroke-width="8" transform="translate(0 6)"><use href="#a"/><use href="#b"/><use href="#c"/></g>
+      <g stroke="#1b41d7" stroke-width="6"><use href="#a"/><use href="#b"/><use href="#c"/></g>
+      <g stroke="#648fff" stroke-width="2.5" transform="translate(0 -1.2)"><use href="#a"/><use href="#b"/><use href="#c"/></g>
+    </g>
+    <use href="#plug" x="22" y="-14"/>
+    <use href="#plug" x="54" y="-2.5"/>
+    <use href="#plug" x="142" y="28"/>
+  </g>
+</svg>

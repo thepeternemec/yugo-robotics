@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none" stroke="#7186ac" stroke-width=".8" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="porcelain" x2=".95" y2=".38">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e4ecfc"/>
+    </linearGradient>
+    <linearGradient id="alloy" x2="1" y2=".1">
+      <stop stop-color="#a7bbdf"/><stop offset="1" stop-color="#dae5fb"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#78b8ff"/><stop offset=".45" stop-color="#386bff"/><stop offset="1" stop-color="#193edd"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="1" y2=".1">
+      <stop stop-color="#415880"/><stop offset="1" stop-color="#7f99c8"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-70%" width="180%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <!-- A repeatable bay with a north-light roof, glazing and side wall. -->
+    <pattern id="roof" patternUnits="userSpaceOnUse" width="9" height="170">
+      <path d="M1 0v170" stroke="#aabbdb" stroke-width="1.25"/>
+      <path d="M2.4 0v170" stroke="white" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="wall" patternUnits="userSpaceOnUse" width="5" height="7">
+      <path d="M0 0h5" stroke="#9db1d4"/>
+    </pattern>
+    <pattern id="pane" patternUnits="userSpaceOnUse" width="12" height="20">
+      <path d="M.8 0v20" stroke="#f6faff" stroke-width="1.4"/>
+    </pattern>
+    <g id="bay">
+      <g transform="matrix(-1 -.43 0 1 0 0)">
+        <path d="M0-61h170v-17H0Z" fill="#849ac1"/>
+        <path d="M1-64h168v-12H1Z" fill="url(#glass)" stroke="#314c95"/>
+        <path d="M1-64h168v-12H1Z" fill="url(#pane)" stroke="none"/>
+        <path d="M1-69.5h168" stroke="#c2dbff"/>
+        <path d="M-1-76h172v-3H-1Z" fill="#f3f7ff"/>
+      </g>
+      <g transform="matrix(1 -.20632 -1 -.43 0 -79)">
+        <path d="M-1-1H76V171H-1Z" fill="url(#porcelain)"/>
+        <path d="M1 0H75V170H1Z" fill="url(#roof)" stroke="none"/>
+        <path d="M2 0V170M73 0V170" stroke="#90a5cb" stroke-width="1.4"/>
+        <path d="M5 0V170" stroke="white" stroke-width="2"/>
+      </g>
+      <g transform="matrix(1 -.43 0 1 0 0)">
+        <path d="M0 0V-78L76-61V0Z" fill="url(#porcelain)"/>
+        <path d="M1-59H75V-2H1Z" fill="url(#wall)" stroke="none"/>
+        <path d="M-1-76L76-59V-62L-1-79Z" fill="#fff"/>
+        <path d="M1-75V-3M74-57V-3" stroke="#fff" stroke-width="2"/>
+        <path d="M8-47H68V-35H8Z" fill="url(#glass)" stroke="#5068ac"/>
+        <path d="M8-47H68V-35H8Z" fill="url(#pane)" stroke="none"/>
+        <path d="M8-47H68M8-41H68" stroke="#bcd7ff"/>
+        <path d="M0-3H76V1H0Z" fill="#97abd2"/>
+        <path d="M23 0V-27H53V0Z" fill="#869bc6"/>
+        <path d="M25-.5V-25H51V-.5Z" fill="#405887"/>
+        <path d="M26-24H50V-8H26Z" fill="url(#alloy)"/>
+        <path d="M26-21H50M26-18H50M26-15H50M26-12H50" stroke="#7f99c6"/>
+        <path d="M58-25h5v5h-5z" fill="#204cf6" stroke="none"/>
+        <path d="M20-30H56L64-26H28Z" fill="white"/>
+        <path d="M28-26H64V-24H28Z" fill="url(#alloy)"/>
+        <path d="M20-30L28-26V-24L20-28Z" fill="#8da3ca"/>
+      </g>
+    </g>
+    <g id="vent">
+      <path d="M-10 0L0 4.3L10 0V-11H-10Z" fill="url(#alloy)"/>
+      <path d="M0 4.3V-6L10-10V0Z" fill="#f2f7ff"/>
+      <path d="M-10-11L0-15.3L10-11L0-6.7Z" fill="white"/>
+      <ellipse cy="-11" rx="6" ry="2.55" fill="#6682ae"/>
+      <path d="M-8-7l6 2.6m-6 .1l6 2.6" stroke="#536f9c"/>
+    </g>
+  </defs>
+  <g transform="translate(304 255)">
+    <!-- Ground survey and cast shadow -->
+    <path d="M-330-142L116 50M-335-73L-64 44M-156 67L342-147M-117-153L291 22M-291-21L80-180" stroke="#c5d5ef" stroke-dasharray="3 4"/>
+    <path d="M-219-60L11-160L261-87L16 20L-58 21Z" fill="#6982b6" opacity=".29" filter="url(#shadow)" stroke="none"/>
+    <path d="M-180-74L56-176L236-98L0 4Z" fill="#526f9d" opacity=".46" stroke="none"/>
+    <g transform="matrix(-1 -.43 0 1 0 0)">
+      <path d="M0 0H170V-62H0Z" fill="url(#alloy)"/>
+      <path d="M0 0H170V-62H0Z" fill="url(#wall)" stroke="none"/>
+      <path d="M0-61H170V-55H0Z" fill="#728bb8" opacity=".68" stroke="none"/>
+      <path d="M4-50H166V-37H4Z" fill="#244bbc"/>
+      <path d="M4-50H166V-37H4Z" fill="url(#pane)" stroke="none"/>
+      <path d="M45-60V-2M87-60V-2M129-60V-2M167-60V-2" stroke="#d7e3fa" stroke-width="3"/>
+      <path d="M139 0V-25H160V0Z" fill="url(#steel)"/>
+      <path d="M149-25V0M141-20H158" stroke="#bacdf3"/>
+    </g>
+    <use href="#bay" x="152" y="-65.36"/>
+    <use href="#bay" x="76" y="-32.68"/>
+    <use href="#bay"/>
+    <use href="#vent" x="92" y="-146"/>
+    <use href="#vent" x="58" y="-131.4"/>
+    <use href="#vent" x="16" y="-113.3"/>
+    <use href="#vent" x="-18" y="-98.7"/>
+    <!-- Glazed entrance and service wing -->
+    <g transform="translate(-58 24.94)">
+      <g transform="matrix(-1 -.43 0 1 0 0)">
+        <path d="M0 0H116V-42H0Z" fill="url(#alloy)"/>
+        <path d="M4-36h108v12H4ZM4-19h108v12H4Z" fill="url(#glass)"/>
+        <path d="M4-36h108v12H4ZM4-19h108v12H4Z" fill="url(#pane)" stroke="none"/>
+        <path d="M0-22H116M0-39H116" stroke="#f3f7ff" stroke-width="2"/>
+      </g>
+      <g transform="matrix(1 -.43 0 1 0 0)">
+        <path d="M0 0H58V-42H0Z" fill="#f4f8ff"/>
+        <path d="M4-36H54V-24H4Z" fill="url(#glass)"/>
+        <path d="M4-36H54V-24H4Z" fill="url(#pane)"/>
+        <path d="M14 0V-19H44V0Z" fill="#4266ad"/>
+        <path d="M22 0V-18M36 0V-18M29 0V-18" stroke="#dae6ff"/>
+        <path d="M9-21H49L60-16H20Z" fill="white"/>
+        <path d="M20-16v20M60-16v20" stroke-width="1.6"/>
+      </g>
+      <g transform="matrix(1 -.43 -1 -.43 0 -42)">
+        <path d="M-1-1H58V117H-1Z" fill="url(#porcelain)"/>
+        <path d="M3 3H54V113H3Z" fill="#e1eaf9" stroke="#b3c5e0"/>
+        <path d="M9 10H48V44H9Z" fill="#b8c9ec"/>
+        <path d="M11 12H46V42H11Z" fill="url(#glass)"/>
+        <path d="M11 19H46M11 27H46M11 35H46M28 12V42" stroke="#c4ddff"/>
+      </g>
+      <use href="#vent" x="-45" y="-87"/>
+      <use href="#vent" x="-71" y="-98"/>
+    </g>
+    <path d="M16 20L270-89M-3 28L-23 37M82-7l16 7m65-43 16 7m58-40 16 7" stroke="#9cb5e4"/>
+    <path d="M38-16l52 22 263-113" stroke="#2456fe" stroke-width="1.65"/>
+    <path d="M114-49l36 15 204-87" stroke="#3766f8" stroke-width="1.1"/>
+    <g fill="#2050fe" stroke="white" stroke-width="1.5">
+      <circle cx="90" cy="6" r="3.7"/><circle cx="150" cy="-34" r="3.7"/>
+    </g>
+  </g>
+</svg>
