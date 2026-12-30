@@ -386,6 +386,7 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
     if(compact&&last&&time-last<1000/30){request=requestAnimationFrame(tick);return;}
     if(last)elapsed+=Math.min(time-last,80);last=time;
     drawPose((start+elapsed/duration)%1);
+    if (lesson?.held) { sync(); return; }
     render();request=requestAnimationFrame(tick);
   }
   function sync() {
@@ -407,6 +408,7 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   }
   if(lesson)host.addEventListener('skillchange',event=>{
     if(event.detail?.restart) {
+      if (event.detail.resume) paused=false;
       elapsed=0;
       start=0;
       duration=lesson.period;

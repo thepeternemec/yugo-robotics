@@ -1,3 +1,6 @@
+// Keep existing links to the old interactive section useful.
+if (location.hash === '#sketch') location.replace('#recovery');
+
 // Animate the stack only while it is visible.
 (() => {
   if (!('IntersectionObserver' in window)) return;
@@ -16,7 +19,7 @@
   let factory;
   async function loadFactory() {
     const [{initializeFactory, decodeModels}, response] = await Promise.all([
-      import('./factory-3d.js?v=tech-field-1'),
+      import('./factory-3d.js?v=recovery-1'),
       fetch('/assets/yam-v1.bin')
     ]);
     if (!response.ok) throw Error('Missing YAM model');
@@ -37,13 +40,13 @@
         initializeFactory(host, {models, skills, studioFinish: true});
       } catch (error) {
         host.dataset.render = 'fallback';
-        console.warn('Using the still image for ' + host.id, error);
+        console.warn('Using the static fallback for ' + host.id, error);
       }
     }, {rootMargin:'350px'});
     near.observe(host);
   }
   observeScene(document.querySelector('#example-view'), './skills-3d.js?v=tech-field-1');
-  observeScene(document.querySelector('#sketch'), './sketch-3d.js?v=tech-field-1');
+  observeScene(document.querySelector('#recovery'), './recovery-3d.js?v=1');
 })();
 
 // One selection drives the motion preview, Python branch and description.

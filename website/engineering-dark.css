@@ -95,35 +95,30 @@
 #main .software-blocks a:is(:hover, :focus-visible) svg { color: var(--blue); }
 
 /* Interactive policy and drawing studios */
-#main :is(.policy-demo, .sketch-lab, .sketch-editor, .policy-file) {
+#main :is(.policy-demo, .policy-file) {
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: none;
   background: var(--panel);
 }
-#main .policy-file, #main .sketch-editor { background: #101117; border-radius: 8px; }
+#main .policy-file { background: #101117; border-radius: 8px; }
 #main .policy-file { --edge: var(--line); }
 #main .policy-file button { border-radius: 100px; border-color: #383b42; }
 #main .example-picker button, #main .style-picker button { color: var(--text); }
-#main :is(.example-picker, .sketch-patterns, .style-picker) button:hover {
+#main :is(.example-picker, .style-picker) button:hover {
   background: #16191e;
   color: white;
 }
-#main :is(.example-picker, .sketch-patterns, .style-picker) button[aria-pressed="true"] {
+#main :is(.example-picker, .style-picker) button[aria-pressed="true"] {
   color: #a7c0ff;
   background: #122042;
 }
 #main [data-fault] i { background: #494e5a; }
 #main [data-fault][aria-pressed="true"] i { background: #315ff5; }
-#main .skill-art, #main .sketch-lab {
+#main .skill-art {
   background: radial-gradient(ellipse at 50% 46%, #182b55, #0b1325 56%, #07090e);
 }
-#main .sketch-lab {
-  background: radial-gradient(ellipse closest-side, #192e58, #101a31 65%, var(--panel))
-    right / 67% 100% no-repeat var(--panel);
-}
-#main .sketch-pad { background-image: radial-gradient(circle, #343a47 1px, transparent 1.2px); }
-#main .skill-label, #main .sketch-caption {
+#main .skill-label {
   color: #e2e4eb;
   padding: 4px 8px;
   border-radius: 4px;
@@ -184,9 +179,6 @@
   #main h1 { font-size: clamp(34px, 9.7vw, 52px); }
   #main .stack-lead { max-width: 28em; }
   #main .stack-hero { padding-block: 54px 32px; }
-}
-@media (max-width: 760px) {
-  #main .sketch-lab { background-size: 100% 52%; background-position: top; }
 }
 @media (max-width: 540px) {
   #main .stack-hero { padding-block: 40px 24px; }

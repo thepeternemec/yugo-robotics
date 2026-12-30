@@ -49,13 +49,13 @@ const server = http.createServer((request, response) => {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('main h1').count(), 1);
     const view = page.locator('#runtime #example-view');
-    const sketch = page.locator('#sketch');
-    assert.equal(await page.locator('#pipeline + #sketch + #benchmark').count(), 1);
-    assert.equal(await sketch.locator('#sketch-title').count(), 1);
+    const recovery = page.locator('#recovery');
+    assert.equal(await page.locator('#pipeline + #recovery + #benchmark').count(), 1);
+    assert.equal(await recovery.locator('#recovery-title').count(), 1);
     for (const selector of ['.factory-canvas', '.scene-play']) {
       assert.equal(await page.locator(selector).count(), 2);
       assert.equal(await view.locator('.skill-art ' + selector).count(), 1);
-      assert.equal(await sketch.locator('.sketch-scene ' + selector).count(), 1);
+      assert.equal(await recovery.locator('.recovery-scene ' + selector).count(), 1);
     }
     assert.equal(await view.locator('.policy-file').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(16, 17, 23)');
     const blocks = page.locator('.software-blocks a');
@@ -65,7 +65,7 @@ const server = http.createServer((request, response) => {
     }
     assert.match(await page.locator('#architecture').innerText(), /across brands.*entirely on premises/i);
     assert.doesNotMatch(await page.locator('main').textContent(), /assembly|scann|housing|insert|gauge|kitting/i);
-    for (const id of ['runtime','architecture','training','foundation','pipeline','boundary','sketch','benchmark','deploy','faq']) {
+    for (const id of ['runtime','architecture','training','foundation','pipeline','boundary','recovery','benchmark','deploy','faq']) {
       assert.equal(await page.locator('#' + id).count(), 1, 'Expected one #' + id);
     }
     const nav = page.locator('#main-nav a[href="/technology"]');
@@ -81,7 +81,7 @@ const server = http.createServer((request, response) => {
     const renderState = webgl ? 'ready' : 'fallback';
     await view.scrollIntoViewIfNeeded();
     await page.waitForSelector('#example-view[data-render="' + renderState + '"]');
-    assert.ok(!requests.includes('/sketch-3d.js'), 'Defer the sketch while using the runtime');
+    assert.ok(!requests.includes('/recovery-3d.js'), 'Defer the recovery simulation while using the runtime');
     if (webgl) await page.waitForFunction(() => {
       const canvas = document.querySelector('#example-view[data-render="ready"] .factory-canvas');
       return canvas && getComputedStyle(canvas).opacity === '1';
@@ -132,55 +132,70 @@ const server = http.createServer((request, response) => {
       await play.click();
       assert.equal(await play.getAttribute('aria-pressed'), 'true');
     }
-    async function checkStaticSketch(section) {
-      const preview = section.locator('img.factory-fallback');
+    async function checkStaticRecovery(section) {
+      const preview = section.locator('.recovery-fallback');
       await preview.scrollIntoViewIfNeeded();
       assert.ok(await preview.isVisible());
-      await preview.evaluate(img => img.decode());
-      assert.equal(await section.locator('button:visible, .sketch-pad:visible, canvas:visible, .sketch-invite:visible').count(), 0);
+      assert.ok(await preview.evaluate(el => el.matches('svg, img') || el.innerText.trim().length > 0) ||
+        await preview.locator('svg:visible, img:visible').count(),
+        'Show a recovery explanation or diagram without 3D');
+      assert.equal(await section.locator('button:visible, canvas:visible').count(), 0);
     }
 
-    // The drawing and its simulation use the same path, independent of the Python example.
-    await sketch.scrollIntoViewIfNeeded();
-    await page.waitForSelector('#sketch[data-render="' + renderState + '"]');
+    const decisions = {shifted: /retry/i, blocked: /stop/i, unknown: /review/i};
+    async function checkCase(selected) {
+      assert.equal(await recovery.getAttribute('data-case'), selected);
+      for (const name of Object.keys(decisions)) {
+        const button = recovery.locator('button[data-case="' + name + '"]');
+        assert.equal(await button.getAttribute('aria-pressed'), String(name === selected));
+      }
+      const decision = recovery.locator('[data-decision]');
+      assert.ok(await decision.isVisible());
+      assert.match(await decision.innerText(), decisions[selected]);
+    }
+
+    // Both simulations share the robot model, with independent playback and camera controls.
+    await recovery.scrollIntoViewIfNeeded();
+    await page.waitForSelector('#recovery[data-render="' + renderState + '"]');
+    assert.equal(requests.filter(path => path === '/recovery-3d.js').length, 1);
     assert.equal(requests.filter(path => path === '/assets/yam-v1.bin').length, 1, 'Share the robot model');
     if (webgl) {
-      const play = sketch.locator('.scene-play');
+      const play = recovery.locator('.scene-play');
+      const canvas = recovery.locator('.factory-canvas');
+      const snapshot = () => recovery.evaluate(el => el.factorySnapshot());
+      assert.equal(await recovery.locator('button[data-case]').count(), 3);
+      await checkCase('shifted');
+      await canvas.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector('#recovery').factorySnapshot().elapsed > 0);
       await play.click();
-      assert.equal(await sketch.evaluate(el => el.factorySnapshot().paused), true);
+      const paused = await snapshot();
+      assert.ok(paused.paused && !paused.running && paused.triangles > 0);
       assert.equal(await view.evaluate(el => el.factorySnapshot().paused), false);
-      await play.click();
-      const line = sketch.locator('.sketch-line');
-      const paths = new Set();
-      assert.equal(await sketch.locator('button[data-pattern]').count(), 3);
-      for (const pattern of ['rosette', 'wave', 'spiral']) {
-        if (pattern !== 'rosette') await sketch.locator('button[data-pattern="' + pattern + '"]').click();
-        assert.equal(await sketch.getAttribute('data-pattern'), pattern);
-        assert.equal(await sketch.locator('button[data-pattern][aria-pressed="true"]').getAttribute('data-pattern'), pattern);
-        const d = await line.getAttribute('d');
-        assert.ok(d && !paths.has(d), 'Distinct path for ' + pattern);
-        paths.add(d);
-      }
-      const pad = sketch.locator('.sketch-pad');
-      await pad.scrollIntoViewIfNeeded();
-      const {x, y, width, height} = await pad.boundingBox();
-      await page.mouse.move(x + width * .25, y + height * .35);
+      await canvas.press('ArrowLeft');
+      assert.notEqual((await snapshot()).azimuth, paused.azimuth);
+      await canvas.press('Home');
+      assert.equal((await snapshot()).azimuth, paused.azimuth);
+      const {x, y, width, height} = await canvas.boundingBox();
+      await page.mouse.move(x + width / 2, y + height / 2);
       await page.mouse.down();
-      await page.mouse.move(x + width * .75, y + height * .65, {steps: 12});
+      await page.mouse.move(x + width / 2 + 40, y + height / 2 + 15, {steps: 5});
       await page.mouse.up();
-      assert.equal(await sketch.getAttribute('data-pattern'), 'custom');
-      const stroke = await line.getAttribute('d');
-      assert.ok(stroke && !paths.has(stroke));
-      await page.waitForSelector('#sketch[data-phase="trace"]');
-      await sketch.locator('[data-clear]').click();
-      assert.equal(await sketch.getAttribute('data-pattern'), 'empty');
-      assert.equal(await line.getAttribute('d'), '');
-      assert.ok(await pad.locator('text').isVisible());
-      assert.ok(await play.isDisabled());
-      await sketch.locator('button[data-pattern="rosette"]').click();
-      assert.ok(await play.isEnabled());
+      assert.notEqual((await snapshot()).azimuth, paused.azimuth);
+      await canvas.press('Home');
+      assert.equal((await snapshot()).elapsed, paused.elapsed);
+      await play.click();
+      await page.waitForFunction(before => document.querySelector('#recovery').factorySnapshot().elapsed > before, paused.elapsed);
+      for (const name of ['blocked', 'unknown', 'shifted']) {
+        await recovery.locator('button[data-case="' + name + '"]').click();
+        await checkCase(name);
+      }
+      await page.waitForFunction(() => document.querySelector('#recovery').factorySnapshot().elapsed > 400);
+      const beforeReplay = await snapshot();
+      await recovery.locator('[data-replay-recovery]').click();
+      assert.ok((await snapshot()).elapsed < beforeReplay.elapsed, 'Replay restarts the simulation');
+      await checkCase('shifted');
     } else {
-      await checkStaticSketch(sketch);
+      await checkStaticRecovery(recovery);
     }
 
     const benchmark = page.locator('#benchmark');
@@ -221,14 +236,14 @@ const server = http.createServer((request, response) => {
     assert.ok(await nav.isHidden());
 
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.reload();
-    await sketch.scrollIntoViewIfNeeded();
-    await page.waitForSelector('#sketch[data-render="' + renderState + '"]');
+    await page.reload({waitUntil:'domcontentloaded', timeout:30000});
+    await recovery.scrollIntoViewIfNeeded();
+    await page.waitForSelector('#recovery[data-render="' + renderState + '"]');
     if (webgl) {
-      await sketch.locator('button[data-pattern="wave"]').click();
-      assert.equal(await sketch.getAttribute('data-pattern'), 'wave');
-      assert.ok(await sketch.locator('.scene-play').isDisabled());
-      assert.equal(await sketch.evaluate(el => el.factorySnapshot().elapsed), 0);
+      await recovery.locator('button[data-case="blocked"]').click();
+      await checkCase('blocked');
+      assert.ok(await recovery.locator('.scene-play').isDisabled());
+      assert.equal(await recovery.evaluate(el => el.factorySnapshot().elapsed), 0);
     }
     await benchmark.scrollIntoViewIfNeeded();
     assert.ok(await benchmark.isVisible());
@@ -251,10 +266,24 @@ const server = http.createServer((request, response) => {
     assert.equal((await fallback.locator('#example-file').innerText()).trim(), 'mirror.py');
     assert.ok((await fallback.locator('#policy-code').innerText()).trim().length > 0);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await checkStaticSketch(fallback.locator('#sketch'));
+    await checkStaticRecovery(fallback.locator('#recovery'));
     await fallback.close();
+    if (webgl) {
+      const noWebGL = await browser.newPage({viewport:{width:390,height:900}});
+      await noWebGL.addInitScript(() => {
+        const getContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+          return /webgl/.test(type) ? null : getContext.call(this, type, ...args);
+        };
+      });
+      await noWebGL.goto(pageUrl);
+      await noWebGL.locator('#recovery').scrollIntoViewIfNeeded();
+      await noWebGL.waitForSelector('#recovery[data-render="fallback"]');
+      await checkStaticRecovery(noWebGL.locator('#recovery'));
+      await noWebGL.close();
+    }
     assert.deepEqual(errors, [], 'No uncaught errors or contact submissions');
-    console.log('PASS: technology sections, Python examples and copy, fault handling, interactive sketch, shared robot model, benchmark, FAQ, deployment dialog, mobile navigation, responsive widths, reduced motion and static fallback.');
+    console.log('PASS: technology sections, Python examples and copy, fault handling, recovery decisions and replay, camera controls, shared robot model, benchmark, FAQ, deployment dialog, mobile navigation, responsive widths, reduced motion and static fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

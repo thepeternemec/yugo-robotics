@@ -147,7 +147,7 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.match(await heading.innerText(), /2030/);
     assert.match(await heading.locator('h2').textContent(), /New products\.\s+Same robots\./);
     assert.ok((await heading.locator('p').innerText()).includes('We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking.'));
-    assert.ok(await heading.locator('a[href="/technology#sketch"]').isVisible());
+    assert.ok(await heading.locator('a[href="/technology#recovery"]').isVisible());
     await checkSkillStudy(page);
     const replay = page.getByRole('button', {name:'Replay the path change'});
     await replay.click();
