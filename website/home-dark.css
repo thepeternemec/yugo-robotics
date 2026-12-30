@@ -187,6 +187,13 @@
 #main .section-heading h2 em { color: #90b0ff; }
 #main .section-heading p { color: var(--soft); margin: 0; font-size: clamp(16px,1.2vw,18px); }
 #main .section-index { color: #9196a1; font-size: 11px; letter-spacing: .085em; }
+#main .light-sections #recovery {
+  --panel: var(--surface);
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+#main #recovery [data-reason] { font-size: clamp(16px,1.2vw,18px); line-height: 1.55; }
+#main #recovery .recovery-note { line-height: 1.5; }
 #main #teach { --bar: 64px; border-top: 0; }
 #main #teach-title { font-size: clamp(40px,3.8vw,56px); }
 #teach .job-picker { border: 0; gap: 8px; overflow: visible; }

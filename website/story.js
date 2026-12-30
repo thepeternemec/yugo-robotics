@@ -277,3 +277,26 @@
   replay.addEventListener('click', play);
   reduced.addEventListener('change', stop);
 })();
+
+// Use the cover's decoded geometry with an independent camera and playback state.
+(() => {
+  const section = document.querySelector('.light-sections #recovery');
+  if (!section || !('IntersectionObserver' in window)) return;
+  section.dataset.render = 'pending';
+  const near = new IntersectionObserver(async ([entry]) => {
+    if (!entry.isIntersecting) return;
+    near.disconnect();
+    try {
+      const [{initializeFactory, studioModels}, skills] = await Promise.all([
+        import('/factory-3d.js?v=pitch-recovery-1'),
+        import('/recovery-3d.js?v=1')
+      ]);
+      if (!studioModels) throw Error('Arm model unavailable');
+      initializeFactory(section, {models:studioModels, skills, studioFinish:true});
+    } catch (error) {
+      section.dataset.render = 'fallback';
+      console.warn('Using the static recovery example.', error);
+    }
+  }, {rootMargin:'350px'});
+  near.observe(section);
+})();

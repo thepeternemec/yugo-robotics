@@ -1,10 +1,15 @@
-/* The public masthead and section type match Technology. */
-.about h1 {
-  font-size: min(5.1vw, 76px);
-  line-height: 1.045;
-  letter-spacing: -.062em;
+/* Keep the introduction aligned with the mission below. */
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 7%;
+  padding-block: clamp(72px, 9vw, 144px);
 }
-.about h1 em { font-style: normal; }
+#main .about-intro h1 { font-size: clamp(44px, 4.7vw, 68px); line-height: 1.06; }
+#main .about-intro h1 em { font-style: normal; color: #90b0ff; }
+.about-intro .stack-lead { margin: 0; max-width: 46ch; text-wrap: pretty; }
+.about-intro .stack-actions { justify-content: flex-start; margin-top: 24px; }
 #mission { background: #f6f8fc; border-block: 1px solid var(--line); }
 #mission .t-split { align-items: center; gap: 7%; }
 .direction p + p { margin-top: 20px; }
@@ -47,7 +52,9 @@
   .portrait { width: 140px; }
 }
 @media (max-width: 900px) {
-  .about h1 { font-size: min(11vw, 62px); }
+  .about-intro { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: clamp(48px, 8vw, 70px); }
+  #main .about-intro h1 { font-size: clamp(37px, 10vw, 54px); }
+  .about-intro .stack-lead { max-width: 60ch; }
   #mission .t-split { gap: 35px; }
 }
 @media (max-width: 680px) {

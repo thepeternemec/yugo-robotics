@@ -28,6 +28,7 @@ const server = http.createServer((request, response) => {
     await page.goto(new URL('/about', url).href);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('#main-nav a[href="/about"]').getAttribute('aria-current'), 'page');
+    assert.equal(await page.locator('#main > header :is(img, svg, canvas, video)').count(), 0, 'About introduction stays text only');
     for (const id of ['mission','founders']) {
       await page.locator('main a[href="#' + id + '"]').first().click();
       assert.equal(new URL(page.url()).hash, '#' + id);

@@ -108,7 +108,9 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     page.on('request', request => requests.push(request.url()));
     page.setDefaultTimeout(16000);
     await page.goto(url, {timeout:45000});
-    await page.waitForSelector('[data-render="ready"]', {timeout:30000});
+    await page.waitForSelector('.hero-cell[data-render="ready"]', {timeout:30000});
+    const recoveryRequests = () => requests.filter(request => new URL(request).pathname === '/recovery-3d.js');
+    assert.equal(recoveryRequests().length, 0, 'Defer recovery while viewing the hero');
     assert.equal(await activeStep(page), 'task');
     assert.equal(await page.locator('.hero-cell .factory-canvas').count(), 1);
     assert.equal(await page.locator('[data-hero-rotator]').count(), 1);
@@ -143,11 +145,35 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     await page.waitForFunction(text => document.querySelector('[data-hero-rotator]').innerText !== text, first, {timeout: 6000});
     await checkHeroCopy();
 
+    // Recovery loads on approach and has its own playback controls.
+    assert.equal(await page.locator('#platform + #recovery + #applications').count(), 1);
+    const recovery = page.locator('#recovery');
+    await recovery.scrollIntoViewIfNeeded();
+    await page.waitForSelector('#recovery[data-render="ready"] .factory-canvas');
+    assert.equal(recoveryRequests().length, 1);
+    assert.equal(requests.filter(request => new URL(request).pathname === '/assets/yam-v1.bin').length, 1, 'Reuse the hero robot model');
+    assert.equal(await recovery.getAttribute('data-case'), 'shifted');
+    assert.equal(await recovery.locator('button[data-case]').count(), 3);
+    for (const [name, decision] of [['blocked', /stop/i], ['unknown', /review/i], ['shifted', /retry/i]]) {
+      await recovery.locator(`button[data-case="${name}"]`).click();
+      assert.equal(await recovery.getAttribute('data-case'), name);
+      assert.equal(await recovery.locator('button[data-case][aria-pressed="true"]').getAttribute('data-case'), name);
+      assert.match(await recovery.locator('[data-decision]:visible').innerText(), decision);
+    }
+    await page.waitForFunction(() => document.querySelector('#recovery').factorySnapshot().elapsed > 400);
+    await recovery.locator('.scene-play').click();
+    const paused = await recovery.evaluate(el => el.factorySnapshot());
+    assert.ok(paused.paused && !paused.running && paused.triangles > 0);
+    assert.equal(await page.locator('.hero-cell').evaluate(el => el.factorySnapshot().paused), false);
+    await recovery.locator('[data-replay-recovery]').click();
+    const restarted = await recovery.evaluate(el => el.factorySnapshot());
+    assert.ok(restarted.running && restarted.elapsed < paused.elapsed, 'Replay restarts the paused simulation');
+
     const heading = page.locator('#applications .section-heading');
     assert.match(await heading.innerText(), /2030/);
     assert.match(await heading.locator('h2').textContent(), /New products\.\s+Same robots\./);
     assert.ok((await heading.locator('p').innerText()).includes('We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking.'));
-    assert.ok(await heading.locator('a[href="/technology#recovery"]').isVisible());
+    assert.ok(await heading.locator('a[href="/technology#runtime"]').isVisible());
     await checkSkillStudy(page);
     const replay = page.getByRole('button', {name:'Replay the path change'});
     await replay.click();
@@ -172,8 +198,8 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
       await page.locator(`[data-step="${step}"]`).click();
       assert.equal(await activeStep(page), step);
       assert.equal((await page.locator('#panel-stage').textContent()).trim(), title);
-      assert.equal(await page.locator('[data-stage]:visible').count(), 1);
-      assert.equal(await page.locator('[data-stage]:visible').getAttribute('data-stage'), step);
+      assert.equal(await workspace.locator('[data-stage]:visible').count(), 1);
+      assert.equal(await workspace.locator('[data-stage]:visible').getAttribute('data-stage'), step);
       assert.equal(await workspace.evaluate(el => el.offsetHeight), height, 'Stable workflow height');
     }
     await page.getByRole('button', { name: 'Start over', exact: true }).click();
@@ -219,7 +245,7 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.ok(!requests.some(request => request.includes('/api/contact')));
 
     // Content sections are present and labelled.
-    for (const selector of ['#teach','#platform','#cell','#technology','#performance','#origin','#applications','#questions','#pilot']) {
+    for (const selector of ['#teach','#platform','#recovery','#cell','#technology','#performance','#origin','#applications','#questions','#pilot']) {
       assert.equal(await page.locator(selector + ' h2').count(), 1, 'Expected one heading in ' + selector);
     }
     assert.deepEqual(await page.locator('#main-nav > a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
@@ -274,6 +300,9 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     // Reduced motion keeps a still 3D view and disables the motion control.
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
+    await recovery.locator('button[data-case="blocked"]').click();
+    assert.equal(await recovery.evaluate(el => el.factorySnapshot().elapsed), 0);
+    assert.ok(await recovery.locator('.scene-play').isDisabled());
     await checkSkillStudy(page, {reducedMotion:true});
     assert.ok(await page.locator('.study-key button').isHidden());
     await checkLesson(page, {reducedMotion:true});
@@ -290,13 +319,15 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.match(await fallback.locator('#workflow-content').innerText(), /Mirror the left arm/);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await checkLesson(fallback, {noJs:true});
+    assert.equal(await fallback.locator('#recovery .recovery-fallback dd:visible').count(), 3);
+    assert.equal(await fallback.locator('#recovery button:visible, #recovery canvas:visible').count(), 0);
     await checkSkillStudy(fallback);
     assert.ok(await fallback.locator('.study-key button').isHidden());
     await noJs.close();
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, motion study, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
+    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, recovery decisions and replay, motion study, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

@@ -67,11 +67,11 @@
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
     </style>
     <script src="/app.js?v=workflow-1" defer></script>
-    <script src="/story.js?v=scroll-1" defer></script>
+    <script src="/story.js?v=home-recovery-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <script src="/hero-signal.js?v=studio-2" defer></script>
     <link rel="modulepreload" href="/duet.js?v=2" />
-    <script type="module" src="/factory-3d.js?v=field-2"></script>
+    <script type="module" src="/factory-3d.js?v=pitch-recovery-1"></script>
     <link rel="stylesheet" href="/studio.css?v=jobs-2" />
     <link rel="stylesheet" href="/industries.css?v=seam-1" />
     <link rel="stylesheet" href="/home-motion.css?v=3" />
@@ -120,7 +120,8 @@
       </style></noscript
     >
     <script src="/site.js?v=tasks-1" defer></script>
-    <link rel="stylesheet" href="/home-dark.css?v=2" />
+    <link rel="stylesheet" href="/recovery.css?v=1" />
+    <link rel="stylesheet" href="/home-dark.css?v=home-recovery-1" />
     <link rel="stylesheet" href="/chrome.css?v=1" />
     <link rel="stylesheet" href="/halftone.css?v=1" />
   </head>
@@ -377,11 +378,84 @@
           <p class="model-credit">3D simulations · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
         </section>
 
+        <section id="recovery" data-render="fallback" data-case="shifted" aria-labelledby="recovery-title">
+          <div class="section-heading" data-reveal>
+            <span class="section-index">03 / Failure recovery</span>
+            <h2 id="recovery-title">When should a robot <em>try again?</em></h2>
+            <p>A pin won’t fit. A retry could keep the line moving or damage the part. Choose a fault to see how the robot responds.</p>
+          </div>
+          <div class="recovery-lab" data-reveal>
+            <div class="recovery-cases" role="group" aria-label="Choose a simulated fault">
+              <button type="button" data-case="shifted" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="6" stroke-dasharray="2 3"/><circle cx="16" cy="12" r="6"/></svg>
+                Socket shifted
+              </button>
+              <button type="button" data-case="blocked" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 18 18 6"/></svg>
+                Socket blocked
+              </button>
+              <button type="button" data-case="unknown" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4M9 10a3 3 0 1 1 4 2.8c-1 .4-1 .7-1 1.7M12 17h.01"/></svg>
+                Unclear cause
+              </button>
+            </div>
+            <div class="recovery-scene factory-viewport">
+              <canvas class="factory-canvas" tabindex="0" role="img" aria-label="A simulated robot tests the fit of a pin. Drag to rotate or use the arrow keys."></canvas>
+              <span class="recovery-tag">Scripted simulation</span>
+              <div class="recovery-tools">
+                <button type="button" data-replay-recovery aria-label="Replay simulation">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6"/></svg>
+                </button>
+                <button type="button" class="scene-play" disabled aria-label="Pause simulation"></button>
+              </div>
+            </div>
+            <div class="recovery-info">
+              <div class="recovery-caption">Contact detail <span data-stage>Approach</span></div>
+              <svg class="contact-section" viewBox="0 0 360 146" aria-hidden="true">
+                <defs>
+                  <pattern id="section-lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                    <path d="M0 0v6" stroke="#90b0ff" stroke-opacity=".33" stroke-width="2"/>
+                  </pattern>
+                  <linearGradient id="pin-light">
+                    <stop stop-color="#5275c7"/><stop offset=".38" stop-color="#dcecff"/>
+                    <stop offset=".68" stop-color="#91b5ff"/><stop offset="1" stop-color="#6689d6"/>
+                  </linearGradient>
+                </defs>
+                <path d="M180 3V140" stroke="#85a4e7" stroke-opacity=".6" stroke-dasharray="4 5"/>
+                <g data-socket>
+                  <path d="M104 139V77H154L159 82V139M201 139V82L206 77H256V139" fill="url(#section-lines)" stroke="#98add3" stroke-width="1.5"/>
+                  <path d="M104 77H154M206 77H256" stroke="#d7e3ff" stroke-width="2"/>
+                  <rect data-obstruction x="159" y="77" width="42" height="19" rx="2" fill="#91abda"/>
+                </g>
+                <g data-pin>
+                  <path d="M-16 -155V-4L-12 0H12L16 -4V-155Z" fill="url(#pin-light)"/>
+                  <path d="M-28 -159V-55L-23 -50H23L28 -55V-159Z" fill="#263958" stroke="#6884b4"/>
+                  <path d="M-28 -63H28" stroke="#7299ff" stroke-width="4"/>
+                </g>
+                <g data-uncertain>
+                  <path d="M104 77H256" stroke="#9ebaf5" stroke-dasharray="4 4" stroke-width="2"/>
+                  <text x="180" y="117" text-anchor="middle" fill="#a5baff" font-size="24">?</text>
+                </g>
+              </svg>
+              <div aria-live="polite" aria-atomic="true">
+                <h3 data-decision></h3>
+                <p data-reason></p>
+              </div>
+            </div>
+            <dl class="recovery-fallback">
+              <div><dt>Socket shifted</dt><dd>A clear opening at a new position could justify one corrected attempt.</dd></div>
+              <div><dt>Socket blocked</dt><dd>An obstruction calls for a stop before another attempt.</dd></div>
+              <div><dt>Unclear cause</dt><dd>When the evidence is inconclusive, pause for operator review.</dd></div>
+            </dl>
+          </div>
+          <p class="recovery-note">Our research goal is to help robots handle unfamiliar failures without programming each exception.</p>
+        </section>
+
         <section id="applications" aria-labelledby="industries-title">
           <div class="section-heading" data-reveal>
-            <span class="section-index">03 / Our 2030 vision</span>
+            <span class="section-index">04 / Our 2030 vision</span>
             <h2 id="industries-title">New products. <em>Same robots.</em></h2>
-            <p>We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking. <a href="/technology#recovery">Explore failure recovery <span aria-hidden="true">↗</span></a></p>
+            <p>We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking. <a href="/technology#runtime">Explore a robot skill <span aria-hidden="true">↗</span></a></p>
           </div>
           <figure class="skill-study" data-reveal>
             <figcaption>
@@ -429,7 +503,7 @@
 
         <section id="cell">
           <div class="section-heading">
-            <span class="section-index">04 / Hardware</span>
+            <span class="section-index">05 / Hardware</span>
             <h2>Your robots. <em>One cell.</em></h2>
             <p>Yugo works with robotic arms from different brands. Keep your existing grippers, fixtures and vision systems. The approved program runs on your own network.</p>
           </div>
@@ -530,7 +604,7 @@
         </section>
         <section id="performance" class="performance">
           <div class="section-heading">
-            <span class="section-index">05 / Performance</span>
+            <span class="section-index">06 / Performance</span>
             <h2><em>4.3× faster</em> robot motion.</h2>
             <p>On one simulated task, a Python program completed the same motion in less than a quarter of the time taken by a vision-language-action (VLA) model.</p>
           </div>
@@ -560,7 +634,7 @@
         </section>
         <section class="cx-feature-section" id="technology" data-feature-section>
           <div class="section-heading">
-            <span class="section-index">06 / Local execution</span>
+            <span class="section-index">07 / Local execution</span>
             <h2>Every task runs <em>on premises.</em></h2>
             <p>
               Images, instructions, robot state, and code stay on the factory network. No policy processing happens in
@@ -715,7 +789,7 @@ if not arms.in_sync():
         </section>
         <section id="origin">
           <div class="section-heading">
-            <span class="section-index">07 / Training</span>
+            <span class="section-index">08 / Training</span>
             <h2>New skills for <em>your fleet.</em></h2>
             <p>
               We use GPT-6.3 Astra for robot training and track advances in models like Claude Mythos 5.2. Your team decides which improvements reach the line.</p>
