@@ -12,9 +12,7 @@
     <meta property="og:site_name" content="Yugo Robotics" />
     <meta property="og:title" content="Why VLAs Are Losing Ground to Code in Robotics | Yugo Robotics" />
     <meta property="og:description" content="How do vision-language-action models compare with Python robot policies? Yugo examines Apple’s AMP1 results and what changes when factory instructions change." />
-    <meta property="og:image" content="https://yugorobotics.com/assets/flexible-cell.webp" />
-    <meta property="og:image:alt" content="Two robot arms in Yugo’s assembly simulation" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -57,7 +55,6 @@
           "url": "https://yugorobotics.com/blog/adaptive-arms",
           "headline": "Why VLAs are losing ground",
           "description": "How do vision-language-action models compare with Python robot policies? Yugo examines Apple’s AMP1 results and what changes when factory instructions change.",
-          "image": "https://yugorobotics.com/assets/flexible-cell.webp",
           "datePublished": "2026-12-15",
           "author": {
             "@id": "https://yugorobotics.com/#organization"
@@ -79,7 +76,7 @@
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
-    <link rel="stylesheet" href="/journal.css?v=1" />
+    <link rel="stylesheet" href="/journal.css?v=journal-2" />
     <script src="/journal.js?v=1" defer></script>
     <noscript
       ><style>
@@ -123,9 +120,9 @@
       </style></noscript
     >
     <script src="/site.js?v=inquiry-3" defer></script>
-    <link rel="stylesheet" href="/editorial-dark.css?v=1" />
+    <link rel="stylesheet" href="/editorial-dark.css?v=journal-2" />
     <link rel="stylesheet" href="/chrome.css?v=1" />
-    <link rel="stylesheet" href="/halftone.css?v=1" />
+    <link rel="stylesheet" href="/halftone.css?v=journal-2" />
   </head>
   <body class="landing-page blog-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -156,10 +153,7 @@
 
     <main id="main" class="journal-shell t-frame">
       <aside class="journal-sidebar" aria-label="Blog navigation">
-        <a class="journal-label" href="/blog">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 3v18m3-13h6m-6 4h6"/></svg>
-          Yugo Journal
-        </a>
+        <a class="journal-label" href="/blog">Yugo Journal</a>
         <nav aria-label="Blog sections">
           <a href="/blog">All articles <span>01</span></a>
           <a href="/blog/adaptive-arms" aria-current="page">VLAs and code <span aria-hidden="true">↗</span></a>
@@ -174,17 +168,10 @@
       </aside>
       <article class="journal-article">
         <header class="journal-lead">
-          <div>
-            <div class="journal-meta"><span>Opinion</span><time datetime="2026-12-15">15 December 2026</time><span>3 min read</span></div>
-            <h1>Why VLAs are <em>losing ground</em></h1>
-            <p>GPT-6.3 Astra and Apple’s AMP1 are changing the economics of robotics. Can a small team writing code for a factory outpace a lab training its own model?</p>
-            <div class="journal-author"><svg class="brand-mark" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
-        <path
-          d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg
-      > Yugo Robotics</div>
-          </div>
-          <img class="journal-art" src="/assets/skill-selection.svg" width="640" height="580" fetchpriority="high" alt="A gripper lifts a blue block and leaves the hammer behind." />
+          <div class="journal-meta"><span>Opinion</span><time datetime="2026-12-15">15 December 2026</time><span>3 min read</span></div>
+          <h1>Why VLAs are <em>losing ground</em></h1>
+          <p class="stack-lead">GPT-6.3 Astra and Apple’s AMP1 are changing the economics of robotics. Can a small team writing code for a factory outpace a lab training its own model?</p>
+          <div class="journal-author">By Yugo Robotics</div>
         </header>
         <div class="journal-prose">
           <section id="hammer"><h2>Leave the hammer behind</h2>
@@ -222,7 +209,6 @@
           </section>
           <section id="fleet"><h2>What a small team can own</h2>
           <p>Imagine a supplier changes the seal on a valve. We want a model like GPT-6.3 Astra to help an engineer adapt the assembly code. The engineer can test the revision against known failures, check it on hardware and approve it for compatible cells. Each cell would then run the approved skill on premises, checking the fit on every cycle.</p>
-          <figure class="journal-photo"><img loading="lazy" src="/assets/flexible-cell.webp" width="1680" height="945" alt="Two black I2RT YAM arms assembling a metal housing and insert in a Yugo simulation" decoding="async" /><figcaption>Yugo assembly simulation using <a href="/assets/yam-license.txt">I2RT YAM geometry</a>. Hardware demos are coming soon.</figcaption></figure>
           <p>Our bet is that the strongest robotics spinouts will own the tests that frontier labs can’t run. A model developer can benchmark thousands of simulated grasps. The team on the line knows which seal looks seated from above but leaks under pressure. Every new model has to pass that test before it earns a place on the line.</p>
           <blockquote>If a customer changes the part on Friday, how many cells can run the new job on Monday?</blockquote>
           </section>

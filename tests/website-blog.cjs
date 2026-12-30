@@ -26,6 +26,10 @@ const server = http.createServer((request, response) => {
     page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
     page.setDefaultTimeout(10000);
     const article = '/blog/adaptive-arms';
+    const artwork = /\b(?:skill-selection\.svg|flexible-cell\.webp)\b/i;
+    page.on('request', request => {
+      if (artwork.test(request.url())) errors.push('Unexpected blog artwork request: ' + request.url());
+    });
     for (const width of [1440,390,320]) {
       await page.setViewportSize({width,height:900});
       await page.goto(new URL('/blog', url).href);
@@ -34,6 +38,8 @@ const server = http.createServer((request, response) => {
         await page.waitForURL(new URL(route, url).href);
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.locator('main h1').count(), 1);
+        assert.equal(await page.locator('main :is(img, picture, image, .journal-art, .journal-photo)').count(), 0, route + ' contains artwork');
+        assert.doesNotMatch(await page.locator('main').innerHTML(), artwork);
         assert.equal(await page.locator('.journal-sidebar').count(), 1);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + ' overflow at ' + width);
       }
