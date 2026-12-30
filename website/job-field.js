@@ -1,4 +1,5 @@
 import * as T from './assets/three.module.min.js';
+import { halftone } from './halftone.js';
 
 // Keep the original lighting in a single reusable buffer. The full-screen pass
 // reads it once for the continuous image and once at each dot's centre.
@@ -30,6 +31,7 @@ export function createField(renderer) {
       uniform float clock;
       const vec3 luma = vec3(.2126, .7152, .0722);
       const vec3 black = vec3(.012, .016, .020);
+      ${halftone}
       vec3 studio(vec2 uv) {
         vec3 rgb = toneMapping(texture2D(imageMap, uv).rgb);
         return linearToOutputTexel(vec4(rgb, 1.)).rgb;
@@ -46,19 +48,12 @@ export function createField(renderer) {
         vec2 sampleUV = (floor(grid) + .5) * pitch / viewSize + .5;
         vec3 sampleColor = studio(sampleUV);
         float light = dot(sampleColor, luma);
-        float radius = .115 + .335 * sqrt(light);
-        float d = length(fract(grid) - .5);
-        float aa = .55 * fwidth(grid.x);
-        float point = 1. - smoothstep(radius - aa, radius + aa, d);
-        vec3 ink = mix(vec3(.24, .45, .90), vec3(.91, .96, 1.), light);
-        ink *= smoothstep(.005, .17, light) * (.5 + .85 * light);
-
         float r = length((coord - focus) * vec2(1.12, .91));
         float wave = .5 + .5 * cos(10. * coord.x - 6. * coord.y - 1.45 * clock);
         float dissolve = smoothstep(.125, .53, r + .085 * wave);
         float edge = max(abs(coord.x - .5), abs(coord.y - .5));
         float field = max(.77 * dissolve, smoothstep(.34, .48, edge));
-        vec3 color = mix(metal, point * ink, field);
+        vec3 color = mix(metal, halftone(grid, light), field);
         gl_FragColor = vec4(black + color * (1. - smoothstep(.393, .485, edge)), 1.);
       }`
   });

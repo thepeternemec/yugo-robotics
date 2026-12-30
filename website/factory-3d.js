@@ -1,5 +1,6 @@
 /* Yugo robot motion studies. I2RT YAM v1 model © I2RT Robotics, MIT license in assets/yam-license.txt. Geometry and timing are illustrative, not robot telemetry. */
 import * as THREE from './assets/three.module.min.js';
+import { halftone } from './halftone.js';
 
 const host = document.querySelector('[data-factory-scene]');
 if (host) {
@@ -43,6 +44,32 @@ export function decodeModels(buffer) {
     }));
     geo.dispose();return flat;
   });
+}
+
+// Shade the opaque metal in its existing pass so the ribbons, shadows and
+// transparent stage stay intact. The pitch reuses these materials on slide 4.
+function duetFinish(materials, pitch) {
+  const strength = {value: 0};
+  for (const material of materials) {
+    material.onBeforeCompile = shader => {
+      shader.uniforms.dotStrength = strength;
+      shader.uniforms.dotPitch = {value: pitch};
+      shader.fragmentShader = `
+        uniform float dotStrength, dotPitch;
+        ${halftone}
+      ` + shader.fragmentShader.replace('#include <colorspace_fragment>', `
+        #include <colorspace_fragment>
+        vec3 metal = gl_FragColor.rgb;
+        float light = dot(metal, vec3(.2126, .7152, .0722));
+        vec3 dots = halftone(gl_FragCoord.xy / dotPitch, light);
+        // Preserve the grippers in the centre and the brightest metal edges.
+        float coverage = mix(.38, 1., smoothstep(1., 4.1, length(vViewPosition.xy)));
+        coverage *= 1. - .6 * smoothstep(.5, .95, light);
+        gl_FragColor.rgb = mix(metal, dots, coverage * dotStrength);
+      `);
+    };
+  }
+  return strength;
 }
 
 export function initializeFactory(host,{buffer,duet,skills,models}) {
@@ -143,6 +170,7 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
   const material = (color, metalness = 0, roughness = .5) => new THREE.MeshStandardMaterial({color,metalness,roughness});
   const graphite=material('#2c3037',.54,.285), carbon=material('#17191e',.32,.34);
   const plate=material('#989fa7',.65,.48);
+  const finish = duet && duetFinish([graphite, carbon, plate], renderer.getPixelRatio() * (compact ? 2.85 : 3.65));
   const indicator=new THREE.MeshBasicMaterial({color:'#3a7eff'});
   const cube=new THREE.BoxGeometry(),round=new THREE.CylinderGeometry(1,1,1,24);
   function group(parent,x=0,y=0,z=0){
@@ -297,6 +325,7 @@ export function initializeFactory(host,{buffer,duet,skills,models}) {
       return;
     }
     const showDuet = !!dance && (!presentation || !!host.closest('#vision'));
+    if (finish) finish.value = showDuet ? .36 : 0;
     motionLayer.visible = !showDuet;
     if (ribbons) ribbons.visible = showDuet;
     const atHome = azimuth === home.azimuth && elevation === home.elevation;
