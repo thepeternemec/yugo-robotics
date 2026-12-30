@@ -58,7 +58,7 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
-    <link rel="stylesheet" href="/landing.css?v=jobs-2" />
+    <link rel="stylesheet" href="/landing.css?v=motion-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/technology.css?v=line-2" />
@@ -75,7 +75,7 @@
     <link rel="stylesheet" href="/studio.css?v=jobs-2" />
     <link rel="stylesheet" href="/industries.css?v=seam-1" />
     <link rel="stylesheet" href="/home-motion.css?v=3" />
-    <script defer src="/jobs.js?v=1"></script>
+    <script defer src="/jobs.js?v=motion-1"></script>
     <script defer src="/skill-study.js?v=1"></script>
     <noscript
       ><style>
@@ -229,7 +229,7 @@
                 </label>
               </div>
             </div>
-            <div class="job-photos" aria-hidden="true">
+            <div class="job-photos">
               <div class="job-camera">
                 <div class="job-frame" data-job="weld">
                   <img src="/assets/robot-skills.webp" width="1983" height="793" alt="" loading="lazy" decoding="async">
@@ -240,7 +240,14 @@
                 <div class="job-frame" data-job="assemble">
                   <img src="/assets/robot-skills.webp" width="1983" height="793" alt="" loading="lazy" decoding="async">
                 </div>
+                <canvas class="job-motion" role="img" aria-label="Robot task simulation" hidden></canvas>
               </div>
+              <button type="button" class="job-playback" aria-label="Pause job animation" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+                  <path d="M6 3l15 9-15 9z"/>
+                </svg>
+              </button>
             </div>
           </div>
         </section>

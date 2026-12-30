@@ -23,7 +23,7 @@ const server = http.createServer((request, response) => {
 });
 const activeStep = page => page.locator('[data-step][aria-selected="true"]').getAttribute('data-step');
 
-async function checkLesson(page, { reducedMotion = false } = {}) {
+async function checkLesson(page, { reducedMotion = false, noJs = false } = {}) {
   const section = page.locator('#teach');
   const choices = section.locator('input[type="radio"][name="lesson"]');
   const checked = section.locator('input[name="lesson"]:checked');
@@ -56,6 +56,20 @@ async function checkLesson(page, { reducedMotion = false } = {}) {
     const image = frame.locator('img');
     await image.evaluate(img => img.decode());
     assert.ok(await image.evaluate(img => img.complete && img.naturalWidth > 0), 'Loaded photo for ' + job);
+    const control = section.locator('.job-playback');
+    if (reducedMotion || noJs) {
+      await control.waitFor({state:'hidden'});
+      assert.ok(await section.locator('canvas').isHidden());
+    } else {
+      await section.locator(`canvas[data-job="${job}"]`).waitFor({state:'visible'});
+      if (!step) {
+        await control.click();
+        assert.equal(await control.getAttribute('aria-label'), 'Play job animation');
+        await control.click();
+        assert.equal(await control.getAttribute('aria-label'), 'Pause job animation');
+        await checked.focus();
+      }
+    }
     if (reducedMotion) {
       for (const element of [frame, verb]) {
         assert.equal(await element.evaluate(el =>
