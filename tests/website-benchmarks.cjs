@@ -31,7 +31,10 @@ const server = http.createServer((request, response) => {
     const nav = page.locator('#main-nav a[href="/benchmarks"]');
     assert.equal(await nav.getAttribute('aria-current'), 'page');
     assert.match(await page.locator('.stack-lead').innerText(), /existing robots.*entirely on premises/i);
-    assert.match(await page.locator('.bench-method').innerText(), /AMP1 research.*task success/);
+    assert.equal(await page.locator('main .b-sculpture, main .stack-art, main > header :is(svg,img,canvas,video)').count(), 0);
+    const method = await page.locator('.bench-method:visible').innerText();
+    assert.match(method, /\bApple\b/);
+    assert.match(method, /task success/i);
     assert.equal(await page.locator('.b-study .b-context').count(), 5);
     assert.doesNotMatch(await page.locator('main').textContent(), /assembly|scanner|housing|insert|seated/i);
     const scores = {

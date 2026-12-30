@@ -47,9 +47,6 @@
 /* Fade the moving illustrations into fine dots around a clear focal area.
    Keep the raster on the artwork so it never covers a label or control. */
 @media screen {
-  .bench .stack-art {
-    background: radial-gradient(ellipse closest-side,#254fd333,#101c3f4a 62%,transparent);
-  }
   .software-blocks img {
     --pitch: clamp(2.85px,.62cqw,3.65px);
     mask-image: radial-gradient(circle,black .76px,transparent 1.35px),

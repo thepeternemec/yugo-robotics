@@ -12,9 +12,7 @@
     <meta property="og:site_name" content="Yugo Robotics" />
     <meta property="og:title" content="Robot Skill Benchmarks and On-Premises Testing | Yugo Robotics" />
     <meta property="og:description" content="Explore five AMP1 benchmarks and how Yugo proposes to test faster task setup and skill reuse on existing robots, entirely on premises." />
-    <meta property="og:image" content="https://yugorobotics.com/assets/arm-motion.webp" />
-    <meta property="og:image:alt" content="Two robotic arms following mirrored paths in a Yugo simulation" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -61,7 +59,7 @@
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
-    <link rel="stylesheet" href="/benchmarks.css?v=skills-2" />
+    <link rel="stylesheet" href="/benchmarks.css?v=type-3" />
     <script src="/benchmarks.js?v=lab-1" defer></script>
     <noscript
       ><style>
@@ -107,9 +105,10 @@
       </style></noscript
     >
     <script src="/site.js?v=inquiry-3" defer></script>
-    <link rel="stylesheet" href="/engineering-dark.css?v=field-2" />
+    <link rel="stylesheet" href="/engineering-dark.css?v=bench-3" />
+    <link rel="stylesheet" href="/editorial-dark.css?v=journal-2" />
     <link rel="stylesheet" href="/chrome.css?v=1" />
-    <link rel="stylesheet" href="/halftone.css?v=1" />
+    <link rel="stylesheet" href="/halftone.css?v=bench-3" />
   </head>
   <body class="landing-page benchmarks-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -139,146 +138,18 @@
 <!-- site-header:end -->
 
     <main id="main" class="bench">
-      <header class="stack-hero t-frame">
+      <header class="editorial-intro t-frame">
         <div>
-          <p class="t-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 21h20M5 18V10h3v8m3 0V3h3v15m3 0V7h3v11"/></svg>Benchmarks</p>
+          <p class="t-label">Benchmarks</p>
           <h1 id="bench-title">What makes a<br><em>skill reusable?</em></h1>
-          <p class="stack-lead">Yugo adapts saved Python skills to teach existing robots new tasks faster, across brands. Every approved program runs <strong>entirely on premises.</strong></p>
-          <p class="bench-method">Five benchmarks from Apple’s AMP1 research measure task success. Each chart pairs those results with a proposed Yugo test on your hardware.</p>
+        </div>
+        <div>
+          <p class="stack-lead">Yugo adapts Python skills to teach existing robots new tasks across brands. Approved programs run <strong>entirely on premises.</strong></p>
+          <p class="bench-method">Apple’s AMP1 research measures task success across five benchmarks. We pair each result with a proposed Yugo test on your hardware.</p>
           <div class="stack-actions">
             <a class="button hero-primary" href="#RoboLab-120">Compare results <span aria-hidden="true">↓</span></a>
             <a class="t-link" href="https://apple-aiml-research.github.io/ml-amp/#benchmarks">Apple research <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <div class="stack-art">
-          <svg class="b-sculpture" viewBox="0 0 720 545" fill="none" aria-hidden="true" focusable="false">
-            <defs>
-              <pattern id="b-grid" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 0 48 24M0 24 48 0" stroke="#6984bc" stroke-width=".75"/></pattern>
-              <radialGradient id="b-fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
-              <mask id="b-field"><ellipse cx="360" cy="266" rx="363" ry="278" fill="url(#b-fade)"/></mask>
-              <linearGradient id="b-metal">
-                <stop stop-color="#899bb6"/><stop offset=".04" stop-color="#eef4ff"/><stop offset=".17" stop-color="#9caec9"/><stop offset=".184" stop-color="#eef2ff"/>
-                <stop offset=".21" stop-color="#a8b8cf"/><stop offset=".94" stop-color="#e4ecfa"/><stop offset="1" stop-color="#93a3be"/>
-              </linearGradient>
-              <linearGradient id="b-top" x2="1" y2=".9"><stop stop-color="#657899"/><stop offset=".48" stop-color="#293755"/><stop offset="1" stop-color="#101b33"/></linearGradient>
-              <linearGradient id="b-glass" x2=".28" y2="1">
-                <stop stop-color="#8fceff"/><stop offset=".055" stop-color="#447dff"/><stop offset=".45" stop-color="#214dfc"/><stop offset="1" stop-color="#0b32e1"/>
-              </linearGradient>
-              <linearGradient id="b-side" x2=".24" y2="1">
-                <stop stop-color="#4f98ff"/><stop offset=".18" stop-color="#2a55ed"/><stop offset=".67" stop-color="#102cba"/><stop offset="1" stop-color="#0b207a"/>
-              </linearGradient>
-              <linearGradient id="b-cap" x2=".9" y2=".5"><stop stop-color="#adcfff"/><stop offset="1" stop-color="#4987ff"/></linearGradient>
-              <pattern id="b-pixels" width="4.25" height="4.25" patternUnits="userSpaceOnUse">
-                <circle cx="2.125" cy="2.125" r="1.12" fill="#c6e1ff"/>
-              </pattern>
-              <pattern id="b-vents" width="6" height="11" patternUnits="userSpaceOnUse"><path d="M2 0v11" stroke="#3a4b67" stroke-width="2.4"/></pattern>
-              <filter id="b-shadow" x="-.2" y="-.45" width="1.4" height="2"><feGaussianBlur stdDeviation="13"/></filter>
-              <path id="b-plate" d="M26 376 567 223q9-2 16 3l111 84q9 7-1 10L154 472q-9 3-17-2L25 386q-8-7 1-10Z"/>
-              <path id="b-rim" d="M21 381v14q0 3 4 5l112 84q8 6 17 2l539-152q6-2 6-7v-11l-552 153z"/>
-              <g id="b-slot">
-                <path d="M-74-10 15-35 74 10-15 35Z" stroke="#a8b9db" fill="#ccdafa"/>
-                <path d="M-68-8 14-32 68 8-14 32Z" fill="#425eb5"/>
-                <path d="M-16 46l16-4.5M-31 34l-26-20" stroke="#8195ba" stroke-width="1.6"/>
-              </g>
-              <g id="b-left">
-                <rect x="-60" y="-218" width="47" height="218" fill="url(#b-side)"/>
-                <rect x="-60" y="-218" width="47" height="218" fill="url(#b-pixels)" opacity=".40"/>
-              </g>
-              <g id="b-front">
-                <rect x="-13" y="-218" width="73" height="218" fill="url(#b-glass)"/>
-                <rect x="-13" y="-218" width="73" height="218" fill="url(#b-pixels)" opacity=".29"/>
-                <path d="M-12-218V0M59-218V0" stroke="#a3d8ff" stroke-width="1.6" opacity=".8"/>
-              </g>
-              <path id="b-lid" d="M-60-7 13-27.65 60 7.8-13 28.45Z"/>
-              <g id="b-layers" stroke="#c6ecff">
-                <use href="#b-lid" fill="url(#b-cap)" stroke-width="1.8"/>
-                <use href="#b-lid" transform="scale(.84)" opacity=".68"/>
-                <path d="m-60 0 47 35.5L60 15" opacity=".5"/>
-              </g>
-            </defs>
-            <rect width="720" height="545" fill="url(#b-grid)" mask="url(#b-field)" opacity=".68"/>
-            <use href="#b-plate" y="38" fill="#253b70" filter="url(#b-shadow)" opacity=".28"/>
-            <use href="#b-rim" y="13" fill="#1e293e"/>
-            <use href="#b-rim" fill="url(#b-metal)" stroke="#8192af"/>
-            <use href="#b-plate" fill="url(#b-top)" stroke="#9eafcb" stroke-width="1.25"/>
-            <use href="#b-plate" fill="url(#b-pixels)" opacity=".32"/>
-            <use href="#b-plate" transform="translate(7 7) scale(.98)" stroke="#829ac8" stroke-width="2"/>
-            <path d="m145 457 529-150M55 386l530-150" stroke="#8fa4c5" stroke-dasharray="1 6" stroke-width="8"/>
-            <rect width="86" height="9" fill="url(#b-vents)" transform="matrix(1 .75 0 1 36 397)"/>
-            <path d="M157 493 692 341" stroke="#7296ff" stroke-width="1.8" stroke-dasharray="4 10"/>
-            <!-- Each column height is 218 times the AMP1 task success rate. -->
-            <g transform="translate(572 288)" style="--delay:340ms">
-              <use href="#b-slot"/>
-              <g transform="skewY(37) translate(0 38.25) scale(1 0.841)">
-                <use href="#b-left" class="b-rise"/>
-              </g>
-              <g transform="skewY(-15.8) translate(0 24.79) scale(1 0.841)">
-                <use href="#b-front" class="b-rise"/>
-              </g>
-              <g transform="translate(0 -183.34)">
-                <use href="#b-layers" class="b-lift" style="--lift:183.34px"/>
-                <text class="b-value" y="-49" text-anchor="middle">84.1%</text>
-              </g>
-              <text class="b-index" transform="translate(22 3) skewY(-15.8)" text-anchor="middle">05</text>
-            </g>
-            <g transform="translate(466 318)" style="--delay:255ms">
-              <use href="#b-slot"/>
-              <g transform="skewY(37) translate(0 38.25) scale(1 0.960)">
-                <use href="#b-left" class="b-rise"/>
-              </g>
-              <g transform="skewY(-15.8) translate(0 24.79) scale(1 0.960)">
-                <use href="#b-front" class="b-rise"/>
-              </g>
-              <g transform="translate(0 -209.28)">
-                <use href="#b-layers" class="b-lift" style="--lift:209.28px"/>
-                <text class="b-value" y="-49" text-anchor="middle">96%</text>
-              </g>
-              <text class="b-index" transform="translate(22 3) skewY(-15.8)" text-anchor="middle">04</text>
-            </g>
-            <g transform="translate(360 348)" style="--delay:170ms">
-              <use href="#b-slot"/>
-              <g transform="skewY(37) translate(0 38.25) scale(1 1.000)">
-                <use href="#b-left" class="b-rise"/>
-              </g>
-              <g transform="skewY(-15.8) translate(0 24.79) scale(1 1.000)">
-                <use href="#b-front" class="b-rise"/>
-              </g>
-              <g transform="translate(0 -218.00)">
-                <use href="#b-layers" class="b-lift" style="--lift:218.00px"/>
-                <text class="b-value" y="-49" text-anchor="middle">100%</text>
-              </g>
-              <text class="b-index" transform="translate(22 3) skewY(-15.8)" text-anchor="middle">03</text>
-            </g>
-            <g transform="translate(254 378)" style="--delay:85ms">
-              <use href="#b-slot"/>
-              <g transform="skewY(37) translate(0 38.25) scale(1 0.952)">
-                <use href="#b-left" class="b-rise"/>
-              </g>
-              <g transform="skewY(-15.8) translate(0 24.79) scale(1 0.952)">
-                <use href="#b-front" class="b-rise"/>
-              </g>
-              <g transform="translate(0 -207.54)">
-                <use href="#b-layers" class="b-lift" style="--lift:207.54px"/>
-                <text class="b-value" y="-49" text-anchor="middle">95.2%</text>
-              </g>
-              <text class="b-index" transform="translate(22 3) skewY(-15.8)" text-anchor="middle">02</text>
-            </g>
-            <g transform="translate(148 408)" style="--delay:0ms">
-              <use href="#b-slot"/>
-              <g transform="skewY(37) translate(0 38.25) scale(1 0.856)">
-                <use href="#b-left" class="b-rise"/>
-              </g>
-              <g transform="skewY(-15.8) translate(0 24.79) scale(1 0.856)">
-                <use href="#b-front" class="b-rise"/>
-              </g>
-              <g transform="translate(0 -186.61)">
-                <use href="#b-layers" class="b-lift" style="--lift:186.61px"/>
-                <text class="b-value" y="-49" text-anchor="middle">85.6%</text>
-              </g>
-              <text class="b-index" transform="translate(22 3) skewY(-15.8)" text-anchor="middle">01</text>
-            </g>
-          </svg>
-          <p class="sculpture-key">Apple research &nbsp;·&nbsp; AMP1 / AMP1+ task success</p>
         </div>
       </header>
       <nav class="benchmark-jump t-frame" aria-label="Jump to a benchmark. Scores show AMP1 with Gemini 4 Argon under default instructions, or AMP1+ for RoboDojo.">
@@ -296,9 +167,7 @@
             <p>Can operators describe a task in their own words? Apple tested 120 tasks over 1,200 trials per instruction style. With Gemini 4 Argon, AMP1 succeeded in 84% of trials with vague instructions and 87.1% with specific ones.</p><small>* Astranomy ran separately with five attempts per task. Missing results are omitted.</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
-              <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
-          d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Teach a change in plain language</strong><p>Ask several operators to describe a wider turn with the same start and end points. Count how often Yugo proposes the intended path without a second instruction.</p><small>Measure · First drafts that match the request</small>
+              <strong>Teach a change in plain language</strong><p>Ask several operators to describe a wider turn with the same start and end points. Count how often Yugo proposes the intended path without a second instruction.</p><small>Measure · First drafts that match the request</small>
             </div>
           </div>
           <figure>
@@ -350,9 +219,7 @@
             <p>How much practice does a new task need? AMP1 with Gemini 4 Argon succeeded in 95.2% of 3,000 trials without practicing on these tasks. HarnessPAI reached 96.5% after adapting its code on evaluation examples.</p><small>CaP-Gym · 50 trials per task</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
-              <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
-          d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Time the first approved run</strong><p>Give the same arm a new route. Compare adapting a saved skill in Yugo with programming the route using the plant’s current tools. Keep the approval criteria identical.</p><small>Measure · Minutes from instruction to approval</small>
+              <strong>Time the first approved run</strong><p>Give the same arm a new route. Compare adapting a saved skill in Yugo with programming the route using the plant’s current tools. Keep the approval criteria identical.</p><small>Measure · Minutes from instruction to approval</small>
             </div>
           </div>
           <figure>
@@ -386,9 +253,7 @@
             <p>AMP1 with Gemini 4 Argon completed all 700 trials across seven tasks. Two tasks required both arms to work together. On a factory floor, the challenge is keeping two controllers in sync.</p><small>CaP-Gym · 100 trials per task</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
-              <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
-          d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Mirror a motion on a second arm</strong><p>Ask Yugo to mirror a saved path on the other arm. Run both arms offline and compare the timestamps in their local controller logs at matching points along the paths.</p><small>Measure · Timing difference in milliseconds</small>
+              <strong>Mirror a motion on a second arm</strong><p>Ask Yugo to mirror a saved path on the other arm. Run both arms offline and compare the timestamps in their local controller logs at matching points along the paths.</p><small>Measure · Timing difference in milliseconds</small>
             </div>
           </div>
           <figure>
@@ -418,9 +283,7 @@
             <p>A mobile robot had to move into position and handle objects. Both AMP1 models succeeded in 48 of 50 trials. ASPIRE refined its programs over repeated attempts.</p><small>CaP-Gym · Two tasks with 25 trials each</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
-              <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
-          d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Reuse a skill across brands</strong><p>A different workstation changes the arm’s reach and starting position. Adapt the same path for a second robot brand and compare the setup effort with programming it from scratch.</p><small>Measure · Engineering hours per workstation</small>
+              <strong>Reuse a skill across brands</strong><p>A different workstation changes the arm’s reach and starting position. Adapt the same path for a second robot brand and compare the setup effort with programming it from scratch.</p><small>Measure · Engineering hours per workstation</small>
             </div>
           </div>
           <figure>
@@ -452,9 +315,7 @@
             <p>AMP1+ reached 84.1% after practice, 15.2 percentage points ahead of Q0-Preview. For a factory team, the next question is whether a fix holds up on a new run.</p><small>AMP1+ · After practice</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
-              <strong><svg width="16" height="16" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path
-          d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
-        /></svg>Test a fix before deployment</strong><p>Replay a timing fault in a local simulation. Test the revised Python skill against delays it hasn’t seen before. The robot keeps its current program until your team approves the change.</p><small>Measure · Test runs that pause both arms together</small>
+              <strong>Test a fix before deployment</strong><p>Replay a timing fault in a local simulation. Test the revised Python skill against delays it hasn’t seen before. The robot keeps its current program until your team approves the change.</p><small>Measure · Test runs that pause both arms together</small>
             </div>
           </div>
           <figure>

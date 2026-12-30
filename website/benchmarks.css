@@ -1,43 +1,12 @@
-/* The masthead, typography, spacing and closing action are shared with Technology. */
-#bench-title {
-  font-size: min(5.1vw, 76px);
-  line-height: 1.045;
-  letter-spacing: -.062em;
-}
-#bench-title em { font-style: normal; }
-.bench .stack-hero { padding-block: clamp(36px, 4vw, 64px); min-height: clamp(530px, 68svh, 720px); }
-.bench .stack-lead { max-width: 25em; }
-.bench .bench-method {
+/* Match the editorial introduction and keep the source beside the results. */
+#main .editorial-intro .t-label { color: var(--blue); font-size: 12px; letter-spacing: .06em; }
+#main .editorial-intro .stack-lead { margin: 0; }
+.bench-method {
   margin-top: 16px;
-  max-width: 31em;
+  max-width: 56ch;
   font-size: clamp(15px, 1.12vw, 17px);
   line-height: 1.5;
-  color: #53617a;
 }
-.b-context strong svg { flex: none; }
-.b-sculpture { width: 100%; height: auto; overflow: visible; }
-.b-value { font: 610 25px var(--sans); letter-spacing: -.04em; fill: var(--ink); }
-.b-index { font: 16px var(--mono); fill: white; }
-.sculpture-key {
-  text-align: center;
-  font: 12px/1.5 var(--mono);
-  color: #53617a;
-  text-transform: uppercase;
-  letter-spacing: .055em;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .b-rise, .b-lift {
-    transform-origin: 0 0;
-    animation: build-column 1.12s cubic-bezier(.15,.77,.24,1) var(--delay) both;
-  }
-  .b-lift { animation-name: raise-cap; }
-  .b-value, .b-index { animation: show-value .48s ease-out calc(var(--delay) + .55s) both; }
-}
-@keyframes build-column { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes raise-cap { from { transform: translateY(var(--lift)); } to { transform: translateY(0); } }
-@keyframes show-value { from { opacity: 0; } to { opacity: 1; } }
-
-/* The number on each column matches its link. */
 .benchmark-jump {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -84,14 +53,11 @@
   letter-spacing: .06em;
 }
 .b-context strong {
-  display: flex;
-  gap: 9px;
-  align-items: center;
+  display: block;
   margin-top: 13px;
   font: 590 clamp(21px, 1.74vw, 26px)/1.22 var(--sans);
   letter-spacing: -.035em;
 }
-.b-context svg { color: var(--blue); }
 .b-study .b-context p { margin: 12px 0; font-size: 16px; }
 .b-context small { font-size: 15px; color: #2146cc; font-weight: 510; }
 
@@ -182,10 +148,6 @@
   .benchmark-jump a { padding-inline: 12px; }
 }
 @media (max-width: 900px) {
-  .bench .stack-hero { min-height: auto; padding-block: 48px 30px; gap: 26px; }
-  #bench-title { font-size: min(10.3vw, 62px); }
-  .bench .stack-art { max-width: 490px; }
-  .bench .bench-method { margin-inline: auto; }
   .b-study .t-split { grid-template-columns: minmax(0,1fr); gap: 26px; }
   .b-copy { display: contents; }
   .b-copy > h2 { grid-row: 2; }
@@ -204,8 +166,6 @@
   .benchmark-jump a :is(span,strong) { grid-column: auto; }
   .benchmark-jump a strong { font-size: 19px; }
   .benchmark-jump a i { display: block; font-size: 16px; }
-  .bench .stack-hero { padding-block: 38px 26px; }
-  .sculpture-key { font-size: 10px; }
   .b-study li { font-size: 14px; }
   .b-study b { font-size: 13px; }
   .style-picker button { padding-inline: 10px; }
@@ -216,5 +176,4 @@
   .style-picker { font-size: 13px; }
   .style-picker button { padding-inline: 7px; }
   .b-key small { margin-left: 0; }
-  .bench .stack-actions { gap: 3vw; }
 }

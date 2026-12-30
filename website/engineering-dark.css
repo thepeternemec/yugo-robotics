@@ -31,7 +31,7 @@
 }
 #main h3 { font-size: clamp(20px, 1.62vw, 23px); letter-spacing: -.027em; }
 #main :is(h1, h2) em { color: inherit; }
-#main .t-label, #main .sculpture-key, #main .b-context > span {
+#main .t-label, #main .b-context > span {
   font-size: 11px;
   letter-spacing: .075em;
   color: var(--text);
@@ -149,7 +149,6 @@
 #main .speed-scale i { background: #828a9b; }
 #main .policy-speed i { background: linear-gradient(90deg, #2759ff, #78a5ff); }
 #main .speed-axis span::before { background: #505561; }
-#main .b-value { font-weight: 500; }
 #main .benchmark-jump a { font-weight: 460; }
 #main .benchmark-jump a:is(:hover, :focus-visible) { background: var(--panel); }
 #main .benchmark-jump a strong { font-weight: 450; }
@@ -189,9 +188,6 @@
     padding-inline: 3.1vw;
     gap: 5px;
   }
-  #main .sculpture-key { font-size: 10px; }
-  #main .b-value { font-size: 28px; }
-  #main .b-index { font-size: 21px; }
   #main .style-picker { flex-wrap: wrap; }
   #main .software-blocks { width: 104%; margin-left: -2%; }
   #main .software-blocks a { font-size: clamp(10px, 3.4cqw, 13px); }
