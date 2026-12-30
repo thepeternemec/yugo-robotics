@@ -72,6 +72,27 @@ async function checkJobs(page, {animated = false} = {}) {
   await page.locator('#presentation').focus();
 }
 
+async function checkRecovery(page) {
+  const slide = page.locator('article#recovery[data-render="ready"]');
+  await slide.locator('canvas.factory-canvas').waitFor({state:'visible'});
+  const decision = slide.locator('[data-decision]');
+  for (const [name, expected] of [['blocked', /stop/i], ['unknown', /review/i], ['shifted', /retry/i]]) {
+    const choice = slide.locator(`button[data-case="${name}"]`);
+    await choice.click();
+    assert.equal(await choice.getAttribute('aria-pressed'), 'true');
+    assert.ok(await decision.isVisible());
+    assert.match(await decision.innerText(), expected);
+  }
+  await page.waitForFunction(() => document.querySelector('#recovery').factorySnapshot().elapsed > 400);
+  await slide.locator('.scene-play').click();
+  const paused = await slide.evaluate(el => el.factorySnapshot());
+  assert.ok(paused.paused && !paused.running);
+  await slide.locator('button[data-replay-recovery]').click();
+  const replay = await slide.evaluate(el => el.factorySnapshot());
+  assert.ok(replay.running && replay.elapsed < paused.elapsed, 'Replay restarts the recovery simulation');
+  await page.locator('#presentation').focus();
+}
+
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const url = process.env.SITE_URL || `http://127.0.0.1:${server.address().port}/`;
@@ -84,14 +105,14 @@ async function checkJobs(page, {animated = false} = {}) {
     page.on('request', request => requests.push(request.url()));
     await page.goto(url + 'pitch/');
     await page.waitForSelector('#vision .factory-scene[data-duet][data-render="ready"]', {timeout:30000});
-    assert.equal(await page.locator('.slide:not(.appendix)').count(), 10);
+    const mainSlides = ['vision','problem','solution','product','recovery','performance','milestones','market','revenue','founders','next'];
+    const mainCount = mainSlides.length;
     assert.equal(await page.locator('.slide.appendix').count(), 4);
-    assert.deepEqual(await page.locator('.slide:not(.appendix)').evaluateAll(slides => slides.map(s => s.id)),
-      ['vision','problem','solution','product','performance','milestones','market','revenue','founders','next']);
+    assert.deepEqual(await page.locator('.slide:not(.appendix)').evaluateAll(slides => slides.map(s => s.id)), mainSlides);
     assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 10');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 11');
     assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Mission');
-    assert.equal(await page.locator('.deck-overview a').count(), 14);
+    assert.equal(await page.locator('.deck-overview a').count(), mainCount + 4);
     assert.match(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
     assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '440');
     assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
@@ -147,33 +168,34 @@ async function checkJobs(page, {animated = false} = {}) {
 
     // Advance into the appendix only on request.
     async function advance(index) {
-      if (index === 10) await page.getByRole('button', {name:'Appendix'}).click();
+      if (index === mainCount) await page.getByRole('button', {name:'Appendix'}).click();
       else await page.keyboard.press('ArrowRight');
     }
-    // Keyboard navigation through all 14 slides.
-    for (let index = 1; index < 14; index++) {
+    // Keyboard navigation through the main deck and appendix.
+    for (let index = 1; index < ids.length; index++) {
       await advance(index);
       await page.evaluate(() => document.getAnimations().forEach(animation => {
         if (animation.effect.getTiming().iterations !== Infinity) animation.finish();
       }));
-      assert.equal((await page.locator('.deck-counter').textContent()).trim(), index < 10 ? String(index + 1).padStart(2, '0') + ' / 10' : 'A' + (index - 9) + ' / 04');
+      assert.equal((await page.locator('.deck-counter').textContent()).trim(), index < mainCount ? String(index + 1).padStart(2, '0') + ' / ' + mainCount : 'A' + (index + 1 - mainCount) + ' / 04');
       assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
       const slide = page.locator('.slide:not([hidden])');
       const fit = await slide.evaluate(el => ({scroll:el.scrollHeight, client:el.clientHeight, overflow:el.scrollHeight - el.clientHeight}));
       assert.ok(fit.overflow <= 4, `Slide ${index + 1} overflows by ${fit.overflow}px`);
-      if (index === 2) await checkJobs(page, {animated:true});
+      if (ids[index] === '#solution') await checkJobs(page, {animated:true});
+      if (ids[index] === '#recovery') await checkRecovery(page);
       await slide.screenshot({path:path.join(artifacts, `slide-${index + 1}.png`)});
     }
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A4 / 04');
     assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Sales strategy');
     await page.keyboard.press('Home');
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 10');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 11');
 
     // Overview, notes, and 3D controls.
     await page.locator('.overview-toggle').click();
     assert.equal(await page.locator('#deck-overview').isVisible(), true);
     await page.locator('#deck-overview a[href="#product"]').click();
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '04 / 10');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '04 / 11');
     assert.equal(await page.locator('#deck-overview').isVisible(), false);
     await page.locator('.notes-toggle').click();
     assert.ok((await page.locator('#notes-content').innerText()).length > 20);
@@ -227,7 +249,7 @@ async function checkJobs(page, {animated = false} = {}) {
     await page.setViewportSize({width:1280,height:720});
     await page.keyboard.press('Home');
     const laptopOverflows = [];
-    for (let index=0; index<14; index++) {
+    for (let index=0; index<ids.length; index++) {
       if (index) await advance(index);
       await page.evaluate(() => document.getAnimations().forEach(animation => {
         if (animation.effect.getTiming().iterations !== Infinity) animation.finish();
@@ -249,10 +271,10 @@ async function checkJobs(page, {animated = false} = {}) {
     for (const width of [390,320]) {
       await page.setViewportSize({width,height:844});
       await page.keyboard.press('Home');
-      for (let n=0; n<14; n++) {
+      for (let n=0; n<ids.length; n++) {
         if (n) await advance(n);
         const fit = await page.locator('.slide:not([hidden])').evaluate(el => el.scrollWidth - el.clientWidth);
-        if (width === 390 && n < 10) {
+        if (width === 390 && n < mainCount) {
           await page.waitForTimeout(420);
           await page.screenshot({path:path.join(artifacts, 'mobile-' + (n+1) + '.png')});
         }
@@ -267,7 +289,7 @@ async function checkJobs(page, {animated = false} = {}) {
 
     await page.setViewportSize({width:1280,height:720});
     await page.emulateMedia({media:'print'});
-    assert.equal(await page.locator('.slide:visible').count(), 10);
+    assert.equal(await page.locator('.slide:visible').count(), mainCount);
     assert.equal(await page.locator('.deck-footer').isVisible(), false);
     const clipped = await page.locator('.slide').evaluateAll(slides =>
       slides.filter(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1).map(el => el.id));
@@ -279,7 +301,7 @@ async function checkJobs(page, {animated = false} = {}) {
     assert.ok(await page.locator('#next .round-plan').isVisible());
     assert.ok(await page.locator('.path-study svg').evaluate(svg => svg.clientHeight > 160));
     const pdf = await page.pdf({preferCSSPageSize:true, printBackground:true, path:path.join(artifacts,'pitch.pdf')});
-    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 10);
+    assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, mainCount);
     await page.emulateMedia({media:'screen'});
 
     const staticPage = await browser.newPage({javaScriptEnabled:false});
@@ -288,9 +310,23 @@ async function checkJobs(page, {animated = false} = {}) {
     await checkJobs(staticPage);
     await staticPage.close();
 
+    const noWebGL = await browser.newPage();
+    await noWebGL.addInitScript(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+        return /webgl/.test(type) ? null : getContext.call(this, type, ...args);
+      };
+    });
+    await noWebGL.goto(url + 'pitch/#recovery');
+    const fallback = noWebGL.locator('article#recovery[data-render="fallback"]');
+    await fallback.locator('.recovery-fallback').waitFor({state:'visible'});
+    assert.match(await fallback.locator('.recovery-fallback').innerText(), /retry[\s\S]*stop[\s\S]*review/i);
+    assert.equal(await fallback.locator('canvas:visible, button:visible').count(), 0);
+    await noWebGL.close();
+
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: 10 main slides, 4 appendix slides, navigation, slide fit, overview, notes, duet and mirrored scenes, job controls, reduced motion, no-JS fallback, print, responsive widths, and no remote runtime dependencies.');
+    console.log('PASS: 11 main slides, 4 appendix slides, navigation, slide fit, overview, notes, duet and mirrored scenes, job controls, recovery decisions and replay, reduced motion, no-JS and no-WebGL fallback, print, responsive widths, and no remote runtime dependencies.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

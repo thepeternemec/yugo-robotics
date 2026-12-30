@@ -2,6 +2,8 @@
 import * as THREE from './assets/three.module.min.js';
 import { halftone } from './halftone.js';
 
+// Let secondary pitch studies reuse the decoded arm meshes.
+export let studioModels;
 const host = document.querySelector('[data-factory-scene]');
 if (host) {
   try {
@@ -10,7 +12,7 @@ if (host) {
       host.hasAttribute('data-duet') ? import('./duet.js?v=2') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
-    initializeFactory(host, {buffer: await response.arrayBuffer(), duet});
+    studioModels = initializeFactory(host, {buffer: await response.arrayBuffer(), duet});
   } catch (error) {
     host.dataset.render = 'fallback';
     console.warn('Using the static workcell.', error);

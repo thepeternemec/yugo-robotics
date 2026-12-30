@@ -3,6 +3,7 @@ const speakerNotes = {
   problem: "Customer interviews changed our focus. If a robot already does one job well, the plant leaves it alone. The opening comes when the plant needs a second job or a new arm. Automotive teams also told us they cannot depend on cloud AI.",
   solution: "The same arm can take a welding torch, a paint nozzle or a gripper. Choose a job to hold that simulation on screen. Yugo adapts an existing skill into Python. Engineers test it with the new tool and approve it on site before the robot runs.",
   product: "Here the instruction is to mirror a motion. Watch the arms stay in sync. This is a simulation. The Python view illustrates the steps an engineer would review.",
+  recovery: "We want robots to handle unfamiliar failures without programming every exception. In this scripted example, the same initial contact leads to a retry, a stop or a call for help. The goal is less downtime without risking a damaged part.",
   performance: "Cross-brand programming tools like RoboDK already exist. Our bet is that frontier models can make a plant’s own library of tested code easier to adapt. The production robot executes approved Python locally.",
   milestones: "One pilot is in progress. Separately, we have a working simulation and a founder-reported comparison on one simulated motion. The buyer’s test is engineering time to approve a new job on real hardware. That result is still ahead.",
   market: "IFR reports 712,000 EU robots, or 84% of Europe’s installed base. That implies roughly 850,000 across Europe. The annual installations include 14,900 in EU automotive plants. We target only compatible robots with multiple jobs and on-site requirements. The figures describe the market before that filter.",
@@ -27,6 +28,28 @@ function closeOverview() {
   overviewToggle.setAttribute('aria-expanded', 'false');
   overviewToggle.textContent = 'Slides +';
 }
+// Load the recovery study only on its first appearance. The cover has already
+// fetched and decoded the same robot, including on direct links to this slide.
+async function showRecovery(slide) {
+  if (slide.dataset.render === 'ready') {
+    slide.querySelector('[data-replay-recovery]').click();
+    return;
+  }
+  if (slide.dataset.render === 'pending') return;
+  slide.dataset.render = 'pending';
+  try {
+    const [{initializeFactory, studioModels}, skills] = await Promise.all([
+      import('/factory-3d.js?v=pitch-recovery-1'),
+      import('/recovery-3d.js?v=1')
+    ]);
+    if (!studioModels) throw Error('Arm model unavailable');
+    initializeFactory(slide, {models:studioModels, skills, studioFinish:true});
+  } catch (error) {
+    slide.dataset.render = 'fallback';
+    console.warn('Using the static recovery example.', error);
+  }
+}
+
 function showSlide(index, updateHash = true) {
   current = Math.max(0, Math.min(slides.length - 1, index));
   const active = slides[current];
@@ -48,6 +71,7 @@ function showSlide(index, updateHash = true) {
     s.hidden = i !== current;
     if (i === current) s.scrollTop = 0;
   });
+  if (active.id === 'recovery') showRecovery(active);
   const inAppendix = current >= mainCount;
   const count = inAppendix ? slides.length - mainCount : mainCount;
   const position = current + 1 - (inAppendix ? mainCount : 0);
