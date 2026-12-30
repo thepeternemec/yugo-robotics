@@ -58,7 +58,7 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
-    <link rel="stylesheet" href="/landing.css?v=skills-1" />
+    <link rel="stylesheet" href="/landing.css?v=jobs-2" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/technology.css?v=line-2" />
@@ -72,7 +72,7 @@
     <script src="/hero-signal.js?v=reprogram-1" defer></script>
     <link rel="modulepreload" href="/duet.js?v=1" />
     <script type="module" src="/factory-3d.js?v=orbit-1"></script>
-    <link rel="stylesheet" href="/studio.css?v=reprogram-1" />
+    <link rel="stylesheet" href="/studio.css?v=jobs-2" />
     <link rel="stylesheet" href="/industries.css?v=seam-1" />
     <link rel="stylesheet" href="/home-motion.css?v=3" />
     <script defer src="/jobs.js?v=1"></script>
@@ -186,51 +186,67 @@
         </div>
       </section>
 
-      <section id="teach" aria-labelledby="teach-title">
-        <div class="job-stage">
-          <div class="job-photos" aria-hidden="true">
-            <div class="job-camera">
-              <div class="job-frame" data-job="weld">
-                <img src="/assets/robot-skills.webp" width="1983" height="793" alt="" loading="lazy" decoding="async">
-              </div>
-              <div class="job-frame" data-job="paint">
-                <img src="/assets/robot-skills.webp" width="1983" height="793" alt="" loading="lazy" decoding="async">
-              </div>
-              <div class="job-frame" data-job="assemble">
-                <img src="/assets/robot-skills.webp" width="1983" height="793" alt="" loading="lazy" decoding="async">
-              </div>
-            </div>
-          </div>
-          <div class="job-copy">
-            <h2 id="teach-title">Teach it to
-              <span class="job-verbs">
-                <span class="job-verb" data-job="weld">weld.</span>
-                <span class="job-verb" data-job="paint">paint.</span>
-                <span class="job-verb" data-job="assemble">assemble.</span>
-              </span>
-            </h2>
-            <p>Swap the tool and describe the job. Yugo writes a new program for the same arm, entirely on site.</p>
-            <div class="job-picker" role="radiogroup" aria-label="Explore the same arm with different tools">
-              <label data-job="weld">
-                <input type="radio" name="lesson" value="weld" aria-label="Weld a steel joint" checked>
-                <span></span>
-              </label>
-              <label data-job="paint">
-                <input type="radio" name="lesson" value="paint" aria-label="Paint a body panel">
-                <span></span>
-              </label>
-              <label data-job="assemble">
-                <input type="radio" name="lesson" value="assemble" aria-label="Assemble a motor">
-                <span></span>
-              </label>
-            </div>
-          </div>
-        </div>
-      </section>
       <div class="light-sections">
+        <section id="teach" aria-labelledby="teach-title">
+          <div class="job-stage">
+            <div class="job-copy section-heading">
+              <span class="section-index">01 / Robot skills</span>
+              <h2 id="teach-title">Teach it to
+                <em class="job-verbs">
+                  <span class="job-verb" data-job="weld">weld.</span>
+                  <span class="job-verb" data-job="paint">paint.</span>
+                  <span class="job-verb" data-job="assemble">assemble.</span>
+                </em>
+              </h2>
+              <p>Swap the tool and describe the job. Yugo writes a new program for the same arm, entirely on site.</p>
+              <div class="job-picker" role="radiogroup" aria-label="Explore the same arm with different tools">
+                <label data-job="weld">
+                  <input type="radio" name="lesson" value="weld" aria-label="Weld a steel joint" checked>
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m20 2-7 7 3 3 7-7M14 10l-4 4m-2 2-1 1M9 10V7m-4 6-2-1m1 5H1m10 2h11M2 21h6"/>
+                    </svg>
+                    Weld
+                  </span>
+                </label>
+                <label data-job="paint">
+                  <input type="radio" name="lesson" value="paint" aria-label="Paint a body panel">
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 8h13v6H6l-2 7H1l2-7V8Zm13 2h2v2h-2M6 2h7l-1 4H7L6 2Zm3.5 4v2M9 14v3m11-9 2-1m-2 4h3m-3 3 2 1"/>
+                    </svg>
+                    Paint
+                  </span>
+                </label>
+                <label data-job="assemble">
+                  <input type="radio" name="lesson" value="assemble" aria-label="Assemble a motor">
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 2v4m6-4v4M4 6h16v4H4zM6 10v6l2 2m10-8v6l-2 2M9.5 15h5v6h-5z"/>
+                    </svg>
+                    Assemble
+                  </span>
+                </label>
+              </div>
+            </div>
+            <div class="job-photos" aria-hidden="true">
+              <div class="job-camera">
+                <div class="job-frame" data-job="weld">
+                  <img src="/assets/robot-skills.webp" width="1983" height="793" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="job-frame" data-job="paint">
+                  <img src="/assets/robot-skills.webp" width="1983" height="793" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="job-frame" data-job="assemble">
+                  <img src="/assets/robot-skills.webp" width="1983" height="793" alt="" loading="lazy" decoding="async">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
         <section id="platform" class="platform">
           <div class="section-heading">
-            <span class="section-index">01 / Workflow</span>
+            <span class="section-index">02 / Workflow</span>
             <h2>From instruction <em>to motion.</em></h2>
             <p>Teach one arm a path. Ask Yugo to adapt it for a second arm.</p>
           </div>
@@ -343,7 +359,7 @@
 
         <section id="applications" aria-labelledby="industries-title">
           <div class="section-heading" data-reveal>
-            <span class="section-index">02 / Our 2030 vision</span>
+            <span class="section-index">03 / Our 2030 vision</span>
             <h2 id="industries-title">New products. <em>Same robots.</em></h2>
             <p>We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking. <a href="/technology#sketch">Draw a robot path <span aria-hidden="true">↗</span></a></p>
           </div>
@@ -393,7 +409,7 @@
 
         <section id="cell">
           <div class="section-heading">
-            <span class="section-index">03 / Hardware</span>
+            <span class="section-index">04 / Hardware</span>
             <h2>Your robots. <em>One cell.</em></h2>
             <p>Yugo works with robotic arms from different brands. Keep your existing grippers, fixtures and vision systems. The approved program runs on your own network.</p>
           </div>
@@ -494,7 +510,7 @@
         </section>
         <section id="performance" class="performance">
           <div class="section-heading">
-            <span class="section-index">04 / Performance</span>
+            <span class="section-index">05 / Performance</span>
             <h2><em>4.3× faster</em> robot motion.</h2>
             <p>On one simulated task, a Python program completed the same motion in less than a quarter of the time taken by a vision-language-action (VLA) model.</p>
           </div>
@@ -524,7 +540,7 @@
         </section>
         <section class="cx-feature-section" id="technology" data-feature-section>
           <div class="section-heading">
-            <span class="section-index">05 / Local execution</span>
+            <span class="section-index">06 / Local execution</span>
             <h2>Every task runs <em>on premises.</em></h2>
             <p>
               Images, instructions, robot state, and code stay on the factory network. No policy processing happens in
@@ -679,7 +695,7 @@ if not arms.in_sync():
         </section>
         <section id="origin">
           <div class="section-heading">
-            <span class="section-index">06 / Training</span>
+            <span class="section-index">07 / Training</span>
             <h2>New skills for <em>your fleet.</em></h2>
             <p>
               We use GPT-6.3 Astra for robot training and track advances in models like Claude Mythos 5.2. Your team decides which improvements reach the line.</p>

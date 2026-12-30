@@ -50,11 +50,23 @@ async function checkScroll(page, reduced = false) {
   const returned = await hero.boundingBox();
   assert.ok(Math.abs(returned.width - start.width) < 1, 'Hero returns to its original size');
 
+  const scene = page.locator('#teach');
+  assert.equal(await scene.evaluate(el => el.hasAttribute('data-scroll')), !reduced);
+  await scroll(page, (await scene.boundingBox()).y - 80);
+  const style = (selector, key) => page.locator(selector).evaluate((el, k) => getComputedStyle(el)[k], key);
+  assert.equal(await style('#teach', 'backgroundColor'), await style('#platform', 'backgroundColor'));
+  assert.equal(await style('#teach .job-verb:visible', 'color'), await style('#platform h2 em', 'color'));
+  const labels = await scene.locator('.job-picker label:visible').allInnerTexts();
+  assert.equal(labels.length, 3);
+  for (const label of labels) assert.match(label, /[a-z]{3}/i, 'Readable tool selector');
+  for (const selector of ['.job-photos', '.job-picker']) {
+    const box = await scene.locator(selector).boundingBox();
+    assert.ok(box && box.x >= -1 && box.x + box.width <= width + 1, `${selector} fits at ${width}px`);
+  }
+
   // The selected third of the shared photo must actually cover the stage.
   // A page-wide image transform can shift the tool off screen even when the
   // correct radio and heading are visible.
-  const scene = page.locator('#teach');
-  assert.equal(await scene.evaluate(el => el.hasAttribute('data-scroll')), !reduced);
   if (!reduced) {
     const {start, length} = await scene.evaluate(el => {
       const stage = el.querySelector('.job-stage');

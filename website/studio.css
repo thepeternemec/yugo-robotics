@@ -171,7 +171,10 @@ body.landing-page .hero-stage .hero-composio-inner h1 {
 /* Section rhythm and industrial detail. */
 main > .light-sections, .site-footer, .bench, .company, .journal-shell { border-inline: none; }
 .hero-composio ~ .light-sections > section:not(#pilot) {
-  padding: clamp(68px, 7vw, 104px) clamp(24px, 4vw, 64px);
+  padding-inline: clamp(24px, 4vw, 64px);
+}
+.hero-composio ~ .light-sections > section:not(#pilot, #teach) {
+  padding-block: clamp(68px, 7vw, 104px);
 }
 .hero-composio ~ .light-sections .section-heading {
   text-align: left;
@@ -308,7 +311,8 @@ main > .light-sections, .site-footer, .bench, .company, .journal-shell { border-
   .tech-hero .hero-actions .button { padding-inline: 10px; font-size: 14px; gap: 6px; min-width: 0; }
 }
 @media (max-width: 580px) {
-  .hero-composio ~ .light-sections > section:not(#pilot) { padding: 56px 20px; }
+  .hero-composio ~ .light-sections > section:not(#pilot) { padding-inline: 20px; }
+  .hero-composio ~ .light-sections > section:not(#pilot, #teach) { padding-block: 56px; }
   #platform .cx-demo { margin-top: 32px; }
   .tech-hero .hero-actions .button { font-size: clamp(12px, 3.4vw, 14px); }
   .cx-final .hero-actions .button { width: min(100%, 240px); }

@@ -473,82 +473,39 @@ h1 {
   min-width: 256px;
   background: #242424;
 }
-/* One robot wrist, three interchangeable tools. The three photos share
-   one filmstrip so each cut can keep the flange in the same position. */
+/* Robot skills share the typography and page frame of the workflow below. */
 #teach {
   --bar: 77px;
-  --shot-height: clamp(500px, 100svh - var(--bar), min(68vw, 970px));
   position: relative;
-  color: #fff;
-  background: #000;
-  scroll-margin-top: 0;
+  border-top: 1px solid var(--line);
+  padding-block: 0;
 }
 .job-stage {
   display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
   align-items: center;
-  height: var(--shot-height);
-  overflow: clip;
-  position: relative;
-  isolation: isolate;
+  gap: 7%;
+  padding-block: clamp(52px, 6vw, 88px);
 }
-.job-photos {
-  position: absolute;
-  z-index: -1;
-  inset: 0 max(0px, (100% - 1640px) / 2) 0 auto;
-  width: max(min(57vw, 936px), var(--shot-height) * .835);
-  mask-image: linear-gradient(90deg, transparent, #000 24%);
+#teach .job-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 18px;
 }
-.job-camera, .job-frame { position: absolute; inset: 0; }
-.job-frame { overflow: hidden; }
-[data-job="weld"] { --offset: 0%; --light: #ffd5a1; }
-[data-job="paint"] { --offset: 50%; --light: #679aff; }
-[data-job="assemble"] { --offset: 100%; --light: #efab84; }
-.job-frame img {
-  position: absolute;
-  top: 56%;
-  left: var(--offset);
-  transform: translate(calc(-1 * var(--offset)), -56%);
-  width: 301%;
-  max-width: none;
-  height: auto;
-}
-.job-copy { width: var(--frame); margin: 0 auto; text-align: left; }
-#teach-title {
-  color: white;
-  font-size: clamp(55px, 7.25vw, 106px);
-  letter-spacing: -.066em;
-  line-height: 1;
-}
-.job-verbs { display: grid; }
-.job-verb {
-  grid-area: 1 / 1;
-  width: fit-content;
-  padding: 0 .12em .12em 0;
-  color: var(--light);
-  background: linear-gradient(125deg,#fff 0%, var(--light) 85%);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.job-copy p {
-  max-width: min(37vw, 420px);
-  margin: clamp(14px, 2vw, 26px) 0 0;
-  color: #c1c1c6;
-  font: 440 clamp(17px, 1.55vw, 22px)/1.44 var(--sans);
-  letter-spacing: -.022em;
-  text-wrap: pretty;
-}
+#teach-title .job-verbs { display: grid; }
+.job-verb { grid-area: 1 / 1; width: fit-content; }
+.job-copy p { max-width: 39ch; }
 .job-picker {
   display: flex;
-  gap: 16px;
-  width: fit-content;
-  margin-top: clamp(32px, 4vw, 58px);
+  max-width: 100%;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
 }
-.job-picker label {
-  position: relative;
-  width: clamp(69px, 6vw, 91px);
-  aspect-ratio: 1.35;
-  cursor: pointer;
-}
+.job-picker label { display: flex; position: relative; }
+.job-picker label + label { border-left: 1px solid var(--line); }
 .job-picker input {
   cursor: pointer;
   position: absolute;
@@ -560,18 +517,57 @@ h1 {
   opacity: 0;
 }
 .job-picker span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 10px;
-  background: #161617 url(/assets/robot-skills.webp) var(--offset) 65% / 300% auto no-repeat;
-  box-shadow: inset 0 0 0 1px #ffffff42;
-  outline: 2px solid transparent;
-  outline-offset: 3px;
-  opacity: .66;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding-inline: clamp(12px, 1.4vw, 22px);
+  font: 500 15px/1.3 var(--sans);
+  letter-spacing: -.02em;
+  color: var(--text);
 }
-.job-picker input:checked + span { outline-color: white; opacity: 1; }
-.job-picker input:focus-visible + span { outline-color: #84adff; }
+.job-picker svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.job-picker input:checked + span {
+  color: var(--blue);
+  background: #f2f6ff;
+  box-shadow: inset 0 -2px var(--blue);
+}
+.job-picker input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: -3px; }
+
+/* Clip just the shared filmstrip. The copy and controls stay on white. */
+.job-photos {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1.16;
+  max-height: max(360px, 65svh);
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--pale);
+}
+.job-camera, .job-frame { position: absolute; inset: 0; }
+.job-frame { overflow: hidden; }
+.job-frame[data-job="weld"] { --offset: 0%; }
+.job-frame[data-job="paint"] { --offset: 50%; }
+.job-frame[data-job="assemble"] { --offset: 100%; }
+.job-frame img {
+  position: absolute;
+  top: 56%;
+  left: var(--offset);
+  transform: translate(calc(-1 * var(--offset)), -56%);
+  width: 301%;
+  max-width: none;
+  height: auto;
+}
 .job-frame, .job-verb { visibility: hidden; }
 .job-stage:has([value="weld"]:checked) :is(.job-frame,.job-verb)[data-job="weld"],
 .job-stage:has([value="paint"]:checked) :is(.job-frame,.job-verb)[data-job="paint"],
@@ -581,52 +577,59 @@ h1 {
   transition-delay: 0s;
   animation-name: var(--job-animation, none);
 }
-@media (min-width: 1641px) {
-  .job-photos { mask-image: linear-gradient(90deg, transparent, #000 20% 81%, transparent); }
+@media (max-width: 1050px) {
+  .job-stage { gap: 5%; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); }
+  .job-picker span { padding-inline: 12px; font-size: 14px; gap: 6px; }
 }
 @media (max-width: 940px) { #teach { --bar: 65px; } }
-@media (orientation: portrait), (max-width: 620px) {
-  #teach { --shot-height: max(568px, 100svh - var(--bar)); }
-  .job-stage { align-items: start; }
-  .job-copy { padding-top: clamp(30px, 5svh, 64px); }
-  #teach-title { font-size: clamp(46px, 13.2vw, 76px); }
-  .job-copy p { margin-top: 12px; max-width: 25em; font-size: clamp(16px, 4.2vw, 19px); }
-  .job-photos {
-    inset: auto auto 0 50%;
-    transform: translateX(-50%);
-    height: 68%;
-    width: max(100%, var(--shot-height) * .57);
-    mask-image: linear-gradient(transparent, black 23% 72%, #0005 94%, transparent);
+@media (max-width: 900px) {
+  .job-stage {
+    grid-template-columns: 1fr;
+    align-content: center;
+    max-width: 650px;
+    margin-inline: auto;
+    gap: 28px;
+    padding-block: 40px;
   }
-  .job-picker { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); }
-  .job-picker label { width: clamp(64px, 18vw, 88px); }
-  @media (max-height: 740px) {
-    .job-copy { padding-top: 24px; }
-    #teach-title { font-size: min(13.2vw, 50px); }
-    .job-copy p { font-size: 15px; }
-    .job-picker { bottom: 14px; }
-  }
-  @media (min-width: 621px) {
-    #teach-title { font-size: clamp(58px, 7.5svh, 90px); }
-    .job-copy { padding-top: 4svh; }
-    .job-copy p { max-width: 29em; }
-    .job-photos { height: 65%; }
-    .job-frame img { top: 71%; transform: translate(calc(-1 * var(--offset)), -71%); }
-  }
+  #teach .job-copy { gap: 14px; }
+  .job-copy p { max-width: 46ch; }
+  .job-picker { margin-top: 6px; }
+  .job-picker span { min-height: 46px; }
+  .job-photos { aspect-ratio: 1.32; border-radius: 12px; }
+}
+@media (max-width: 580px) {
+  .job-stage { padding-block: 32px; gap: 22px; }
+  .job-picker { width: 100%; }
+  .job-picker label { flex: 1 1 auto; }
+  .job-picker span { width: 100%; padding-inline: 5px; }
+  .job-picker svg { width: 17px; height: 17px; }
+  .job-photos { aspect-ratio: 1.15; }
+}
+@media (max-width: 365px) {
+  .job-picker svg { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .job-picker span { transition: outline-color .25s, opacity .25s, transform .35s; }
-  .job-verb { --job-animation: change-verb; animation: none .64s cubic-bezier(.2,.8,.2,1) both; }
+  .job-picker span { transition: color .2s, background-color .2s, box-shadow .2s; }
+  .job-verb { --job-animation: change-verb; animation: none .56s cubic-bezier(.2,.8,.2,1) both; }
   .job-frame {
     --job-animation: change-tool;
     transition: visibility 0s .62s;
     animation: none .62s cubic-bezier(.28,.65,.25,1) both;
   }
   @media (hover: hover) {
-    .job-picker label:hover span { opacity: 1; transform: translateY(-3px); }
+    .job-picker input:not(:checked):hover + span { color: var(--ink); background: var(--pale); }
   }
-  #teach[data-scroll] { height: calc(var(--shot-height) + 108svh); view-timeline-name: --jobs; }
-  #teach[data-scroll] .job-stage { position: sticky; top: var(--bar); }
+  #teach[data-scroll] { view-timeline-name: --jobs; }
+  #teach[data-scroll]::after {
+    content: "";
+    display: block;
+    height: min(78svh, 720px);
+  }
+  #teach[data-scroll] .job-stage {
+    position: sticky;
+    top: var(--bar);
+    min-height: min(100svh - var(--bar), 880px);
+  }
   @supports (animation-timeline: view()) {
     #teach[data-scroll] .job-camera {
       animation: job-focus ease-in-out both;
@@ -649,8 +652,7 @@ h1 {
   100% { transform: scale(1); }
 }
 @media (forced-colors: active) {
-  .job-verb { -webkit-text-fill-color: currentColor; }
-  .job-picker input { opacity: 1; }
+  .job-picker input:checked + span { outline: 2px solid Highlight; outline-offset: -3px; }
 }
 @media (max-width: 1060px) {
   .header-inner {
