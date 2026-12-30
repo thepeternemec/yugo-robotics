@@ -74,7 +74,6 @@
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
-    <link rel="stylesheet" href="/about.css?v=type-4" />
     <noscript
       ><style>
         .menu-toggle,
@@ -119,8 +118,9 @@
     <script src="/site.js?v=inquiry-3" defer></script>
     <link rel="stylesheet" href="/editorial-dark.css?v=type-2" />
     <link rel="stylesheet" href="/chrome.css?v=1" />
-    <link rel="stylesheet" href="/halftone.css?v=portraits-3" />
-    <script defer src="/founder-pixels.js?v=1"></script>
+    <link rel="stylesheet" href="/halftone.css?v=people-1" />
+    <link rel="stylesheet" href="/about.css?v=people-1" />
+    <script defer src="/founder-pixels.js?v=people-1"></script>
   </head>
   <body class="landing-page company-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -153,54 +153,73 @@
       <header class="editorial-intro t-frame">
         <div>
           <p class="t-label">About Yugo Robotics</p>
-          <h1>New tasks.<br><em>Same robots.</em></h1>
+          <h1><span>New tasks.</span> <em>Same robots.</em></h1>
         </div>
         <div>
-          <p class="stack-lead">Yugo helps teams teach existing robotic arms multiple tasks. The software works across brands and runs <strong>entirely on premises.</strong></p>
+          <p class="stack-lead">We build software that lets factory teams teach one robot multiple tasks in plain language. Yugo works across robot brands and runs <strong>entirely on premises.</strong></p>
           <div class="stack-actions">
-            <a class="button hero-primary" href="#mission">Our mission <span aria-hidden="true">↓</span></a>
-            <a class="t-link" href="#founders">Meet the founders <span aria-hidden="true">↘</span></a>
+            <a class="button hero-primary" href="#founders">Meet the founders <span aria-hidden="true">↓</span></a>
+            <a class="t-link" href="#mission">Our mission <span aria-hidden="true">↘</span></a>
           </div>
         </div>
       </header>
 
-      <section id="mission" class="t-block" aria-labelledby="mission-title">
-        <div class="t-frame t-split direction">
-          <div>
-            <p class="t-label">01 / Our mission</p>
-            <h2 id="mission-title">Make the next task <em>easier to teach.</em></h2>
-          </div>
-          <div>
-            <p>Yugo grew out of Rok Benko’s <a href="https://github.com/rokbenko/caap">CaaP (Code as a Policy)</a> project, which showed how robots can run AI-generated Python programs without a live connection to the model.</p>
-            <p>Customer interviews shaped Yugo’s focus. Manufacturers wanted to add new tasks without replacing proven programs. Automotive teams also needed software and data to stay on site.</p>
-            <a class="t-link" href="/technology">Explore the technology <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </section>
-
       <section id="founders" class="t-block t-frame" aria-labelledby="founders-title">
-        <p class="t-label">02 / Team</p>
-        <h2 id="founders-title">Meet the <em>co-founders.</em></h2>
-      <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+        <h2 class="t-label" id="founders-title">01 / TEAM</h2>
+        <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
         <clipPath id="peter-outline" clipPathUnits="objectBoundingBox">
           <path transform="scale(.00125)" d="M2 800Q20 680 57 595Q57 567 71 567L161 537L228 509Q259 493 288 488C299 475 283 457 289 446L280 405Q258 402 259 363Q251 310 264 311L258 274Q230 209 262 179L264 159L297 137L321 129Q347 100 387 111L410 108L426 122L454 129L474 128L492 155L506 171L502 181L516 204L511 210L515 232L510 230L501 312Q514 297 512 359Q515 401 490 403L484 444Q488 453 481 473L504 500Q522 502 580 529L686 574L716 582Q724 583 726 605Q750 694 768 800Z"/>
         </clipPath>
       </defs></svg>
-      <section class="company-people" aria-label="Founder profiles">
-      <article>
-        <figure class="portrait"><img loading="lazy" src="/assets/peter-nemec.jpeg" width="800" height="800" alt="Peter Nemec"></figure>
-        <div><span class="founder-role">Co-founder</span><h3>Peter Nemec</h3>
-        <p>Former Chief Product Officer at <a href="https://newsapi.ai">NewsAPI.ai</a> and product consultant at Bloomberg Media.</p>
-        <a class="t-link" href="https://peternemec.me">peternemec.me ↗</a></div>
-      </article>
-      <article>
-        <figure class="portrait"><img loading="lazy" src="/assets/rok-benko.png" width="256" height="256" alt="Rok Benko"></figure>
-        <div><span class="founder-role">Co-founder</span><h3>Rok Benko</h3>
-        <p>AI engineer and creator of <a href="https://github.com/rokbenko/quackd">quackd</a>, an open-source tool for coordinating multiple robots. Previously at Andiron AI.</p>
-        <a class="t-link" href="https://www.rokbenko.com">rokbenko.com ↗</a></div>
-      </article>
-    </section>
-    </section>
+        <div class="company-people">
+          <article data-reveal>
+            <figure class="portrait">
+              <img loading="lazy" src="/assets/peter-nemec.jpeg" width="800" height="800" alt="Peter Nemec">
+            </figure>
+            <div>
+              <span class="founder-role">Co-founder</span>
+              <h3>Peter Nemec</h3>
+              <p>Former Chief Product Officer at <a href="https://newsapi.ai">NewsAPI.ai</a> and product consultant at Bloomberg Media.</p>
+              <a class="t-link" href="https://peternemec.me">peternemec.me <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article data-reveal>
+            <figure class="portrait">
+              <img loading="lazy" src="/assets/rok-benko.png" width="256" height="256" alt="Rok Benko">
+            </figure>
+            <div>
+              <span class="founder-role">Co-founder</span>
+              <h3>Rok Benko</h3>
+              <p>AI engineer and creator of <a href="https://github.com/rokbenko/quackd">quackd</a>, an open-source tool for coordinating multiple robots. Previously at Andiron AI.</p>
+              <a class="t-link" href="https://www.rokbenko.com">rokbenko.com <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="mission" class="t-block" aria-labelledby="mission-title">
+        <div class="t-frame t-split direction">
+          <div data-reveal>
+            <p class="t-label">02 / Our mission</p>
+            <h2 id="mission-title">Let the people who know the job <em>teach the robot.</em></h2>
+          </div>
+          <div class="about-story">
+            <div data-reveal>
+              <h3>Where Yugo started.</h3>
+              <p>Rok Benko’s <a href="https://github.com/rokbenko/caap">CaaP (Code as a Policy)</a> project used AI to write a Python program for a robot. Once the program was ready, the robot could run it without calling the model again.</p>
+            </div>
+            <div data-reveal>
+              <h3>What manufacturers told us.</h3>
+              <p>In customer interviews, factory teams asked us to leave proven programs in place. For automotive teams, the software and production data also had to stay on site.</p>
+            </div>
+            <div data-reveal>
+              <h3>A new task for the same arm.</h3>
+              <p>Describe the next job. Yugo adapts a proven skill into a new Python program your team can review, test and run locally.</p>
+              <a class="t-link" href="/technology">Explore the technology <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="cx-final tech-final">
         <div class="cx-final-inner">

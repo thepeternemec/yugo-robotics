@@ -25,7 +25,8 @@ const server = http.createServer((request, response) => {
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
     page.setDefaultTimeout(10000);
-    await page.goto(new URL('/about', url).href);
+    const about = new URL('/about', url).href;
+    await page.goto(about);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('#main-nav a[href="/about"]').getAttribute('aria-current'), 'page');
     assert.equal(await page.locator('#main > header :is(img, svg, canvas, video)').count(), 0, 'About introduction stays text only');
@@ -41,18 +42,36 @@ const server = http.createServer((request, response) => {
     assert.match(await mission.innerText(), /customer interviews/i);
     const people = page.locator('#founders article');
     assert.equal(await people.count(), 2);
-    for (const [name, profile, work] of [
+    const founders = [
       ['Peter Nemec','https://peternemec.me','https://newsapi.ai'],
       ['Rok Benko','https://www.rokbenko.com','https://github.com/rokbenko/quackd']
-    ]) {
+    ];
+    const artwork = new Set();
+    for (const [name, profile, work] of founders) {
       const person = people.filter({hasText:name});
       assert.equal(await person.count(), 1);
-      const photo = person.locator('.portrait img');
-      await photo.scrollIntoViewIfNeeded();
+      const portrait = person.locator('.portrait');
+      await portrait.scrollIntoViewIfNeeded();
+      const photo = portrait.locator('img');
       await photo.evaluate(img => img.decode());
       assert.equal(await photo.getAttribute('alt'), name);
+      const canvas = portrait.locator('canvas');
+      await canvas.waitFor({state:'visible'});
+      assert.equal(await canvas.getAttribute('aria-hidden'), 'true');
+      const pixels = await canvas.evaluate(el => {
+        const style = getComputedStyle(el);
+        const {data} = el.getContext('2d').getImageData(0, 0, el.width, el.height);
+        return {
+          pixelated: style.imageRendering === 'pixelated' && el.clientWidth > el.width && Number(style.opacity) > 0,
+          colors: new Set(new Uint32Array(data.buffer)).size,
+          image: el.toDataURL()
+        };
+      });
+      assert.ok(pixels.pixelated && pixels.colors > 1, name + ' has visible pixel artwork');
+      artwork.add(pixels.image);
       for (const href of [profile, work]) assert.ok(await person.locator('a[href^="' + href + '"]').isVisible());
     }
+    assert.equal(artwork.size, 2, 'Founder portraits are distinct');
     for (const path of ['/technology','/partners']) {
       assert.ok(await page.locator('main a[href="' + path + '"]').first().isVisible(), path);
     }
@@ -69,7 +88,15 @@ const server = http.createServer((request, response) => {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('main').evaluate(el => el.getAnimations({subtree:true})
       .filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length), 0);
+    const fallback = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:900}});
+    await fallback.goto(about);
+    for (const [name] of founders) {
+      const photo = fallback.locator('#founders .portrait img[alt="' + name + '"]');
+      await photo.scrollIntoViewIfNeeded();
+      await photo.evaluate(img => img.decode());
+      assert.ok(await photo.isVisible() && await photo.evaluate(img => Number(getComputedStyle(img).opacity) > 0), name);
+    }
     assert.deepEqual(errors, []);
-    console.log('PASS: About navigation, mission, founders, portraits, links, contact dialog, responsive layout and reduced motion.');
+    console.log('PASS: About navigation, mission, founders, pixel portraits, no-JS photos, links, contact dialog, responsive layout and reduced motion.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

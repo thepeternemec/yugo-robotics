@@ -1,54 +1,117 @@
-#mission { background: #f6f8fc; border-block: 1px solid var(--line); }
-#mission .t-split { align-items: center; gap: 7%; }
-.direction p + p { margin-top: 20px; }
-.direction .t-link { margin-top: 20px; }
-.about .direction h2 { font-size: clamp(38px, 3.65vw, 54px); }
-
-.direction p a { color: var(--blue); text-decoration: underline; text-underline-offset: .15em; }
-
-/* Shared monochrome portrait treatment, independent of the pitch. */
+/* About uses the same text grid, gutters and type as the journal. */
+.about .editorial-intro { padding-block: clamp(72px, 8.5vw, 124px); }
+#main.about .editorial-intro h1 { font-size:clamp(54px, 5.85vw, 80px); }
+.about h1 > * { display:block; }
+.about :is(#founders, #mission) { scroll-margin-top: 64px; }
+#founders { padding-top: 0; }
+#main #founders-title {
+  color:var(--blue);
+  font: 400 12px/1.5 var(--mono) !important;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  margin-bottom:22px;
+}
 .company-people {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6%;
-  margin-top: clamp(36px, 4vw, 58px);
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 5%;
 }
 .company-people article {
-  display: grid;
-  grid-template-columns: min(32%, 166px) 1fr;
-  gap: clamp(18px, 2vw, 30px);
-  align-items: start;
+  display:grid;
+  grid-template-columns: minmax(0, 39%) 1fr;
+  gap:clamp(20px,2.2vw,34px);
+  align-items:center;
+  border-top: 1px solid var(--line);
+  padding-top:clamp(24px, 2.5vw, 40px);
 }
 .portrait {
-  position: relative;
-  margin: 0;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 12px;
-  background: linear-gradient(135deg,#f3f5f8,#d4d8df);
+  position:relative;
+  margin:0;
+  aspect-ratio:1;
+  overflow:hidden;
+  border-radius:8px;
 }
-.portrait img { position: absolute; width: 100%; height: auto; filter: grayscale(1); }
-.company-people article:first-child img { clip-path: url(#peter-outline); left: 2%; }
-.company-people article:last-child img { filter: grayscale(1) contrast(1.13); }
-.founder-role { font: 12px/1.5 var(--mono); color: var(--blue); letter-spacing: .06em; text-transform: uppercase; }
-#main .company-people h3 { margin: 6px 0 14px; font-size: clamp(27px, 2.15vw, 34px); letter-spacing: -.045em; }
-#founders .company-people p { font-size: 16px; }
-.company-people p a { color: #1844e5; text-underline-offset: 3px; text-decoration: underline; text-decoration-color: #b7caff; }
-.company-people .t-link { margin-top: 10px; }
-@media (max-width: 1090px) {
-  .company-people article { grid-template-columns: 1fr; }
-  .portrait { width: 140px; }
+.portrait img { position:absolute; width:100%; height:auto; filter:grayscale(1); }
+.company-people article:first-child img { clip-path:url(#peter-outline); left:2%; }
+.company-people article:last-child img { filter:grayscale(1) contrast(1.13); }
+.founder-role { font:12px/1.5 var(--mono); color:var(--blue); letter-spacing:.06em; text-transform:uppercase; }
+#main .company-people h3 { margin:6px 0 14px; font-size:clamp(28px, 2.4vw, 36px); }
+#founders .company-people p { font-size:16px; }
+.company-people .t-link { margin-top:14px; }
+#mission { border-block:1px solid var(--line); }
+#mission .t-split { align-items:start; gap:7%; }
+#main #mission h2 { max-width:18ch; }
+.about-story > div { position:relative; padding:0 0 36px 32px; }
+.about-story > div:last-child { padding-bottom:0; }
+.about-story > div::before {
+  content:"";
+  position:absolute;
+  top:10px;
+  left:0;
+  width:7px;
+  height:7px;
+  background:var(--blue);
 }
-@media (max-width: 900px) {
-  #mission .t-split { gap: 35px; }
+.about-story > div:not(:last-child)::after {
+  content:"";
+  position:absolute;
+  left:3px;
+  top:24px;
+  bottom:-3px;
+  width:1px;
+  background:#293652;
 }
-@media (max-width: 680px) {
-  .company-people { grid-template-columns: 1fr; gap: 36px; }
-  .company-people article { grid-template-columns: 28% 1fr; gap: 20px; }
-  .portrait { width: 100%; }
+#main .about-story h3 { font-size:clamp(21px,1.8vw,26px); margin-bottom:10px; }
+.direction .t-link { margin-top:18px; }
+@media (min-width:901px) {
+  #mission .direction > div:first-child { position:sticky; top:120px; }
 }
-@media (max-width: 500px) {
-  .about .direction h2 { font-size: clamp(31px, 8.5vw, 41px); }
-  .company-people article { display: block; }
-  .portrait { width: 120px; margin-bottom: 20px; }
+@media (min-width:701px) and (max-width:1070px) {
+  .company-people article { grid-template-columns:1fr; align-content:start; }
+  .portrait { width:min(190px,66%); }
+}
+@media (max-width:900px) {
+  .about .editorial-intro { padding-block:clamp(48px,8vw,74px); }
+  #main.about .editorial-intro h1 { font-size:clamp(40px,11vw,62px); }
+  #mission .t-split { gap:38px; }
+}
+@media (max-width:700px) {
+  .company-people { grid-template-columns:1fr; gap:36px; }
+  .company-people article { grid-template-columns:min(38%,164px) 1fr; gap:18px; }
+}
+@media (max-width:540px) {
+  .company-people article { grid-template-columns:35% 1fr; gap:0 20px; }
+  .company-people article > div { display:contents; }
+  .portrait { grid-row:1 / 3; }
+  .founder-role { align-self:end; }
+  #main .company-people h3 { align-self:start; margin-bottom:0; font-size:clamp(24px,6.8vw,30px); }
+  .company-people :is(p,.t-link) { grid-column:1 / -1; justify-self:start; }
+  .company-people p { margin-top:18px; }
+  .about-story > div { padding-left:23px; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .about .editorial-intro :is(h1 > *, .stack-lead, .stack-actions) {
+    animation:about-enter .75s cubic-bezier(.16,1,.3,1) backwards;
+  }
+  .about .editorial-intro h1 em { animation-delay:80ms; }
+  .about .editorial-intro .stack-lead { animation-delay:150ms; }
+  .about .editorial-intro .stack-actions { animation-delay:210ms; }
+  @keyframes about-enter {
+    from { opacity:0; transform:translateY(16px); }
+    to { opacity:1; transform:none; }
+  }
+}
+
+/* The thread fills as each part of the story passes the reader. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 55%) {
+  @media screen and (prefers-reduced-motion:no-preference) {
+    .about-story > div { view-timeline-name:--passage; }
+    .about-story > div:not(:last-child)::after {
+      background:linear-gradient(var(--blue) 50%, #293652 50%) 0 100% / 100% 200%;
+      animation:read-story linear both;
+      animation-timeline:--passage;
+      animation-range:entry 0% cover 55%;
+    }
+    @keyframes read-story { to { background-position:0 0; } }
+  }
 }
