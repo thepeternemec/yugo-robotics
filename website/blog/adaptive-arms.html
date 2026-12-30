@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#030405" />
-    <title>Why VLAs Are Losing Ground to Code in Robotics | Yugo Robotics</title>
-    <meta name="description" content="How do vision-language-action models compare with Python robot policies? Yugo examines Apple’s AMP1 results and what changes when factory instructions change." />
+    <title>The Hammer Test for Robot AI | Yugo Robotics</title>
+    <meta name="description" content="What Apple’s robot trials tell us about vision-language-action models, Python policies and the time it takes to change a factory job." />
     <link rel="canonical" href="https://yugorobotics.com/blog/adaptive-arms" />
     <meta property="og:url" content="https://yugorobotics.com/blog/adaptive-arms" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Yugo Robotics" />
-    <meta property="og:title" content="Why VLAs Are Losing Ground to Code in Robotics | Yugo Robotics" />
-    <meta property="og:description" content="How do vision-language-action models compare with Python robot policies? Yugo examines Apple’s AMP1 results and what changes when factory instructions change." />
+    <meta property="og:title" content="The Hammer Test for Robot AI | Yugo Robotics" />
+    <meta property="og:description" content="What Apple’s robot trials tell us about vision-language-action models, Python policies and the time it takes to change a factory job." />
     <meta name="twitter:card" content="summary" />
     <script type="application/ld+json">
     {
@@ -39,8 +39,8 @@
           "@type": "WebPage",
           "@id": "https://yugorobotics.com/blog/adaptive-arms#webpage",
           "url": "https://yugorobotics.com/blog/adaptive-arms",
-          "name": "Why VLAs Are Losing Ground to Code in Robotics | Yugo Robotics",
-          "description": "How do vision-language-action models compare with Python robot policies? Yugo examines Apple’s AMP1 results and what changes when factory instructions change.",
+          "name": "The Hammer Test for Robot AI | Yugo Robotics",
+          "description": "What Apple’s robot trials tell us about vision-language-action models, Python policies and the time it takes to change a factory job.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://yugorobotics.com/#website"
@@ -53,9 +53,17 @@
           "@type": "BlogPosting",
           "@id": "https://yugorobotics.com/blog/adaptive-arms#article",
           "url": "https://yugorobotics.com/blog/adaptive-arms",
-          "headline": "Why VLAs are losing ground",
-          "description": "How do vision-language-action models compare with Python robot policies? Yugo examines Apple’s AMP1 results and what changes when factory instructions change.",
+          "headline": "The hammer test",
+          "description": "What Apple’s robot trials tell us about vision-language-action models, Python policies and the time it takes to change a factory job.",
           "datePublished": "2026-12-15",
+          "citation": [
+            "https://arxiv.org/abs/2611.09892",
+            "https://arxiv.org/abs/2504.16054",
+            "https://say-can.github.io/",
+            "https://code-as-policies.github.io/",
+            "https://artificialanalysis.ai/articles/aa-robotics",
+            "https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics"
+          ],
           "author": {
             "@id": "https://yugorobotics.com/#organization"
           },
@@ -76,8 +84,7 @@
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
-    <link rel="stylesheet" href="/journal.css?v=journal-2" />
-    <script src="/journal.js?v=1" defer></script>
+    <script src="/journal.js?v=journal-3" defer></script>
     <noscript
       ><style>
         .menu-toggle,
@@ -120,9 +127,10 @@
       </style></noscript
     >
     <script src="/site.js?v=inquiry-3" defer></script>
-    <link rel="stylesheet" href="/editorial-dark.css?v=journal-2" />
+    <link rel="stylesheet" href="/editorial-dark.css?v=journal-3" />
     <link rel="stylesheet" href="/chrome.css?v=1" />
-    <link rel="stylesheet" href="/halftone.css?v=journal-2" />
+    <link rel="stylesheet" href="/halftone.css?v=people-1" />
+    <link rel="stylesheet" href="/journal.css?v=journal-3" />
   </head>
   <body class="landing-page blog-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -151,78 +159,79 @@
 </header>
 <!-- site-header:end -->
 
-    <main id="main" class="journal-shell t-frame">
-      <aside class="journal-sidebar" aria-label="Blog navigation">
-        <a class="journal-label" href="/blog">Yugo Journal</a>
-        <nav aria-label="Blog sections">
-          <a href="/blog">All articles <span>01</span></a>
-          <a href="/blog/adaptive-arms" aria-current="page">VLAs and code <span aria-hidden="true">↗</span></a>
-        </nav>
-        <button type="button" class="journal-jump" aria-expanded="false" aria-controls="sections" hidden>In this article</button>
-        <div class="journal-toc" id="sections"><span>In this article</span><a href="#hammer">Leave the hammer behind</a><a href="#code">A decade of learning to move</a><a href="#results">The November and December results</a><a href="#clock">The factory runs on a clock</a><a href="#fleet">What a small team can own</a></div>
-        <div class="journal-side-bottom">
-          <span>Explore Yugo</span>
-          <a href="/technology">Technology <span aria-hidden="true">↗</span></a>
-          <a href="/benchmarks">Benchmarks <span aria-hidden="true">↗</span></a>
-        </div>
-      </aside>
+    <main id="main" class="t-frame">
       <article class="journal-article">
-        <header class="journal-lead">
-          <div class="journal-meta"><span>Opinion</span><time datetime="2026-12-15">15 December 2026</time><span>3 min read</span></div>
-          <h1>Why VLAs are <em>losing ground</em></h1>
-          <p class="stack-lead">GPT-6.3 Astra and Apple’s AMP1 are changing the economics of robotics. Can a small team writing code for a factory outpace a lab training its own model?</p>
-          <div class="journal-author">By Yugo Robotics</div>
+        <header class="journal-lead company-intro">
+          <a class="t-link" href="/blog"><span aria-hidden="true">←</span> All articles</a>
+          <h1><span>The hammer</span> <em>test.</em></h1>
+          <p class="stack-lead">A robot that can pick up every tool on a bench still has to know which one to leave behind. How often should it have to make that decision?</p>
+          <div class="journal-meta"><span>By Yugo Robotics</span><time datetime="2026-12-15">15 December 2026</time><span>4 min read</span></div>
         </header>
         <div class="journal-prose">
-          <section id="hammer"><h2>Leave the hammer behind</h2>
-          <p>Ask a robot to put a cube and a banana in a bowl. In <a href="https://arxiv.org/html/2611.09892v1#S2.T1">Apple’s real-world trials</a>, both the π0.5 vision-language-action model and Apple’s AMP1 got it right nine times out of nine.</p>
-          <p>Now ask the robot to move every tool into the bin on the right, except the hammer. π0.5 succeeded three times out of nine. AMP1 got all nine.</p>
-          <figure class="trial" aria-labelledby="trial-heading">
-            <figcaption id="trial-heading">Apple AMP1 study <span>Successful trials</span></figcaption>
-            <div class="trial-switch" role="group" aria-label="Choose a task">
-              <button type="button" data-trial="simple" aria-pressed="false">Move both objects</button>
-              <button type="button" data-trial="hammer" aria-pressed="true">Exclude the hammer</button>
-            </div>
-            <div class="trial-body" aria-live="polite" aria-atomic="true">
-              <p data-prompt>Move every tool to the right bin except the hammer.</p>
-              <div class="trial-row">π0.5 <div class="trial-track" aria-hidden="true"><i style="--success: 3"></i></div><b data-trial-score>3 / 9</b></div>
-              <div class="trial-row">AMP1 <div class="trial-track" aria-hidden="true"><i style="--success: 9"></i></div><b data-trial-score>9 / 9</b></div>
-            </div>
-            <small>Each segment represents one attempt. <a href="https://arxiv.org/html/2611.09892v1#S2.T1">View the study ↗</a></small>
-          </figure>
-          <p>That word “except” matters on a factory floor. Load every housing except the ones flagged for inspection. Fit a seal to every valve except the export variant. A customer can change the rule overnight. How much work should it take to teach the robot?</p>
+          <section id="hammer" aria-label="The experiment">
+            <p>Start with a bowl, a cube and a banana. Ask a robot to put both objects in the bowl. In <a href="https://arxiv.org/html/2611.09892v1#S2.T1">Apple’s experiments on a physical robot</a>, two very different systems finished the job on all nine attempts. One took 26 seconds on average. The other took 182.</p>
+            <p>If you were choosing software for that job, the decision would look easy.</p>
+            <p>Now give the same arm a bench full of tools. Everything goes in the right bin <em>except the hammer</em>. The faster system, π0.5, succeeded three times in nine attempts. The slower one, AMP1, succeeded every time.</p>
+            <figure class="trial" aria-labelledby="trial-heading">
+              <figcaption id="trial-heading">Apple’s physical robot trials</figcaption>
+              <div class="trial-switch" role="group" aria-label="Compare tasks" hidden>
+                <button type="button" data-trial="simple" aria-pressed="false">Both objects</button>
+                <button type="button" data-trial="hammer" aria-pressed="true">Except the hammer</button>
+              </div>
+              <div class="trial-body" aria-live="polite" aria-atomic="true">
+                <p data-prompt>Move the tools to the right bin. Leave the hammer behind.</p>
+                <table>
+                  <thead><tr><th scope="col">System</th><th scope="col">Successes</th><th scope="col">Mean time</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">π0.5</th><td><div class="trial-score"><div class="trial-track" aria-hidden="true"><i style="--success:3"></i></div><b data-trial-score>3 / 9</b></div></td><td data-trial-time>143 s</td></tr>
+                    <tr><th scope="row">AMP1</th><td><div class="trial-score"><div class="trial-track" aria-hidden="true"><i style="--success:9"></i></div><b data-trial-score>9 / 9</b></div></td><td data-trial-time>403 s</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <small>Times cover successful attempts only. Each filled segment represents one success. Apple paired AMP1 with Claude Opus 5.5. Data from <a href="https://arxiv.org/html/2611.09892v1#S2.T1">Apple’s Table 1</a>.</small>
+            </figure>
+            <h2>How much time can a miss cost?</h2>
+            <p>Look at the 143 seconds for π0.5. That average leaves six failed runs off the clock. How long did it take to put the tools back? Did someone have to walk over?</p>
+            <p>Suppose the same pattern repeated all shift. For every successful π0.5 run, there would be two failures. AMP1 took 260 seconds longer per success. Divide that gap by two and you get <strong>130 seconds per failed attempt, including the reset.</strong></p>
+            <p>Below that threshold, π0.5 would finish more batches per hour. Above it, AMP1 would. That’s our estimate assuming equal setup time after each success. The study gives us the question to ask on site. How long does it actually take to recover?</p>
           </section>
-          <section id="code"><h2>A decade of learning to move</h2>
-          <p>Robotics labs have spent a decade learning to turn camera images directly into movement, from <a href="https://jmlr.org/papers/v17/15-522.html">early work in 2016</a> to vision-language-action models (VLAs) like <a href="https://deepmind.google/blog/rt-2-new-model-translates-vision-and-language-into-action/">RT-2 in 2023</a>. A VLA takes an instruction and a view of the scene and predicts the robot’s next actions. The bet was that enough demonstrations would teach the model to handle new tasks too.</p>
-          <p>The weakness shows up when the arm can grasp every tool but picks the wrong one. With an end-to-end VLA, the rule for choosing a tool lives in the same model that learned how to pick it up. An engineer can try a clearer instruction or collect more examples, but there’s no obvious line of code to fix.</p>
-          <p><a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1</a> gives a frontier model a different job. It writes Python that calls the robot’s perception and motion tools, checks what happened and revises the plan. Researchers call this approach <em>code as policy</em>.</p>
-          <p>Think about the hammer. In code, you can inspect which tools the program selected before the arm moves. If the rule changes, you can edit that decision and test it against yesterday’s orders. The robot can keep the same grasping skill.</p>
+
+          <section id="code">
+            <h2>Where does “except” live?</h2>
+            <p>π0.5 is a vision-language-action model, or VLA. It uses camera images and an instruction to predict actions. Its developers at Physical Intelligence showed it could <a href="https://arxiv.org/abs/2504.16054">clean up unfamiliar kitchens and bedrooms</a>. Getting a robot to handle a room it has never seen is a remarkable ability. Finding the exact decision that led it to pick up the wrong tool is a different engineering problem.</p>
+            <p>One way to make that decision visible is to separate choosing a tool from grasping it. In 2022, <a href="https://say-can.github.io/">SayCan</a> paired a language model’s suggestions with estimates of which skills the robot could execute. That same year, <a href="https://code-as-policies.github.io/">Code as Policies</a> showed how a model could write Python that calls perception and motion functions.</p>
+            <p><a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1</a> takes the idea further. A model can write code, run it, observe the outcome and revise its next move. An engineer can inspect the list of selected tools before a grasp. If the hammer is on the list, the next question is precise. Did the camera system identify it as a wrench, or did the program include a tool it knew was a hammer?</p>
           </section>
-          <section id="results"><h2>The November and December results</h2>
-          <p>In November, <a href="https://arxiv.org/html/2611.09892v1">Apple reported</a> that AMP1 with Gemini 4 Argon succeeded in <strong>85.6%</strong> of simulated RoboLab-120 trials without task-specific training. The leading VLA, BiMind v0.5, reached <strong>49.2%</strong>. AMP1 had extra sensor information. Even with only color images, a separate AMP1 run using Opus 5.5 reached 75.8%.</p>
-          <p>Then came GPT-6.3 Astra. On <a href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics">AA-Robotics</a>, Artificial Analysis reported a score of <strong>79</strong> for GPT-6.2 Astra on November 17 and <strong>96</strong> for GPT-6.3 Astra on December 11. That’s a 17-point jump in 24 days. This comparison tracks two generations of Astra. Apple used other models in its <a href="/benchmarks">AMP1 experiments</a>.</p>
-          <p>Together, those results explain why we think specialist labs face a harder race. A small team building on a frontier model can try the next release against its hardest unsolved tasks the day it arrives. A lab training its own general-purpose VLA has to decide whether its next round of data collection will buy an advantage that lasts.</p>
+
+          <section id="results">
+            <h2>What changed besides the instruction?</h2>
+            <p>The bowl and the workbench differ in clutter, objects and number of moves. Nine trials per task can’t isolate the effect of one word. And Apple gave AMP1 an advantage that matters on a factory floor. After certain controller errors, it could request recovery and continue. The comparison systems ended their runs.</p>
+            <p>Apple tested that choice separately. Across twelve tasks, AMP1 completed <strong>104 of 108 attempts</strong> with recovery enabled. In a separate run without recovery, it completed <strong>94 of 108</strong>. The <a href="https://arxiv.org/html/2611.09892v1#:~:text=Ablation%20of%20recovery%20from%20error">supplementary results in Table S1</a> show where the difference came from. Packing cans went from three successes to nine. The hammer task went from eight to nine.</p>
+            <p>If we were packing cans, we’d investigate what happens after an interrupted move. If we were sorting tools, we’d first check which objects the robot chose.</p>
           </section>
-          <section id="clock"><h2>The factory runs on a clock</h2>
-          <p>There’s a catch in the hammer experiment. AMP1 averaged 403 seconds per successful run. It spent 301 of them reasoning. Apple also let AMP1 recover from controller errors that ended the other systems’ attempts. And on <a href="https://research.nvidia.com/labs/srl/projects/vla-iclr-2027/">RoboDojo’s November 23 leaderboard</a>, the best VLA still edged out the best agent under that test’s rules.</p>
-          <p>For Yugo, the most interesting question is how much of that reasoning we can do once and reuse across a fleet.</p>
+
+          <section id="clock">
+            <h2>Five minutes of thinking</h2>
+            <p>Of the 403 seconds AMP1 averaged on the hammer task, Apple attributed 102 to execution and <strong>301 to reasoning</strong>. That split is the most interesting result for Yugo.</p>
+            <p>Some decisions really do need a fresh look. A wrench may have slipped under another tool. But the rule that the hammer stays behind might hold for the next thousand trays. Why spend time deciding it again?</p>
+            <p>A newer benchmark raises the same question. The <a href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics">AA-Robotics results</a> list GPT-6.3 Astra at 96 out of 100. <a href="https://artificialanalysis.ai/articles/aa-robotics">Artificial Analysis awards partial credit</a> across eight tasks. The score measures task performance. To estimate trays per hour, we’d also need timings and failure rates on the line.</p>
           </section>
-          <section id="fleet"><h2>What a small team can own</h2>
-          <p>Imagine a supplier changes the seal on a valve. We want a model like GPT-6.3 Astra to help an engineer adapt the assembly code. The engineer can test the revision against known failures, check it on hardware and approve it for compatible cells. Each cell would then run the approved skill on premises, checking the fit on every cycle.</p>
-          <p>Our bet is that the strongest robotics spinouts will own the tests that frontier labs can’t run. A model developer can benchmark thousands of simulated grasps. The team on the line knows which seal looks seated from above but leaks under pressure. Every new model has to pass that test before it earns a place on the line.</p>
-          <blockquote>If a customer changes the part on Friday, how many cells can run the new job on Monday?</blockquote>
+
+          <section id="fleet">
+            <h2>The test we’d run on a factory floor</h2>
+            <p>Imagine a supplier makes two versions of a valve. One needs a seal at this station. The other goes straight to inspection. On Friday, the customer adds a third version.</p>
+            <p>We’re building Yugo so an engineer can describe that change in plain language, review the Python Yugo writes and test it on site. The approved program runs locally. It checks each part against the order and can reuse the existing handling skill. An unknown part should trigger a review.</p>
+            <p>We’d put all three versions on the line, along with one the program has never seen. We’d time the changeover, count correctly routed parts and record every intervention. Then we’d run the original order again.</p>
+            <p>That last run tells us something a new-task demo can’t. <strong>Did teaching the robot Friday’s job break the one it already knew on Thursday?</strong></p>
           </section>
         </div>
-        <div class="cx-final tech-final">
-          <div class="cx-final-inner">
-            <h2>What changes <em>between batches?</em></h2>
-            <p>Tell us which parts vary and how your team checks the fit.</p>
-            <div class="hero-actions">
-              <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
-              <a href="/technology" class="button">Explore technology</a>
-            </div>
+        <footer class="journal-end">
+          <h2>What changes between batches?</h2>
+          <div class="stack-actions">
+            <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
+            <a href="/benchmarks" class="t-link">Explore benchmarks <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
+        </footer>
       </article>
     </main>
 

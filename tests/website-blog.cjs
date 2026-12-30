@@ -30,44 +30,48 @@ const server = http.createServer((request, response) => {
     page.on('request', request => {
       if (artwork.test(request.url())) errors.push('Unexpected blog artwork request: ' + request.url());
     });
+    const trials = {
+      simple: {scores:['9 / 9','9 / 9'], times:['26 s','182 s']},
+      hammer: {scores:['3 / 9','9 / 9'], times:['143 s','403 s']}
+    };
     for (const width of [1440,390,320]) {
       await page.setViewportSize({width,height:900});
+      await page.emulateMedia({reducedMotion:width === 320 ? 'reduce' : 'no-preference'});
       await page.goto(new URL('/blog', url).href);
       for (const route of ['/blog', article]) {
-        if (route === article) await page.locator('a.journal-feature').click();
+        if (route === article) {
+          const feature = page.locator('a.journal-feature');
+          assert.equal(await feature.getAttribute('href'), article);
+          await feature.click();
+        }
         await page.waitForURL(new URL(route, url).href);
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.locator('main h1').count(), 1);
         assert.equal(await page.locator('main :is(img, picture, image, .journal-art, .journal-photo)').count(), 0, route + ' contains artwork');
         assert.doesNotMatch(await page.locator('main').innerHTML(), artwork);
-        assert.equal(await page.locator('.journal-sidebar').count(), 1);
+        assert.equal(await page.locator('.journal-sidebar, .journal-toc, .journal-jump').count(), 0);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + ' overflow at ' + width);
       }
+      const active = page.locator('button[data-trial][aria-pressed="true"]');
+      for (const key of ['simple', 'hammer', 'simple']) {
+        await page.locator('button[data-trial="' + key + '"]').click();
+        assert.equal(await active.getAttribute('data-trial'), key);
+        assert.deepEqual(await page.locator('[data-trial-score]').allTextContents(), trials[key].scores);
+        assert.deepEqual(await page.locator('[data-trial-time]').allTextContents(), trials[key].times);
+      }
     }
-    const ids = await page.locator('.journal-toc a').evaluateAll(links =>
-      links.map(link => document.getElementById(link.hash.slice(1))?.id));
-    assert.equal(new Set(ids).size, 5);
-    assert.ok(ids.length === 5 && ids.every(Boolean));
-    const active = page.locator('button[data-trial][aria-pressed="true"]');
-    const jump = page.locator('.journal-jump');
-    await jump.click();
-    await page.locator('.journal-toc a[href="#hammer"]').click();
-    assert.equal(new URL(page.url()).hash, '#hammer');
-    assert.equal(await jump.getAttribute('aria-expanded'), 'false');
-    const scores = page.locator('[data-trial-score]');
-    for (const key of ['simple', 'hammer', 'simple']) {
-      const current = page.locator('button[data-trial="' + key + '"]');
-      const before = await scores.allTextContents();
-      const changed = await current.getAttribute('aria-pressed') !== 'true';
-      await current.click();
-      assert.equal(await active.getAttribute('data-trial'), key);
-      if (changed) assert.notDeepEqual(await scores.allTextContents(), before);
+    const prose = page.locator('article .journal-prose');
+    assert.ok(await prose.isVisible());
+    for (const source of ['arxiv.org/html/2611.09892v1', 'code-as-policies.github.io', 'artificialanalysis.ai']) {
+      assert.ok(await prose.locator('p a[href^="https://' + source + '"]').first().isVisible(), 'Missing inline reference to ' + source);
     }
     await page.locator('main [data-open-brief]').first().click();
     assert.ok(await page.locator('#deployment-panel').isVisible());
     await page.keyboard.press('Escape');
     assert.ok(await page.locator('#brief-dialog').isHidden());
+    await page.locator('main a[href="/blog"]').first().click();
+    await page.waitForURL(new URL('/blog', url).href);
     assert.deepEqual(errors, []);
-    console.log('PASS: blog navigation, sections, trial comparison, deployment dialog and responsive layout.');
+    console.log('PASS: blog navigation, inline references, trial comparison, deployment dialog and responsive layout.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

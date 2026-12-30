@@ -1,39 +1,21 @@
+// Apple, On Agentic Manipulation Policies, Table 1. Times exclude unsuccessful trials.
 (() => {
   const trial = document.querySelector('.trial');
-  const buttons = trial.querySelectorAll('[data-trial]');
-  const row = trial.querySelector('.trial-row');
-  for (const button of buttons) {
+  const tasks = {
+    hammer: {prompt:'Move the tools to the right bin. Leave the hammer behind.', successes:3, times:[143, 403]},
+    simple: {prompt:'Put the cube and the banana in the bowl.', successes:9, times:[26, 182]}
+  };
+  const choices = trial.querySelectorAll('[data-trial]');
+  const row = trial.querySelector('tbody tr');
+  trial.querySelector('.trial-switch').hidden = false;
+  for (const button of choices) {
     button.addEventListener('click', () => {
-      const simple = button.dataset.trial === 'simple';
-      const successes = simple ? 9 : 3;
-      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      trial.querySelector('[data-prompt]').textContent = simple
-        ? 'Put the cube and the banana in the bowl.'
-        : 'Move every tool to the right bin except the hammer.';
-      row.querySelector('i').style.setProperty('--success', successes);
-      row.querySelector('b').textContent = successes + ' / 9';
+      const task = tasks[button.dataset.trial];
+      for (const choice of choices) choice.setAttribute('aria-pressed', String(choice === button));
+      trial.querySelector('[data-prompt]').textContent = task.prompt;
+      row.querySelector('i').style.setProperty('--success', task.successes);
+      row.querySelector('[data-trial-score]').textContent = task.successes + ' / 9';
+      trial.querySelectorAll('[data-trial-time]').forEach((el,i) => el.textContent = task.times[i] + ' s');
     });
   }
-
-  const jump = document.querySelector('.journal-jump');
-  jump.hidden = false;
-  jump.addEventListener('click', () => {
-    jump.setAttribute('aria-expanded', String(jump.getAttribute('aria-expanded') !== 'true'));
-  });
-  const links = Array.from(document.querySelectorAll('.journal-toc a'));
-  for (const link of links) {
-    link.addEventListener('click', () => jump.setAttribute('aria-expanded', 'false'));
-  }
-  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
-  let current = -1;
-  function highlight() {
-    const next = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .34);
-    if (current === next) return;
-    if (current >= 0) links[current].removeAttribute('aria-current');
-    if (next >= 0) links[next].setAttribute('aria-current', 'location');
-    current = next;
-  }
-  window.addEventListener('scroll', highlight, {passive:true});
-  window.addEventListener('resize', highlight);
-  highlight();
 })();

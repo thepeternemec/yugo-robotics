@@ -59,7 +59,6 @@
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
-    <link rel="stylesheet" href="/journal.css?v=journal-2" />
     <noscript
       ><style>
         .menu-toggle,
@@ -102,9 +101,10 @@
       </style></noscript
     >
     <script src="/site.js?v=inquiry-3" defer></script>
-    <link rel="stylesheet" href="/editorial-dark.css?v=journal-2" />
+    <link rel="stylesheet" href="/editorial-dark.css?v=journal-3" />
     <link rel="stylesheet" href="/chrome.css?v=1" />
-    <link rel="stylesheet" href="/halftone.css?v=journal-2" />
+    <link rel="stylesheet" href="/halftone.css?v=people-1" />
+    <link rel="stylesheet" href="/journal.css?v=journal-3" />
   </head>
   <body class="landing-page blog-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -133,32 +133,32 @@
 </header>
 <!-- site-header:end -->
 
-    <main id="main" class="journal-shell t-frame">
-      <aside class="journal-sidebar" aria-label="Blog navigation">
-        <a class="journal-label" href="/blog">Yugo Journal</a>
-        <nav aria-label="Blog sections">
-          <a href="/blog" aria-current="page">All articles <span>01</span></a>
-          <a href="/blog/adaptive-arms">VLAs and code <span aria-hidden="true">↗</span></a>
-        </nav>
-
-        <div class="journal-side-bottom">
-          <span>Explore Yugo</span>
-          <a href="/technology">Technology <span aria-hidden="true">↗</span></a>
-          <a href="/benchmarks">Benchmarks <span aria-hidden="true">↗</span></a>
+    <main id="main" class="t-frame">
+      <header class="editorial-intro company-intro">
+        <div>
+          <p class="t-label">Yugo Journal</p>
+          <h1><span>From the</span> <em>factory floor.</em></h1>
         </div>
-      </aside>
-      <div class="journal-index">
-        <header class="editorial-intro journal-mast">
-          <h1>From the<br><em>factory floor.</em></h1>
-          <p class="stack-lead">Research and engineering notes on teaching industrial robots new skills.</p>
-        </header>
-        <a class="journal-feature" href="/blog/adaptive-arms">
-          <div class="journal-meta"><span>Opinion</span><time datetime="2026-12-15">15 December 2026</time><span>3 min read</span></div>
-          <h2>Why VLAs are <em>losing ground</em></h2>
-          <p>A robot can pick up every tool on a bench. Can it leave the hammer behind? Apple’s experiment shows why a rule written in Python can help.</p>
-          <span class="button hero-primary">Read the article <span aria-hidden="true">→</span></span>
+        <div>
+          <p class="stack-lead">Research and engineering notes on teaching industrial robots new tasks, from the first instruction to a program that runs on site.</p>
+          <div class="stack-actions">
+            <a class="button hero-primary" href="/blog/adaptive-arms">Latest article <span aria-hidden="true">→</span></a>
+            <a class="t-link" href="/benchmarks">Benchmarks <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </header>
+      <section id="articles" aria-label="Latest articles">
+        <a class="journal-feature" href="/blog/adaptive-arms" data-reveal>
+          <div>
+            <div class="journal-meta"><span>Analysis</span><time datetime="2026-12-15">15 December 2026</time><span>4 min read</span></div>
+            <h2>The hammer <em>test.</em></h2>
+          </div>
+          <div>
+            <p>Apple’s robot left the hammer behind in all nine trials. It also spent five minutes thinking per run, on average. How much of that thinking could a factory reuse?</p>
+            <span class="t-link">Read the article <span aria-hidden="true">→</span></span>
+          </div>
         </a>
-      </div>
+      </section>
     </main>
 
 
