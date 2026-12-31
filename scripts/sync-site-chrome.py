@@ -6,8 +6,9 @@ import re
 
 parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
-mode.add_argument("--fleet-only", action="store_true", help="Refresh only the three rollout simulations")
-mode.add_argument("--footer-only", action="store_true", help="Refresh only the footer on all public pages")
+mode.add_argument("--dialog-only", dest="only", action="store_const", const="dialog", help="Refresh both inquiry forms on all public pages")
+mode.add_argument("--fleet-only", dest="only", action="store_const", const="fleet", help="Refresh only the three rollout simulations")
+mode.add_argument("--footer-only", dest="only", action="store_const", const="footer", help="Refresh only the footer on all public pages")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 parts = root / "website-source" / "partials"
@@ -23,6 +24,12 @@ secondary = ("about.html", "partners.html", "benchmarks.html", "blog.html", "blo
 
 def render_component(html, name, content, route):
     pattern = rf"^( *)<!-- site-{name}:start -->.*?<!-- site-{name}:end -->"
+    if name == "dialog":
+        partner = route == "partners.html"
+        title = "Partner with <em>Yugo.</em>" if partner else "Let’s talk <em>robotics.</em>"
+        hint = ("Tell us about your team, the robot you use and the next task you want to teach it."
+                if partner else "Have a question or a project in mind?")
+        content = content.replace("{{contact_title}}", title).replace("{{contact_hint}}", hint)
     block = f"<!-- site-{name}:start -->\n{content}\n<!-- site-{name}:end -->"
 
     def replace(match):
@@ -37,16 +44,16 @@ def render_component(html, name, content, route):
 
 
 for route in (*primary, *secondary, "pitch/index.html"):
-    if args.fleet_only and route in secondary:
-        continue
-    if args.fleet_only or route == "pitch/index.html":
-        if args.footer_only:
-            continue
+    if route == "pitch/index.html":
         names = ("fleet",)
-    elif args.footer_only or route in secondary:
-        names = ("footer",)
+    elif route in secondary:
+        names = ("footer", "dialog")
     else:
-        names = components
+        names = tuple(components)
+    if args.only:
+        if args.only not in names:
+            continue
+        names = (args.only,)
     target = root / "website" / route
     html = target.read_text()
     for name in names:

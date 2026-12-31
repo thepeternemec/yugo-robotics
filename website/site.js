@@ -17,7 +17,7 @@
     nav.classList.toggle('open', open);
   });
   document.addEventListener('click', event => {
-    if (!header.contains(event.target) || event.target.closest('a')) closeMenu();
+    if (!header.contains(event.target) || event.target.closest('a,[data-open-contact],[data-open-brief]')) closeMenu();
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && nav.classList.contains('open')) {
@@ -37,17 +37,43 @@
  const dialog = document.querySelector('#brief-dialog');
  if (!dialog) return;
  const tabs = [...dialog.querySelectorAll('[role="tab"]')];
+ let opener;
  function select(tab) {
-  tabs.forEach(t => { const selected=t===tab; t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!selected; });
-  dialog.setAttribute('aria-labelledby',tab.id);
+  for (const item of tabs) {
+   const selected = item === tab;
+   item.setAttribute('aria-selected', String(selected));
+   item.tabIndex = selected ? 0 : -1;
+   document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+  }
+  dialog.setAttribute('aria-labelledby', tab.id);
   dialog.scrollTop = 0;
+  if (dialog.open) tab.focus({preventScroll:true});
  }
- function open(deployment) { select(tabs[deployment?1:0]);dialog.showModal();document.body.classList.add('modal-open'); }
- document.querySelectorAll('[data-open-brief]').forEach(b=>b.addEventListener('click',()=>open(true)));
- document.querySelectorAll('[data-open-contact]').forEach(b=>b.addEventListener('click',()=>open(false)));
- tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?1:1-i;select(tabs[next]);tabs[next].focus();});});
- dialog.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());
- dialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
+
+ document.querySelectorAll('[data-open-brief],[data-open-contact]').forEach(button => {
+  button.addEventListener('click', () => {
+   const tab = tabs[button.hasAttribute('data-open-brief') ? 1 : 0];
+   opener = button.closest('#main-nav.open') ? document.querySelector('.menu-toggle') : button;
+   select(tab);
+   dialog.showModal();
+   tab.focus({preventScroll:true});
+   document.body.classList.add('modal-open');
+  });
+ });
+ tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => select(tab));
+  tab.addEventListener('keydown', event => {
+   const keys = {ArrowLeft:1-i, ArrowRight:1-i, Home:0, End:1};
+   if (!Object.hasOwn(keys, event.key)) return;
+   event.preventDefault();
+   select(tabs[keys[event.key]]);
+  });
+ });
+ dialog.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
+ dialog.addEventListener('close', () => {
+  document.body.classList.remove('modal-open');
+  opener?.focus({preventScroll:true});
+ });
  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
  const labels={name:'Name',email:'Reply email',organization:'Company',robots:'Robot count',setup:'Robot and tooling',location:'Location',timeline:'Timeline',hours:'Working hours per robot',task:'Task',success:'Success criteria',message:'Message'};
  function emailDraft(data,kind){
@@ -58,10 +84,14 @@
  }
  dialog.querySelectorAll('form').forEach(form=>{
   let requestId;
-  form.addEventListener('input',()=>{ requestId=null; });
+  const status = form.querySelector('.form-status');
+  form.addEventListener('input', () => {
+   requestId = null;
+   if (!form.hasAttribute('aria-busy')) status.textContent = '';
+  });
   form.addEventListener('submit',async e=>{
    e.preventDefault();
-   const button=form.querySelector('[type="submit"]'), status=form.querySelector('.form-status');
+   const button=form.querySelector('[type="submit"]');
    if(button.disabled)return;
    const data=Object.fromEntries(new FormData(form));
    button.disabled=true; form.setAttribute('aria-busy','true');status.textContent='Sending…';
@@ -83,7 +113,11 @@
      status.textContent=error.message;
     }
    }
-   finally { button.disabled=false;form.removeAttribute('aria-busy'); }
+   finally {
+    button.disabled = false;
+    form.removeAttribute('aria-busy');
+    if (dialog.open && status.offsetHeight) status.scrollIntoView({block:'nearest'});
+   }
   });
  });
 })();

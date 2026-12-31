@@ -58,7 +58,7 @@
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/landing.css?v=motion-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
-    <link rel="stylesheet" href="/light.css?v=inquiry-3" />
+    <link rel="stylesheet" href="/light.css?v=forms-1" />
     <script src="/hero-signal.js?v=precision-5" defer></script>
     <script src="/technology.js?v=duet-2" defer></script>
     <link rel="stylesheet" href="/studio.css?v=1" />
@@ -103,7 +103,7 @@
         .example-picker, .example-hint, [data-fault], [data-replay] { display: none !important; }
       </style></noscript
     >
-    <script src="/site.js?v=inquiry-3" defer></script>
+    <script src="/site.js?v=forms-1" defer></script>
     <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
     <link rel="stylesheet" href="/skills-3d.css?v=1" />
     <link rel="stylesheet" href="/recovery.css?v=1" />
@@ -112,7 +112,7 @@
     <script defer src="/skill-grid.js?v=rollout-1"></script>
     <link rel="stylesheet" href="/policy.css?v=runtime-1" />
     <link rel="stylesheet" href="/engineering-dark.css?v=runtime-1" />
-    <link rel="stylesheet" href="/chrome.css?v=2" />
+    <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <link rel="stylesheet" href="/halftone.css?v=rollout-1" />
     <link rel="stylesheet" href="/precision.css?v=wave-2" />
     <link rel="stylesheet" href="/duet-editor.css?v=2" />
@@ -702,45 +702,67 @@ target = line_b.controller
 
     <script src="/story.js?v=rollout-1" defer></script>
     <!-- site-dialog:start -->
-<dialog id="brief-dialog" class="light-sections" aria-labelledby="brief-title">
-<div class="dialog-header"><span class="eyebrow">LET’S BUILD YOUR NEXT CELL</span><button class="close-dialog" aria-label="Close inquiry">×</button></div>
-<div class="inquiry-tabs" role="tablist" aria-label="Inquiry type">
-<button type="button" id="contact-tab" role="tab" aria-controls="contact-panel" aria-selected="true">Contact</button>
-<button type="button" id="deployment-tab" role="tab" aria-controls="deployment-panel" aria-selected="false" tabindex="-1">Plan deployment</button>
-</div>
-<section id="contact-panel" role="tabpanel" aria-labelledby="contact-tab"><h2 id="brief-title">Let’s talk robotics.</h2><p>Questions, partnerships or a new project. Send us a message.</p><form id="contact-form" data-inquiry="contact">
-<div class="inquiry-fields">
-<label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
-<label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
-<label>Company<input name="organization" autocomplete="organization"  maxlength="180"></label>
-
-</div>
-<label>Your message<textarea name="message" required rows="3" maxlength="4000" placeholder="Tell us how we can help"></textarea></label>
-
-<label class="inquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<p class="inquiry-note">We’ll use these details to respond to your inquiry.</p>
-<button type="submit" class="button blue">Send message <span aria-hidden="true">↗</span></button>
-<p class="form-status" role="status" aria-live="polite"></p>
-</form></section>
-<section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden><h2>Plan your deployment.</h2><p>Tell us where you’d use a Yugo cell and what a successful run looks like.</p><form id="brief-form" data-inquiry="deployment">
-<div class="inquiry-fields">
-<label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
-<label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
-<label>Company<input name="organization" autocomplete="organization" required maxlength="180"></label>
-<label>Number of robot arms<input type="number" name="robots" min="1" max="100000" required></label>
-<label>Workspace and tooling<input name="setup" required maxlength="500" placeholder="Robot brand, controller and tooling"></label>
-<label>Location<input name="location" required maxlength="180" placeholder="Country and factory"></label>
-<label>Deployment timeline<select name="timeline" required><option value="">Select a timeline</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Exploring options</option></select></label>
-<label>Working hours per robot<input name="hours" required maxlength="180" placeholder="Describe your shift schedule"></label>
-</div>
-<label>Task to automate<textarea name="task" required rows="3" maxlength="4000" placeholder="Current task and what you want the robots to learn"></textarea></label>
-<label>Success criteria<textarea name="success" required rows="2" maxlength="2000" placeholder="Target cycle time, placement tolerance, torque or output"></textarea></label>
-<label class="inquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<p class="inquiry-note">We’ll use these details to respond to your inquiry.</p>
-<button type="submit" class="button blue">Send deployment request <span aria-hidden="true">↗</span></button>
-<p class="form-status" role="status" aria-live="polite"></p>
-</form></section>
-<p class="inquiry-note">Prefer email? <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a></p>
+<dialog id="brief-dialog" aria-labelledby="contact-tab">
+  <div class="dialog-header">
+    <div class="inquiry-tabs" role="tablist" aria-label="Inquiry type">
+      <button type="button" id="contact-tab" role="tab" aria-controls="contact-panel" aria-selected="true">Contact</button>
+      <button type="button" id="deployment-tab" role="tab" aria-controls="deployment-panel" aria-selected="false" tabindex="-1">Plan deployment</button>
+    </div>
+    <button class="close-dialog" type="button" aria-label="Close inquiry">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l12 12M4 16L16 4"/></svg>
+    </button>
+  </div>
+  <section id="contact-panel" role="tabpanel" aria-labelledby="contact-tab">
+    <div class="inquiry-intro">
+      <h2 id="brief-title">Let’s talk <em>robotics.</em></h2>
+      <p>Have a question or a project in mind?</p>
+    </div>
+    <form id="contact-form" data-inquiry="contact">
+      <div class="inquiry-fields">
+        <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label class="wide"><span>Company <small>Optional</small></span><input name="organization" autocomplete="organization" maxlength="180"></label>
+        <label class="wide">Your message<textarea name="message" required rows="4" maxlength="4000" placeholder="How can we help?"></textarea></label>
+      </div>
+      <label class="inquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="inquiry-actions">
+        <p>We’ll use these details to respond to your inquiry.</p>
+        <button type="submit" class="button">Send message <span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden>
+    <div class="inquiry-intro">
+      <h2>Plan your <em>deployment.</em></h2>
+      <p>Which robots do you use, and what should they do?</p>
+    </div>
+    <form id="brief-form" data-inquiry="deployment">
+      <div class="inquiry-fields">
+        <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label>Company<input name="organization" autocomplete="organization" required maxlength="180"></label>
+        <label>Location<input name="location" required maxlength="180" placeholder="City and country"></label>
+        <label>Number of robot arms<input type="number" inputmode="numeric" name="robots" min="1" max="100000" required></label>
+        <label>Workspace and tooling<input name="setup" required maxlength="500" placeholder="Robot, tools and workstation"></label>
+        <label>Working hours per robot<input name="hours" required maxlength="180" placeholder="Hours per day or per shift"></label>
+        <label>Deployment timeline<select name="timeline" required>
+          <option value="">Select a timeline</option>
+          <option>Within 3 months</option><option>3–6 months</option>
+          <option>6–12 months</option><option>Exploring options</option>
+        </select></label>
+        <label>Task to automate<textarea name="task" required rows="2" maxlength="4000" placeholder="What should the robot do?"></textarea></label>
+        <label>Success criteria<textarea name="success" required rows="2" maxlength="2000" placeholder="Target speed, accuracy or output"></textarea></label>
+      </div>
+      <label class="inquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="inquiry-actions">
+        <p>We’ll use these details to respond to your inquiry.</p>
+        <button type="submit" class="button">Send deployment request <span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <p class="inquiry-note">Prefer email? <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a></p>
 </dialog>
 <!-- site-dialog:end -->
   </body>

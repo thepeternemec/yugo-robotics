@@ -276,26 +276,237 @@ html, body { background-color: #030405; }
   .site-footer .legal a { gap: 6px; }
 }
 
-/* Both inquiry flows are shared across the public site. */
+/* One native dialog for both forms. Only its contents scroll on small screens. */
+body.modal-open { overflow: hidden; }
 #brief-dialog {
   color-scheme: dark;
-  --ink: #f5f6fa;
-  --blue: #8daeff;
-  --text: #b4bac4;
-  --line: #2b2e35;
-  background: #0c0e12;
-  color: var(--ink);
-  border: 1px solid #30333b;
-  box-shadow: 0 22px 110px #000a;
+  --inset: clamp(18px, 4vw, 32px);
+  --line: #272b33;
+  --muted: #a6acb9;
+  --blue: #94b5ff;
+  --panel: #0c0e12;
+  width: min(700px, 100% - 24px);
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #30343e;
+  border-radius: 20px;
+  background: var(--panel);
+  color: #f5f6fa;
+  font: 430 15px/1.45 Geist, sans-serif;
+  letter-spacing: -.015em;
+  box-shadow: 0 24px 96px #000b;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 72px 0 20px;
+  scrollbar-color: #3a4050 var(--panel);
+  scrollbar-width: thin;
 }
-#brief-dialog::backdrop { background: #020307ad; }
-#brief-dialog :is(.dialog-header,.inquiry-tabs,section) { background: #0c0e12; }
-#brief-dialog :is(input,textarea,select) { background: #050608; border-color: #353a44; }
-#brief-dialog h2 { font-weight: 470 !important; }
+#brief-dialog::backdrop { background: rgb(1 3 7 / 78%); }
+#brief-dialog .dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--inset);
+  border-bottom: 1px solid var(--line);
+}
+.inquiry-tabs { display: flex; gap: clamp(16px, 4vw, 28px); }
+.inquiry-tabs button {
+  position: relative;
+  min-height: 56px;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.inquiry-tabs [aria-selected=true], .inquiry-tabs button:hover { color: white; }
+.inquiry-tabs [aria-selected=true]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--blue);
+}
+.close-dialog {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.close-dialog svg { width: 20px; height: 20px; }
+.close-dialog:hover { color: white; background: #ffffff09; }
+#brief-dialog :is(button, a):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+#brief-dialog .inquiry-tabs button:focus-visible { outline: none; }
+.inquiry-tabs button:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: 7px -8px;
+  border-radius: 6px;
+  outline: 2px solid var(--blue);
+}
+#brief-dialog > section { padding: 0 var(--inset); }
+.inquiry-intro {
+  position: relative;
+  isolation: isolate;
+  margin: 0 calc(-1 * var(--inset));
+  padding: 26px var(--inset) 22px;
+  overflow: clip;
+}
+.inquiry-intro::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: -20% -10% -12% 54%;
+  background: url("/assets/tool-traces.svg") center / 100% 100% no-repeat,
+    radial-gradient(ellipse at center, #183372b0, transparent 70%);
+  mask-image: linear-gradient(90deg, transparent, #000 55%),
+              linear-gradient(transparent, #000 30%, #000 64%, transparent);
+  mask-composite: intersect;
+}
+#brief-dialog h2 {
+  font: 470 clamp(26px, 5.2vw, 38px)/1.1 Geist, sans-serif;
+  font-weight: 470 !important;
+  text-transform: none !important;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.inquiry-intro h2 em { font-style: normal; color: var(--blue); }
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  @media screen and (forced-colors:none) {
+    .inquiry-intro h2 em {
+      background: linear-gradient(110deg, #c0dcff, #7399ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      mask-image: radial-gradient(circle, #000 45%, #000b 65%);
+      mask-size: 2.5px 2.5px;
+    }
+  }
+}
+.inquiry-intro p {
+  margin-top: 8px;
+  color: #b7bfce;
+  max-width: 42ch;
+  text-wrap: pretty;
+}
+.inquiry-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+.inquiry-fields .wide { grid-column: 1 / -1; }
+.inquiry-fields label {
+  display: grid;
+  gap: 7px;
+  align-content: end;
+  font: 470 14px/1.35 Geist, sans-serif;
+  color: #e0e4eb;
+}
+.inquiry-fields small {
+  margin-left: 5px;
+  font: 400 12px/1.35 Geist, sans-serif;
+  color: var(--muted);
+}
+#brief-dialog .inquiry-trap, #brief-dialog .form-status:empty { display: none; }
+#brief-dialog :is(input,textarea,select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 13px;
+  background: #06080b;
+  border: 1px solid #343943;
+  border-radius: 9px;
+  font: 410 16px/1.4 Geist, sans-serif;
+  letter-spacing: -.012em;
+  color: #f5f6fa;
+  caret-color: var(--blue);
+  resize: vertical;
+}
+#brief-dialog select { height: 46px; }
+#brief-dialog ::placeholder, #brief-dialog select:invalid { color: #9098a8; opacity: 1; }
+#brief-dialog option { color: #f5f6fa; }
+#brief-dialog :is(input,textarea,select):hover { border-color: #515966; }
+#brief-dialog :is(input,textarea,select):focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.inquiry-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+}
+.inquiry-actions p, #brief-dialog .inquiry-note { color: var(--muted); font-size: 13px; }
 #brief-dialog button[type=submit] {
-  border-radius: 30px;
-  background: white;
-  border-color: white;
+  flex: none;
+  min-height: 46px;
+  padding: 10px 20px;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #f6f8ff;
   color: #08090d;
+  font: 500 15px/1.3 Geist, sans-serif;
+  letter-spacing: -.018em;
+  text-transform: none;
+  white-space: normal;
 }
-#brief-dialog button[type=submit]:hover { background: #dae6ff; }
+#brief-dialog button[type=submit]:hover { background: #dce7ff; }
+#brief-dialog button:disabled { opacity: .65; cursor: wait; }
+#brief-dialog .form-status {
+  margin-top: 14px;
+  color: #c3d8ff;
+  overflow-wrap: anywhere;
+}
+#brief-dialog .inquiry-note {
+  padding: 16px var(--inset);
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  text-align: center;
+}
+#brief-dialog a { color: var(--blue); }
+#brief-dialog a:hover { text-decoration: underline; }
+@media (min-width: 621px) and (max-height: 790px) {
+  .inquiry-intro { padding-block: 18px 16px; }
+  .inquiry-fields { row-gap: 12px; }
+  .inquiry-actions { margin-top: 16px; }
+  #brief-dialog .inquiry-note { margin-top: 16px; padding-block: 12px; }
+}
+@media (max-width: 620px) {
+  #brief-dialog { border-radius: 16px; }
+  .inquiry-tabs button { font-size: 14px; min-height: 50px; }
+  .inquiry-intro { padding-block: 20px 18px; }
+  .inquiry-intro::before { inset-inline: 46% -14%; opacity: .45; }
+  .inquiry-intro p { font-size: 14px; }
+  .inquiry-fields { grid-template-columns: minmax(0,1fr); gap: 13px; }
+  .inquiry-fields label { gap: 5px; }
+  .inquiry-actions { flex-direction: column; margin-top: 16px; }
+  #brief-dialog button[type=submit] { width: 100%; }
+  #brief-dialog .inquiry-note { padding-block: 14px; margin-top: 16px; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  #brief-dialog[open] { animation: inquiry-open .26s cubic-bezier(.16,.76,.24,1); }
+  .inquiry-intro::before { animation: inquiry-wave 3.8s cubic-bezier(.16,.76,.24,1) both; }
+  .inquiry-tabs [aria-selected=true]::after { animation: inquiry-tab .22s ease-out; }
+  .inquiry-fields :is(input,textarea,select) { transition: border-color .16s; }
+  @keyframes inquiry-open { from { opacity: .4; transform: translateY(9px); } }
+  @keyframes inquiry-wave {
+    from { transform: translateX(13%) rotate(-7deg); }
+    to { transform: translateX(0) rotate(3deg); }
+  }
+  @keyframes inquiry-tab { from { transform: scaleX(.35); } }
+}
