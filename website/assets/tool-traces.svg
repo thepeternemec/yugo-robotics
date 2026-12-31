@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="light" x1="0" y1="0" x2="0.88" y2="0.42">
+      <stop stop-color="#234fef"/>
+      <stop offset=".42" stop-color="#507cff"/>
+      <stop offset=".63" stop-color="#a8d7ff"/>
+      <stop offset=".84" stop-color="#3d72ff"/>
+      <stop offset="1" stop-color="#658fff"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#light)" stroke-dasharray=".1 6" stroke-linecap="round">
+    <path d="M-15 396 C285 390 256 48 481 48 S694 441 933 412" stroke-width="2.7" opacity="0.96"/>
+    <path d="M-15 399 C289 392 267 59 489 59 S699 427 933 394" stroke-width="2.6" opacity="0.93"/>
+    <path d="M-15 402 C293 393 277 70 496 69 S704 414 933 377" stroke-width="2.5" opacity="0.90"/>
+    <path d="M-15 405 C296 394 288 80 504 80 S708 400 933 359" stroke-width="2.4" opacity="0.87"/>
+    <path d="M-15 407 C300 396 299 91 511 90 S713 387 933 342" stroke-width="2.3" opacity="0.84"/>
+    <path d="M-15 410 C304 397 309 102 519 100 S718 374 933 324" stroke-width="2.2" opacity="0.81"/>
+    <path d="M-15 412 C307 398 319 112 526 111 S722 361 933 307" stroke-width="2.1" opacity="0.78"/>
+    <path d="M-15 414 C311 399 329 123 533 121 S727 348 933 290" stroke-width="2.0" opacity="0.75"/>
+    <path d="M-15 416 C314 400 339 133 540 131 S731 335 933 274" stroke-width="1.9" opacity="0.72"/>
+    <path d="M-15 418 C317 400 348 144 546 141 S735 322 933 257" stroke-width="1.8" opacity="0.70"/>
+    <path d="M-15 420 C320 401 357 154 552 152 S740 310 933 241" stroke-width="1.7" opacity="0.67"/>
+    <path d="M-15 421 C323 401 365 164 558 162 S744 297 933 225" stroke-width="1.6" opacity="0.65"/>
+    <path d="M-15 422 C326 401 374 174 564 171 S748 285 933 209" stroke-width="1.6" opacity="0.63"/>
+    <path d="M-15 422 C329 400 381 184 570 181 S751 274 933 194" stroke-width="1.5" opacity="0.61"/>
+    <path d="M-15 422 C331 399 389 194 575 191 S755 263 933 179" stroke-width="1.4" opacity="0.59"/>
+    <path d="M-15 422 C333 398 395 204 579 200 S759 251 933 165" stroke-width="1.4" opacity="0.57"/>
+    <path d="M-15 421 C335 397 402 213 584 210 S762 241 933 151" stroke-width="1.3" opacity="0.55"/>
+    <path d="M-15 420 C337 395 407 223 587 219 S765 230 933 138" stroke-width="1.3" opacity="0.54"/>
+    <path d="M-15 418 C339 393 412 232 591 228 S768 220 933 125" stroke-width="1.2" opacity="0.53"/>
+    <path d="M-15 416 C340 390 417 241 594 237 S771 211 933 112" stroke-width="1.2" opacity="0.51"/>
+    <path d="M-15 414 C341 387 421 250 597 246 S773 202 933 100" stroke-width="1.2" opacity="0.51"/>
+    <path d="M-15 411 C342 384 424 258 599 254 S776 193 933 88" stroke-width="1.1" opacity="0.50"/>
+    <path d="M-15 407 C342 380 427 267 600 263 S778 184 933 77" stroke-width="1.1" opacity="0.49"/>
+    <path d="M-15 403 C342 376 429 275 602 271 S780 176 933 67" stroke-width="1.1" opacity="0.49"/>
+    <path d="M-15 399 C342 372 430 284 602 280 S782 168 933 56" stroke-width="1.1" opacity="0.49"/>
+    <path d="M-15 394 C342 367 431 292 603 288 S783 161 933 47" stroke-width="1.1" opacity="0.49"/>
+    <path d="M-15 389 C342 361 431 299 603 295 S784 154 933 38" stroke-width="1.1" opacity="0.49"/>
+    <path d="M-15 383 C341 355 430 307 602 303 S786 148 933 29" stroke-width="1.1" opacity="0.50"/>
+    <path d="M-15 376 C340 349 429 315 601 311 S786 142 933 21" stroke-width="1.2" opacity="0.51"/>
+    <path d="M-15 369 C339 343 428 322 600 318 S787 136 933 14" stroke-width="1.2" opacity="0.51"/>
+    <path d="M-15 362 C337 336 425 329 598 325 S788 131 933 7" stroke-width="1.2" opacity="0.53"/>
+    <path d="M-15 354 C336 328 422 336 595 332 S788 126 933 0" stroke-width="1.3" opacity="0.54"/>
+    <path d="M-15 346 C334 320 419 343 593 339 S788 121 933 -6" stroke-width="1.3" opacity="0.55"/>
+    <path d="M-15 337 C331 312 415 350 589 346 S788 117 933 -12" stroke-width="1.4" opacity="0.57"/>
+    <path d="M-15 328 C329 304 410 356 586 353 S788 113 933 -17" stroke-width="1.4" opacity="0.59"/>
+    <path d="M-15 318 C326 295 405 362 582 359 S788 109 933 -22" stroke-width="1.5" opacity="0.61"/>
+    <path d="M-15 309 C324 286 400 369 578 366 S787 106 933 -26" stroke-width="1.6" opacity="0.63"/>
+    <path d="M-15 298 C321 277 394 375 573 372 S787 103 933 -30" stroke-width="1.6" opacity="0.65"/>
+    <path d="M-15 288 C318 267 387 381 568 378 S786 100 933 -34" stroke-width="1.7" opacity="0.67"/>
+    <path d="M-15 277 C314 257 380 387 563 385 S785 98 933 -37" stroke-width="1.8" opacity="0.70"/>
+    <path d="M-15 266 C311 247 373 393 558 391 S784 95 933 -40" stroke-width="1.9" opacity="0.72"/>
+    <path d="M-15 254 C307 237 366 398 552 397 S783 93 933 -43" stroke-width="2.0" opacity="0.75"/>
+    <path d="M-15 243 C304 226 358 404 546 403 S781 91 933 -46" stroke-width="2.1" opacity="0.78"/>
+    <path d="M-15 231 C300 216 350 410 540 408 S780 90 933 -49" stroke-width="2.2" opacity="0.81"/>
+    <path d="M-15 219 C296 205 342 415 534 414 S779 88 933 -51" stroke-width="2.3" opacity="0.84"/>
+    <path d="M-15 207 C292 194 334 421 527 420 S777 86 933 -53" stroke-width="2.4" opacity="0.87"/>
+    <path d="M-15 195 C288 183 325 426 521 426 S776 85 933 -55" stroke-width="2.5" opacity="0.90"/>
+    <path d="M-15 182 C284 172 317 432 515 431 S774 83 933 -57" stroke-width="2.6" opacity="0.93"/>
+    <path d="M-15 170 C280 161 308 437 508 437 S773 82 933 -59" stroke-width="2.7" opacity="0.96"/>
+  </g>
+</svg>

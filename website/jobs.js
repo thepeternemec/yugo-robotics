@@ -2,7 +2,7 @@
 // while the visitor is watching, never while they are choosing a tool.
 (() => {
   const stage = document.querySelector('.job-stage');
-  const section = stage.closest('#teach');
+  const section = stage.closest('[data-scroll-jobs]');
   // Native radio controls work independently of enhanced scrolling and 3D.
   if (!window.IntersectionObserver) return;
   const picker = stage.querySelector('.job-picker');

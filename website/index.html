@@ -68,12 +68,12 @@
     </style>
     <script src="/hero-signal.js?v=precision-4" defer></script>
     <script src="/app.js?v=workflow-1" defer></script>
-    <script src="/story.js?v=grid-1" defer></script>
+    <script src="/story.js?v=wordmark-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <link rel="stylesheet" href="/studio.css?v=jobs-2" />
     <link rel="stylesheet" href="/industries.css?v=seam-1" />
     <link rel="stylesheet" href="/home-motion.css?v=timeline-1" />
-    <script defer src="/jobs.js?v=skills-3"></script>
+    <script defer src="/jobs.js?v=skills-4"></script>
     <script defer src="/skill-study.js?v=1"></script>
     <noscript
       ><style>
@@ -120,11 +120,11 @@
     <script src="/site.js?v=tasks-1" defer></script>
     <link rel="stylesheet" href="/skill-grid.css?v=3" />
     <script defer src="/skill-grid.js?v=3"></script>
-    <link rel="stylesheet" href="/home-dark.css?v=precision-5" />
+    <link rel="stylesheet" href="/home-dark.css?v=precision-6" />
     <link rel="stylesheet" href="/precision.css?v=1" />
-    <link rel="stylesheet" href="/duet-editor.css?v=1" />
+    <link rel="stylesheet" href="/duet-editor.css?v=2" />
     <script defer src="/duet-editor.js?v=1"></script>
-    <link rel="stylesheet" href="/chrome.css?v=1" />
+    <link rel="stylesheet" href="/chrome.css?v=2" />
     <link rel="stylesheet" href="/halftone.css?v=duet-2" />
   </head>
   <body class="landing-page" id="top">
@@ -289,7 +289,7 @@
       </section>
 
       <div class="light-sections">
-        <section id="teach" aria-labelledby="teach-title">
+        <section id="teach" data-scroll-jobs aria-labelledby="teach-title">
           <div class="job-stage">
             <div class="job-copy section-heading">
               <span class="section-index">01 / Robot skills</span>
@@ -982,14 +982,13 @@ if not arms.in_sync():
             </details>
           </div>
         </section>
-        <section id="pilot" class="cx-final">
+        <section id="pilot" class="cx-final" aria-labelledby="pilot-title">
           <div class="cx-final-inner">
-            <h2>Bring us <em>your bottleneck.</em></h2>
-            <p>
-              Hardware demos are coming soon. Tell us which operation limits your output and how many parts you need per shift.</p>
+            <h2 id="pilot-title">What should your <em>robots do next?</em></h2>
+            <p>Tell us which task slows down your line and what you’d like to see in a demo.</p>
             <div class="hero-actions">
-              <a class="button" href="mailto:contact@yugorobotics.com?subject=Yugo%20arm%20demo%20request">Request a demo <span>→</span></a
-              ><a class="button" href="#top">View simulation</a>
+              <button type="button" class="button" data-open-contact>Request a demo <span aria-hidden="true">↗</span></button>
+              <a class="button" href="#teach">View simulations</a>
             </div>
           </div>
         </section>
@@ -1004,15 +1003,40 @@ if not arms.in_sync():
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
         /></svg
       >Yugo Robotics</a
-    ><a href="#top">Back to top ↑</a>
+    >
+    <p>Reprogram industrial robots across brands, entirely on premises.</p>
+    <a class="footer-email" href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a>
   </div>
-  <div class="footer-grid simple-footer">
-    <div><h3>Explore</h3><a href="/">Home</a><a href="/technology">Technology</a><a href="/benchmarks">Benchmarks</a><a href="/blog">Blog</a><a href="/about">About us</a></div>
-    <div><h3>Resources</h3><a href="/partners">Partners</a><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
-    <div><h3>Contact</h3><button type="button" data-open-contact>Contact us</button><button type="button" data-open-brief>Plan deployment</button><a href="https://www.linkedin.com/company/yugorobotics/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-  </div>
-  <div class="legal"><span>Flexible cells for lights-out production.</span><span>© 2026 Yugo Robotics</span></div>
+  <nav class="footer-grid simple-footer" aria-label="Footer">
+    <div>
+      <h3>Product</h3>
+      <a href="/technology">Technology</a>
+      <a href="/benchmarks">Benchmarks</a>
+      <a href="/technology#teach">Simulations</a>
+    </div>
+    <div>
+      <h3>Company</h3>
+      <a href="/about">About us</a>
+      <a href="/partners">Partners</a>
+      <a href="/blog">Blog</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="https://github.com/thepeternemec/yugo-robotics">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/company/yugorobotics/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <button type="button" data-open-contact>Contact us</button>
+      <button type="button" data-open-brief>Plan deployment</button>
+    </div>
+  </nav>
   <canvas id="halftone" aria-hidden="true"></canvas>
+  <div class="legal">
+    <span>© 2026 Yugo Robotics</span>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
 </footer>
 <!-- site-footer:end -->
     <!-- site-dialog:start -->

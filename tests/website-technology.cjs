@@ -269,6 +269,45 @@ const server = http.createServer((request, response) => {
     assert.match(await pixels.getAttribute('aria-valuetext'), /350 → Inspection/);
     await grid.locator('[data-grid-play]').click();
 
+    const jobs = page.locator('#teach');
+    const toggle = jobs.locator('button.job-code');
+    const editor = jobs.locator('.job-editor');
+    const checkSettings = async expected => {
+      for (const type of ['number', 'range']) {
+        const inputs = editor.locator('input[type="' + type + '"]');
+        assert.deepEqual(await inputs.evaluateAll(nodes => nodes.map(input => input.valueAsNumber)), expected);
+      }
+    };
+    const selectJob = async job => {
+      await jobs.locator('.job-picker input[value="' + job + '"]').check();
+      await jobs.locator('canvas.job-motion[data-job="' + job + '"]').waitFor({state:'visible'});
+      assert.equal(await editor.locator('.duet-file span').innerText(), job + '.py');
+    };
+    await jobs.locator('.job-picker').scrollIntoViewIfNeeded();
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    const settings = {weld:[1.5, 12], paint:[0.75, -8], assemble:[1.25, 4]};
+    for (const [job, [speed, angle]] of Object.entries(settings)) {
+      await selectJob(job);
+      await checkSettings([1, 0]);
+      await editor.locator('input[type="number"]').first().fill(String(speed));
+      await editor.locator('input[type="range"]').nth(1).fill(String(angle));
+    }
+    for (const [job, expected] of Object.entries(settings)) {
+      await selectJob(job);
+      await checkSettings(expected);
+      await editor.locator('[data-reset-job]').click();
+      await checkSettings([1, 0]);
+    }
+    await editor.locator('[data-close-job]').click();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert.ok(await editor.isHidden());
+    const playback = jobs.locator('.job-playback');
+    await playback.click();
+    assert.equal(await playback.getAttribute('aria-label'), 'Play job animation');
+    await playback.click();
+    assert.equal(await playback.getAttribute('aria-label'), 'Pause job animation');
+
     const benchmark = page.locator('#benchmark');
     assert.match(await benchmark.innerText(), /4\.3×/);
     assert.match(await benchmark.innerText(), /simulat/i);

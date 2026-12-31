@@ -148,3 +148,20 @@
 @media (max-width: 360px) {
   #architecture .duet-editor { --pad: 10px; }
 }
+
+/* Tool simulations use the same local player and controls as the homepage. */
+#main #teach {
+  --studio: var(--paper);
+  --rule: var(--line);
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+#main #teach .t-label { margin-bottom: 0; }
+#main #teach .job-verbs { color: #90b0ff; font-style: normal; }
+#main #teach .job-copy p { margin: 0; }
+#main #teach .job-instruction q { quotes: none; }
+#main #teach .job-hint { display: none; }
+#main #teach:has(.job-code:not([hidden])) .job-hint { display: inline; }
+@media (max-width: 900px) {
+  #main #teach .job-stage { grid-template-columns: minmax(0, 1fr); }
+}

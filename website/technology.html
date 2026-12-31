@@ -56,7 +56,7 @@
     </script>
     <link rel="icon" href="/assets/favicon-mono.svg" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/landing.css?v=type-1" />
+    <link rel="stylesheet" href="/landing.css?v=motion-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <script src="/hero-signal.js?v=precision-4" defer></script>
@@ -108,15 +108,16 @@
     <link rel="stylesheet" href="/skills-3d.css?v=1" />
     <link rel="stylesheet" href="/recovery.css?v=1" />
     <link rel="stylesheet" href="/skill-grid.css?v=3" />
+    <script defer src="/jobs.js?v=skills-4"></script>
     <script defer src="/skill-grid.js?v=interval-1"></script>
     <link rel="stylesheet" href="/policy.css?v=runtime-1" />
     <link rel="stylesheet" href="/engineering-dark.css?v=runtime-1" />
-    <link rel="stylesheet" href="/chrome.css?v=1" />
+    <link rel="stylesheet" href="/chrome.css?v=2" />
     <link rel="stylesheet" href="/halftone.css?v=duet-2" />
     <link rel="stylesheet" href="/precision.css?v=1" />
-    <link rel="stylesheet" href="/duet-editor.css?v=1" />
+    <link rel="stylesheet" href="/duet-editor.css?v=2" />
     <script defer src="/duet-editor.js?v=1"></script>
-    <link rel="stylesheet" href="/technology-duet.css?v=2" />
+    <link rel="stylesheet" href="/technology-duet.css?v=3" />
   </head>
   <body class="landing-page technology-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -324,9 +325,80 @@ target = line_b.controller
         </div>
       </section>
 
+      <section id="teach" class="t-block" aria-labelledby="teach-title">
+        <div class="job-stage t-frame">
+          <div class="job-copy section-heading">
+            <span class="section-index t-label">02 / Tool control</span>
+            <h2 id="teach-title">Teach it to
+              <em class="job-verbs">
+                <span class="job-verb" data-job="weld">weld.</span>
+                <span class="job-verb" data-job="paint">paint.</span>
+                <span class="job-verb" data-job="assemble">assemble.</span>
+              </em>
+            </h2>
+            <p>One arm, three tools.<span class="job-hint"> Open Code to adjust the speed and angle in each simulation.</span></p>
+            <div class="job-picker" role="radiogroup" aria-label="Explore the same arm with different tools">
+              <label data-job="weld">
+                <input type="radio" name="lesson" value="weld" aria-label="Weld a steel joint" checked>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m20 2-7 7 3 3 7-7M14 10l-4 4m-2 2-1 1M9 10V7m-4 6-2-1m1 5H1m10 2h11M2 21h6"/>
+                  </svg>
+                  Weld
+                </span>
+              </label>
+              <label data-job="paint">
+                <input type="radio" name="lesson" value="paint" aria-label="Paint a body panel">
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 8h13v6H6l-2 7H1l2-7V8Zm13 2h2v2h-2M6 2h7l-1 4H7L6 2Zm3.5 4v2M9 14v3m11-9 2-1m-2 4h3m-3 3 2 1"/>
+                  </svg>
+                  Paint
+                </span>
+              </label>
+              <label data-job="assemble">
+                <input type="radio" name="lesson" value="assemble" aria-label="Assemble a motor">
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 2v4m6-4v4M4 6h16v4H4zM6 10v6l2 2m10-8v6l-2 2M9.5 15h5v6h-5z"/>
+                  </svg>
+                  Assemble
+                </span>
+              </label>
+            </div>
+            <div class="job-instruction">
+              <span>Tool motion</span>
+              <q data-job="weld">Tilt the torch while keeping its tip on the seam.</q>
+              <q data-job="paint">Tilt the nozzle while keeping it a fixed distance from the panel.</q>
+              <q data-job="assemble">Rotate the gripper around the shaft while keeping the bearing level.</q>
+            </div>
+          </div>
+          <div class="job-photos">
+            <div class="job-camera">
+              <div class="job-frame" data-job="weld">
+                <img src="/assets/robot-skills.webp" fetchpriority="low" width="1983" height="793" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="job-frame" data-job="paint">
+                <img src="/assets/robot-skills.webp" fetchpriority="low" width="1983" height="793" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="job-frame" data-job="assemble">
+                <img src="/assets/robot-skills.webp" fetchpriority="low" width="1983" height="793" alt="" loading="lazy" decoding="async">
+              </div>
+              <canvas class="job-motion" role="img" aria-label="Robot task simulation" hidden></canvas>
+            </div>
+            <button type="button" class="job-playback" aria-label="Pause job animation" hidden>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+                <path d="M6 3l15 9-15 9z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <section id="pipeline" class="t-block t-frame t-split" aria-labelledby="network-title">
         <div id="boundary" data-reveal>
-          <p class="t-label">02 / Local runtime</p>
+          <p class="t-label">03 / Local runtime</p>
           <h2 id="network-title">Every run stays <em>on premises.</em></h2>
           <p>Yugo generates and tests Python on your network. Your robot runs the approved program without a cloud connection.</p>
           <div class="stack-art software-blocks" role="group" aria-label="Explore Yugo’s three software building blocks">
@@ -388,7 +460,7 @@ target = line_b.controller
         <div class="t-frame">
           <div class="t-intro" data-reveal>
             <div>
-              <p class="t-label">03 / Failure recovery research</p>
+              <p class="t-label">04 / Failure recovery research</p>
               <h2 id="recovery-title">When should a robot <em>try again?</em></h2>
             </div>
             <p>A pin stops short. Did the socket move, or is something in the way? We’re exploring how robots can recover from unfamiliar failures without a separate program for each one.</p>
@@ -464,7 +536,7 @@ target = line_b.controller
       <section id="benchmark" class="t-block t-speed" aria-labelledby="motion-title">
         <div class="t-frame t-split">
           <div data-reveal>
-            <p class="t-label">04 / Motion test</p>
+            <p class="t-label">05 / Motion test</p>
             <h2 id="motion-title"><span>4.3×</span> faster robot motion.</h2>
             <p>On one simulated task, Yugo’s Python policy ran the motion 4.3 times as fast as a vision-language-action (VLA) model. The program can call the controller directly without waiting for a model to predict each move.</p>
           </div>
@@ -559,19 +631,44 @@ target = line_b.controller
           d="M1 4.5 7.7 1l6.2 3.4v7.7L7.7 8.7 1 12.2zM15.5 4.5 22 1l5 2.8v7.7L15.5 18zM1 14l6.7-3.5 6.2 3.4V27l-6.2-3.5v-6.2zM15.5 20l5.7-3.2v6.8L15.5 27z"
         /></svg
       >Yugo Robotics</a
-    ><a href="#top">Back to top ↑</a>
+    >
+    <p>Reprogram industrial robots across brands, entirely on premises.</p>
+    <a class="footer-email" href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a>
   </div>
-  <div class="footer-grid simple-footer">
-    <div><h3>Explore</h3><a href="/">Home</a><a href="/technology">Technology</a><a href="/benchmarks">Benchmarks</a><a href="/blog">Blog</a><a href="/about">About us</a></div>
-    <div><h3>Resources</h3><a href="/partners">Partners</a><a href="https://github.com/thepeternemec/yugo-robotics">GitHub ↗</a><a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol ↗</a></div>
-    <div><h3>Contact</h3><button type="button" data-open-contact>Contact us</button><button type="button" data-open-brief>Plan deployment</button><a href="https://www.linkedin.com/company/yugorobotics/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-  </div>
-  <div class="legal"><span>Flexible cells for lights-out production.</span><span>© 2026 Yugo Robotics</span></div>
+  <nav class="footer-grid simple-footer" aria-label="Footer">
+    <div>
+      <h3>Product</h3>
+      <a href="/technology">Technology</a>
+      <a href="/benchmarks">Benchmarks</a>
+      <a href="/technology#teach">Simulations</a>
+    </div>
+    <div>
+      <h3>Company</h3>
+      <a href="/about">About us</a>
+      <a href="/partners">Partners</a>
+      <a href="/blog">Blog</a>
+    </div>
+    <div>
+      <h3>Resources</h3>
+      <a href="https://github.com/thepeternemec/yugo-robotics">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Testing protocol <span aria-hidden="true">↗</span></a>
+      <a href="https://www.linkedin.com/company/yugorobotics/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <button type="button" data-open-contact>Contact us</button>
+      <button type="button" data-open-brief>Plan deployment</button>
+    </div>
+  </nav>
   <canvas id="halftone" aria-hidden="true"></canvas>
+  <div class="legal">
+    <span>© 2026 Yugo Robotics</span>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
 </footer>
 <!-- site-footer:end -->
 
-    <script src="/story.js?v=timeline-1" defer></script>
+    <script src="/story.js?v=wordmark-1" defer></script>
     <!-- site-dialog:start -->
 <dialog id="brief-dialog" class="light-sections" aria-labelledby="brief-title">
 <div class="dialog-header"><span class="eyebrow">LET’S BUILD YOUR NEXT CELL</span><button class="close-dialog" aria-label="Close inquiry">×</button></div>

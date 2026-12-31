@@ -105,8 +105,8 @@
     const light = ctx.createLinearGradient(center - band, 0, center + band, h * .3);
     light.addColorStop(0, 'rgba(40,77,255,0)');
     light.addColorStop(.28, 'rgba(80,125,255,.25)');
-    light.addColorStop(.5, 'rgba(35,75,255,.95)');
-    light.addColorStop(.62, 'rgba(105,165,255,.7)');
+    light.addColorStop(.5, 'rgba(230,242,255,.84)');
+    light.addColorStop(.62, 'rgba(140,184,255,.64)');
     light.addColorStop(1, 'rgba(40,77,255,0)');
     ctx.globalCompositeOperation = 'source-atop';
     ctx.fillStyle = light;
@@ -148,15 +148,20 @@
     mask.height = h;
     ink.font = '650 100px Geist, sans-serif';
     ink.letterSpacing = '-6px';
-    const scale = (.96 * w) / ink.measureText(wordmark).width;
+    const scale = (.995 * w) / ink.measureText(wordmark).width;
     ink.scale(scale, scale);
-    ink.fillText(wordmark, (.015 * w) / scale, (h * .74) / scale);
+    ink.fillText(wordmark, (-.002 * w) / scale, (h * .72) / scale);
     const alpha = ink.getImageData(0, 0, w, h).data;
-    const pitch = Math.max(2, Math.round(w / 265));
-    dots.fillStyle = '#c9cbd0';
+    const pitch = Math.max(2, Math.round(w / 300));
+    const blue = dots.createLinearGradient(0, 0, 0, h);
+    blue.addColorStop(0, '#d7e8ff');
+    blue.addColorStop(.44, '#8aafff');
+    blue.addColorStop(.85, '#386aff');
+    blue.addColorStop(1, '#173781');
+    dots.fillStyle = blue;
     dots.beginPath();
     for (let y = 0; y < h; y += pitch) {
-      const r = pitch * .45 * (1 - (y / h) ** 2);
+      const r = pitch * (.47 - .17 * (y / h) ** 2);
       for (let x = 0; x < w; x += pitch) {
         if (alpha[(y * w + x) * 4 + 3] < 100) continue;
         dots.moveTo(x + r, y);
