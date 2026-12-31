@@ -68,12 +68,12 @@ export async function createPixels(canvas) {
     ctx.fillRect(x-r,y-r,2*r,2*r);
   }
 
-  function weld(time) {
+  function weld(time, tilt) {
     layer(0);
     const [x,y]=contact(time);
     ctx.save();
     ctx.translate(x,y);
-    ctx.rotate((weldAngle(time)-.62)*.075);
+    ctx.rotate((weldAngle(time)-.62)*.075 - tilt);
     layer(1,0,0,230);
     ctx.restore();
     ctx.globalCompositeOperation='lighter';
@@ -100,18 +100,18 @@ export async function createPixels(canvas) {
     ctx.globalCompositeOperation='source-over';
   }
 
-  function paint(time) {
+  function paint(time, tilt) {
     layer(2);
     const x=sprayX(time), y=22-crown(x);
     const nx=.52-x*.00032, k=193/Math.hypot(nx,.82,.55);
-    const u=x+nx*k, v=y-.82*k;
+    // Pivot around the spray footprint, keeping the nozzle at a fixed distance.
+    const angle=Math.atan2(nx,.82)-tilt, length=k*Math.hypot(nx,.82);
+    const u=x+Math.sin(angle)*length, v=y-Math.cos(angle)*length;
     ctx.save();
     ctx.translate(u,v);
     // Positive screen rotation tips local +Y leftwards, back toward (x,y).
-    const angle=Math.atan2(nx,.82);
     ctx.rotate(angle);
     // Blue fan widens from the nozzle to the moving footprint on the panel.
-    const length=k*Math.hypot(nx,.82);
     const ink=ctx.createLinearGradient(0,0,0,length);
     ink.addColorStop(0,'#a4e7ffed');
     ink.addColorStop(.35,'#408aff99');
@@ -144,7 +144,8 @@ export async function createPixels(canvas) {
     ctx.restore();
   }
 
-  function assemble(time) {
+  const [baseX,baseY]=motorView(1,0);
+  function assemble(time, yaw) {
     const {t,height,spread,down,motorX,nextX}=assemblyPose(time);
     // The seated bearing travels with its motor while the open jaws retract.
     if (t>=1.64 && t<4.53) layer(8,...motorView(motorX,0),-172);
@@ -163,13 +164,20 @@ export async function createPixels(canvas) {
         ctx.restore();
       }
     }
-    for (const side of [-1,1]) layer(7,...motorView(side*spread,height),0,side);
-    layer(6,...motorView(0,height),295);
+    // Project the rotating jaw axis while keeping vertical travel straight.
+    const [cx,cy]=motorView(0,height);
+    const [dx,dy]=motorView(Math.cos(yaw),0,-Math.sin(yaw));
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.transform(dx/baseX,(dy-baseY)/baseX,0,1,0,0);
+    for (const side of [-1,1]) layer(7,...motorView(side*spread,0),0,side);
+    ctx.restore();
+    layer(6,cx,cy,295);
   }
 
   const shots={weld,paint,assemble};
   let mask;
-  return (job,time,width,height) => {
+  return (job,time,width,height,angle=0) => {
     const ratio=Math.min(devicePixelRatio || 1,1.5,540/width);
     const w=Math.round(width*ratio), h=Math.round(height*ratio);
     if (!mask || canvas.width!==w || canvas.height!==h) {
@@ -182,7 +190,7 @@ export async function createPixels(canvas) {
     ctx.translate(w/2,h/2);
     const scale=Math.min(w/664,h/480);
     ctx.scale(scale,scale);
-    shots[job](time);
+    shots[job](time,angle);
     ctx.restore();
     ctx.drawImage(mask,0,0);
   };

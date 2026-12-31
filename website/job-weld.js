@@ -131,11 +131,11 @@ export function createWeld({scene, camera, mesh, metal, wrist}) {
   arc.add(arcLight);
   const sparks = sparkTrails(random);
   scene.add(sparks);
-  const direction = new T.Vector3();
-  return time => {
+  const direction = new T.Vector3(), axis = new T.Vector3(0,0,1);
+  return (time, tilt = 0) => {
     const angle = weldAngle(time);
     torch.position.fromArray(seam(angle));
-    direction.set(.262,.924,.295 + angle*.18).normalize();
+    direction.set(.262,.924,.295 + angle*.18).normalize().applyAxisAngle(axis,tilt);
     torch.position.addScaledVector(direction, 5);
     torch.quaternion.setFromUnitVectors(up,direction);
     arc.position.copy(torch.position);

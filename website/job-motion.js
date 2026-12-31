@@ -1,9 +1,9 @@
 import * as T from './assets/three.module.min.js';
 import { environment, shot } from './job-studio.js';
-import { createWeld } from './job-weld.js?v=skills-2';
+import { createWeld } from './job-weld.js?v=skills-3';
 import { createField } from './job-field.js?v=field-1';
-import { createPaint } from './job-paint.js?v=skills-2';
-import { createAssembly } from './job-assemble.js?v=skills-2';
+import { createPaint } from './job-paint.js?v=skills-3';
+import { createAssembly } from './job-assemble.js?v=skills-3';
 
 const builders = { weld: createWeld, paint: createPaint, assemble: createAssembly };
 
@@ -15,7 +15,7 @@ export function createStudio(canvas) {
   const reflection = environment(renderer);
   const shots = {};
   let current, lastWidth, lastHeight;
-  return (job, time, width, height) => {
+  return (job, time, width, height, angle) => {
     const next = shots[job] ??= shot(builders[job], reflection);
     if (next !== current || width !== lastWidth || height !== lastHeight) {
       current = next;
@@ -30,7 +30,7 @@ export function createStudio(canvas) {
       Object.assign(current.camera, {left:-x, right:x, top:y, bottom:-y});
       current.camera.updateProjectionMatrix();
     }
-    current.animate(time);
+    current.animate(time, angle);
     field.render(current, job, time);
   };
 }

@@ -15,7 +15,7 @@
   // A presenter can let the three jobs play through or hold one by
   // selecting it. Never move a radio selection under keyboard focus.
   function advance() {
-    if (manual || picker.matches(':focus-within')) return false;
+    if (manual || stage.hasAttribute('data-editing') || picker.matches(':focus-within')) return false;
     choices[(choices.indexOf(selected()) + 1) % choices.length].checked = true;
     return true;
   }
@@ -27,7 +27,7 @@
     function load() {
       if (reduced.matches) return;
       reduced.removeEventListener('change', load);
-      import('./job-player.js').then(({startPlayer}) => {
+      import('./job-player.js?v=skills-3').then(({startPlayer}) => {
         updateShot = startPlayer(photos, selected, reduced, stage.hasAttribute('data-cycle') ? advance : null);
       }).catch(() => { /* Keep the native photo picker. */ });
     }
@@ -46,7 +46,7 @@
       manual = false;
       return;
     }
-    if (manual || picker.matches(':focus-within')) return;
+    if (manual || stage.hasAttribute('data-editing') || picker.matches(':focus-within')) return;
     if (!distance || !Number.isFinite(inset)) return;
     const progress = (inset - rect.top) / distance;
     const next = choices[progress < .23 ? 0 : progress < .72 ? 1 : 2];

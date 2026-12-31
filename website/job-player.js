@@ -1,4 +1,5 @@
 import { cycle } from './job-paths.js';
+import { createJobEditor } from './job-editor.js?v=1';
 
 // One clock and one set of controls for both renderers, including the pitch cycle.
 export function startPlayer(container, selected, reduced, advance) {
@@ -8,12 +9,27 @@ export function startPlayer(container, selected, reduced, advance) {
   let draw, frame, last, deadline, transition, width, height;
   let visible = false, paused = false, loading = false, time = 0;
   let pixels = !window.yugoScenes || window.yugoScenes.compact || window.yugoScenes.lite;
+  const editor = createJobEditor(container, selected, () => {
+    // Playback reads the latest settings on its next frame. When paused,
+    // coalesce drag events into one redraw without advancing the clock.
+    if (!paused) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(sync);
+  });
+
+  function setHidden(hidden) {
+    canvas.hidden = control.hidden = hidden;
+    editor.setHidden(hidden);
+  }
+  function render(job) {
+    draw(job, time, width, height, editor.tools[job].angle * Math.PI / 180);
+  }
 
   function usePixels() {
     // A canvas that has already acquired WebGL cannot acquire a 2D context.
     cancelAnimationFrame(frame);
     transition?.cancel();
-    canvas.hidden = control.hidden = true;
+    setHidden(true);
     const fresh = canvas.cloneNode(false);
     canvas.replaceWith(fresh);
     canvas = fresh;
@@ -28,13 +44,13 @@ export function startPlayer(container, selected, reduced, advance) {
       if (!pixels) {
         await window.yugoScenes.cover;
         if (window.yugoScenes.canRender(canvas)) {
-          const {createStudio} = await import('./job-motion.js?v=skills-2');
+          const {createStudio} = await import('./job-motion.js?v=skills-3');
           draw = createStudio(canvas);
           canvas.addEventListener('webglcontextlost', usePixels, {once:true});
         } else pixels = true;
       }
       if (pixels) {
-        const {createPixels} = await import('./job-pixels.js');
+        const {createPixels} = await import('./job-pixels.js?v=skills-3');
         draw = await createPixels(canvas);
       }
     } catch {
@@ -49,17 +65,18 @@ export function startPlayer(container, selected, reduced, advance) {
   function tick(now) {
     if (now >= deadline - 1) {
       deadline = Math.max(deadline + 1000/30, now + 20);
-      time += Math.min(now-last,100) / 1000;
+      const job = canvas.dataset.job;
+      time += Math.min(now-last,100) * editor.tools[job].speed / 1000;
       last = now;
       if (time >= cycle && advance?.()) return sync();
-      draw(canvas.dataset.job, time, width, height);
+      render(job);
     }
     frame = requestAnimationFrame(tick);
   }
   function sync() {
     cancelAnimationFrame(frame);
     if (reduced.matches || print.matches) {
-      canvas.hidden = control.hidden = true;
+      setHidden(true);
       return;
     }
     if (!visible || document.hidden) return;
@@ -81,13 +98,13 @@ export function startPlayer(container, selected, reduced, advance) {
         {opacity:.65, transform:'scale(1.025)'}, {opacity:1, transform:'scale(1)'}
       ], {duration:380, easing:'cubic-bezier(.2,.7,.25,1)'});
     }
-    try { draw(job, time, width, height); }
+    try { render(job); }
     catch {
       if (!pixels) usePixels();
-      else canvas.hidden = control.hidden = true;
+      else setHidden(true);
       return;
     }
-    canvas.hidden = control.hidden = false;
+    setHidden(false);
     last = performance.now();
     deadline = last + 1000/30;
     if (!paused) frame = requestAnimationFrame(tick);

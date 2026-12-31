@@ -82,6 +82,33 @@ async function checkJobs(page, {name, jobsOnly, userAgent, checkControls, reduce
     await checkMotion(canvas, true, scene + ' should keep animating the chosen job');
   }
   if (checkControls) {
+    const toggle = page.locator('.job-photos button.job-code');
+    const editor = page.locator('.job-copy .job-editor');
+    const checkSettings = async (speed, angle) => {
+      assert.ok(await editor.isVisible(), scene);
+      for (const type of ['number', 'range']) {
+        const values = await editor.locator('input[type="' + type + '"]').evaluateAll(inputs => inputs.map(i => i.valueAsNumber));
+        assert.deepEqual(values, [speed, angle], scene + ' ' + type);
+      }
+    };
+    await toggle.tap();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true', scene);
+    await checkSettings(1, 0);
+    await editor.locator('input[type="number"]').first().fill('1.5');
+    await editor.locator('input[type="range"]').nth(1).fill('12');
+    await checkSettings(1.5, 12);
+    await checkMotion(canvas, true, scene + ' should animate while editing');
+    await page.getByRole('radio', {name:/^paint/i}).tap();
+    await page.locator('canvas.job-motion[data-job="paint"]').waitFor({state:'visible'});
+    await checkSettings(1, 0);
+    await page.getByRole('radio', {name:/^assemble/i}).tap();
+    await page.locator('canvas.job-motion[data-job="assemble"]').waitFor({state:'visible'});
+    await checkSettings(1.5, 12);
+    await editor.locator('[data-reset-job]').tap();
+    await checkSettings(1, 0);
+    await editor.locator('[data-close-job]').tap();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false', scene);
+    assert.ok(await editor.isHidden(), scene);
     await playback.tap();
     await checkMotion(canvas, false, scene + ' should pause');
     await playback.tap();

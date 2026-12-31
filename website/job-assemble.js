@@ -131,8 +131,10 @@ export function createAssembly({scene, camera, mesh, cylinder, metal, wrist}) {
     block(jaw,polished,29,8,55,98,107,0,1.5);
     fingers.push(jaw);
   }
-  return time => {
+  return (time, yaw = 0) => {
     const {t, down, spread, height, motorX, nextX} = assemblyPose(time);
+    // Turn the jaws around the spindle without tipping the bearing.
+    tool.rotation.y = yaw;
     tool.position.y = height;
     fingers[0].position.x = -spread;
     fingers[1].position.x = spread;

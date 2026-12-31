@@ -167,13 +167,13 @@ export function createPaint(studio) {
   const tool = atomizer(studio);
   spray(tool,mesh,time);
   const normal = new T.Vector3(), side = new T.Vector3(), forward = new T.Vector3();
-  const basis = new T.Matrix4();
-  return seconds => {
+  const basis = new T.Matrix4(), axis = new T.Vector3(0,0,1);
+  return (seconds, tilt = 0) => {
     time.value = seconds;
     const phase = seconds * 1.21;
     const x = sprayX(seconds);
     // Keep a fixed stand-off while following the curved metal.
-    normal.set(.52 - x*.00032, .82, -.55).normalize();
+    normal.set(.52 - x*.00032, .82, -.55).normalize().applyAxisAngle(axis,tilt);
     side.set(normal.y, -normal.x, 0).normalize();
     forward.crossVectors(side,normal);
     tool.quaternion.setFromRotationMatrix(basis.makeBasis(side,normal,forward));

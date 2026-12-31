@@ -104,7 +104,7 @@
 @media (min-width:901px) {
   #main .hero-stage .hero-cell { width: min(112%, 60vw, (var(--stage-height) - 90px) * 1.43); }
 }
-.duet-code, .duet-file button {
+:is(.duet-code, .job-code), .duet-file button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -115,14 +115,14 @@
   letter-spacing: -.025em;
   cursor: pointer;
 }
-.duet-code {
+:is(.duet-code, .job-code) {
   padding: 0 14px;
   border: 1px solid #293852;
   border-radius: 30px;
   background: #101725;
 }
-.duet-code:is(:hover,[aria-expanded=true]) { background: #1a2c4e; border-color: #4a679b; }
-.duet-code svg, .duet-file svg { width: 17px; }
+:is(.duet-code, .job-code):is(:hover,[aria-expanded=true]) { background: #1a2c4e; border-color: #4a679b; }
+:is(.duet-code, .job-code) svg, .duet-file svg { width: 17px; }
 .hero-stage .hero-composio-inner { position: relative; }
 .hero-stage .hero-composio-inner > [inert] { visibility: hidden; }
 .duet-program {
@@ -557,4 +557,62 @@
   #main .job-frame { animation-name:none; transition:none; }
   #main .job-verb { animation-name:yugo-verb; }
   @keyframes yugo-verb { from { opacity:0; transform:translateY(.16em); } }
+}
+
+/* The tool controls share the motion editor's file header and numeric inputs. */
+.job-code { position: absolute; z-index: 3; right: 70px; bottom: 16px; }
+.job-code[hidden], .job-editor[hidden],
+.job-stage[data-editing] .job-copy > :is(p:not(.tech-label),.job-instruction) { display: none; }
+.job-editor {
+  --pad: clamp(14px,1.6vw,22px);
+  width: min(100%, 430px);
+  text-align: left;
+  letter-spacing: normal;
+  color: #dadee9;
+  background: #080b10;
+  border: 1px solid #272f3b;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.job-editor .duet-file {
+  padding: 0 6px 0 var(--pad);
+  background: linear-gradient(110deg,#111b31,#0e121c);
+}
+.job-editor .duet-file svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.job-editor [data-reset-job] { width: auto; padding: 0 6px; }
+.job-editor .duet-param:last-child { --signal: #80decb; }
+.job-editor input:focus-visible, .job-code:focus-visible { outline: 2px solid #95b9ff; outline-offset: 2px; }
+#solution .job-editor { margin-top: 20px; }
+:is(#teach,#solution) .job-stage[data-editing] .job-picker { margin-top: 0; }
+#solution .job-stage[data-editing] h2 { margin-bottom: 20px; }
+@media (max-width: 900px) {
+  #solution .job-editor { margin: 14px auto 0; }
+  .job-stage[data-editing] .job-copy > :is(h2,.section-index,.tech-label) { display: none; }
+  #teach .job-stage[data-editing] .job-copy { align-items: center; }
+  #teach .job-stage[data-editing] .job-picker { scroll-margin-top: 20px; }
+  #teach .job-stage[data-editing] { gap: 14px; padding-block: 16px; }
+  .job-editor .duet-param { grid-template-columns: 12ch 48px 1fr; }
+}
+@media screen and (max-width: 900px) and (max-height: 710px) {
+  #teach .job-stage[data-editing] { gap: 8px; }
+  #teach .job-stage[data-editing] .job-copy { gap: 8px; }
+  #solution:has(.job-stage[data-editing]) { padding-block: 8px; }
+  #solution .job-stage[data-editing] { gap: 8px; }
+  #solution .job-stage[data-editing] .job-editor { margin-top: 8px; }
+  #solution .job-stage[data-editing] .job-photos {
+    width: min(100%, max(210px, (100dvh - var(--deck-header) - var(--deck-footer) - 252px) * 1.15));
+  }
+}
+@media (max-width: 360px) {
+  .job-editor { --pad: 10px; }
+  .job-editor .duet-help { font-size: 12px; }
+}
+@media print {
+  .job-code, .job-editor { display: none !important; }
 }
