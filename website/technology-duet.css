@@ -184,3 +184,20 @@
 @media (max-width:900px) {
   #main #rollout { grid-template-columns: minmax(0,1fr); gap: 24px; }
 }
+
+/* Explain the cost of a changeover alongside the shared order comparison. */
+#changeover-costs {
+  align-items: center;
+  margin-top: clamp(42px,6vw,80px);
+  scroll-margin-top: 100px;
+}
+#main #changeover-costs h3 {
+  font-size: clamp(26px,2.4vw,36px);
+  line-height: 1.12;
+  letter-spacing: -.038em;
+  text-wrap: balance;
+}
+#changeover-costs .case-chart { color: var(--ink); }
+@media (max-width:600px) {
+  #changeover-costs > div:first-child > p:not(.t-label) { margin-top: 14px; }
+}

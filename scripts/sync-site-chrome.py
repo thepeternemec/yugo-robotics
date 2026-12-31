@@ -20,6 +20,7 @@ components = {
     "fleet": (parts / "fleet-preview.html").read_text().strip(),
     "software-flow": (parts / "software-flow.html").read_text().rstrip(),
     "changeover": (parts / "changeover.html").read_text().rstrip(),
+    "case-chart": (parts / "case-chart.html").read_text().strip(),
 }
 primary = ("index.html", "technology.html")
 secondary = ("about.html", "partners.html", "benchmarks.html", "blog.html", "blog/adaptive-arms.html")
@@ -48,7 +49,7 @@ def render_component(html, name, content, route):
         # Preserve whitespace inside the Python example's <pre>.
         if name in ("software-flow", "changeover"):
             return f"{match[1]}<!-- site-{name}:start -->\n{content}\n{match[1]}<!-- site-{name}:end -->"
-        if name == "fleet":
+        if name in ("fleet", "case-chart"):
             return "\n".join(match[1] + line for line in block.splitlines())
         return match[1] + block
 
@@ -68,7 +69,7 @@ for route in (*primary, *secondary, "pitch/index.html"):
     if args.only == "software":
         if route in secondary:
             continue
-        names = ("changeover", "software-flow")
+        names = tuple(name for name in names if name in ("changeover", "software-flow", "case-chart"))
     elif args.only:
         if args.only not in names:
             continue

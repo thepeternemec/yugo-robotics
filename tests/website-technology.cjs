@@ -110,6 +110,10 @@ const server = http.createServer((request, response) => {
     assert.deepEqual(await page.locator('#software .software-flow h3').allTextContents(),
       ['Saved skills','Python program','Controller adapters']);
     assert.equal(await page.locator('#software .flow-pulse').count(), 3);
+    assert.match(await architecture.locator('h1').innerText(), /cost of\s+changeovers/i);
+    const costs = page.locator('#skill-grid .routing-demo + #changeover-costs');
+    assert.match(await costs.innerText(), /reuse the pick and place motions[\s\S]*downtime[\s\S]*subscription per robot/i);
+    assert.equal(await costs.locator('.case-bar').count(), 2);
     assert.equal(await architecture.locator('.hero-primary').getAttribute('href'), '#skill-grid');
     assert.match(await architecture.innerText(), /across brands.*entirely on premises/i);
     assert.doesNotMatch(await page.locator('main').textContent(), /assembly|scann|housing|insert|gauge|kitting/i);
