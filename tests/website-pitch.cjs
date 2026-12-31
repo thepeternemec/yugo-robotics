@@ -125,15 +125,15 @@ async function checkRecovery(page) {
     page.on('request', request => requests.push(request.url()));
     await page.goto(url + 'pitch/');
     await page.waitForSelector('#vision .factory-scene[data-duet][data-precision][data-render="ready"]', {timeout:30000});
-    const mainSlides = ['vision','problem','approach','performance','solution','recovery','milestones','market','revenue','founders','next'];
+    const mainSlides = ['vision','problem','offer','revenue','market','model','advantage','milestones','founders','next'];
     const mainCount = mainSlides.length;
-    assert.equal(await page.locator('.slide.appendix').count(), 4);
-    assert.equal(await page.locator('#presentation > .slide').count(), mainCount + 4, 'Keep slides as siblings');
+    assert.equal(await page.locator('.slide.appendix').count(), 7);
+    assert.equal(await page.locator('#presentation > .slide').count(), mainCount + 7, 'Keep slides as siblings');
     assert.deepEqual(await page.locator('.slide:not(.appendix)').evaluateAll(slides => slides.map(s => s.id)), mainSlides);
     assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 11');
-    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Mission');
-    assert.equal(await page.locator('.deck-overview a').count(), mainCount + 4);
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 10');
+    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Investment case');
+    assert.equal(await page.locator('.deck-overview a').count(), mainCount + 7);
     assert.match(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
     assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '440');
     assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
@@ -168,7 +168,7 @@ async function checkRecovery(page) {
       assert.match(await studio.getAttribute('data-phase'), /^(reach|sweep|cross|roll|align|lock|orbit|tilt|level|trim|parked)$/);
     };
     await checkCover();
-    assert.match(await page.locator('#vision .tech-lead').innerText(), /new and existing robots.*entirely on premises/i);
+    assert.match(await page.locator('#vision .tech-lead').innerText(), /reprogramming robots.*across brands.*entirely on premises/i);
     await page.waitForFunction(() => document.querySelector('#vision .tech-studio').factorySnapshot().elapsed > 200);
     assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The precision duet renders on slide 1');
     await studio.locator('.scene-play').click();
@@ -230,11 +230,14 @@ async function checkRecovery(page) {
     assert.match(await page.locator('#foundation').innerText(), /AMP1/);
     assert.deepEqual(await page.locator('#approach .software-flow h3').allTextContents(),
       ['Saved skills','Python program','Controller adapters']);
-    assert.equal(await page.locator('#approach + #performance + #solution').count(), 1);
+    assert.equal(await page.locator('#approach + #performance + #fleet + #solution').count(), 1);
     assert.match(await page.locator('#foundation').textContent(), /GPT-6\.3 Astra/);
     assert.match(await page.locator('#revenue').innerText(), /Proposed business model/i);
     assert.match(await page.locator('#foundation').innerText(), /Founder-reported.*simulated task/i);
     assert.match(await page.locator('#foundation').innerText(), /4\.3×\s*Faster motion than a VLA model/i);
+    assert.deepEqual(await page.locator('#offer .batch-line').evaluateAll(rows =>
+      rows.map(row => [...row.querySelectorAll('i')].flatMap((el,i) => el.classList.contains('batch-inspect') ? [i+1] : []))
+    ), [[10],[5,10]], 'The sales example matches the initial changeover demo');
     assert.match(await page.locator('#milestones').innerText(), /One pilot in progress/i);
     assert.match(await page.locator('#revenue').innerText(), /working hours agreed for each robot/i);
     const ids = await page.locator('.slide').evaluateAll(slides => slides.map(s => '#' + s.id));
@@ -245,13 +248,16 @@ async function checkRecovery(page) {
     assert.match(await page.locator('#next h2').textContent(), /raising a pre-seed round/i);
     assert.equal(await page.locator('#next .round-plan li').count(), 3);
     assert.match(await page.locator('#next .contact').getAttribute('href'), /^mailto:contact@yugorobotics\.com/);
-    assert.match(await page.locator('#problem').textContent(), /Customer interviews[\s\S]*second job[\s\S]*cloud AI/i);
+    assert.match(await page.locator('#problem').textContent(), /Customer interviews[\s\S]*cost per part/i);
     assert.doesNotMatch(await page.locator('#presentation').textContent(), /CaaP/i);
-    assert.match(await page.locator('#milestones').textContent(), /working simulation[\s\S]*founder-reported/i);
-    assert.deepEqual(await page.locator('#market .market-stat strong').allTextContents(), ['≈850,000','73,054','14,900']);
+    assert.match(await page.locator('#milestones').textContent(), /Engineering time[\s\S]*Lost production time[\s\S]*Quality/i);
+    assert.match(await page.locator('#market').textContent(), /plant manager[\s\S]*cloud AI/i);
+    assert.match(await page.locator('#revenue').textContent(), /setup fee[\s\S]*recurring license/i);
+    assert.equal(await page.locator('.slide:not(.appendix) :is(.routing-demo,.job-stage,.recovery-story,.fleet-preview)').count(), 0);
+    assert.deepEqual(await page.locator('#market .market-stat strong').allTextContents(), ['712,000','14,900']);
     assert.match(await page.locator('#market').textContent(), /EU automotive plants/);
     const sources = await page.locator('#market a').evaluateAll(as => as.map(a => a.href));
-    assert.equal(sources.length, 2);
+    assert.equal(sources.length, 1);
     assert.ok(sources.every(url => new URL(url).hostname === 'ifr.org'));
     assert.match(await page.locator('#advantage').textContent(), /RoboDK/);
     assert.doesNotMatch(await page.locator('#presentation').textContent(), /pre-revenue|[$€£]\s*\d/i);
@@ -267,12 +273,21 @@ async function checkRecovery(page) {
       await page.evaluate(() => document.getAnimations().forEach(animation => {
         if (animation.effect.getTiming().iterations !== Infinity) animation.finish();
       }));
-      assert.equal((await page.locator('.deck-counter').textContent()).trim(), index < mainCount ? String(index + 1).padStart(2, '0') + ' / ' + mainCount : 'A' + (index + 1 - mainCount) + ' / 04');
+      assert.equal((await page.locator('.deck-counter').textContent()).trim(), index < mainCount ? String(index + 1).padStart(2, '0') + ' / ' + mainCount : 'A' + (index + 1 - mainCount) + ' / 07');
       assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
       const slide = page.locator('.slide:not([hidden])');
       assert.doesNotMatch(await page.locator('#notes-content').textContent(), outdatedTask);
       const fit = await slide.evaluate(el => ({scroll:el.scrollHeight, client:el.clientHeight, overflow:el.scrollHeight - el.clientHeight}));
       assert.ok(fit.overflow <= 4, `Slide ${index + 1} overflows by ${fit.overflow}px`);
+      assert.ok((await page.locator('#notes-content').textContent()).length > 20);
+      const jump = slide.locator('.detail-jump');
+      if (await jump.count()) {
+        const target = await jump.getAttribute('href');
+        await jump.click();
+        assert.ok(await page.locator(target).isVisible());
+        await page.getByRole('button', {name:'Back to pitch'}).click();
+        assert.equal(await slide.getAttribute('id'), ids[index].slice(1));
+      }
       if (ids[index] === '#solution') await checkJobs(page, {animated:true});
       if (ids[index] === '#recovery') await checkRecovery(page);
       if (ids[index] === '#performance') {
@@ -291,7 +306,7 @@ async function checkRecovery(page) {
         assert.equal(await slide.locator('[data-inspected]').textContent(), '35');
         await slide.locator('button[data-rule="sample"]').click();
       }
-      if (ids[index] === '#revenue') {
+      if (ids[index] === '#fleet') {
         const fleet = slide.locator('.fleet-preview');
         const versions = () => fleet.locator('.fleet-cells label :is(span, strong):visible').allTextContents();
         assert.deepEqual(await versions(), ['v2', 'v1', 'v1']);
@@ -301,19 +316,29 @@ async function checkRecovery(page) {
         assert.deepEqual(await versions(), ['v2', 'v1', 'v1']);
         await page.locator('#presentation').focus();
       }
+      if (await jump.count()) {
+        await page.evaluate(() => document.getAnimations().forEach(animation => {
+          if (animation.effect.getTiming().iterations !== Infinity) animation.finish();
+        }));
+      }
+      if (ids[index] === '#offer') {
+        assert.ok(await slide.locator('.batch-inspect').evaluateAll(parts =>
+          parts.every(part => getComputedStyle(part).opacity === '1' && getComputedStyle(part).animationName === 'none')
+        ), 'Inspection highlights must stay visible');
+      }
       if (ids[index] === '#founders') await checkFounderArt(page);
       await slide.screenshot({path:path.join(artifacts, `slide-${index + 1}.png`)});
     }
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A4 / 04');
-    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Sales strategy');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A7 / 07');
+    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Model research');
     await page.keyboard.press('Home');
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 11');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 10');
 
     // Overview, notes, and 3D controls.
     await page.locator('.overview-toggle').click();
     assert.equal(await page.locator('#deck-overview').isVisible(), true);
     await page.locator('#deck-overview a[href="#product"]').click();
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A2 / 04');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A6 / 07');
     assert.equal(await page.locator('#deck-overview').isVisible(), false);
     await page.locator('.notes-toggle').click();
     assert.ok((await page.locator('#notes-content').innerText()).length > 20);
@@ -349,7 +374,7 @@ async function checkRecovery(page) {
     await page.waitForFunction(() => document.querySelector('#vision .scene-play').disabled);
     assert.equal(await studio.evaluate(el => el.factorySnapshot().running), false);
     assert.equal(await studio.getAttribute('data-phase'), 'sweep');
-    for (let i=0; i<ids.indexOf('#solution'); i++) await page.keyboard.press('ArrowRight');
+    for (let i=1; i<=ids.indexOf('#solution'); i++) await advance(i);
     await checkJobs(page);
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.locator('#solution .job-photos canvas').waitFor({state:'visible'});
@@ -372,7 +397,7 @@ async function checkRecovery(page) {
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'next');
     await page.getByRole('button', {name:'Appendix'}).click();
-    assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'foundation');
+    assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'approach');
     await page.keyboard.press('Home');
 
     // Fit every slide on a standard laptop and allow vertical scrolling on phones.
@@ -435,12 +460,14 @@ async function checkRecovery(page) {
     assert.deepEqual(clipped, [], 'No print clipping in the wide layout');
     assert.equal(await page.locator('#vision .studio-still:visible').count(), 1);
     assert.ok(await page.locator('#product .studio-still').isHidden());
-    assert.equal(await page.locator('#approach .software-flow svg:visible').count(), 3);
-    assert.equal(await page.locator('#performance .compare-cells canvas:visible').count(), 2);
+    assert.equal(await page.locator('#approach .software-flow svg:visible').count(), 0);
+    assert.equal(await page.locator('#performance .compare-cells canvas:visible').count(), 0);
     assert.ok(await page.locator('#performance .release-bar').isHidden());
     assert.ok(await page.locator('#solution .job-photos canvas').isHidden());
     assert.ok(await page.locator('#solution .job-playback').isHidden());
-    assert.ok(await page.locator('#solution .job-frame img:visible').count() > 0);
+    assert.equal(await page.locator('.slide.appendix:visible').count(), 0);
+    assert.equal(await page.locator('#offer .batch-line:visible').count(), 2);
+    assert.equal(await page.locator('#revenue .deal-terms dt:visible').count(), 3);
     assert.ok(await page.locator('#next .round-plan').isVisible());
     assert.ok(await lettering.isHidden());
     assert.ok(await page.locator('.path-study svg').evaluate(svg => svg.clientHeight > 160));
@@ -472,7 +499,7 @@ async function checkRecovery(page) {
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: 11 main slides, 4 appendix slides, navigation, slide fit, overview, notes, precision duet and mirrored scenes, job controls, recovery decisions and replay, reduced motion, no-JS and no-WebGL fallback, print, responsive widths, and no remote runtime dependencies.');
+    console.log('PASS: 10 business slides, 7 appendix slides, navigation, slide fit, overview, notes, precision duet and mirrored scenes, job controls, recovery decisions and replay, reduced motion, no-JS and no-WebGL fallback, print, responsive widths, and no remote runtime dependencies.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

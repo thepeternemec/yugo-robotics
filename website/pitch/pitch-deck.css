@@ -554,15 +554,15 @@
 .pilot-plan .p-ic { color: var(--signal); }
 .pilot-plan dd { color: var(--soft); font-size: clamp(16px, 1.26vw, 19px); }
 
-/* Keep the rollout beside the business model without adding a slide. */
+/* Optional fleet rollout. */
 .fleet-business {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: 6%;
 }
-#revenue h2 em { display: block; }
-#revenue .tech-copy > p:not(.tech-label) { max-width: 40ch; line-height: 1.46; margin-top: 18px; }
+#fleet h2 em { display: block; }
+#fleet .tech-copy > p:not(.tech-label) { max-width: 40ch; line-height: 1.46; margin-top: 18px; }
 @media screen and (max-width:900px) {
   .fleet-business { grid-template-columns: minmax(0,1fr); gap: 24px; }
   #revenue .tech-copy > p:not(.tech-label) { font-size: 16px; max-width: none; margin-top: 12px; }
@@ -1251,4 +1251,66 @@
   #next h2 { font-size: 61px; }
   .ask-signature canvas { display: none; }
   .ask-signature span { display: block; color: #9abaff; font: 540 60px/1 var(--sans); letter-spacing: -.06em; }
+}
+
+/* Commercial narrative */
+#vision h1 { font-size: clamp(44px, 4.65vw, 72px); }
+#vision .tech-lead { max-width: 37ch; }
+#offer h2 em, #revenue h2 em { display: block; }
+.detail-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 44px;
+  margin-top: 16px;
+  color: #a4c0ff;
+  font: 480 clamp(16px,1.3vw,20px)/1.4 var(--sans);
+}
+.detail-jump:hover { color: white; }
+.batch-study, .deal-terms { margin: 0; min-width: 0; text-align: left; }
+.batch-study .plot-caption { margin-bottom: 12px; }
+.batch-line, .deal-terms > div {
+  padding-block: clamp(16px, 3dvh, 30px);
+  border-top: 1px solid var(--line);
+}
+.batch-line h3, .deal-terms dt { color: var(--ink); margin: 0; font: 480 clamp(22px,1.95vw,30px)/1.18 var(--sans); letter-spacing: -.033em; }
+.slide .batch-line p, .deal-terms dd { margin: 6px 0 0; color: var(--text); font-size: clamp(16px,1.33vw,20px); line-height: 1.48; letter-spacing: -.012em; }
+.batch-parts {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 1.25%;
+  margin-top: 18px;
+}
+.batch-parts i {
+  aspect-ratio: 1;
+  background: radial-gradient(circle,#699aff 52%,transparent 55%) 0 0 / 16.6667% 16.6667%;
+}
+.batch-parts .batch-inspect { background-image: radial-gradient(circle,#92f5de 64%,transparent 68%); }
+.batch-study .path-checks { margin-top: 0; justify-content: flex-start; gap: 24px; }
+@media screen and (prefers-reduced-motion:no-preference) {
+  #offer:not([hidden]) .batch-parts { animation: order-fill .72s .1s ease-out backwards; }
+  #offer:not([hidden]) .batch-line + .batch-line .batch-parts { animation-delay: .4s; }
+}
+.deal-terms > div:last-of-type { padding-bottom: 0; }
+#revenue .deal-terms > div:nth-child(2) dt, #advantage .deal-terms > div:first-child dt { color: #a4c0ff; }
+#advantage .tech-split { grid-template-columns: 1fr; gap: clamp(30px,5vh,60px); }
+#advantage .tech-copy { max-width: none; }
+#advantage .tech-copy > p:not(.tech-label) { max-width: 65ch; }
+#advantage .deal-terms { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4%; }
+#advantage .deal-terms > div { padding-bottom: 0; }
+#advantage .deal-terms dd { margin-top: 12px; }
+@media screen and (max-width:900px) {
+  #vision h1 { font-size: min(10vw, 58px); }
+  #vision .tech-lead { margin-inline: auto; }
+  #advantage .deal-terms { grid-template-columns: 1fr; gap: 16px; }
+  #advantage .deal-terms dd { margin-top: 6px; }
+  :is(#offer,#revenue,#market,#model,#advantage,#milestones) .tech-split { gap: 24px; }
+  .detail-jump { margin-top: 6px; }
+  .batch-line, .deal-terms > div { padding-block: 14px; }
+  .batch-parts { margin-top: 12px; }
+  .batch-line h3, .deal-terms dt { font-size: 21px; }
+}
+@media print {
+  .detail-jump { display: none; }
+  #vision h1 { font-size: 57px; }
 }

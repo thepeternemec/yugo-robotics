@@ -3,8 +3,10 @@
 - Public website: https://yugorobotics.com/
 - The pitch is unlisted, noindexed, and not linked from the landing.
 
-The browser pitch has ten main slides and four optional appendix slides.
-The cover and the assembly simulation share a single 3D workcell. The market
+The browser pitch has ten business slides and seven optional appendix slides.
+The main deck covers the buyer, changeover costs, proposed subscription, sales
+strategy, pilot, team and raise. The technical demos are in the appendix.
+The cover and the dual-arm simulation share a single 3D workcell. The market
 slide links to the International Federation of Robotics report behind the
 installed-base comparison.
 

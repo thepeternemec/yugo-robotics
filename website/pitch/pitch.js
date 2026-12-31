@@ -1,19 +1,21 @@
 const speakerNotes = {
-  vision: "Yugo makes industrial robots easy to reprogram. Teams describe a change in plain language and review the Python that runs on site. One pilot is in progress. The two arms here are simulated.",
-  problem: "Customer interviews changed our focus. If a robot already does one job well, the plant leaves it alone. The opening comes when the plant needs a second job or a new arm. Automotive teams also told us they cannot depend on cloud AI.",
+  offer: "Suppose a customer changes its inspection requirement. It still needs the same motions and the same equipment. The engineer can review an edit to the program and test the result locally. This example is illustrative. Open the changeover demo to show exactly what changes.",
+  fleet: "Select a second robot to see how a plant could roll out a program selectively. Each controller, tool and path still needs local checks. This illustrates how adoption could grow from a first subscription.",
+  vision: "A supplier can have a robot sitting ready and still turn down an order. The cost of reprogramming it can eat the margin on a small batch. We’re building software that lets the plant reuse work it has already paid for. One pilot is in progress. The arms on this slide are simulated.",
+  problem: "The programming work happens before the first part ships. A large order can absorb it. A small one may not. In interviews we learned to leave a successful single-task robot alone and look for the plant that needs to give it a second job.",
   solution: "The same arm can take a welding torch, a paint nozzle or a gripper. Choose a job to hold that simulation on screen. Yugo adapts an existing skill into Python. Engineers test it with the new tool and approve it on site before the robot runs.",
   product: "Here the instruction is to mirror a motion. Watch the arms stay in sync. This is a simulation. The Python view illustrates the steps an engineer would review.",
   recovery: "We want robots to handle unfamiliar failures without programming every exception. In this scripted example, the same initial contact leads to a retry, a stop or a call for help. The goal is less downtime without risking a damaged part.",
   performance: "Choose every fourth batch and compare the two grids. The Python condition changes while the pick and place commands stay intact. Apply it to Cell 02 and restore the original rule. This is a browser simulation with a downloadable Python example.",
-  milestones: "One pilot is in progress. Separately, we have a working simulation and a founder-reported comparison on one simulated motion. The buyer’s test is engineering time to approve a new job on real hardware. That result is still ahead.",
-  market: "IFR reports 712,000 EU robots, or 84% of Europe’s installed base. That implies roughly 850,000 across Europe. The annual installations include 14,900 in EU automotive plants. We target only compatible robots with multiple jobs and on-site requirements. The figures describe the market before that filter.",
-  revenue: "Select a second cell to preview a rollout. Unselected cells stay on their approved version. We plan to charge for adapting the first task, then a subscription based on working hours per robot. Once a plant approves a skill, an integrator can help apply it to more robots.",
-  founders: "Peter has led an enterprise software product at NewsAPI.ai. Rok built open-source software for coordinating robots. We want to make a tested robot skill as easy to reuse across a factory as software is across computers.",
-  next: "We’re raising a pre-seed round to support more controllers, validate offline operation and measure the engineering time to add a second task. We want to earn our first subscription. Would you join the round or introduce us to a European plant with that need?",
+  milestones: "One pilot is in progress. These are the measures we propose for a commercial evaluation. We would compare the same change with and without Yugo, counting engineering time separately from stopped line time. We would also check first-pass quality before attributing any benefit to Yugo.",
+  market: "Our starting point is European automotive suppliers. Frequent part changes and restrictions on cloud software give us a reason to start there. IFR counts 712,000 robots in use across all EU industries. The 14,900 automotive installations are a single year’s additions. We still need to qualify each plant for compatible controllers and enough repeat work.",
+  revenue: "We propose charging once to connect the robot and prove the first skill. The recurring product is a license to run Yugo on that robot for agreed hours. Our goal is for the cost of each subsequent change to fall enough that the plant renews and adds robots.",
+  founders: "Peter led an enterprise software product at NewsAPI.ai and consulted at Bloomberg Media. Rok built an open-source tool for coordinating multiple robots and worked on AI workflows. Those are the product and engineering skills we bring to selling and deploying industrial software.",
+  next: "We’re raising a pre-seed round to fund on-site engineering and direct sales. We want to demonstrate the savings on hardware, win our first paid subscription and repeat the deployment. Would you consider participating in the round or introducing us to a European automotive supplier with frequent changeovers?",
   foundation: "We use GPT-6.3 Astra during training. The motion comparison covers one simulated task. We would need the exact baseline, repeated runs and raw timing logs for replication. A factory cares about accepted output across an entire shift.",
   approach: "The asset is a library of reusable robot skills, controller adapters and the tests a plant has already done. AI proposes a Python change. An engineer verifies it on each cell. The approved program runs locally without a model in the motion loop.",
-  advantage: "We aim to reduce integration effort as the controller library, skills and failure tests grow. Each installation still needs testing with its own tools, clearances and quality requirements. Customer data stays at the plant.",
-  model: "Start at one site and compare the cost per successful task, including the effort of teaching it. Once the buyer accepts the result, offer a subscription and work with integrators who already support similar robots.",
+  advantage: "A language model can draft code. What matters at the plant is how much of the program can be reused and retested with the actual controller. Our work is in skill editing, controller adapters and repeatable tests. The plant retains its programs locally. We need to show that adding another robot takes less custom work.",
+  model: "A new part contract gives the plant a deadline and a reason to consider a change. We would sell directly, agree on the baseline with the plant manager, and work with the automation engineer on site. After a successful first license, we would target another compatible line before approaching integrators.",
 };
 const slides = Array.from(document.querySelectorAll('.slide'));
 const mainCount = slides.filter(slide => !slide.classList.contains('appendix')).length;
@@ -41,7 +43,10 @@ function showRecovery(slide) {
   window.yugoScenes.recovery(slide);
 }
 
-function showSlide(index, updateHash = true) {
+// An optional demo opened mid-pitch should lead back to its business slide.
+let returnIndex = null;
+function showSlide(index, updateHash = true, origin = null) {
+  returnIndex = origin;
   current = Math.max(0, Math.min(slides.length - 1, index));
   const active = slides[current];
   // Keep the same WebGL context, camera and play state between the cover and product slides.
@@ -74,7 +79,7 @@ function showSlide(index, updateHash = true) {
   document.querySelector('.slide-progress').style.width = (position / count) * 100 + '%';
   document.querySelector('.prev-slide').disabled = current === 0;
   const next = document.querySelector('.next-slide');
-  next.textContent = current === mainCount - 1 ? 'Appendix' : current === slides.length - 1 ? 'Restart' : 'Next';
+  next.textContent = returnIndex !== null ? 'Back to pitch' : current === mainCount - 1 ? 'Appendix' : current === slides.length - 1 ? 'Restart' : 'Next';
   next.setAttribute('aria-label', next.textContent === 'Next' ? 'Next slide' : next.textContent);
   document.querySelector('#notes-content').textContent = speakerNotes[active.id];
   links.forEach((a, i) => {
@@ -85,12 +90,15 @@ function showSlide(index, updateHash = true) {
   document.title = 'Yugo Robotics — ' + document.querySelector('.deck-title').textContent;
 }
 function fromHash() {
-  const id = location.hash === '#beachhead' ? 'solution' : location.hash === '#ask' ? 'next' : location.hash.slice(1);
+  const id = location.hash === '#beachhead' ? 'market' : location.hash === '#ask' ? 'next' : location.hash.slice(1);
   const index = slides.findIndex((s) => s.id === id);
   showSlide(index < 0 ? 0 : index, false);
 }
-document.querySelector('.prev-slide').addEventListener('click', () => showSlide(current - 1));
-document.querySelector('.next-slide').addEventListener('click', () => showSlide((current + 1) % slides.length));
+function step(direction) {
+  showSlide(returnIndex ?? (current + direction + slides.length) % slides.length);
+}
+document.querySelector('.prev-slide').addEventListener('click', () => step(-1));
+document.querySelector('.next-slide').addEventListener('click', () => step(1));
 links.forEach((a) =>
   a.addEventListener('click', (e) => {
     e.preventDefault();
@@ -143,10 +151,10 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
     e.preventDefault();
     // Stop presenting at the ask. Open supporting slides explicitly via Appendix.
-    if (current !== mainCount - 1) showSlide(current + 1);
+    if (current !== mainCount - 1) step(1);
   } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
     e.preventDefault();
-    showSlide(current - 1);
+    step(-1);
   } else if (e.key === 'Home') {
     e.preventDefault();
     showSlide(0);
@@ -155,11 +163,12 @@ document.addEventListener('keydown', (e) => {
     showSlide(current < mainCount ? mainCount - 1 : slides.length - 1);
   }
 });
-document.querySelectorAll('.pilot-link').forEach((link) => {
+document.querySelectorAll('.pilot-link, .detail-jump').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    showSlide(slides.findIndex((slide) => '#' + slide.id === link.hash));
+    const target = slides.findIndex((slide) => '#' + slide.id === link.hash);
+    showSlide(target, true, target >= mainCount ? current : null);
     document.querySelector('#presentation').focus({ preventScroll: true });
   });
 });
@@ -182,7 +191,7 @@ stage.addEventListener('touchend', event => {
   const {clientX:x, clientY:y} = event.changedTouches[0];
   const dx = x - start.x;
   if (Math.abs(dx) < Math.max(54, innerWidth * .14) || Math.abs(dx) < 2 * Math.abs(y - start.y)) return;
-  if (dx > 0 && current > 0) showSlide(current - 1);
-  if (dx < 0 && current !== mainCount - 1 && current < slides.length - 1) showSlide(current + 1);
+  if (dx > 0 && current > 0) step(-1);
+  if (dx < 0 && current !== mainCount - 1 && current < slides.length - 1) step(1);
 }, {passive:true});
 fromHash();
