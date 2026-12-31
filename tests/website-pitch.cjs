@@ -137,7 +137,14 @@ async function checkRecovery(page) {
     assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '440');
     assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
     assert.equal(await page.locator('#vision').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(3, 4, 5)');
-    assert.ok(await page.locator('#vision .motion-field path').count() > 0);
+    const signal = page.locator('#vision .studio-slot .studio-signal');
+    await signal.waitFor({state:'visible'});
+    assert.ok(await signal.evaluate(el => {
+      const layer = getComputedStyle(el), art = getComputedStyle(el, '::before');
+      return layer.pointerEvents === 'none' && art.pointerEvents === 'none' &&
+        art.content !== 'none' && art.display !== 'none' && art.visibility === 'visible' &&
+        Number(layer.opacity) > 0 && Number(art.opacity) > 0 && art.backgroundImage.includes('/assets/tool-traces.svg');
+    }), 'Opening tool traces are visible and let pointer input reach the robot controls');
     assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
     const studio = page.locator('.slide:not([hidden]) [data-factory-scene]');
     assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => new URL(i.src).pathname)), ['/assets/precision-duet.webp', '/assets/arm-motion.webp']);
