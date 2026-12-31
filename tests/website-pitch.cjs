@@ -272,14 +272,24 @@ async function checkRecovery(page) {
       if (ids[index] === '#solution') await checkJobs(page, {animated:true});
       if (ids[index] === '#recovery') await checkRecovery(page);
       if (ids[index] === '#performance') {
-        await slide.locator('button[data-rule="flagged"]').click();
-        assert.equal(await slide.locator('[data-expression]').textContent(), 'batch.flagged');
+        await slide.locator('button[data-rule="batch"]').click();
+        assert.equal(await slide.locator('[data-expression]').textContent(), 'batch.number % 4 == 0');
         assert.equal(await slide.locator('[data-inspected]').textContent(), '84');
         const grid = slide.locator('canvas[data-grid]');
         await grid.press('End');
         assert.equal(await grid.getAttribute('aria-valuenow'), '350');
         assert.equal(await slide.getAttribute('id'), 'performance');
         await slide.locator('button[data-rule="sample"]').click();
+      }
+      if (ids[index] === '#revenue') {
+        const fleet = slide.locator('.fleet-preview');
+        const versions = () => fleet.locator('.fleet-cells label :is(span, strong):visible').allTextContents();
+        assert.deepEqual(await versions(), ['v2', 'v1', 'v1']);
+        await fleet.locator('.fleet-cells label').nth(1).click();
+        assert.deepEqual(await versions(), ['v2', 'v2', 'v1']);
+        await fleet.locator('[type="reset"]').click();
+        assert.deepEqual(await versions(), ['v2', 'v1', 'v1']);
+        await page.locator('#presentation').focus();
       }
       if (ids[index] === '#founders') await checkFounderArt(page);
       await slide.screenshot({path:path.join(artifacts, `slide-${index + 1}.png`)});

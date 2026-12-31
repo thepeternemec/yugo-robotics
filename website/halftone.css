@@ -25,10 +25,6 @@
   letter-spacing: -.042em;
 }
 #main :is(.t-block,.journal-feature,.cx-final,.tech-final) h2 em { color: #90b0ff; }
-#main .tech-final {
-  background: radial-gradient(ellipse at 50% 140%,#265ff44a,transparent 58%);
-}
-#main .tech-final h2 { font-size: clamp(36px,3.8vw,56px); letter-spacing: -.048em; }
 #main :focus-visible { outline-color: #84a8ff; }
 
 @media (max-width: 900px) {
@@ -131,4 +127,69 @@
     mask: radial-gradient(circle, #000 1.15px, transparent 1.38px) 0 0 / 4px 4px;
   }
   :is(.section-index,.journal-meta > span:first-child)::before { margin-right: 10px; }
+}
+
+
+/* Shared closing scene. The artwork stays out of the text column. */
+#pilot .cx-final-inner { padding-inline: max(5%, 50% - 600px); }
+:is(#pilot .cx-final-inner, #main .tech-final) {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(76px,8vw,130px);
+  text-align: left;
+  background: radial-gradient(ellipse 52% 80% at 81% 50%, #0c1937, transparent), var(--studio, #030405);
+}
+:is(#pilot .cx-final-inner, #main .tech-final)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(65%, 1080px);
+  background: url("/assets/tool-traces.svg") center right / 100% 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent 12%, #000 36%);
+}
+:is(#pilot .cx-final-inner, #main .tech-final) h2 { font-size: clamp(36px,4.4vw,64px); letter-spacing: -.052em; line-height: 1.05; }
+:is(#pilot .cx-final-inner, #main .tech-final) h2 em { display: block; color: #90b0ff; }
+:is(#pilot .cx-final-inner, #main .tech-final) p { color: var(--soft, #a5a9b2); font-size: 17px; max-width: min(42%, 40ch); margin-inline: 0; }
+:is(#pilot, #main .tech-final) .hero-actions { justify-content: flex-start; }
+@media (max-width: 800px) {
+  :is(#pilot .cx-final-inner, #main .tech-final) {
+    text-align: center;
+    padding-block: 58px clamp(172px,46vw,300px);
+    background: radial-gradient(ellipse 80% 47% at 65% 100%, #10234a, transparent), var(--studio, #030405);
+  }
+  :is(#pilot .cx-final-inner, #main .tech-final)::before {
+    inset: auto -4% 0 auto;
+    width: 111%;
+    height: clamp(158px,42vw,286px);
+    background-size: 100% 100%;
+    mask-image: linear-gradient(0deg,#000 70%,transparent);
+  }
+  :is(#pilot .cx-final-inner, #main .tech-final) p { max-width: 36ch; margin-inline: auto; font-size: 16px; }
+  :is(#pilot, #main .tech-final) .hero-actions { justify-content: center; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :is(#pilot .cx-final-inner, #main .tech-final).in-frame::before {
+    animation: trace-arrive 4.8s cubic-bezier(.16,.76,.24,1) both;
+  }
+  @keyframes trace-arrive {
+    from { transform: translateX(10%) scale(.91) rotate(-4deg); opacity: .28; }
+    to { transform: translateX(-1%) scale(1.05) rotate(2deg); opacity: 1; }
+  }
+
+  #questions .faq-list.in-frame > details[name],
+  #faq .t-answers.in-frame > details,
+  #next .round-plan.in-frame li,
+  .site-footer .footer-grid.in-frame > div {
+    animation: sequence-arrive .68s cubic-bezier(.18,.75,.22,1) backwards;
+    animation-delay: var(--arrival, 0s);
+  }
+  :is(.faq-list,.t-answers,.footer-grid,.round-plan ol) > :nth-child(2) { --arrival: .08s; }
+  :is(.faq-list,.t-answers,.footer-grid,.round-plan ol) > :nth-child(3) { --arrival: .16s; }
+  :is(.faq-list,.t-answers,.footer-grid,.round-plan ol) > :nth-child(n+4) { --arrival: .24s; }
+  @keyframes sequence-arrive {
+    from { opacity: .48; transform: translateY(14px); }
+  }
 }

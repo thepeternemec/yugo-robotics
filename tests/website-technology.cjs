@@ -332,6 +332,15 @@ const server = http.createServer((request, response) => {
     const ring = await page.locator('.score svg').boundingBox();
     assert.ok(ring.width >= 90 && Math.abs(ring.width - ring.height) < 1, 'Score ring is square');
 
+    const fleet = page.locator('#rollout .fleet-preview');
+    const versions = () => fleet.locator('.fleet-cells label :is(span, strong):visible').allTextContents();
+    await fleet.scrollIntoViewIfNeeded();
+    assert.deepEqual(await versions(), ['v2', 'v1', 'v1']);
+    await fleet.locator('.fleet-cells label').nth(1).click();
+    assert.deepEqual(await versions(), ['v2', 'v2', 'v1']);
+    await fleet.locator('[type="reset"]').click();
+    assert.deepEqual(await versions(), ['v2', 'v1', 'v1']);
+
     const faq = page.locator('#faq details').first();
     const open = await faq.evaluate(el => el.open);
     await faq.locator('summary').click();

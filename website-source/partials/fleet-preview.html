@@ -1,0 +1,21 @@
+<form class="fleet-preview" aria-labelledby="fleet-label">
+  <div class="fleet-head">
+    <span class="section-index" id="fleet-label">Rollout simulation</span>
+    <button type="reset">Reset <span aria-hidden="true">↺</span></button>
+  </div>
+  <p id="fleet-instruction">Choose cells for the new weld path.</p>
+  <div class="fleet-map" role="group" aria-labelledby="fleet-instruction">
+    <div class="fleet-skill"><span>weld.py</span><strong>v2</strong></div>
+    <svg class="fleet-lines" viewBox="0 0 200 210" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M0 105 C90 105 85 35 162 35 H200"/>
+      <path d="M0 105 H200"/>
+      <path d="M0 105 C90 105 85 175 162 175 H200"/>
+    </svg>
+    <div class="fleet-cells">
+      <label><input type="checkbox" checked aria-label="Use version 2 on Cell 01">Cell 01<span>v1</span><strong>v2</strong></label>
+      <label><input type="checkbox" aria-label="Use version 2 on Cell 02">Cell 02<span>v1</span><strong>v2</strong></label>
+      <label><input type="checkbox" aria-label="Use version 2 on Cell 03">Cell 03<span>v1</span><strong>v2</strong></label>
+    </div>
+  </div>
+  <p class="fleet-note">Unselected cells keep running v1.</p>
+</form>

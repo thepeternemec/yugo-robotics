@@ -417,7 +417,7 @@
 #technology .cx-feature-badge, #technology .cx-feature-code { background: #161c28; }
 #technology .cx-feature-progress { background: #262a33; }
 #technology :is(.cx-feature-note,.cx-feature-caption,.cx-code-muted) { color: var(--soft); }
-/* A local rollout preview. Native checkboxes keep it usable without scripts. */
+/* Fleet introduction and compact FAQ. */
 #main #origin, #main #questions {
   display: grid;
   grid-template-columns: minmax(0, 40fr) minmax(0, 54fr);
@@ -440,87 +440,6 @@
   cursor: pointer;
 }
 #main .fleet-link:hover, #origin .section-heading p a:hover { color: white; }
-.fleet-preview {
-  background: radial-gradient(ellipse at 38% 50%, #10244f66, transparent 68%), #090c12;
-  border: 1px solid #282e39;
-  border-radius: 18px;
-  overflow: hidden;
-  padding: 10px clamp(18px, 2.4vw, 36px) 22px;
-  color: var(--paper);
-  text-align: left;
-  margin: 0;
-}
-.fleet-head, .fleet-head button { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-#main .fleet-preview .section-index { color: #a4bef6; text-transform: uppercase; }
-.fleet-head button {
-  font: 440 14px var(--sans);
-  color: var(--soft);
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  min-height: 44px;
-}
-.fleet-head button span { font-size: 19px; }
-.fleet-head button:hover { color: white; }
-#main #fleet-instruction { color: var(--paper); margin: 6px 0 16px; text-wrap: balance; font-size: clamp(17px,1.58vw,23px); line-height: 1.24; letter-spacing: -.034em; }
-.fleet-map {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  background: radial-gradient(circle,#98bafa29 .8px,transparent 1.2px) center / 8px 8px;
-  font: 14px var(--mono);
-  isolation: isolate;
-}
-.fleet-lines { width: 100%; height: 210px; overflow: visible; }
-.fleet-lines path { stroke: #394764; stroke-width: 2; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
-.fleet-map:has(label:nth-child(1) :checked) path:nth-child(1),
-.fleet-map:has(label:nth-child(2) :checked) path:nth-child(2),
-.fleet-map:has(label:nth-child(3) :checked) path:nth-child(3) {
-  stroke: #88b8ff;
-  stroke-width: 3;
-  stroke-dasharray: 3 4;
-  animation: fleet-send 1.4s cubic-bezier(.15,.55,.3,1) both;
-}
-@keyframes fleet-send { from { stroke-dashoffset: 70; } }
-.fleet-skill, .fleet-cells label {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 0 14px;
-  min-height: 48px;
-  border-radius: 9px;
-  border: 1px solid #303747;
-  background: #0e121b;
-}
-.fleet-skill, .fleet-cells label:has(:checked) {
-  background: linear-gradient(110deg, #10275c,#142044);
-  border-color: #4874db;
-  color: white;
-}
-.fleet-cells { display: grid; grid-auto-rows: 70px; align-items: center; }
-.fleet-cells label { cursor: pointer; color: #bcc7d7; }
-.fleet-cells label:hover { border-color: #88b0ff; }
-.fleet-cells label:focus-within { outline: 2px solid #91b3ff; outline-offset: 3px; }
-.fleet-cells input {
-  appearance: none;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  border: 1px solid #617089;
-  margin: 0;
-  background: #070a10;
-  cursor: pointer;
-}
-.fleet-cells input:checked { border-color: #8db4ff; background: #a3cdff; box-shadow: inset 0 0 0 3px #162851; }
-@media (forced-colors:active) {
-  .fleet-cells input { appearance: auto; }
-}
-.fleet-map strong, .fleet-cells span { font: 13px var(--mono); color: #a3caff; }
-.fleet-cells span { color: #8998b4; }
-.fleet-cells input:checked ~ span, .fleet-cells input:not(:checked) ~ strong { display: none; }
-.fleet-note { font-size: 14px; color: var(--soft); margin: 16px 0 0; }
 #main #questions { align-items: start; scroll-margin-top: var(--bar); }
 #main #questions h2 { max-width: none; font-size: clamp(32px,3vw,44px); }
 .faq-intro .fleet-link { margin-top: 12px; }
@@ -569,69 +488,11 @@
   .faq-intro .fleet-link { margin: 0; }
 }
 @media (max-width:520px) {
-  .fleet-preview { padding-inline: 14px; }
-  .fleet-map { font-size: 12px; }
-  .fleet-skill, .fleet-cells label { padding: 0 8px; gap: 7px; }
-  .fleet-skill { flex-direction: column; justify-content: center; padding-block: 10px; }
-  .fleet-cells input { width: 15px; height: 15px; }
-  .fleet-head button { font-size: 13px; }
   #main #questions h2 { font-size: clamp(25px,6.6vw,32px); }
   #main .faq-intro .fleet-link { font-size: 14px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  #origin .fleet-lines path { animation: none; }
-}
 
 #pilot { background: var(--studio); border: none; }
-#pilot .cx-final-inner {
-  position: relative;
-  isolation: isolate;
-  padding: clamp(76px,8vw,130px) max(5%, 50% - 600px);
-  text-align: left;
-  background: radial-gradient(ellipse 52% 80% at 81% 50%, #0c1937, transparent), var(--studio);
-}
-#pilot .cx-final-inner::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 auto;
-  width: min(65%, 1080px);
-  background: url("/assets/tool-traces.svg") center right / 100% 100% no-repeat;
-  mask-image: linear-gradient(90deg, transparent 12%, #000 36%);
-}
-#pilot .cx-final-inner h2 { font-size: clamp(36px,4.4vw,64px); letter-spacing: -.052em; line-height: 1.05; }
-#pilot .cx-final-inner h2 em { display: block; color: #90b0ff; }
-#pilot .cx-final-inner p { color: var(--soft); font-size: 17px; max-width: min(42%, 40ch); margin-inline: 0; }
-#pilot .hero-actions { justify-content: flex-start; }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion:no-preference) and (min-width:801px) {
-    #pilot .cx-final-inner::before {
-      animation: pilot-arrive linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 70%;
-    }
-    @keyframes pilot-arrive {
-      from { transform: translateX(7%) scale(.94); opacity: .46; }
-      to { transform: translateX(0) scale(1.04); opacity: 1; }
-    }
-  }
-}
-@media (max-width: 800px) {
-  #pilot .cx-final-inner {
-    text-align: center;
-    padding-block: 58px clamp(172px,46vw,300px);
-    background: radial-gradient(ellipse 80% 47% at 65% 100%, #10234a, transparent), var(--studio);
-  }
-  #pilot .cx-final-inner::before {
-    inset: auto -4% 0 auto;
-    width: 111%;
-    height: clamp(158px,42vw,286px);
-    background-size: 100% 100%;
-    mask-image: linear-gradient(0deg,#000 70%,transparent);
-  }
-  #pilot .cx-final-inner p { max-width: 36ch; margin-inline: auto; font-size: 16px; }
-  #pilot .hero-actions { justify-content: center; }
-}
 #main :focus-visible { outline: 2px solid #84a8ff; outline-offset: 2px; }
 @media (max-width: 600px) {
   #main > .light-sections > #skill-grid { padding-block: 36px; }

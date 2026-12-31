@@ -191,8 +191,115 @@
   .routing-bar { display: grid; grid-template-columns: 1fr auto; gap: 3px; }
   .routing-key { grid-column: 1; grid-row: 2; }
   .routing-bar button { grid-column: 2; grid-row: 1/3; }
-  .routing-map figcaption > span:first-child { display: none; }
+  .routing-map figcaption { row-gap: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .routing-demo * { transition: none !important; }
+}
+
+/* Shared rollout preview. Native controls also work offline and without JS. */
+.fleet-preview {
+  background: radial-gradient(ellipse at 38% 50%, #10244f66, transparent 68%), #090c12;
+  border: 1px solid #282e39;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 10px clamp(18px, 2.4vw, 36px) 22px;
+  color: #f5f6fa;
+  text-align: left;
+  margin: 0;
+}
+.fleet-head, .fleet-head button { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fleet-preview .section-index { font: 11px/1.5 var(--mono); letter-spacing: .085em; color: #a4bef6; text-transform: uppercase; }
+.fleet-head button {
+  font: 440 14px var(--sans);
+  color: #a5a9b2;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+.fleet-head button span { font-size: 19px; }
+.fleet-head button:hover { color: white; }
+.fleet-preview #fleet-instruction { color: #f5f6fa; margin: 6px 0 16px; text-wrap: balance; font-size: clamp(17px,1.58vw,23px); line-height: 1.24; letter-spacing: -.034em; }
+.fleet-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  background: radial-gradient(circle,#98bafa29 .8px,transparent 1.2px) center / 8px 8px;
+  font: 14px var(--mono);
+  isolation: isolate;
+}
+.fleet-lines { width: 100%; height: calc(3 * var(--cell-height, 70px)); overflow: visible; }
+.fleet-lines path { stroke: #394764; stroke-width: 2; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
+.fleet-map:has(label:nth-child(1) :checked) path:nth-child(1),
+.fleet-map:has(label:nth-child(2) :checked) path:nth-child(2),
+.fleet-map:has(label:nth-child(3) :checked) path:nth-child(3) {
+  stroke: #88b8ff;
+  stroke-width: 3;
+  stroke-dasharray: 3 4;
+  animation: var(--send, none);
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .fleet-preview.in-frame {
+    --send: fleet-send 1.35s cubic-bezier(.2,.6,.25,1) both;
+  }
+  .fleet-preview.in-frame .fleet-cells label:has(:checked) {
+    animation: fleet-confirm .85s .25s ease-out;
+  }
+  .fleet-preview.in-frame .fleet-skill {
+    animation: fleet-source .65s ease-out;
+  }
+  @keyframes fleet-send {
+    from { stroke-dashoffset: 126; opacity: .25; }
+    55% { stroke: #c9e8ff; }
+  }
+  @keyframes fleet-confirm { 40% { border-color: #b6d2ff; box-shadow: 0 0 24px #396ef84d; } }
+  @keyframes fleet-source { from { opacity: .45; transform: translateX(-8px); } }
+}
+.fleet-skill, .fleet-cells label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 14px;
+  min-height: 48px;
+  border-radius: 9px;
+  border: 1px solid #303747;
+  background: #0e121b;
+}
+.fleet-skill, .fleet-cells label:has(:checked) {
+  background: linear-gradient(110deg, #10275c,#142044);
+  border-color: #4874db;
+  color: white;
+}
+.fleet-cells { display: grid; grid-auto-rows: var(--cell-height, 70px); align-items: center; }
+.fleet-cells label { cursor: pointer; color: #bcc7d7; }
+.fleet-cells label:hover { border-color: #88b0ff; }
+.fleet-cells label:focus-within { outline: 2px solid #91b3ff; outline-offset: 3px; }
+.fleet-cells input {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid #617089;
+  margin: 0;
+  background: #070a10;
+  cursor: pointer;
+}
+.fleet-cells input:checked { border-color: #8db4ff; background: #a3cdff; box-shadow: inset 0 0 0 3px #162851; }
+@media (forced-colors:active) {
+  .fleet-cells input { appearance: auto; }
+}
+.fleet-map strong, .fleet-cells span { font: 13px var(--mono); color: #a3caff; }
+.fleet-cells span { color: #8998b4; }
+.fleet-cells input:checked ~ span, .fleet-cells input:not(:checked) ~ strong { display: none; }
+form.fleet-preview p.fleet-note { font: 14px/1.45 var(--sans); color: #a5a9b2; margin: 16px 0 0; }
+@media (max-width:520px) {
+  .fleet-preview { padding-inline: 14px; }
+  .fleet-map { font-size: 12px; }
+  .fleet-skill, .fleet-cells label { padding: 0 8px; gap: 7px; }
+  .fleet-skill { flex-direction: column; justify-content: center; padding-block: 10px; }
+  .fleet-cells input { width: 15px; height: 15px; }
+  .fleet-head button { font-size: 13px; }
 }

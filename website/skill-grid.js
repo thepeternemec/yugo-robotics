@@ -1,4 +1,4 @@
-// A scripted routing example. Each column holds one batch of seven parts.
+// Simulated routing. Each column holds one batch, numbered top to bottom.
 // The expression in the editor and the output map always change together.
 (() => {
   const section = document.querySelector('#skill-grid');
@@ -8,11 +8,11 @@
   if (!ctx) return;
 
   const batches = 50, rows = 7, total = batches * rows;
-  const flagged = new Set([3, 7, 8, 16, 20, 25, 26, 34, 36, 41, 46, 49]);
+  const batchOf = n => Math.ceil(n / rows);
   const rules = {
     sample: { expression: 'part.number % 5 == 0', inspect: n => n % 5 === 0 },
     start: { expression: 'part.position <= 2', inspect: n => (n-1) % rows < 2 },
-    flagged: { expression: 'batch.flagged', inspect: n => flagged.has(Math.ceil(n/rows)) }
+    batch: { expression: 'batch.number % 4 == 0', inspect: n => batchOf(n) % 4 === 0 }
   };
   const options = section.querySelector('.routing-options');
   const buttons = [...options.querySelectorAll('button[data-rule]')];
@@ -33,9 +33,9 @@
   for (const button of buttons) {
     const rule = rules[button.dataset.rule];
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox','0 0 31 19');
+    svg.setAttribute('viewBox','0 0 31 27');
     svg.setAttribute('aria-hidden','true');
-    for (let x=0; x<8; x++) for (let y=0; y<5; y++) {
+    for (let x=0; x<8; x++) for (let y=0; y<rows; y++) {
       const square = document.createElementNS(svg.namespaceURI,'rect');
       square.setAttribute('x', x*4);
       square.setAttribute('y', y*4);
@@ -49,10 +49,10 @@
   }
 
   let columns, step, size, cells;
-  let previous, active, selected = 0, manual = false, paused = false;
+  let active, paused = false;
   let visible = !window.IntersectionObserver, timer = 0, last = 0, elapsed = 0, hovered = -1;
   let currentLine, lastPart, firstPart = 0;
-  const partMs = 1350, exampleMs = rows * partMs;
+  const partMs = 920;
   const running = () => visible && !document.hidden && !paused && !reduced.matches;
 
   function resize() {
@@ -78,7 +78,6 @@
   }
 
   function choose(index) {
-    selected = index;
     const button = buttons[index];
     const key = ordinal ? 'sample' : button.dataset.rule;
     section.dataset.rule = key;
@@ -88,8 +87,8 @@
       : rules[key];
     condition.textContent = rule.expression;
     const result = section.querySelector('[data-result]');
-    result.setAttribute('aria-live', manual ? 'polite' : 'off');
-    previous = active;
+    result.setAttribute('aria-live', active ? 'polite' : 'off');
+    const updating = !!active;
     active = Array.from({length:total}, (_,i) => rule.inspect(i+1));
     const count = active.filter(Boolean).length;
     section.querySelector('[data-inspected]').textContent = count;
@@ -99,7 +98,7 @@
       ' parts go to inspection and ' + (total-count) + ' to packing.';
     lastPart = -1;
     elapsed = 0;
-    if (previous && running() && condition.animate) {
+    if (updating && running() && condition.animate) {
       condition.animate([{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0)'}],
         {duration: 380, easing: 'steps('+rule.expression.length+')'});
     }
@@ -110,7 +109,7 @@
     const still = reduced.matches;
     const part = hovered >= 0 ? hovered : (Math.floor(elapsed/partMs) + firstPart) % total;
     const t = elapsed%partMs / partMs;
-    const line = hovered >= 0 || still || t>=.56 ? (active[part] ? 3 : 5) : t<.24 ? 1 : 2;
+    const line = hovered >= 0 || paused || still || t>=.56 ? (active[part] ? 3 : 5) : t<.24 ? 1 : 2;
     if (currentLine !== line) {
       editor.children[currentLine]?.classList.remove('executing');
       editor.children[line].classList.add('executing');
@@ -118,31 +117,28 @@
     }
     if (lastPart !== part) {
       const two = n => String(n).padStart(2,'0');
-      detail.textContent = 'Batch ' + two(Math.floor(part/rows)+1) + ' / Part ' + String(part+1).padStart(3,'0') +
+      detail.textContent = 'Batch ' + two(batchOf(part+1)) + ' / Part ' + String(part+1).padStart(3,'0') +
         (active[part] ? ' → Inspection' : ' → Packing');
       canvas.setAttribute('aria-valuenow',part+1);
       canvas.setAttribute('aria-valuetext',detail.textContent);
       lastPart = part;
     }
-    // Sweep the new rule across the previous run. Brightness trails the active batch.
-    const sweep = still || paused || hovered >= 0 ? 2 : elapsed/950;
-    const batch = Math.floor(part/rows);
+    // The full plan is visible from the start. Only brightness changes as the
+    // cursor moves through it. Never show a stale route after a rule change.
+    const batch = Math.floor(part / rows);
+    const sweep = still || paused || hovered >= 0 ? 1 : Math.min(1, elapsed / 850);
     ctx.clearRect(0,0,canvas.width,canvas.height);
     for (let i=0; i<total; i++) {
-      const col = Math.floor(i/rows);
-      const age = sweep - col/batches - (i%rows)*.015;
-      const inspect = age<0 && previous ? previous[i] : active[i];
-      const focus = Math.max(0,1-Math.abs(batch-col)/5);
-      const highlight = age>=0 && age<.14 ? 1-age/.14 : 0;
-      const shade = .34 + .49*((i*31 + col*3 + i*i*11)%101)/100;
-      ctx.fillStyle = highlight>.72 || i===part ? '#eef7ff' : inspect ? inspection : packing;
-      ctx.globalAlpha = i===part ? 1 : Math.min(1, (inspect ? .91 : shade) + focus*.20 + highlight*.44);
-      if (age<0 && !previous) ctx.globalAlpha *= .3;
+      const col = Math.floor(i / rows);
+      const age = sweep * (batches + 6) - col;
+      const brightness = age < 0 ? .35 : age < 6 ? 1 : .78;
+      ctx.fillStyle = active[i] ? inspection : packing;
+      ctx.globalAlpha = col === batch ? 1 : brightness;
       ctx.fill(cells[i]);
     }
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = active[part] ? inspection : '#7bafff';
-    ctx.lineWidth = Math.max(1,size*.18);
+    ctx.strokeStyle = '#f2f7ff';
+    ctx.lineWidth = Math.max(1, size * (line === 1 ? .10 : line === 2 ? .18 : .28));
     ctx.stroke(cells[part]);
   }
 
@@ -150,15 +146,11 @@
     const now = performance.now();
     elapsed += now-last;
     last = now;
-    if (buttons.length && !manual && elapsed >= exampleMs) {
-      firstPart = (firstPart + rows) % total;
-      choose((selected+1)%buttons.length);
-    }
     draw();
     // Only the short transition needs continuous frames. Otherwise wake on a code step.
     const t = elapsed%partMs / partMs;
     const next = t<.24 ? .24 : t<.56 ? .56 : 1;
-    timer = setTimeout(tick, elapsed < 1250 ? 1000/30 : Math.max(16,(next-t)*partMs+1));
+    timer = setTimeout(tick, elapsed < 850 ? 1000/30 : Math.max(16,(next-t)*partMs+1));
   }
 
   function sync() {
@@ -173,8 +165,8 @@
   }
 
   buttons.forEach((button,index) => button.addEventListener('click', () => {
-    manual = true;
-    firstPart = index === 2 ? 2*rows : 0;
+    // Keep a selected part pinned so the visitor can compare its routes.
+    firstPart = Math.max(0, lastPart);
     choose(index);
     sync();
   }));
@@ -186,22 +178,22 @@
       control.setAttribute('aria-disabled', String(next < 2 || next > 20));
     }
     ordinal.textContent = interval + (interval === 2 ? 'nd' : interval === 3 ? 'rd' : 'th');
-    manual = true;
-    firstPart = paused || reduced.matches ? lastPart : interval-1;
+    firstPart = Math.max(0, lastPart);
     choose(0);
     sync();
   }));
   play.addEventListener('click', () => {
     paused = !paused;
-    if (paused) elapsed = Math.max(elapsed, 1140);
     sync();
   });
   function cellAt(event) {
     const rect = canvas.getBoundingClientRect();
     const col = Math.floor((event.clientX-rect.left)*columns/rect.width);
     const row = Math.floor((event.clientY-rect.top)*columns/rect.width);
-    const i = (col + (row>rows ? columns : 0))*rows + row%(rows+1);
-    return row!==rows && i>=0 && i<total ? i : -1;
+    const band = Math.floor(row / (rows+1));
+    if (col < 0 || col >= columns || row < 0 || row % (rows+1) === rows) return -1;
+    const i = (col + band * columns) * rows + row % (rows+1);
+    return i < total ? i : -1;
   }
   function selectPart(i) {
     if (i<0 || i>=total) return;

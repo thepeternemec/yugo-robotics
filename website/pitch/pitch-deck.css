@@ -554,21 +554,29 @@
 .pilot-plan .p-ic { color: var(--signal); }
 .pilot-plan dd { color: var(--soft); font-size: clamp(16px, 1.26vw, 19px); }
 
-.commercial-path {
+/* Keep the rollout beside the business model without adding a slide. */
+.fleet-business {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: clamp(32px, 6dvh, 68px);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--rule);
-  border: 1px solid var(--rule);
-  gap: 1px;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 6%;
 }
-.commercial-path article { background: var(--surface); padding: clamp(24px, 2.8vw, 44px); }
-.commercial-path article:nth-child(2) { background: linear-gradient(140deg, #162342, #0d1320); color: white; }
-.commercial-path article:nth-child(2) .p-ic { color: #a4c4ff; }
-.commercial-path .p-ic { width: 44px; height: 44px; }
-.commercial-path h3 { margin: clamp(24px, 4dvh, 56px) 0 12px; }
+#revenue h2 em { display: block; }
+#revenue .tech-copy > p:not(.tech-label) { max-width: 40ch; line-height: 1.46; margin-top: 18px; }
+@media screen and (max-width:900px) {
+  .fleet-business { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  #revenue .tech-copy > p:not(.tech-label) { font-size: 16px; max-width: none; margin-top: 12px; }
+  #revenue .fleet-preview { --cell-height: 58px; padding-block: 4px 14px; }
+  #revenue #fleet-instruction { margin-block: 0 10px; }
+  #revenue .fleet-note { margin-top: 10px; }
+}
+@media screen and (max-width:900px) and (max-height:780px) {
+  #revenue .fleet-business { gap: 15px; }
+  #revenue .tech-copy > p:not(.tech-label) { font-size: 14px; line-height: 1.36; margin-top: 10px; }
+  #revenue .fleet-preview { --cell-height: 51px; }
+  #revenue .fleet-cells label { min-height: 44px; }
+  #revenue .fleet-note { font-size: 12px; }
+}
 .market-route { margin: 0; padding: 0; list-style: none; counter-reset: steps; }
 .market-route li { position: relative; counter-increment: steps; padding-left: 76px; }
 .market-route li + li { margin-top: clamp(24px, 4.3dvh, 48px); }
@@ -627,13 +635,9 @@
 }
 @media (min-width: 901px) and (max-width: 1100px) {
   #founders .company-people article { grid-template-columns: 116px 1fr; }
-  .commercial-path article { background: var(--surface); padding: 24px; }
 }
 @media screen and (max-width: 900px) {
-  #founders .company-people, .commercial-path { grid-template-columns: 1fr; }
-  .commercial-path article { padding-left: 80px; position: relative; }
-  .commercial-path h3 { margin: 0 0 8px; }
-  .commercial-path .p-ic { position: absolute; top: 24px; left: 20px; width: 36px; height: 36px; }
+  #founders .company-people { grid-template-columns: 1fr; }
   #milestones .tech-copy { max-width: none; }
   #milestones h2 { font-size: clamp(46px, 10vw, 68px); }
   #milestones .tech-copy p:last-child { margin-top: 16px; }
@@ -757,11 +761,6 @@
 @media screen and (max-width: 680px) {
   #vision .tech-lead { font-size: 17px; }
   .slide:not(.tech-hero, .appendix) { padding-block: 22px; }
-  #revenue .commercial-path p { margin: 0; font-size: 15px; line-height: 1.4; }
-  #revenue .commercial-path { margin-top: 20px; }
-  #revenue .commercial-path article { background: var(--surface); padding: 16px 14px 16px 64px; }
-  #revenue .commercial-path .p-ic { left: 15px; top: 16px; width: 32px; height: 32px; }
-  #revenue .commercial-path h3 { font-size: 19px; margin-bottom: 4px; }
   #founders .company-people { margin-top: 20px; gap: 20px; }
   #founders .company-people article { gap: 10px 16px; padding-top: 16px; }
   #foundation .speed-result { font-size: 74px; }

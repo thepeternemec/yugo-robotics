@@ -99,7 +99,7 @@
     ctx.drawImage(base, 0, 0, w, h);
     if (!time || reduced.matches || printing.matches) return;
     const t = (time - start) / sweepMs;
-    const eased = (Math.pow(2, 5 * t) - 1) / 31;
+    const eased = t * (.45 + .55 * t * (3 - 2 * t));
     const center = (-.24 + 1.55 * eased) * w;
     const band = w * .17;
     const light = ctx.createLinearGradient(center - band, 0, center + band, h * .3);
@@ -187,6 +187,18 @@
   printing.addEventListener('change', sync);
   window.addEventListener('pagehide', stop);
   window.addEventListener('pageshow', sync);
+})();
+
+// Keep motion local to the visible section, including slides revealed by navigation.
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      target.classList.toggle('in-frame', isIntersecting);
+    }
+  }, {rootMargin:'0px 0px -3% 0px'});
+  document.querySelectorAll('.fleet-preview, #questions .faq-list, #faq .t-answers, #pilot .cx-final-inner, .tech-final, #next .round-plan, .site-footer .footer-grid')
+    .forEach(section => observer.observe(section));
 })();
 
 // Reveal sections once with composited transforms. Content remains visible if scripts fail.

@@ -68,7 +68,7 @@
     </style>
     <script src="/hero-signal.js?v=precision-5" defer></script>
     <script src="/app.js?v=workflow-2" defer></script>
-    <script src="/story.js?v=wordmark-1" defer></script>
+    <script src="/story.js?v=rollout-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <link rel="stylesheet" href="/studio.css?v=jobs-2" />
     <link rel="stylesheet" href="/industries.css?v=seam-1" />
@@ -118,14 +118,14 @@
       </style></noscript
     >
     <script src="/site.js?v=tasks-1" defer></script>
-    <link rel="stylesheet" href="/skill-grid.css?v=3" />
-    <script defer src="/skill-grid.js?v=3"></script>
-    <link rel="stylesheet" href="/home-dark.css?v=fleet-1" />
+    <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
+    <script defer src="/skill-grid.js?v=rollout-1"></script>
+    <link rel="stylesheet" href="/home-dark.css?v=rollout-1" />
     <link rel="stylesheet" href="/precision.css?v=wave-2" />
     <link rel="stylesheet" href="/duet-editor.css?v=2" />
     <script defer src="/duet-editor.js?v=1"></script>
     <link rel="stylesheet" href="/chrome.css?v=2" />
-    <link rel="stylesheet" href="/halftone.css?v=duet-2" />
+    <link rel="stylesheet" href="/halftone.css?v=rollout-1" />
   </head>
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -256,13 +256,12 @@
             <a href="#skill-grid" class="rail-intro">
               <svg class="rail-art" viewBox="0 0 80 46" aria-hidden="true">
                 <defs>
-                  <pattern id="batches" width="18" height="18" patternUnits="userSpaceOnUse">
-                    <path fill="#4266ad" d="M0 0h4v4H0zM6 6h4v4H6zM12 12h4v4H12zM12 0h4v4h-4z"/>
-                    <path fill="#81abff" d="M6 0h4v4H6zM12 6h4v4h-4zM0 12h4v4H0z"/>
-                    <path fill="#83dfcb" d="M0 6h4v4H0zM6 12h4v4H6z"/>
+                  <pattern id="batches" width="30" height="42" patternUnits="userSpaceOnUse">
+                    <path stroke="#497df4" stroke-width="4" stroke-dasharray="4 2" d="M2 0v42M8 0v42M14 0v42M20 0v42M26 0v42"/>
+                    <path fill="#92f5de" d="M0 24h4v4H0zM6 12h4v4H6zM12 0h4v4h-4zM12 30h4v4h-4zM18 18h4v4h-4zM24 6h4v4h-4zM24 36h4v4h-4z"/>
                   </pattern>
                 </defs>
-                <rect width="76" height="46" fill="url(#batches)"/>
+                <rect y="0" width="76" height="40" fill="url(#batches)"/>
               </svg>
               <small>Interactive demo</small>
               <span>Change an inspection rule</span>
@@ -484,7 +483,7 @@
               <div class="routing-options" role="group" aria-labelledby="rule-label" hidden>
                 <button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>
                 <button type="button" data-rule="start" aria-pressed="false">Inspect the first two in each batch.</button>
-                <button type="button" data-rule="flagged" aria-pressed="false">Inspect only flagged batches.</button>
+                <button type="button" data-rule="batch" aria-pressed="false">Inspect every fourth batch.</button>
               </div>
               <p class="routing-static">“Inspect every fifth part.”</p>
             </div>
@@ -513,7 +512,7 @@
               </div>
               <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
               <figcaption>
-                <span>One square per part</span>
+                <span>50 batches · 7 parts per column</span>
                 <span data-route-detail aria-hidden="true"></span>
               </figcaption>
               <span data-result aria-live="off"></span>
@@ -864,6 +863,7 @@ if not arms.in_sync():
             <p>Teach a new weld path on one arm and reuse it across brands. Your team checks each <a href="#cell">cell’s tooling and limits</a>, tests the new path and decides where to run it.</p>
             <a class="fleet-link" href="#platform">See the workflow <span aria-hidden="true">↗</span></a>
           </div>
+          <!-- site-fleet:start -->
           <form class="fleet-preview" aria-labelledby="fleet-label">
             <div class="fleet-head">
               <span class="section-index" id="fleet-label">Rollout simulation</span>
@@ -885,6 +885,7 @@ if not arms.in_sync():
             </div>
             <p class="fleet-note">Unselected cells keep running v1.</p>
           </form>
+          <!-- site-fleet:end -->
         </section>
         <section id="questions" aria-labelledby="faq-title">
           <div class="faq-intro">

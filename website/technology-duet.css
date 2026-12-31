@@ -165,3 +165,8 @@
 @media (max-width: 900px) {
   #main #teach .job-stage { grid-template-columns: minmax(0, 1fr); }
 }
+
+#main #rollout { align-items: center; gap: 6%; grid-template-columns: minmax(0,40fr) minmax(0,54fr); }
+@media (max-width:900px) {
+  #main #rollout { grid-template-columns: minmax(0,1fr); gap: 24px; }
+}

@@ -94,7 +94,7 @@ async function checkSkillGrid(page, { reducedMotion = false, noJs = false } = {}
   const buttons = section.locator('button[data-rule]');
   assert.equal(await buttons.count(), 3);
   assert.equal(await section.getAttribute('data-rule'), 'sample');
-  for (const [rule, expression, inspected] of [['start', 'part.position <= 2', 100], ['flagged', 'batch.flagged', 84], ['sample', sample, 70]]) {
+  for (const [rule, expression, inspected] of [['start', 'part.position <= 2', 100], ['batch', 'batch.number % 4 == 0', 84], ['sample', sample, 70]]) {
     await section.locator(`button[data-rule="${rule}"]`).click();
     assert.equal(await section.getAttribute('data-rule'), rule);
     assert.equal(await section.locator('button[data-rule][aria-pressed="true"]').getAttribute('data-rule'), rule);
@@ -102,6 +102,23 @@ async function checkSkillGrid(page, { reducedMotion = false, noJs = false } = {}
     assert.ok((await code.textContent()).includes(expression), rule);
     assert.equal(await section.locator('[data-inspected]').textContent(), String(inspected));
     assert.equal(await section.locator('[data-packed]').textContent(), String(350-inspected));
+    // Check the actual pixel routes, including both bands on phones.
+    const routes = await section.locator('[data-grid]').evaluate(canvas => {
+      const {width, height} = canvas;
+      const pixels = canvas.getContext('2d').getImageData(0,0,width,height).data;
+      const columns = height > width * .3 ? 25 : 50;
+      const step = width / columns;
+      return Array.from({length:350}, (_, i) => {
+        const batch = Math.floor(i/7);
+        const x = Math.floor((batch % columns + .5) * step);
+        const y = Math.floor((Math.floor(batch / columns) * 8 + i % 7 + .5) * step);
+        const offset = (y*width+x)*4;
+        return pixels[offset+1] > pixels[offset+2]; // Mint for inspection, blue for packing.
+      });
+    });
+    const expected = Array.from({length:350}, (_, i) => rule === 'batch'
+      ? Math.floor(i/7) % 4 === 3 : rule === 'start' ? i % 7 < 2 : (i+1) % 5 === 0);
+    assert.deepEqual(routes, expected, rule);
   }
 
   const play = section.locator('button[data-grid-play]');

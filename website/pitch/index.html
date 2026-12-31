@@ -19,22 +19,22 @@
     <link rel="stylesheet" href="/assembly.css?v=line-1" />
     <link rel="stylesheet" href="/pitch/workcell.css?v=studio-2" />
     <link rel="stylesheet" href="/company.css?v=team-art-1" />
-    <link rel="stylesheet" href="/home-dark.css?v=cover-3" />
+    <link rel="stylesheet" href="/home-dark.css?v=rollout-1" />
     <link rel="stylesheet" href="/precision.css?v=wave-2" />
     <link rel="stylesheet" href="/duet-editor.css?v=2" />
     <script defer src="/duet-editor.js?v=1"></script>
     <link rel="stylesheet" href="/recovery.css?v=1" />
-    <link rel="stylesheet" href="/skill-grid.css?v=3" />
+    <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
     <link rel="stylesheet" href="/founders.css?v=1" />
-    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=cover-2" />
-    <script defer src="/story.js?v=wordmark-2"></script>
-    <script defer src="/skill-grid.js?v=3"></script>
-    <link rel="stylesheet" href="/halftone.css?v=duet-2" />
+    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=rollout-1" />
+    <script defer src="/story.js?v=rollout-1"></script>
+    <script defer src="/skill-grid.js?v=rollout-1"></script>
+    <link rel="stylesheet" href="/halftone.css?v=rollout-1" />
     <script defer src="/hero-signal.js?v=precision-5"></script>
     <script>
       document.documentElement.classList.remove('no-js');
     </script>
-    <script src="/pitch/pitch.js?v=precision-4" defer></script>
+    <script src="/pitch/pitch.js?v=rollout-1" defer></script>
     <script src="/jobs.js?v=skills-4" defer></script>
   </head>
   <body class="pitch-page technology-page">
@@ -362,7 +362,7 @@ with cell.run(plan) as run:
               <div class="routing-options" role="group" aria-labelledby="rule-label" hidden>
                 <button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>
                 <button type="button" data-rule="start" aria-pressed="false">Inspect the first two in each batch.</button>
-                <button type="button" data-rule="flagged" aria-pressed="false">Inspect only flagged batches.</button>
+                <button type="button" data-rule="batch" aria-pressed="false">Inspect every fourth batch.</button>
               </div>
               <p class="routing-static">“Inspect every fifth part.”</p>
             </div>
@@ -391,7 +391,7 @@ with cell.run(plan) as run:
               </div>
               <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
               <figcaption>
-                <span>One square per part</span>
+                <span>50 batches · 7 parts per column</span>
                 <span data-route-detail aria-hidden="true"></span>
               </figcaption>
               <span data-result aria-live="off"></span>
@@ -438,29 +438,36 @@ with cell.run(plan) as run:
       </article>
 
       <article class="slide" id="revenue" data-page="09" aria-label="Slide 9 of 11: Business model" hidden>
-        <div>
-          <div class="deck-intro">
+        <div class="fleet-business">
+          <div class="tech-copy">
             <p class="tech-label">Proposed business model</p>
             <h2>One subscription <em>per robot.</em></h2>
-            <p>Sell the first deployment directly. Grow through integrators who already support the plant.</p>
+            <p>A setup fee covers adapting and testing the first skill. The subscription covers the working hours agreed for each robot.</p>
+            <p>We sell directly to the first plant. As it reuses a skill, integrators can help it add hours or license more robots.</p>
           </div>
-          <div class="commercial-path">
-            <article>
-              <svg class="p-ic" aria-hidden="true"><use href="#i-code"/></svg>
-              <h3>First job</h3>
-              <p>A setup fee covers adapting and testing the first skill on site.</p>
-            </article>
-            <article>
-              <svg class="p-ic" aria-hidden="true"><use href="#i-clock"/></svg>
-              <h3>Software subscription</h3>
-              <p>The subscription covers the working hours agreed for each robot.</p>
-            </article>
-            <article>
-              <svg class="p-ic" aria-hidden="true"><use href="#i-layers"/></svg>
-              <h3>More robots</h3>
-              <p>Plants can add hours or license more robots as they reuse skills.</p>
-            </article>
-          </div>
+          <!-- site-fleet:start -->
+          <form class="fleet-preview" aria-labelledby="fleet-label">
+            <div class="fleet-head">
+              <span class="section-index" id="fleet-label">Rollout simulation</span>
+              <button type="reset">Reset <span aria-hidden="true">↺</span></button>
+            </div>
+            <p id="fleet-instruction">Choose cells for the new weld path.</p>
+            <div class="fleet-map" role="group" aria-labelledby="fleet-instruction">
+              <div class="fleet-skill"><span>weld.py</span><strong>v2</strong></div>
+              <svg class="fleet-lines" viewBox="0 0 200 210" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M0 105 C90 105 85 35 162 35 H200"/>
+                <path d="M0 105 H200"/>
+                <path d="M0 105 C90 105 85 175 162 175 H200"/>
+              </svg>
+              <div class="fleet-cells">
+                <label><input type="checkbox" checked aria-label="Use version 2 on Cell 01">Cell 01<span>v1</span><strong>v2</strong></label>
+                <label><input type="checkbox" aria-label="Use version 2 on Cell 02">Cell 02<span>v1</span><strong>v2</strong></label>
+                <label><input type="checkbox" aria-label="Use version 2 on Cell 03">Cell 03<span>v1</span><strong>v2</strong></label>
+              </div>
+            </div>
+            <p class="fleet-note">Unselected cells keep running v1.</p>
+          </form>
+          <!-- site-fleet:end -->
         </div>
       </article>
 
