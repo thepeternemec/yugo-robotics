@@ -53,16 +53,6 @@
                 radial-gradient(ellipse at 48% 49%,#000 9%,#000b 45%,#0007 70%);
     mask-size: var(--pitch) var(--pitch), 100% 100%;
   }
-  /* The photo is also the accessible label, print artwork and no-script fallback. */
-  #founders .portrait canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    image-rendering: pixelated;
-  }
-  #founders .portrait:has(canvas) img { opacity: 0; }
   .motion-field g path:nth-child(3n), .study-traces path:nth-child(3n) {
     stroke-dasharray: 1.15 3;
     stroke-linecap: round;
@@ -92,9 +82,10 @@
     background-image: radial-gradient(ellipse at 50% 90%,#12244777,transparent 75%);
   }
 }
+/* Shared team artwork on About and the pitch slide. */
+.founder-art { margin: 0; aspect-ratio: 1; align-self: center; }
+.founder-art img { display: block; width: 100%; height: auto; }
 @media (forced-colors: active), print {
-  #founders .portrait canvas { display: none; }
-  #founders .portrait:has(canvas) img { opacity: 1; }
   #main .stack-hero h1 em {
     -webkit-text-fill-color: currentColor;
   }

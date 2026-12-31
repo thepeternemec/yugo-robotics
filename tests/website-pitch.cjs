@@ -72,6 +72,25 @@ async function checkJobs(page, {animated = false} = {}) {
   await page.locator('#presentation').focus();
 }
 
+async function checkFounderArt(page) {
+  const founders = [
+    ['Peter Nemec', '/assets/news-terminal.svg'],
+    ['Rok Benko', '/assets/robot-gripper.svg']
+  ];
+  assert.equal(await page.locator('#founders :is(.portrait, canvas, #peter-outline)').count(), 0);
+  assert.equal(await page.locator('#founders img').count(), founders.length);
+  for (const [name, src] of founders) {
+    const person = page.locator('#founders article').filter({hasText:name});
+    const art = person.locator('.founder-art img');
+    assert.equal(await art.getAttribute('src'), src);
+    assert.equal(await art.getAttribute('alt'), '');
+    await art.scrollIntoViewIfNeeded();
+    await art.evaluate(img => img.decode());
+    assert.equal(await art.evaluate(img => img.currentSrc), new URL(src, page.url()).href);
+    assert.ok(await art.isVisible() && await art.evaluate(img => Number(getComputedStyle(img).opacity) > 0), name);
+  }
+}
+
 async function checkRecovery(page) {
   const slide = page.locator('article#recovery[data-render="ready"]');
   await slide.locator('canvas.factory-canvas').waitFor({state:'visible'});
@@ -146,7 +165,6 @@ async function checkRecovery(page) {
     assert.match(await page.locator('#foundation').innerText(), /4\.3×\s*Faster motion than a VLA model/i);
     assert.match(await page.locator('#milestones').innerText(), /One pilot in progress/i);
     assert.match(await page.locator('#revenue').innerText(), /working hours agreed for each robot/i);
-    assert.deepEqual(await page.locator('#founders .portrait img').evaluateAll(imgs => imgs.map(i => i.alt)), ['Peter Nemec', 'Rok Benko']);
     const ids = await page.locator('.slide').evaluateAll(slides => slides.map(s => '#' + s.id));
     assert.deepEqual(await page.locator('#deck-overview a').evaluateAll(links => links.map(a => a.hash)), ids);
     await page.evaluate(() => document.fonts.ready);
@@ -184,6 +202,7 @@ async function checkRecovery(page) {
       assert.ok(fit.overflow <= 4, `Slide ${index + 1} overflows by ${fit.overflow}px`);
       if (ids[index] === '#solution') await checkJobs(page, {animated:true});
       if (ids[index] === '#recovery') await checkRecovery(page);
+      if (ids[index] === '#founders') await checkFounderArt(page);
       await slide.screenshot({path:path.join(artifacts, `slide-${index + 1}.png`)});
     }
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A4 / 04');
@@ -308,6 +327,7 @@ async function checkRecovery(page) {
     await staticPage.goto(url + 'pitch/');
     assert.ok(await staticPage.locator('#vision img[src="/assets/arm-duet.webp"]:visible').count() > 0);
     await checkJobs(staticPage);
+    await checkFounderArt(staticPage);
     await staticPage.close();
 
     const noWebGL = await browser.newPage();

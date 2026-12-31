@@ -20,16 +20,6 @@
   border-top: 1px solid var(--line);
   padding-top:clamp(24px, 2.5vw, 40px);
 }
-.portrait {
-  position:relative;
-  margin:0;
-  aspect-ratio:1;
-  overflow:hidden;
-  border-radius:8px;
-}
-.portrait img { position:absolute; width:100%; height:auto; filter:grayscale(1); }
-.company-people article:first-child img { clip-path:url(#peter-outline); left:2%; }
-.company-people article:last-child img { filter:grayscale(1) contrast(1.13); }
 .founder-role { font:12px/1.5 var(--mono); color:var(--blue); letter-spacing:.06em; text-transform:uppercase; }
 #main .company-people h3 { margin:6px 0 14px; font-size:clamp(28px, 2.4vw, 36px); }
 #founders .company-people p { font-size:16px; }
@@ -64,7 +54,7 @@
 }
 @media (min-width:701px) and (max-width:1070px) {
   .company-people article { grid-template-columns:1fr; align-content:start; }
-  .portrait { width:min(190px,66%); }
+  .founder-art { width:min(190px,66%); }
 }
 @media (max-width:900px) {
   #mission .t-split { gap:38px; }
@@ -76,7 +66,7 @@
 @media (max-width:540px) {
   .company-people article { grid-template-columns:35% 1fr; gap:0 20px; }
   .company-people article > div { display:contents; }
-  .portrait { grid-row:1 / 3; }
+  .founder-art { grid-row:1 / 3; }
   .founder-role { align-self:end; }
   #main .company-people h3 { align-self:start; margin-bottom:0; font-size:clamp(24px,6.8vw,30px); }
   .company-people :is(p,.t-link) { grid-column:1 / -1; justify-self:start; }

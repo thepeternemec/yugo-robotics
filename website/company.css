@@ -18,10 +18,6 @@
 .company-people article>div {display:flex;flex:1;align-items:start;flex-direction:column}
 .founders {border-top:1px solid var(--line);scroll-margin-top:78px}
 .founders>h2 {padding:var(--gutter) var(--gutter) 0}
-.company-people .portrait {position:relative;margin:0;aspect-ratio:1.18;overflow:hidden;border-radius:8px;background:#e1e2e3}
-.company-people img {position:absolute;display:block;width:100%;height:auto;top:-4%;filter:grayscale(1)}
-.company-people article:first-child img {clip-path:url(#peter-outline);left:2%}
-.company-people article:last-child img {filter:grayscale(1) contrast(1.13)}
 .company-people h3 {font-size:clamp(30px,3vw,42px);line-height:1.1;letter-spacing:-.04em;font-weight:610;margin:10px 0 18px}
 .company-people p {margin-bottom:18px}
 .company-people .company-link {margin-top:auto}
@@ -57,8 +53,6 @@ body.company-page main :is(h1,h2,h3) {text-transform:none!important}
 .mission-steps p,.company .company-people p {font-size:clamp(16px,1.25vw,18px)}
 .company .company-people {padding-top:44px}
 .company .company-people article {display:grid;grid-template-columns:minmax(112px,36%) 1fr;gap:22px;align-items:start}
-.company .company-people .portrait {aspect-ratio:1.01}
-.company .company-people img {top:0}
 .company .company-people h3 {font-size:clamp(26px,2.35vw,34px);margin:7px 0 14px}
 .company .company-people p {margin-bottom:10px}
 .company .company-people a {text-underline-offset:3px}
@@ -66,7 +60,6 @@ body.company-page main :is(h1,h2,h3) {text-transform:none!important}
 .company .company-actions h2 {max-width:670px;text-wrap:balance}
 @media(min-width:741px) and (max-width:1050px) {
  .company .company-people article {grid-template-columns:1fr}
- .company .company-people .portrait {width:170px}
 }
 @media(max-width:740px) {
  .company .company-intro {padding-top:104px}
@@ -80,7 +73,6 @@ body.company-page main :is(h1,h2,h3) {text-transform:none!important}
 }
 @media(max-width:450px) {
  .company .company-people article {display:block}
- .company .company-people .portrait {width:120px;margin-bottom:20px}
 }
 @media(prefers-reduced-motion:no-preference) {
  .mission-sweep {animation:signal 5.5s cubic-bezier(.58,.05,.86,.54) infinite}

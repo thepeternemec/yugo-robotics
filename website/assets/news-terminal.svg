@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="240" height="240" shape-rendering="crispEdges">
+  <title>Pixel art of a newsroom terminal</title>
+  <style>
+    @media screen and (prefers-reduced-motion:no-preference) {
+      #updates { animation: receive 2.2s steps(6) 2; }
+      #star { animation: shine 2.2s steps(4) 2; }
+    }
+    @keyframes receive { 0%,15% {transform:translateY(6px)} 65%,100% {transform:translateY(0)} }
+    @keyframes shine { 0%,100% {opacity:1} 40%,55% {opacity:.2} }
+  </style>
+  <path fill="#101c38" d="M6 48h48v6h6v3h6v3h6v4h4v7H29v-3h-6v-2H8v-2H5v-6h5v-4H6z"/>
+  <!-- Coiled lead and mouse -->
+  <path fill="#526ea7" d="M9 42h5v2H9v2H7v6h2v2h5v4h-2v-2H7v-2H5V44h4z"/>
+  <path fill="#435c90" d="M10 58h9v2h2v5H10z"/>
+  <path fill="#a2b9dc" d="M10 58h1v-1h7v1h1v2h2v3h-9v-2h-2z"/>
+  <path fill="#eef6ff" d="M11 57h6v1h2v3h-6v-1h-2z"/>
+  <path fill="#54719e" d="M14 57h1v2h-1z"/>
+  <!-- Case, vents and front bezel -->
+  <path fill="#3f5480" d="M10 10h2V8h43v1h2v2h4v2h4v2h2v39h-2v3H22v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2z"/>
+  <path fill="#8ca7d1" d="M10 10h5v2h4v2h4v39h-3v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2z"/>
+  <path fill="#6682ad" d="M10 11h2v33h2v2h4v2h4v5h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2z"/>
+  <path fill="#293d65" d="M12 16h1v10h-1zm2 1h1v10h-1zm2 1h1v10h-1zm2 1h1v10h-1zM12 35h1v7h-1zm2 1h1v7h-1zm2 1h1v7h-1zm2 1h1v7h-1z"/>
+  <path fill="#d2e4ff" d="M11 9h1V8h43v1h2v1h2v1h2v1h2v1h2v1H23v1h-2v-1h-2v-1h-2v-1h-2v-1h-2v-1h-2z"/>
+  <path fill="#f3f9ff" d="M24 13h41v1h1v1h1v37h-1v2H23v-1h-1V15h1v-1h1z"/>
+  <path fill="#bbcfef" d="M23 16h42v36H23z"/>
+  <path fill="#dbeaff" d="M23 16h42v34H23z"/>
+  <path fill="#859fce" d="M23 53h43v1h-1v1H23z"/>
+  <path fill="#7891be" d="M27 18h34v1h2v23h-2v1H27v-1h-1V19h1z"/>
+  <path fill="#f5faff" d="M27 42h35V20h1v23h-1v1H27z"/>
+  <path fill="#0b1638" d="M29 19h31v1h1v1h1v19h-1v1h-1v1H29v-1h-1v-1h-1V21h1v-1h1z"/>
+  <path fill="#12378b" d="M30 21h29v1h1v17h-1v1H30v-1h-1V22h1z"/>
+  <path fill="#1958d8" d="M31 22h26v1h2v15H30V23h1z"/>
+  <!-- Wireframe globe, news ticker -->
+  <path fill="#4485ff" d="M36 23h6v1h2v2h2v9h-2v2h-2v1h-6v-1h-2v-2h-2v-9h2v-2h2z"/>
+  <path fill="#d9faff" fill-rule="evenodd" d="M36 23h6v1h2v2h2v2h1v5h-1v2h-2v2h-2v1h-6v-1h-2v-2h-2v-2h-1v-5h1v-2h2v-2h2zM36 24v1h-1v2h-2v2h-1v3h1v2h2v2h1v1h6v-1h1v-2h2v-2h1v-3h-1v-2h-2v-2h-1v-1z"/>
+  <path fill="#b9efff" d="M32 30h14v1H32zm2-4h10v1H34zm0 8h10v1H34zm4-10h-1v2h-1v2h-1v5h1v2h1v2h1v-3h-1v-7h1zm2 0h1v2h1v2h1v5h-1v2h-1v2h-1v-3h1v-7h-1z"/>
+  <clipPath id="feed"><path d="M49 24h9v13h-9z"/></clipPath>
+  <g clip-path="url(#feed)">
+    <g id="updates">
+      <path fill="#d9faff" d="M49 18h9v1h-9zm0 3h6v1h-6zm0 3h9v1h-9zm0 3h6v1h-6zm0 3h9v1h-9zm0 3h6v1h-6zm0 3h9v1h-9z"/>
+    </g>
+  </g>
+  <path fill="#6584af" d="M27 46h5v4h-5zm17 0h18v3H44z"/>
+  <path fill="#112444" d="M45 47h16v1H45zm-17 0h3v2h-3z"/>
+  <path fill="#61f7ed" d="M28 47h2v2h-2z"/>
+  <!-- Keyboard -->
+  <path fill="#5771a0" d="M24 58h43v1h2v2h2v2h2v2h2v5H32v-2h-2v-2h-2v-2h-2v-2h-2z"/>
+  <path fill="#daeaff" d="M24 58h43v1h2v2h2v2h2v2h2v2H32v-2h-2v-2h-2v-2h-2v-2h-2z"/>
+  <path fill="#829ac6" d="M28 59h38v1H28zm2 2h38v1H30zm2 2h38v1H32zm3 2h34v1H35z"/>
+  <path fill="#294272" d="M32 59h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zM35 61h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm-22 2h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm-17 2h18v1H41z"/>
+  <path fill="#215aff" d="M64 61h4v2h2v1h-6z"/>
+  <path id="star" fill="#80baff" d="M70 5h1v3h1v1h3v1h-3v1h-1v3h-1v-3h-1v-1h-3V9h3V8h1zM4 28h2v2H4z"/>
+</svg>

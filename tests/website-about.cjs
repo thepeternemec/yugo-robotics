@@ -15,6 +15,30 @@ const server = http.createServer((request, response) => {
   response.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
   fs.createReadStream(file).pipe(response);
 });
+
+async function checkFounders(page) {
+  const founders = [
+    ['Peter Nemec','/assets/news-terminal.svg','https://peternemec.me','https://newsapi.ai'],
+    ['Rok Benko','/assets/robot-gripper.svg','https://www.rokbenko.com','https://github.com/rokbenko/quackd']
+  ];
+  const people = page.locator('#founders article');
+  assert.equal(await people.count(), founders.length);
+  assert.equal(await page.locator('#founders :is(.portrait, canvas, #peter-outline)').count(), 0);
+  assert.equal(await page.locator('#founders img').count(), founders.length);
+  for (const [name, src, profile, work] of founders) {
+    const person = people.filter({hasText:name});
+    assert.equal(await person.count(), 1);
+    const art = person.locator('.founder-art img');
+    assert.equal(await art.getAttribute('src'), src);
+    assert.equal(await art.getAttribute('alt'), '');
+    await art.scrollIntoViewIfNeeded();
+    await art.evaluate(img => img.decode());
+    assert.equal(await art.evaluate(img => img.currentSrc), new URL(src, page.url()).href);
+    assert.ok(await art.isVisible() && await art.evaluate(img => Number(getComputedStyle(img).opacity) > 0), name);
+    for (const href of [profile, work]) assert.ok(await person.locator('a[href^="' + href + '"]').isVisible());
+  }
+}
+
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const url = process.env.SITE_URL || `http://127.0.0.1:${server.address().port}/`;
@@ -40,38 +64,7 @@ const server = http.createServer((request, response) => {
     assert.ok(await mission.locator('a[href="https://github.com/rokbenko/caap"]').isVisible());
     assert.match(await mission.innerText(), /Rok Benko[’']s CaaP/);
     assert.match(await mission.innerText(), /customer interviews/i);
-    const people = page.locator('#founders article');
-    assert.equal(await people.count(), 2);
-    const founders = [
-      ['Peter Nemec','https://peternemec.me','https://newsapi.ai'],
-      ['Rok Benko','https://www.rokbenko.com','https://github.com/rokbenko/quackd']
-    ];
-    const artwork = new Set();
-    for (const [name, profile, work] of founders) {
-      const person = people.filter({hasText:name});
-      assert.equal(await person.count(), 1);
-      const portrait = person.locator('.portrait');
-      await portrait.scrollIntoViewIfNeeded();
-      const photo = portrait.locator('img');
-      await photo.evaluate(img => img.decode());
-      assert.equal(await photo.getAttribute('alt'), name);
-      const canvas = portrait.locator('canvas');
-      await canvas.waitFor({state:'visible'});
-      assert.equal(await canvas.getAttribute('aria-hidden'), 'true');
-      const pixels = await canvas.evaluate(el => {
-        const style = getComputedStyle(el);
-        const {data} = el.getContext('2d').getImageData(0, 0, el.width, el.height);
-        return {
-          pixelated: style.imageRendering === 'pixelated' && el.clientWidth > el.width && Number(style.opacity) > 0,
-          colors: new Set(new Uint32Array(data.buffer)).size,
-          image: el.toDataURL()
-        };
-      });
-      assert.ok(pixels.pixelated && pixels.colors > 1, name + ' has visible pixel artwork');
-      artwork.add(pixels.image);
-      for (const href of [profile, work]) assert.ok(await person.locator('a[href^="' + href + '"]').isVisible());
-    }
-    assert.equal(artwork.size, 2, 'Founder portraits are distinct');
+    await checkFounders(page);
     for (const path of ['/technology','/partners']) {
       assert.ok(await page.locator('main a[href="' + path + '"]').first().isVisible(), path);
     }
@@ -90,13 +83,8 @@ const server = http.createServer((request, response) => {
       .filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length), 0);
     const fallback = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:900}});
     await fallback.goto(about);
-    for (const [name] of founders) {
-      const photo = fallback.locator('#founders .portrait img[alt="' + name + '"]');
-      await photo.scrollIntoViewIfNeeded();
-      await photo.evaluate(img => img.decode());
-      assert.ok(await photo.isVisible() && await photo.evaluate(img => Number(getComputedStyle(img).opacity) > 0), name);
-    }
+    await checkFounders(fallback);
     assert.deepEqual(errors, []);
-    console.log('PASS: About navigation, mission, founders, pixel portraits, no-JS photos, links, contact dialog, responsive layout and reduced motion.');
+    console.log('PASS: About navigation, mission, founder artwork with and without JS, links, contact dialog, responsive layout and reduced motion.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

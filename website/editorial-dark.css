@@ -78,7 +78,6 @@
 /* About */
 #main .stack-lead strong { color: #e3e5e9; font-weight: 450; }
 #mission { background: var(--panel); }
-#main .portrait { background: linear-gradient(140deg, #343941, #16181c); }
 
 /* Shared introduction for About and Partners. */
 .editorial-intro {
