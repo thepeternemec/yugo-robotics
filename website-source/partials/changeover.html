@@ -1,0 +1,58 @@
+          <div class="routing-demo" data-reveal>
+            <div class="routing-request">
+              <div class="routing-label" id="rule-label">Choose an instruction</div>
+              <div class="routing-options" role="group" aria-labelledby="rule-label" hidden>
+                {{sample_rule}}
+                <button type="button" data-rule="start" aria-pressed="false">Inspect the first two in each batch.</button>
+                <button type="button" data-rule="batch" aria-pressed="false">Inspect every fourth batch.</button>
+              </div>
+              <p class="routing-static">“Inspect every fifth part.”</p>
+            </div>
+            <div class="routing-editor">
+              <div class="routing-file">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                route.py
+                <a download="route.py" data-download hidden title="Run the simulation offline with python3 route.py">Download .py <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
+              </div>
+              <pre aria-label="Example Python for Cell 02"><code><span><b>def</b> <i>route</i>(part, batch):</span>
+<span>    arm.<i>pick</i>(part)</span>
+<span data-previous>    if part.number % 10 == 0:</span>
+<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
+<span>    <b>else</b>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
+            </div>
+            <figure class="routing-map" hidden>
+              <div class="routing-bar">
+                <div class="routing-label">Simulation <span> / 350 parts per cell</span></div>
+                <div class="routing-key">
+                  <span>Packing</span>
+                  <span>Inspection</span>
+                </div>
+                <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
+                </button>
+              </div>
+              <div class="compare-cells">
+                <div>
+                  <div class="cell-version">Cell 01 <span>Unchanged</span></div>
+                  <canvas data-reference aria-label="Cell 01 sends every tenth part to inspection" role="img"></canvas>
+                  <div class="cell-count">35 to inspection · 315 to packing</div>
+                </div>
+                <div>
+                  <div class="cell-version">Cell 02 <span data-release>Preview</span></div>
+                  <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part on Cell 02" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
+                  <div class="cell-count"><b data-inspected>70</b> to inspection · <b data-packed>280</b> to packing</div>
+                </div>
+              </div>
+              <figcaption>
+                <span data-route-detail aria-hidden="true"></span>
+                <span>50 batches · 7 parts per column</span>
+              </figcaption>
+              <span data-result aria-live="off"></span>
+            </figure>
+            <div class="release-bar" hidden>
+              <span data-check role="status"></span>
+              <button type="button" data-approve>Apply to Cell 02</button>
+            </div>
+          </div>

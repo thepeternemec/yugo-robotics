@@ -106,11 +106,11 @@ const server = http.createServer((request, response) => {
       assert.equal(await recovery.locator('.recovery-scene ' + selector).count(), 1);
     }
     assert.equal(await view.locator('.policy-file').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(16, 17, 23)');
-    const blocks = page.locator('.software-blocks a');
-    assert.deepEqual(await blocks.evaluateAll(items => items.map(a => a.hash)), ['#runtime', '#boundary', '#deploy']);
-    for (const block of await blocks.all()) {
-      assert.ok(await block.locator('img').evaluate(img => img.complete && img.naturalWidth > 0));
-    }
+    assert.equal(await page.locator('#architecture + #skill-grid + #software + #runtime').count(), 1);
+    assert.deepEqual(await page.locator('#software .software-flow h3').allTextContents(),
+      ['Saved skills','Python program','Controller adapters']);
+    assert.equal(await page.locator('#software .flow-pulse').count(), 3);
+    assert.equal(await architecture.locator('.hero-primary').getAttribute('href'), '#skill-grid');
     assert.match(await architecture.innerText(), /across brands.*entirely on premises/i);
     assert.doesNotMatch(await page.locator('main').textContent(), /assembly|scann|housing|insert|gauge|kitting/i);
     for (const id of ['runtime','architecture','training','foundation','pipeline','boundary','recovery','benchmark','deploy','faq']) {
@@ -277,6 +277,16 @@ const server = http.createServer((request, response) => {
     await decrease.click();
     assert.match(await pixels.getAttribute('aria-valuetext'), /350 → Inspection/);
     await grid.locator('[data-grid-play]').click();
+    const apply = grid.locator('[data-approve]');
+    await apply.click();
+    await increase.click();
+    assert.match(await grid.locator('[data-previous]').innerText(), /% 5 == 0/);
+    await grid.locator('button[data-rule="batch"]').click();
+    assert.equal(await grid.locator('[data-inspected]').textContent(), '84');
+    await apply.click();
+    await apply.click();
+    assert.equal(await grid.locator('[data-inspected]').textContent(), '35');
+    assert.equal(await grid.getAttribute('data-release'), 'original');
 
     const jobs = page.locator('#teach');
     const toggle = jobs.locator('button.job-code');

@@ -59,8 +59,8 @@
     <link rel="stylesheet" href="/landing.css?v=motion-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=forms-1" />
-    <script src="/hero-signal.js?v=precision-5" defer></script>
-    <script src="/technology.js?v=duet-2" defer></script>
+    <script src="/hero-signal.js?v=software-1" defer></script>
+    <script src="/technology.js?v=software-1" defer></script>
     <link rel="stylesheet" href="/studio.css?v=1" />
     <noscript
       ><style>
@@ -109,7 +109,7 @@
     <link rel="stylesheet" href="/recovery.css?v=1" />
     <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
     <script defer src="/jobs.js?v=skills-4"></script>
-    <script defer src="/skill-grid.js?v=rollout-1"></script>
+    <script defer src="/skill-grid.js?v=software-2"></script>
     <link rel="stylesheet" href="/policy.css?v=runtime-1" />
     <link rel="stylesheet" href="/engineering-dark.css?v=runtime-1" />
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
@@ -117,7 +117,8 @@
     <link rel="stylesheet" href="/precision.css?v=wave-2" />
     <link rel="stylesheet" href="/duet-editor.css?v=2" />
     <script defer src="/duet-editor.js?v=1"></script>
-    <link rel="stylesheet" href="/technology-duet.css?v=rollout-1" />
+    <link rel="stylesheet" href="/software.css?v=1" />
+    <link rel="stylesheet" href="/technology-duet.css?v=software-1" />
   </head>
   <body class="landing-page technology-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -150,8 +151,8 @@
       <section id="architecture" class="stack-hero t-frame" aria-labelledby="tech-title">
         <div>
           <p class="t-label"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 6 9-4 9 4-9 4zM1 10l9 4 9-4M1 14l9 4 9-4"/></svg>Technology</p>
-          <h1 id="tech-title">New tasks for<br><em>existing robots.</em></h1>
-          <p class="stack-lead">Describe the task. Yugo turns it into Python that works across brands and runs <strong>entirely on premises.</strong></p>
+          <h1 id="tech-title">Robot skills<br><em>you can edit.</em></h1>
+          <p class="stack-lead">Describe a change in plain language. Yugo’s AI updates the Python behind a saved skill. Reuse it across brands and run it <strong>entirely on premises.</strong></p>
         </div>
         <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-precision data-duet-editor data-render="fallback">
           <div class="studio-signal" aria-hidden="true"></div>
@@ -195,8 +196,151 @@
           <span class="duet-help">Edit the angles (°) or tip gap (mm) to set a pose.</span>
         </fieldset>
         <div class="stack-actions">
-          <a class="button hero-primary" href="#runtime">Explore the code <span aria-hidden="true">↓</span></a>
-          <a class="t-link" href="#benchmark">Motion test <span aria-hidden="true">↘</span></a>
+          <a class="button hero-primary" href="#skill-grid">Try a changeover <span aria-hidden="true">↓</span></a>
+          <a class="t-link" href="#software">Architecture <span aria-hidden="true">↘</span></a>
+        </div>
+      </section>
+
+      <section id="skill-grid" class="t-block t-frame" data-rule="sample" data-changeover aria-labelledby="changeover-title">
+        <div class="t-intro" data-reveal>
+          <div>
+            <p class="t-label">01 / Changeover simulation</p>
+            <h2 id="changeover-title">Change the rule. <em>Keep the skill.</em></h2>
+          </div>
+          <p>Both robots send every tenth part to inspection. Choose a new rule for Cell 02, review the Python and apply it in the simulation. Cell 01 keeps running the original program.</p>
+        </div>
+          <!-- site-changeover:start -->
+          <div class="routing-demo" data-reveal>
+            <div class="routing-request">
+              <div class="routing-label" id="rule-label">Choose an instruction</div>
+              <div class="routing-options" role="group" aria-labelledby="rule-label" hidden>
+                <div class="sample-controls">
+                  <button type="button" data-rule="sample" aria-pressed="true">Inspect every <strong data-ordinal>5th</strong> part.</button>
+                  <button type="button" data-adjust="-1" aria-label="Decrease inspection interval">−</button>
+                  <button type="button" data-adjust="1" aria-label="Increase inspection interval">+</button>
+                </div>
+                <button type="button" data-rule="start" aria-pressed="false">Inspect the first two in each batch.</button>
+                <button type="button" data-rule="batch" aria-pressed="false">Inspect every fourth batch.</button>
+              </div>
+              <p class="routing-static">“Inspect every fifth part.”</p>
+            </div>
+            <div class="routing-editor">
+              <div class="routing-file">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                route.py
+                <a download="route.py" data-download hidden title="Run the simulation offline with python3 route.py">Download .py <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
+              </div>
+              <pre aria-label="Example Python for Cell 02"><code><span><b>def</b> <i>route</i>(part, batch):</span>
+<span>    arm.<i>pick</i>(part)</span>
+<span data-previous>    if part.number % 10 == 0:</span>
+<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
+<span>    <b>else</b>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
+            </div>
+            <figure class="routing-map" hidden>
+              <div class="routing-bar">
+                <div class="routing-label">Simulation <span> / 350 parts per cell</span></div>
+                <div class="routing-key">
+                  <span>Packing</span>
+                  <span>Inspection</span>
+                </div>
+                <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
+                </button>
+              </div>
+              <div class="compare-cells">
+                <div>
+                  <div class="cell-version">Cell 01 <span>Unchanged</span></div>
+                  <canvas data-reference aria-label="Cell 01 sends every tenth part to inspection" role="img"></canvas>
+                  <div class="cell-count">35 to inspection · 315 to packing</div>
+                </div>
+                <div>
+                  <div class="cell-version">Cell 02 <span data-release>Preview</span></div>
+                  <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part on Cell 02" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
+                  <div class="cell-count"><b data-inspected>70</b> to inspection · <b data-packed>280</b> to packing</div>
+                </div>
+              </div>
+              <figcaption>
+                <span data-route-detail aria-hidden="true"></span>
+                <span>50 batches · 7 parts per column</span>
+              </figcaption>
+              <span data-result aria-live="off"></span>
+            </figure>
+            <div class="release-bar" hidden>
+              <span data-check role="status"></span>
+              <button type="button" data-approve>Apply to Cell 02</button>
+            </div>
+          </div>
+          <!-- site-changeover:end -->
+      </section>
+
+      <section id="software" class="t-block t-frame" aria-labelledby="software-title">
+        <div class="t-intro" data-reveal>
+          <div>
+            <p class="t-label">02 / Software architecture</p>
+            <h2 id="software-title">One skill. <em>Different robots.</em></h2>
+          </div>
+          <p>The routing rule can move between robots. Each robot still needs its own grip, reach and tool settings. Yugo separates that hardware setup from the Python that decides where each part goes.</p>
+        </div>
+          <!-- site-software-flow:start -->
+          <div class="software-flow" data-reveal>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <defs>
+                  <path id="skill-wave" pathLength="300" d="M0 64h25c21 0 22-38 39-38s18 75 37 75c21 0 24-84 47-84s24 94 44 94 17-70 36-70 11 23 43 23h29"/>
+                </defs>
+                <g stroke="#497df4" stroke-dasharray="2 3" stroke-width="2.6">
+                  <use href="#skill-wave" transform="translate(0 26) scale(1 .60)" opacity=".72"/>
+                  <use href="#skill-wave" transform="translate(0 13) scale(1 .80)"/>
+                  <use href="#skill-wave" stroke="#b6ceff"/>
+                  <use href="#skill-wave" transform="translate(0 44) scale(1 .30)" opacity=".7"/>
+                  <use href="#skill-wave" transform="translate(0 78) scale(1 -.22)" opacity=".4"/>
+                </g>
+                <use class="flow-pulse" href="#skill-wave" stroke="#fff" stroke-width="3"/>
+              </svg>
+              <h3>Saved skills</h3>
+              <p>Engineers teach a motion once. Yugo keeps the steps and the limits that matter for the next job.</p>
+            </article>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <path d="M0 64h40M258 64h42" stroke="#829acc" stroke-dasharray="2 3"/>
+                <g stroke-width="5" stroke-dasharray="5 2">
+                  <path stroke="#b19afb" d="M55 19h33M76 53h18M76 87h26"/>
+                  <path stroke="#6995ff" d="M97 19h68M76 36h103M97 70h40M97 104h47"/>
+                  <path stroke="#96b9ff" d="M174 19h40M188 36h26M104 53h53M166 53h47"/>
+                  <path stroke="#89e8cd" d="M146 70h99M153 104h63"/>
+                </g>
+                <path class="flow-pulse" d="M0 64h36v-45h195v34H76v17h185v-6h39" stroke="#d8eaff" stroke-width="2" pathLength="300"/>
+              </svg>
+              <h3>Python program</h3>
+              <p>AI turns an instruction into Python that calls those skills. Your team can inspect the changes, test them and approve a version.</p>
+            </article>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <defs>
+                  <path id="adapter-branch" d="M0 64h30c38 0 39-31 81-31h166"/>
+                  <pattern id="adapter-stream" width="14" height="14" patternUnits="userSpaceOnUse">
+                    <path fill="#6194fa" d="M0 0h5v5H0zM7 7h5v5H7z"/>
+                    <path fill="#adc8ff" d="M7 0h5v5H7z"/>
+                  </pattern>
+                </defs>
+                <g stroke="#719eff" stroke-width="2" stroke-dasharray="2 3">
+                  <use href="#adapter-branch"/><use href="#adapter-branch" transform="translate(0 128) scale(1 -1)"/>
+                </g>
+                <path fill="#090d15" d="M112 10h170v108H112z"/>
+                <path fill="url(#adapter-stream)" d="M112 21h49v26h-49zM168 21h21v26h-21zM196 21h77v26h-77zM112 84h77v26h-77zM196 84h42v26h-42zM245 84h28v26h-28z"/>
+                <path stroke="#92f5de" stroke-dasharray="5 2" stroke-width="5" d="M196 30h68M112 94h61M245 101h26"/>
+                <path class="flow-pulse" d="M0 64h30c38 0 39-31 81-31h166" stroke="#daeaff" stroke-width="2" pathLength="300"/>
+              </svg>
+              <h3>Controller adapters</h3>
+              <p>Each adapter translates the skill into commands for a compatible robot. Its controller executes the motion locally.</p>
+            </article>
+          </div>
+          <!-- site-software-flow:end -->
+        <div class="software-links">
+          <a href="#runtime">Explore the code <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Read the proposed test protocol <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -204,7 +348,7 @@
         <div class="t-frame">
           <div class="t-intro" data-reveal>
             <div>
-              <p class="t-label">01 / Python policy</p>
+              <p class="t-label">03 / Python policy</p>
               <h2 id="skill-title">From instruction <em>to Python.</em></h2>
             </div>
             <p>Each skill has a built-in check. <span class="example-hint">Select a command in the code to see what happens when the check passes or fails.</span></p>
@@ -278,49 +422,6 @@ target = line_b.controller
               </div>
             </div>
           </div>
-          <div class="routing-example" data-reveal>
-            <div id="skill-grid" class="interval-lab" data-rule="sample" role="group" aria-label="Interactive Python inspection example">
-              <div class="routing-demo">
-                <div class="interval-command">
-                  <span>Inspect every <strong data-ordinal>5th</strong> part.</span>
-                  <div class="routing-options" role="group" aria-label="Change the sampling interval" hidden>
-                    <button type="button" data-adjust="-1" aria-label="Decrease inspection interval">−</button>
-                    <button type="button" data-adjust="1" aria-label="Increase inspection interval">+</button>
-                  </div>
-                </div>
-                <div class="routing-editor">
-                  <div class="routing-file">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
-                    inspect.py <span>Example Python</span>
-                  </div>
-                  <pre aria-label="Illustrative Python routing program"><code><span><b>def</b> <i>route</i>(part):</span>
-<span>    arm.<i>pick</i>(part)</span>
-<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
-<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
-<span>    <b>else</b>:</span>
-<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
-                </div>
-                <figure class="routing-map" hidden>
-                  <div class="routing-bar">
-                    <div class="routing-label">Simulated run</div>
-                    <div class="routing-key">
-                      <span>Packing <b data-packed>280</b></span>
-                      <span>Inspection <b data-inspected>70</b></span>
-                    </div>
-                    <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
-                      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
-                    </button>
-                  </div>
-                  <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
-                  <figcaption>
-                    <span>50 batches · 7 parts per column</span>
-                    <span data-route-detail aria-hidden="true"></span>
-                  </figcaption>
-                  <span data-result aria-live="off"></span>
-                </figure>
-              </div>
-            </div>
-          </div>
           <p class="model-credit">3D simulations · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
         </div>
       </section>
@@ -328,7 +429,7 @@ target = line_b.controller
       <section id="teach" class="t-block" aria-labelledby="teach-title">
         <div class="job-stage t-frame">
           <div class="job-copy section-heading">
-            <span class="section-index t-label">02 / Tool control</span>
+            <span class="section-index t-label">04 / Tool control</span>
             <h2 id="teach-title">Teach it to
               <em class="job-verbs">
                 <span class="job-verb" data-job="weld">weld.</span>
@@ -398,44 +499,9 @@ target = line_b.controller
 
       <section id="pipeline" class="t-block t-frame t-split" aria-labelledby="network-title">
         <div id="boundary" data-reveal>
-          <p class="t-label">03 / Local runtime</p>
+          <p class="t-label">05 / Local runtime</p>
           <h2 id="network-title">Every run stays <em>on premises.</em></h2>
           <p>Yugo generates and tests Python on your network. Your robot runs the approved program without a cloud connection.</p>
-          <div class="stack-art software-blocks" role="group" aria-label="Explore Yugo’s three software building blocks">
-          <svg class="motion-field" viewBox="0 0 1000 800" aria-hidden="true" focusable="false">
-            <defs>
-              <!-- Map the existing white studio lighting to graphite and ice blue. -->
-              <filter id="stack-metal" color-interpolation-filters="sRGB">
-                <feComponentTransfer>
-                  <feFuncR type="table" tableValues="0 .01 .02 .03 .04 .05 .07 .12 .25 .54 .92"/>
-                  <feFuncG type="table" tableValues="0 .01 .02 .03 .05 .06 .09 .16 .32 .65 .96"/>
-                  <feFuncB type="table" tableValues="0 .02 .04 .06 .08 .1 .14 .26 .51 .88 1"/>
-                </feComponentTransfer>
-              </filter>
-            </defs>
-          </svg>
-          <a class="block-policy" href="#runtime">
-            <img src="/assets/block-policy.webp?v=white-1" width="1350" height="1350" decoding="async" alt="">
-            <svg viewBox="0 0 720 600" aria-hidden="true">
-              <path d="M506 106 535 65H546"/><circle cx="506" cy="106" r="5"/>
-            </svg>
-            <span>Python policy</span>
-          </a>
-          <a class="block-runtime" href="#boundary">
-            <img src="/assets/block-runtime.webp?v=white-1" width="1350" height="1350" alt="">
-            <svg viewBox="0 0 720 600" aria-hidden="true">
-              <path d="M228 183 190 104H181"/><circle cx="228" cy="183" r="5"/>
-            </svg>
-            <span>Local runtime</span>
-          </a>
-          <a class="block-controller" href="#deploy">
-            <img src="/assets/block-controller.webp?v=white-1" width="1350" height="1350" alt="">
-            <svg viewBox="0 0 720 600" aria-hidden="true">
-              <path d="M486 469 535 540H546"/><circle cx="486" cy="469" r="5"/>
-            </svg>
-            <span>Controllers</span>
-          </a>
-        </div>
         </div>
         <ol class="t-steps" id="deploy">
           <li data-reveal>
@@ -460,7 +526,7 @@ target = line_b.controller
         <div class="t-frame">
           <div class="t-intro" data-reveal>
             <div>
-              <p class="t-label">04 / Failure recovery research</p>
+              <p class="t-label">06 / Failure recovery research</p>
               <h2 id="recovery-title">When should a robot <em>try again?</em></h2>
             </div>
             <p>A pin stops short. Did the socket move, or is something in the way? We’re exploring how robots can recover from unfamiliar failures without a separate program for each one.</p>
@@ -536,7 +602,7 @@ target = line_b.controller
       <section id="benchmark" class="t-block t-speed" aria-labelledby="motion-title">
         <div class="t-frame t-split">
           <div data-reveal>
-            <p class="t-label">05 / Motion test</p>
+            <p class="t-label">07 / Motion test</p>
             <h2 id="motion-title"><span>4.3×</span> faster robot motion.</h2>
             <p>On one simulated task, Yugo’s Python policy ran the motion 4.3 times as fast as a vision-language-action (VLA) model. The program can call the controller directly without waiting for a model to predict each move.</p>
           </div>

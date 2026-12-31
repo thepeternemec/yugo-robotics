@@ -9,8 +9,13 @@
 
   const batches = 50, rows = 7, total = batches * rows;
   const batchOf = n => Math.ceil(n / rows);
+  // Capture the interval for each revision so later edits can't change a running rule.
+  const every = interval => ({
+    expression: 'part.number % ' + interval + ' == 0',
+    inspect: n => n % interval === 0
+  });
   const rules = {
-    sample: { expression: 'part.number % 5 == 0', inspect: n => n % 5 === 0 },
+    sample: every(5),
     start: { expression: 'part.position <= 2', inspect: n => (n-1) % rows < 2 },
     batch: { expression: 'batch.number % 4 == 0', inspect: n => batchOf(n) % 4 === 0 }
   };
@@ -56,17 +61,16 @@
   const partMs = 920;
   const running = () => visible && !document.hidden && !paused && !reduced.matches;
 
-  // The homepage compares two simulated cells. Technology and pitch share
-  // the single-cell grid, with no release controls or Python export.
+  // The reference cell never changes. Only Cell 02 accepts a simulated release.
   const reference = section.querySelector('[data-reference]');
   const approve = section.querySelector('[data-approve]');
-  const baseline = { expression: 'part.number % 10 == 0', inspect: n => n % 10 === 0 };
+  const baseline = every(10);
   let deployed = baseline;
   let proposal;
 
   function updateRelease(rule) {
     proposal = rule;
-    const pending = deployed !== rule;
+    const pending = deployed.expression !== rule.expression;
     const restored = !pending && deployed === baseline;
     const previous = section.querySelector('[data-previous]');
     previous.textContent = '    if ' + deployed.expression + ':';
@@ -121,12 +125,12 @@ if __name__ == "__main__":
 
   approve?.addEventListener('click', () => {
     firstPart = Math.max(0, lastPart);
-    if (proposal !== deployed) {
+    if (proposal.expression !== deployed.expression) {
       deployed = proposal;
       updateRelease(deployed);
       elapsed = 0;
     } else if (deployed === baseline) {
-      choose(0);
+      choose(interval === 10 ? 1 : 0);
     } else {
       deployed = baseline;
       choose(-1);
@@ -170,12 +174,10 @@ if __name__ == "__main__":
 
   function choose(index) {
     const button = buttons[index];
-    const key = ordinal ? 'sample' : button?.dataset.rule || 'original';
+    const key = button?.dataset.rule || 'original';
     section.dataset.rule = key;
     for (const item of buttons) item.setAttribute('aria-pressed',String(item === button));
-    const rule = ordinal
-      ? { expression: 'part.number % ' + interval + ' == 0', inspect: n => n % interval === 0 }
-      : key === 'original' ? baseline : rules[key];
+    const rule = key === 'original' ? baseline : rules[key];
     condition.textContent = rule.expression;
     const result = section.querySelector('[data-result]');
     result.setAttribute('aria-live', active ? 'polite' : 'off');
@@ -185,7 +187,7 @@ if __name__ == "__main__":
     const count = active.filter(Boolean).length;
     section.querySelector('[data-inspected]').textContent = count;
     section.querySelector('[data-packed]').textContent = total-count;
-    const request = ordinal ? 'Inspect every ' + ordinal.textContent + ' part.' : button?.textContent || 'Inspect every tenth part.';
+    const request = button?.textContent || 'Inspect every tenth part.';
     result.textContent = request + ' ' + count +
       ' parts go to inspection and ' + (total-count) + ' to packing.';
     lastPart = -1;
@@ -269,6 +271,10 @@ if __name__ == "__main__":
       const next = interval + Number(control.dataset.adjust);
       control.setAttribute('aria-disabled', String(next < 2 || next > 20));
     }
+    rules.sample = every(interval);
+    buttons[0].querySelectorAll('rect').forEach((square, i) => {
+      square.setAttribute('opacity', rules.sample.inspect(i + 1) ? 1 : .26);
+    });
     ordinal.textContent = interval + (interval === 2 ? 'nd' : interval === 3 ? 'rd' : 'th');
     firstPart = Math.max(0, lastPart);
     choose(0);

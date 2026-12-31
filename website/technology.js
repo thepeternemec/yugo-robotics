@@ -1,18 +1,6 @@
 // Keep existing links to the old interactive section useful.
 if (location.hash === '#sketch') location.replace('#recovery');
 
-// Animate the stack only while it is visible.
-(() => {
-  if (!('IntersectionObserver' in window)) return;
-  const observer = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting, intersectionRatio} of entries) {
-      if (!isIntersecting) target.classList.remove('in-view');
-      else if (intersectionRatio >= .2) target.classList.add('in-view');
-    }
-  }, {threshold: [0, .2]});
-  document.querySelectorAll('.software-blocks').forEach(el => observer.observe(el));
-})();
-
 // Each scene loads on approach. Only the renderer and decoded YAM meshes are shared.
 (() => {
   if (!('IntersectionObserver' in window)) return;

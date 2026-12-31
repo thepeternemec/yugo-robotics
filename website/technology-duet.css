@@ -108,33 +108,47 @@
   background: transparent;
 }
 .duet-heading button:hover { color: #fff; }
-.routing-example { margin-top: clamp(24px, 3.2vw, 46px); }
-@media (min-width: 901px) {
-  .routing-example .interval-lab .routing-demo {
-    display: grid;
-    grid-template-columns: .92fr 1.08fr;
-    align-items: stretch;
-    gap: 0;
-  }
-  .routing-example .interval-command { grid-column: 1 / -1; }
-  .routing-example .routing-map {
-    border-left: 1px solid var(--rule);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .routing-example .routing-map[hidden] { display: none; }
+/* Inspect a change before exploring individual skill checks. */
+#main :is(#software, #skill-grid) .t-intro { margin-bottom: clamp(22px, 3vw, 38px); }
+#main :is(#software, #skill-grid) h2 em { display: block; color: #90b0ff; }
+#main #software, #main #skill-grid { --soft: #a5a9b2; --rule: #242a35; }
+.sample-controls {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 44px 44px;
+  align-items: center;
+  gap: 4px;
+}
+#skill-grid .sample-controls [data-rule] { display: block; }
+#skill-grid .sample-controls [data-rule] svg { display: inline-block; vertical-align: middle; margin-right: 16px; }
+#skill-grid .sample-controls strong { color: #9abaff; font-weight: 500; }
+#skill-grid .sample-controls [data-adjust] {
+  border: 1px solid #2e3746;
+  min-height: 44px;
+  font: 400 20px/1 var(--sans);
+  justify-content: center;
+  padding: 0;
+}
+#skill-grid .sample-controls [data-adjust]:hover { color: #f0f5ff; background: #192434; }
+#skill-grid .sample-controls [aria-disabled=true] { opacity: .42; cursor: default; }
+@media (max-width: 900px) {
+  #skill-grid .routing-options { grid-template-columns: 1fr; }
+  #skill-grid .sample-controls [data-rule] svg { margin-right: 10px; }
+  #skill-grid .sample-controls [data-rule] { padding-inline: 8px; }
+}
+@media (max-width: 370px) {
+  #skill-grid .sample-controls [data-rule] svg { display: none; }
 }
 @media (max-width: 900px) {
   #main #architecture {
     grid-template-columns: minmax(0,1fr);
-    grid-template-areas: "intro" "scene" "editor" "links";
+    grid-template-areas: "intro" "links" "scene" "editor";
     gap: 20px;
     padding-block: 36px;
   }
   #architecture .hero-cell { width: min(94%, 560px); margin: 16px auto 0; }
   #architecture .duet-editor { width: min(100%, 470px); margin: 0 auto; }
   #architecture .stack-actions { margin-top: 0; }
+  #main #architecture .hero-cell { margin-top: 16px; }
   #architecture .duet-playback { bottom: 0; }
 }
 @media (max-width: 600px) {

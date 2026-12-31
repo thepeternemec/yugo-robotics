@@ -9,6 +9,7 @@ mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--dialog-only", dest="only", action="store_const", const="dialog", help="Refresh both inquiry forms on all public pages")
 mode.add_argument("--fleet-only", dest="only", action="store_const", const="fleet", help="Refresh only the three rollout simulations")
 mode.add_argument("--footer-only", dest="only", action="store_const", const="footer", help="Refresh only the footer on all public pages")
+mode.add_argument("--software-only", dest="only", action="store_const", const="software", help="Refresh the shared changeover and software architecture")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 parts = root / "website-source" / "partials"
@@ -17,6 +18,8 @@ components = {
     "footer": (parts / "footer.html").read_text().strip(),
     "dialog": (parts / "deployment-dialog.html").read_text().strip(),
     "fleet": (parts / "fleet-preview.html").read_text().strip(),
+    "software-flow": (parts / "software-flow.html").read_text().rstrip(),
+    "changeover": (parts / "changeover.html").read_text().rstrip(),
 }
 primary = ("index.html", "technology.html")
 secondary = ("about.html", "partners.html", "benchmarks.html", "blog.html", "blog/adaptive-arms.html")
@@ -30,9 +33,21 @@ def render_component(html, name, content, route):
         hint = ("Tell us about your team, the robot you use and the next task you want to teach it."
                 if partner else "Have a question or a project in mind?")
         content = content.replace("{{contact_title}}", title).replace("{{contact_hint}}", hint)
+    if name == "changeover":
+        sample = '<button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>'
+        if route == "technology.html":
+            sample = """<div class="sample-controls">
+                  <button type="button" data-rule="sample" aria-pressed="true">Inspect every <strong data-ordinal>5th</strong> part.</button>
+                  <button type="button" data-adjust="-1" aria-label="Decrease inspection interval">−</button>
+                  <button type="button" data-adjust="1" aria-label="Increase inspection interval">+</button>
+                </div>"""
+        content = content.replace("{{sample_rule}}", sample)
     block = f"<!-- site-{name}:start -->\n{content}\n<!-- site-{name}:end -->"
 
     def replace(match):
+        # Preserve whitespace inside the Python example's <pre>.
+        if name in ("software-flow", "changeover"):
+            return f"{match[1]}<!-- site-{name}:start -->\n{content}\n{match[1]}<!-- site-{name}:end -->"
         if name == "fleet":
             return "\n".join(match[1] + line for line in block.splitlines())
         return match[1] + block
@@ -45,12 +60,16 @@ def render_component(html, name, content, route):
 
 for route in (*primary, *secondary, "pitch/index.html"):
     if route == "pitch/index.html":
-        names = ("fleet",)
+        names = ("fleet", "changeover", "software-flow")
     elif route in secondary:
         names = ("footer", "dialog")
     else:
         names = tuple(components)
-    if args.only:
+    if args.only == "software":
+        if route in secondary:
+            continue
+        names = ("changeover", "software-flow")
+    elif args.only:
         if args.only not in names:
             continue
         names = (args.only,)

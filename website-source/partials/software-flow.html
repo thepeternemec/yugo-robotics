@@ -1,0 +1,53 @@
+          <div class="software-flow" data-reveal>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <defs>
+                  <path id="skill-wave" pathLength="300" d="M0 64h25c21 0 22-38 39-38s18 75 37 75c21 0 24-84 47-84s24 94 44 94 17-70 36-70 11 23 43 23h29"/>
+                </defs>
+                <g stroke="#497df4" stroke-dasharray="2 3" stroke-width="2.6">
+                  <use href="#skill-wave" transform="translate(0 26) scale(1 .60)" opacity=".72"/>
+                  <use href="#skill-wave" transform="translate(0 13) scale(1 .80)"/>
+                  <use href="#skill-wave" stroke="#b6ceff"/>
+                  <use href="#skill-wave" transform="translate(0 44) scale(1 .30)" opacity=".7"/>
+                  <use href="#skill-wave" transform="translate(0 78) scale(1 -.22)" opacity=".4"/>
+                </g>
+                <use class="flow-pulse" href="#skill-wave" stroke="#fff" stroke-width="3"/>
+              </svg>
+              <h3>Saved skills</h3>
+              <p>Engineers teach a motion once. Yugo keeps the steps and the limits that matter for the next job.</p>
+            </article>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <path d="M0 64h40M258 64h42" stroke="#829acc" stroke-dasharray="2 3"/>
+                <g stroke-width="5" stroke-dasharray="5 2">
+                  <path stroke="#b19afb" d="M55 19h33M76 53h18M76 87h26"/>
+                  <path stroke="#6995ff" d="M97 19h68M76 36h103M97 70h40M97 104h47"/>
+                  <path stroke="#96b9ff" d="M174 19h40M188 36h26M104 53h53M166 53h47"/>
+                  <path stroke="#89e8cd" d="M146 70h99M153 104h63"/>
+                </g>
+                <path class="flow-pulse" d="M0 64h36v-45h195v34H76v17h185v-6h39" stroke="#d8eaff" stroke-width="2" pathLength="300"/>
+              </svg>
+              <h3>Python program</h3>
+              <p>AI turns an instruction into Python that calls those skills. Your team can inspect the changes, test them and approve a version.</p>
+            </article>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <defs>
+                  <path id="adapter-branch" d="M0 64h30c38 0 39-31 81-31h166"/>
+                  <pattern id="adapter-stream" width="14" height="14" patternUnits="userSpaceOnUse">
+                    <path fill="#6194fa" d="M0 0h5v5H0zM7 7h5v5H7z"/>
+                    <path fill="#adc8ff" d="M7 0h5v5H7z"/>
+                  </pattern>
+                </defs>
+                <g stroke="#719eff" stroke-width="2" stroke-dasharray="2 3">
+                  <use href="#adapter-branch"/><use href="#adapter-branch" transform="translate(0 128) scale(1 -1)"/>
+                </g>
+                <path fill="#090d15" d="M112 10h170v108H112z"/>
+                <path fill="url(#adapter-stream)" d="M112 21h49v26h-49zM168 21h21v26h-21zM196 21h77v26h-77zM112 84h77v26h-77zM196 84h42v26h-42zM245 84h28v26h-28z"/>
+                <path stroke="#92f5de" stroke-dasharray="5 2" stroke-width="5" d="M196 30h68M112 94h61M245 101h26"/>
+                <path class="flow-pulse" d="M0 64h30c38 0 39-31 81-31h166" stroke="#daeaff" stroke-width="2" pathLength="300"/>
+              </svg>
+              <h3>Controller adapters</h3>
+              <p>Each adapter translates the skill into commands for a compatible robot. Its controller executes the motion locally.</p>
+            </article>
+          </div>

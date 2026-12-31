@@ -125,9 +125,10 @@ async function checkRecovery(page) {
     page.on('request', request => requests.push(request.url()));
     await page.goto(url + 'pitch/');
     await page.waitForSelector('#vision .factory-scene[data-duet][data-precision][data-render="ready"]', {timeout:30000});
-    const mainSlides = ['vision','problem','solution','product','recovery','performance','milestones','market','revenue','founders','next'];
+    const mainSlides = ['vision','problem','approach','performance','solution','recovery','milestones','market','revenue','founders','next'];
     const mainCount = mainSlides.length;
     assert.equal(await page.locator('.slide.appendix').count(), 4);
+    assert.equal(await page.locator('#presentation > .slide').count(), mainCount + 4, 'Keep slides as siblings');
     assert.deepEqual(await page.locator('.slide:not(.appendix)').evaluateAll(slides => slides.map(s => s.id)), mainSlides);
     assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 11');
@@ -227,7 +228,10 @@ async function checkRecovery(page) {
     await page.locator('#presentation').focus();
     assert.equal(await page.locator('.slide:has-text("AMP1")').count(), 1);
     assert.match(await page.locator('#foundation').innerText(), /AMP1/);
-    assert.match(await page.locator('#performance').innerText(), /GPT-6\.3 Astra.*Python/);
+    assert.deepEqual(await page.locator('#approach .software-flow h3').allTextContents(),
+      ['Saved skills','Python program','Controller adapters']);
+    assert.equal(await page.locator('#approach + #performance + #solution').count(), 1);
+    assert.match(await page.locator('#foundation').textContent(), /GPT-6\.3 Astra/);
     assert.match(await page.locator('#revenue').innerText(), /Proposed business model/i);
     assert.match(await page.locator('#foundation').innerText(), /Founder-reported.*simulated task/i);
     assert.match(await page.locator('#foundation').innerText(), /4\.3×\s*Faster motion than a VLA model/i);
@@ -279,6 +283,12 @@ async function checkRecovery(page) {
         await grid.press('End');
         assert.equal(await grid.getAttribute('aria-valuenow'), '350');
         assert.equal(await slide.getAttribute('id'), 'performance');
+        const apply = slide.locator('[data-approve]');
+        await apply.click();
+        assert.equal(await slide.locator('#skill-grid').getAttribute('data-release'), 'applied');
+        assert.equal(await slide.locator('[data-download]').getAttribute('download'), 'route.py');
+        await apply.click();
+        assert.equal(await slide.locator('[data-inspected]').textContent(), '35');
         await slide.locator('button[data-rule="sample"]').click();
       }
       if (ids[index] === '#revenue') {
@@ -303,7 +313,7 @@ async function checkRecovery(page) {
     await page.locator('.overview-toggle').click();
     assert.equal(await page.locator('#deck-overview').isVisible(), true);
     await page.locator('#deck-overview a[href="#product"]').click();
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), '04 / 11');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A2 / 04');
     assert.equal(await page.locator('#deck-overview').isVisible(), false);
     await page.locator('.notes-toggle').click();
     assert.ok((await page.locator('#notes-content').innerText()).length > 20);
@@ -339,8 +349,7 @@ async function checkRecovery(page) {
     await page.waitForFunction(() => document.querySelector('#vision .scene-play').disabled);
     assert.equal(await studio.evaluate(el => el.factorySnapshot().running), false);
     assert.equal(await studio.getAttribute('data-phase'), 'sweep');
-    await page.keyboard.press('ArrowRight');
-    await page.keyboard.press('ArrowRight');
+    for (let i=0; i<ids.indexOf('#solution'); i++) await page.keyboard.press('ArrowRight');
     await checkJobs(page);
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.locator('#solution .job-photos canvas').waitFor({state:'visible'});
@@ -424,7 +433,11 @@ async function checkRecovery(page) {
     const clipped = await page.locator('.slide').evaluateAll(slides =>
       slides.filter(el => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1).map(el => el.id));
     assert.deepEqual(clipped, [], 'No print clipping in the wide layout');
-    assert.equal(await page.locator('.studio-still:visible').count(), 2);
+    assert.equal(await page.locator('#vision .studio-still:visible').count(), 1);
+    assert.ok(await page.locator('#product .studio-still').isHidden());
+    assert.equal(await page.locator('#approach .software-flow svg:visible').count(), 3);
+    assert.equal(await page.locator('#performance .compare-cells canvas:visible').count(), 2);
+    assert.ok(await page.locator('#performance .release-bar').isHidden());
     assert.ok(await page.locator('#solution .job-photos canvas').isHidden());
     assert.ok(await page.locator('#solution .job-playback').isHidden());
     assert.ok(await page.locator('#solution .job-frame img:visible').count() > 0);
