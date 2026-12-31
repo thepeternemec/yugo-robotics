@@ -204,8 +204,9 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.equal(await page.locator('[data-hero-rotator]').count(), 1);
     async function checkHeroCopy() {
       const readText = async selector => (await page.locator(selector).innerText()).replace(/\s+/g, ' ').trim();
-      assert.match(await readText('h1'), /^Yugo makes industrial robots easy to reprogram\.$/i);
+      assert.match(await readText('h1'), /^Make small orders worth taking\.$/i);
       const product = await readText('.hero-composio .hero-product');
+      assert.match(product, /switch jobs faster.*industrial robots/i);
       assert.match(product, /\bacross robot brands\b/i);
       assert.match(product, /\bentirely on premises\b/i);
     }
@@ -347,7 +348,10 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
       await page.keyboard.press('Escape');
     }
     await page.setViewportSize(originalSize);
-    assert.equal(await page.locator('.light-sections > #skill-grid:first-child + #cell + #platform').count(), 1);
+    assert.equal(await page.locator('.light-sections > #business-case:first-child + #skill-grid + #cell + #platform').count(), 1);
+    assert.ok(await page.locator('.rail-links a[href="#business-case"]').isVisible());
+    assert.match(await page.locator('#business-case').innerText(),/engineering time[\s\S]*downtime[\s\S]*quality[\s\S]*subscription/i);
+    assert.match(await page.locator('#questions').textContent(),/setup fee[\s\S]*subscription per robot/i);
     await checkSkillGrid(page);
     assert.equal(requests.filter(request => new URL(request).pathname === '/assets/yam-v1.bin').length, 1, 'Only load the hero robot model once');
 
@@ -474,6 +478,10 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
       await page.setViewportSize({width,height:1000});
       await page.waitForTimeout(120);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
+      const bars = await page.locator('.case-bar').evaluateAll(rows => rows.map(row =>
+        ['::before','::after'].map(pseudo => parseFloat(getComputedStyle(row,pseudo).width))));
+      assert.equal(bars[0][0], bars[1][0], 'Both orders have the same setup time');
+      assert.ok(bars[1][0] > 0 && bars[0][1] > bars[1][1], 'Only production time differs');
       await checkSkillStudy(page);
       const tabs = await page.locator('[data-step]').evaluateAll(items =>
         items.map(tab => ({top: tab.offsetTop, fits: tab.scrollWidth <= tab.clientWidth && tab.clientHeight >= 44}))
