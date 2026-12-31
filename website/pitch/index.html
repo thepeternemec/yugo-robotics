@@ -26,7 +26,8 @@
     <link rel="stylesheet" href="/recovery.css?v=1" />
     <link rel="stylesheet" href="/skill-grid.css?v=3" />
     <link rel="stylesheet" href="/founders.css?v=1" />
-    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=precision-4" />
+    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=ask-1" />
+    <script defer src="/story.js?v=wordmark-2"></script>
     <script defer src="/skill-grid.js?v=3"></script>
     <link rel="stylesheet" href="/halftone.css?v=duet-2" />
     <script defer src="/hero-signal.js?v=precision-4"></script>
@@ -526,20 +527,23 @@ with cell.run(plan) as run:
     </div>
       </article>
 
-      <article class="slide tech-hero" id="next" data-page="11" aria-label="Slide 11 of 11: The ask" hidden>
-        <div class="tech-hero-inner">
+      <article class="slide" id="next" data-page="11" aria-label="Slide 11 of 11: The ask" hidden>
+        <div class="ask-layout">
           <div class="tech-copy">
             <p class="tech-label">The ask</p>
             <h2>We’re raising a <em>pre-seed round.</em></h2>
-            <p class="tech-lead">We’re looking for investors to back on-site trials and introduce us to European automotive plants.</p>
+            <p class="tech-lead">Help fund on-site trials and introduce us to European automotive plants.</p>
             <a class="contact" href="mailto:contact@yugorobotics.com?subject=Yugo%20Robotics%20pre-seed%20round">contact@yugorobotics.com <span aria-hidden="true">↗</span></a>
           </div>
+          <div class="ask-signature" aria-hidden="true">
+            <canvas id="halftone" width="600" height="100"></canvas>
+            <span>Yugo Robotics</span>
+          </div>
           <div class="round-plan">
-            <h3>Milestones for this round</h3>
-            <ol>
-              <li><strong>Prove local execution</strong>Run a physical arm with the internet disconnected.</li>
-              <li><strong>Measure time saved</strong>Compare hours to approve a second task with and without Yugo.</li>
-              <li><strong>Win the first subscription</strong>Convert a successful trial into a paid deployment.</li>
+            <ol aria-label="Milestones for this round">
+              <li><strong>Prove offline operation</strong><span>Run a factory robot without internet access.</span></li>
+              <li><strong>Measure time saved</strong><span>Compare engineering hours for a second task with and without Yugo.</span></li>
+              <li><strong>Win the first subscription</strong><span>Turn a trial into a paid deployment.</span></li>
             </ol>
           </div>
         </div>

@@ -91,7 +91,7 @@
   const mask = document.createElement('canvas');
   const ink = mask.getContext('2d', { willReadFrequently: true });
   if (!ink || !dots) return;
-  const wordmark = document.querySelector('.footer-lead .brand').textContent.trim();
+  const wordmark = document.querySelector('.footer-lead .brand, .pitch-header .brand').textContent.trim();
   const cycleMs = 5300, sweepMs = cycleMs * .76;
   let w = 0, h = 0, visible = false, frame = 0, rest = 0, start = 0, last = 0;
   function paint(time = 0) {

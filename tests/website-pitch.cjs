@@ -332,6 +332,17 @@ async function checkRecovery(page) {
     assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'milestones');
     await page.keyboard.press('End');
     assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'next');
+    assert.ok(await page.locator('#next h2').isVisible());
+    const lettering = page.locator('#next canvas#halftone');
+    await lettering.waitFor({state:'visible'});
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('#next canvas#halftone');
+      if (!canvas.width || !canvas.height) return false;
+      const sample = document.createElement('canvas').getContext('2d');
+      sample.drawImage(canvas, 0, 0, 96, 48);
+      const pixels = sample.getImageData(0, 0, 96, 48).data;
+      return pixels.some((channel, i) => Math.abs(channel - pixels[i % 4]) > 8);
+    }, null, {timeout:5000});
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'next');
     await page.getByRole('button', {name:'Appendix'}).click();
@@ -367,6 +378,15 @@ async function checkRecovery(page) {
       for (let n=0; n<ids.length; n++) {
         if (n) await advance(n);
         const fit = await page.locator('.slide:not([hidden])').evaluate(el => el.scrollWidth - el.clientWidth);
+        if (ids[n] === '#next') {
+          const contact = page.locator('#next .contact');
+          await contact.scrollIntoViewIfNeeded();
+          assert.ok(await contact.evaluate(el => {
+            const link = el.getBoundingClientRect(), slide = el.closest('.slide').getBoundingClientRect();
+            return link.width > 0 && link.left >= slide.left - 1 && link.right <= slide.right + 1 &&
+              link.top >= slide.top - 1 && link.bottom <= slide.bottom + 1 && el.scrollWidth <= el.clientWidth + 1;
+          }), `Closing contact fits at ${width}px`);
+        }
         if (width === 390 && n < mainCount) {
           await page.waitForTimeout(420);
           await page.screenshot({path:path.join(artifacts, 'mobile-' + (n+1) + '.png')});
@@ -392,6 +412,7 @@ async function checkRecovery(page) {
     assert.ok(await page.locator('#solution .job-playback').isHidden());
     assert.ok(await page.locator('#solution .job-frame img:visible').count() > 0);
     assert.ok(await page.locator('#next .round-plan').isVisible());
+    assert.ok(await lettering.isHidden());
     assert.ok(await page.locator('.path-study svg').evaluate(svg => svg.clientHeight > 160));
     const pdf = await page.pdf({preferCSSPageSize:true, printBackground:true, path:path.join(artifacts,'pitch.pdf')});
     assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, mainCount);
@@ -399,6 +420,7 @@ async function checkRecovery(page) {
 
     const staticPage = await browser.newPage({javaScriptEnabled:false});
     await staticPage.goto(url + 'pitch/');
+    assert.ok(await staticPage.locator('#next canvas#halftone').isHidden());
     assert.ok(await staticPage.locator('#vision img[src^="/assets/precision-duet.webp"]:visible').count() > 0);
     await checkJobs(staticPage);
     await checkFounderArt(staticPage);
