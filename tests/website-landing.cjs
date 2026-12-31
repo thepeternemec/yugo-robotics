@@ -280,14 +280,16 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
       await page.getByRole('button', { name: 'Next step', exact: true }).click();
       assert.equal(await activeStep(page), step, 'Mobile step navigation');
     }
-    const dots = await page.locator('#halftone').evaluate(canvas => {
+    // The footer is rasterized lazily, once its canvas enters the viewport.
+    const wordmark = page.locator('#halftone');
+    await wordmark.scrollIntoViewIfNeeded();
+    await page.waitForFunction(canvas => {
       const ctx = canvas.getContext('2d');
       const data = ctx.getImageData(0,0,canvas.width,canvas.height).data;
       let count = 0;
-      for (let i=3; i<data.length; i+=4) if (data[i]) count++;
-      return count;
-    });
-    assert.ok(dots > 100, 'The footer should contain a visible halftone wordmark');
+      for (let i=3; i<data.length; i+=4) if (data[i] && ++count > 100) return true;
+      return false;
+    }, await wordmark.elementHandle(), {timeout: 4000});
 
     await page.setViewportSize({width:390,height:900});
     await page.locator('.menu-toggle').click();

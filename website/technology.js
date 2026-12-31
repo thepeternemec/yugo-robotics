@@ -19,7 +19,7 @@ if (location.hash === '#sketch') location.replace('#recovery');
   let factory;
   async function loadFactory() {
     const [{initializeFactory, decodeModels}, response] = await Promise.all([
-      import('./factory-3d.js?v=adaptive-1'),
+      import('./factory-3d.js?v=duet-2'),
       fetch('/assets/yam-v1.bin')
     ]);
     if (!response.ok) throw Error('Missing YAM model');

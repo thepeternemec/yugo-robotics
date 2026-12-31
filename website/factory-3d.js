@@ -1,5 +1,6 @@
 /* Yugo robot motion studies. I2RT YAM v1 model © I2RT Robotics, MIT license in assets/yam-license.txt. Geometry and timing are illustrative, not robot telemetry. */
 import * as THREE from './assets/three.module.min.js';
+import { solveJoints, startPhase, cycleMs } from './duet-score.js';
 import { halftone } from './halftone.js';
 
 // Let secondary pitch studies reuse the decoded arm meshes.
@@ -9,7 +10,7 @@ if (host) {
   try {
     const [response, duet] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-duet') ? import('./duet.js?v=2') : null
+      host.hasAttribute('data-duet') ? import('./duet.js?v=3') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
     studioModels = initializeFactory(host, {buffer: await response.arrayBuffer(), duet});
@@ -62,10 +63,10 @@ function metalFinish(materials, pitch, strength) {
         #include <colorspace_fragment>
         vec3 metal = gl_FragColor.rgb;
         float light = dot(metal, vec3(.2126, .7152, .0722));
-        vec3 dots = halftone(gl_FragCoord.xy / dotPitch, light);
+        vec3 dots = halftone(gl_FragCoord.xy / dotPitch, min(1., .055 + light * 1.14));
         // Preserve the grippers in the centre and the brightest metal edges.
-        float coverage = mix(.38, 1., smoothstep(1., 4.1, length(vViewPosition.xy)));
-        coverage *= 1. - .6 * smoothstep(.5, .95, light);
+        float coverage = mix(.64, 1., smoothstep(.8, 3.6, length(vViewPosition.xy)));
+        coverage *= 1. - .34 * smoothstep(.56, .98, light);
         gl_FragColor.rgb = mix(metal, dots, coverage * dotStrength);
       `);
     };
@@ -172,7 +173,7 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   const graphite=material('#2c3037',.54,.285), carbon=material('#17191e',.32,.34);
   const plate=material('#989fa7',.65,.48);
   if (darkStage) {
-    metalFinish([graphite, carbon, plate], renderer.getPixelRatio() * (compact ? 2.85 : 3.65), studioFinish ? .32 : .36);
+    metalFinish([graphite, carbon, plate], renderer.getPixelRatio() * (compact ? 3.2 : 3.9), .66);
   }
   const indicator=new THREE.MeshBasicMaterial({color:'#3a7eff'});
   const cube=new THREE.BoxGeometry(),round=new THREE.CylinderGeometry(1,1,1,24);
@@ -201,15 +202,12 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
       const x=[0,0,.2,-2.44,.01,.01+pivot,1.106,1.106,1.106][i];
       return mesh(parent,geometry[i],i===2||i===3?graphite:carbon,-x,i<2?0:i<4?-1.135:-1.735);
     });
-    const l=2.64,m=Math.hypot(2.45,.6),bias=Math.atan2(.6,2.45);
-    function solve(r,h,pitch,open) {
-      const a=Math.acos(THREE.MathUtils.clamp((r*r+h*h-l*l-m*m)/(2*l*m),-1,1));
-      const b=Math.atan2(h,r)+Math.atan2(m*Math.sin(a),l+m*Math.cos(a));
-      shoulder.rotation.z=b-pi;
-      elbow.rotation.z=pi-a-bias;
-      wrist.rotation.z=pitch-b+a+bias;
-      parts[7].position.z=-.24-.154*open;
-      parts[8].position.z=-parts[7].position.z;
+    function setJoints(upper,lower,tilt,gap) {
+      shoulder.rotation.z=upper;
+      elbow.rotation.z=lower;
+      wrist.rotation.z=tilt;
+      parts[7].position.z=-gap;
+      parts[8].position.z=gap;
     }
     // The vertical tool pose also clears any wrist bank from the duet.
     let tool, toolLength=2.436;
@@ -217,19 +215,13 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
       const dx=p.x-root.position.x,dz=p.z-root.position.z;
       yaw.rotation.y=-Math.atan2(dz,dx);
       swivel.rotation.y=0;
-      solve(Math.hypot(dx,dz)-.2,p.y+toolLength-1.135,-pi/2,open);
+      solveJoints(Math.hypot(dx,dz)-.2,p.y+toolLength-1.135,-pi/2,open,setJoints);
       hand.rotation.x=yaw.rotation.y+(tool?.visible ? 0 : (side>0?pi:0)+pi/2-roll);
     };
-    // A tilted wrist has both a sideways offset and a shorter forward
-    // projection. Solve back from the fingertips, then articulate the elbow.
     const tipDistance=2.565;
-    pose.dance=(x,y,z,pitch,bank,roll,open)=>{
-      const dx=x-root.position.x,dz=z-root.position.z;
-      const offset=-(tipDistance-pivot)*Math.sin(bank);
-      const reach=pivot+(tipDistance-pivot)*Math.cos(bank);
-      const radial=Math.sqrt(dx*dx+dz*dz-offset*offset);
-      yaw.rotation.y=Math.atan2(offset,radial)-Math.atan2(dz,dx);
-      solve(radial-.2-reach*Math.cos(pitch),y-1.135-reach*Math.sin(pitch),pitch,open);
+    pose.dance=(turn,r,h,pitch,bank,roll,open)=>{
+      yaw.rotation.y=turn;
+      solveJoints(r,h,pitch,open,setJoints);
       swivel.rotation.y=bank;
       hand.rotation.x=roll;
     };
@@ -334,8 +326,8 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
     target.y = showDuet ? 2.45 : 2.02;
     home.elevation = showDuet ? .24 : .3;
     if (atHome) elevation = home.elevation;
-    start = showDuet ? .258 : .335;
-    duration = showDuet ? 8550 : 4200;
+    start = showDuet ? startPhase : .335;
+    duration = showDuet ? cycleMs : 4200;
     study = showDuet ? dance : mirror;
   }
   function drawPose(t) {
@@ -384,9 +376,14 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   const pauseIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h3v12H7zm7 0h3v12h-3z"/></svg>';
   function render() {if(!lost&&!disposed){cameraPose();renderer.render(scene,camera);}}
   function running() {return visible&&!paused&&!lesson?.held&&!document.hidden&&!motionReduced&&!printing&&!lost&&!disposed;}
+  // An absolute deadline keeps uneven mobile vsync intervals from
+  // repeatedly skipping an extra frame at 30 Hz.
+  const interval=1000/(compact ? 30 : 60);
+  let nextDraw=0;
   function tick(time) {
     request=0;if(!running())return;
-    if(last && time-last < 1000/(compact ? 30 : 60) - 1){request=requestAnimationFrame(tick);return;}
+    if(last && time<nextDraw-1){request=requestAnimationFrame(tick);return;}
+    nextDraw=last ? Math.max(nextDraw+interval,time+interval*.6) : time+interval;
     if(last)elapsed+=Math.min(time-last,80);last=time;
     drawPose((start+elapsed/duration)%1);
     if (lesson?.held) { sync(); return; }

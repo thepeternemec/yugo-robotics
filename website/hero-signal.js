@@ -31,18 +31,25 @@ window.yugoScenes = (() => {
   async function loadCover() {
     if (!poster || lite) return;
     // Safari doesn't expose Network Information. Let the poster paint first
-    // and keep it when even that small image takes several seconds.
+    // and switch to the point model if the image takes several seconds.
     if (!poster.complete) await new Promise(resolve => {
-      poster.addEventListener('load', resolve, {once:true});
-      poster.addEventListener('error', resolve, {once:true});
+      const timer = setTimeout(finish,2400);
+      function finish() {
+        clearTimeout(timer);
+        poster.removeEventListener('load',finish);
+        poster.removeEventListener('error',finish);
+        resolve();
+      }
+      poster.addEventListener('load',finish);
+      poster.addEventListener('error',finish);
     });
     const timing = performance.getEntriesByName(poster.currentSrc).pop();
-    if (timing?.duration > 2400 || !scenes.canRender(host.querySelector('canvas'))) {
+    if (!poster.complete || timing?.duration > 2400 || !scenes.canRender(host.querySelector('canvas'))) {
       lite = true;
       return;
     }
     await new Promise(requestAnimationFrame);
-    return import('./factory-3d.js?v=adaptive-1');
+    return import('./factory-3d.js?v=duet-2');
   }
   // Recovery reuses the cover's decoded geometry and stays readable if it failed.
   scenes.recovery = async host => {
@@ -59,6 +66,31 @@ window.yugoScenes = (() => {
     }
   };
   scenes.cover = loadCover().catch(() => undefined);
+  // Embedded browsers keep their WebGL guard. Only load the small point
+  // renderer if the cover is actually on screen and motion is welcome.
+  if (poster && host.hasAttribute('data-duet') && window.DOMMatrix && window.IntersectionObserver) {
+    scenes.cover.then(factory => {
+      if (factory?.studioModels) return;
+      lite = true;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let visible = false;
+      const near = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        start();
+      });
+      function start() {
+        if (!visible || reduced.matches || document.hidden) return;
+        near.disconnect();
+        reduced.removeEventListener('change',start);
+        document.removeEventListener('visibilitychange',start);
+        import('./duet-pixels.js').then(m => m.playPixels(host,reduced))
+          .catch(() => { /* Keep the accessible poster on a failed download. */ });
+      }
+      reduced.addEventListener('change',start);
+      document.addEventListener('visibilitychange',start);
+      near.observe(host);
+    });
+  }
   return scenes;
 })();
 
@@ -95,7 +127,7 @@ window.yugoScenes = (() => {
 // Generate the linework once. The browser only moves the finished layers.
 (() => {
   const field = document.querySelector('.motion-field');
-  if (!field || window.yugoScenes.lite) return;
+  if (!field) return;
   const ns = field.namespaceURI;
   const appendSvg = (parent, tag, attributes) => {
     const node = document.createElementNS(ns, tag);
@@ -109,7 +141,7 @@ window.yugoScenes = (() => {
   });
   for (let layer = 0; layer < 3; layer++) {
     const group = appendSvg(field, 'g', {fill:'none', stroke:'url(#signal)'});
-    const count = window.yugoScenes.compact ? 16 : 40;
+    const count = window.yugoScenes.lite ? 8 : window.yugoScenes.compact ? 16 : 40;
     for (let i=0; i<=count; i++) {
       const t = (i/count + layer) / 3;
       const weight = Math.sin(i / count * Math.PI);

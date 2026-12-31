@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const { chromium, webkit } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const root = path.resolve(__dirname, '../website');
 const mime = {'.webp':'image/webp','.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
 const server = http.createServer((request, response) => {
@@ -23,16 +23,31 @@ const server = http.createServer((request, response) => {
 });
 
 const scenarios = [
-  {name:'Twitter on iPhone', userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Twitter for iPhone'},
+  {name:'Twitter on iPhone', checkControls:true, userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Twitter for iPhone'},
   {name:'Android X WebView', userAgent:'Mozilla/5.0 (Linux; Android 15; Pixel 8; wv) AppleWebKit/537.36 Mobile Safari/537.36'},
   {name:'Save-Data', connection:{saveData:true, effectiveType:'4g'}},
   {name:'3G', connection:{effectiveType:'3g'}},
   {name:'2G', connection:{saveData:false, effectiveType:'2g'}},
-  {name:'WebGL unavailable', noWebGL:true}
+  {name:'WebGL unavailable', noWebGL:true},
+  {name:'Reduced motion without WebGL', noWebGL:true, reducedMotion:'reduce'}
 ];
 
-async function checkFallback(browser, url, {name, userAgent, connection, noWebGL}) {
-  const page = await browser.newPage({viewport:{width:390,height:844}, isMobile:true, hasTouch:true, userAgent});
+// Compare the rendered frames in the browser so large image strings stay local.
+async function checkMotion(pixels, expected, message) {
+  const changed = await pixels.evaluate(async (canvas, expected) => {
+    const first = canvas.toDataURL();
+    const deadline = performance.now() + (expected ? 4000 : 450);
+    do {
+      await new Promise(resolve => setTimeout(resolve, 80));
+      if (canvas.toDataURL() !== first) return true;
+    } while (performance.now() < deadline);
+    return false;
+  }, expected);
+  assert.equal(changed, expected, message);
+}
+
+async function checkFallback(browser, url, {name, userAgent, connection, noWebGL, checkControls, reducedMotion='no-preference'}) {
+  const page = await browser.newPage({viewport:{width:390,height:844}, isMobile:true, hasTouch:true, userAgent, reducedMotion});
   page.setDefaultTimeout(8000);
   const errors = [], downloads = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -51,7 +66,10 @@ async function checkFallback(browser, url, {name, userAgent, connection, noWebGL
     }
   }, {connection, noWebGL});
   await page.goto(url, {waitUntil:'domcontentloaded', timeout:30000});
-  const poster = page.locator('.hero-cell[data-render="fallback"] .factory-fallback');
+  const hero = page.locator('.hero-cell[data-render="fallback"]');
+  const poster = hero.locator('.factory-fallback');
+  const pixels = hero.locator('canvas.duet-pixels');
+  const play = hero.locator('.scene-play');
   await poster.waitFor({state:'visible'});
   await poster.evaluate(img => img.decode());
   assert.ok(await page.locator('h1').isVisible(), name);
@@ -63,6 +81,23 @@ async function checkFallback(browser, url, {name, userAgent, connection, noWebGL
   await menu.tap();
   assert.ok(await page.locator('#main-nav a[href="/technology"]').isVisible(), name);
   await menu.tap();
+  await hero.scrollIntoViewIfNeeded();
+  assert.ok(await hero.locator('.factory-canvas').isHidden(), name);
+  if (reducedMotion === 'reduce') {
+    assert.ok(await poster.isVisible(), name);
+    assert.ok(await pixels.isHidden(), name);
+    assert.ok(await play.isDisabled(), name);
+  } else {
+    await pixels.waitFor({state:'visible'});
+    assert.ok(await play.isVisible() && await play.isEnabled(), name);
+    await checkMotion(pixels, true, name + ' should animate');
+    if (checkControls) {
+      await play.tap();
+      await checkMotion(pixels, false, name + ' should pause');
+      await play.tap();
+      await checkMotion(pixels, true, name + ' should resume');
+    }
+  }
   const paint = page.getByRole('radio', {name:'Paint a body panel'});
   await paint.evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
   await paint.tap();
@@ -75,6 +110,12 @@ async function checkFallback(browser, url, {name, userAgent, connection, noWebGL
   await page.locator('#recovery').scrollIntoViewIfNeeded();
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   assert.equal(await page.locator('#recovery[data-render="fallback"] .recovery-fallback dd:visible').count(), 3, name);
+  if (checkControls) {
+    assert.ok(await hero.evaluate(el => el.getBoundingClientRect().bottom <= 0), name);
+    await checkMotion(pixels, false, name + ' should stop offscreen');
+    await hero.scrollIntoViewIfNeeded();
+    await checkMotion(pixels, true, name + ' should restart on return');
+  }
   assert.deepEqual(downloads, [], name + ' should skip 3D modules');
   assert.deepEqual(errors, [], name + ' should have no errors');
   await page.close();
@@ -83,10 +124,10 @@ async function checkFallback(browser, url, {name, userAgent, connection, noWebGL
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const url = process.env.SITE_URL || `http://127.0.0.1:${server.address().port}/`;
-  const browser = await chromium.launch({headless:true, ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})});
+  const browser = process.env.WK ? await webkit.launch() : await chromium.launch({headless:true, ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})});
   try {
     for (const scenario of scenarios) await checkFallback(browser, url, scenario);
     if (!process.env.SITE_URL) await checkFallback(browser, url + '?slow-poster', {name:'Slow poster', connection:{}});
-    console.log('PASS: homepage poster, navigation, Paint and recovery without 3D downloads in constrained browsers.');
+    console.log('PASS: pixel animation, controls, offscreen suspension, reduced-motion poster, navigation, Paint and recovery without 3D downloads.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

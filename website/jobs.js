@@ -67,9 +67,16 @@
     schedule();
   }
   const sizes = new ResizeObserver(measure);
+  let inView = false;
+  const visibility = new IntersectionObserver(entries => {
+    inView = entries[entries.length - 1].isIntersecting;
+    if (!inView) manual = false;
+    sync();
+  });
   function sync() {
+    // Keep the sticky track's height stable, but only measure it while on screen.
     section.toggleAttribute('data-scroll', motion.matches);
-    if (motion.matches) {
+    if (motion.matches && inView) {
       window.addEventListener('scroll', schedule, {passive:true});
       sizes.observe(section);
       sizes.observe(stage);
@@ -83,4 +90,5 @@
   }
   motion.addEventListener('change', sync);
   sync();
+  visibility.observe(section);
 })();

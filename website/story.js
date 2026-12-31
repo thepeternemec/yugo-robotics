@@ -92,15 +92,13 @@
   const ink = mask.getContext('2d', { willReadFrequently: true });
   if (!ink || !dots) return;
   const wordmark = document.querySelector('.footer-lead .brand').textContent.trim();
-  let w = 0, h = 0, visible = false, frame = 0, start = 0, last = 0;
+  const cycleMs = 5300, sweepMs = cycleMs * .76;
+  let w = 0, h = 0, visible = false, frame = 0, rest = 0, start = 0, last = 0;
   function paint(time = 0) {
     ctx.clearRect(0, 0, w, h);
     ctx.drawImage(base, 0, 0, w, h);
     if (!time || reduced.matches || printing.matches) return;
-    const cycle = ((time - start) % 5300) / 5300;
-    // Exponential ease-in carries a broad highlight across the dots, then rests.
-    if (cycle > .76) return;
-    const t = cycle / .76;
+    const t = (time - start) / sweepMs;
     const eased = (Math.pow(2, 5 * t) - 1) / 31;
     const center = (-.24 + 1.55 * eased) * w;
     const band = w * .17;
@@ -116,12 +114,21 @@
     ctx.globalCompositeOperation = 'source-over';
   }
   function tick(time) {
+    // Leave the cached wordmark untouched between sweeps.
+    if (time - start >= sweepMs) {
+      paint();
+      rest = setTimeout(sync, Math.max(0, cycleMs - (time - start)));
+      return;
+    }
     if (time - last >= 32) { paint(time); last = time; }
     frame = requestAnimationFrame(tick);
   }
-  function sync() {
+  function stop() {
     cancelAnimationFrame(frame);
-    frame = 0;
+    clearTimeout(rest);
+  }
+  function sync() {
+    stop();
     if (visible && !document.hidden && !reduced.matches && !printing.matches) {
       start = performance.now();
       last = 0;
@@ -173,7 +180,7 @@
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
   printing.addEventListener('change', sync);
-  window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); }, {once:true});
+  window.addEventListener('pagehide', stop);
   window.addEventListener('pageshow', sync);
 })();
 
@@ -200,10 +207,11 @@
   }
   const observer = new IntersectionObserver(entries => {
     let order = 0;
-    entries.forEach(({target, isIntersecting}) => {
+    entries.forEach(({target, isIntersecting, boundingClientRect}) => {
       if (!isIntersecting) return;
       observer.unobserve(target);
-      if (reduced.matches) return;
+      // An anchor jump or a fast swipe may already have brought this into view.
+      if (reduced.matches || boundingClientRect.top < innerHeight * .8 || target.matches(':focus-within')) return;
       if (target.hasAttribute('data-reveal')) {
         // Stagger only items that came into view together.
         reveal(target, Math.min(75 * order++, 225), 20);
@@ -222,25 +230,18 @@
         return;
       }
       const nodes = items.length ? [...items] : [target];
-      nodes.forEach((node, i) => {
-        const animation = node.animate([
-          {opacity:0, transform:'translateY(38px) scale(.985)'},
-          {opacity:1, transform:'translateY(0) scale(1)'}
-        ], {duration:900, delay:Math.min(i * 80, 240), easing:'cubic-bezier(.16,1,.3,1)'});
-        active.add(animation);
-        animation.finished.then(() => active.delete(animation), () => active.delete(animation));
-      });
+      nodes.forEach((node, i) => reveal(node, Math.min(i * 75, 225), 20));
     });
-  }, {threshold:.06, rootMargin:'0px 0px -24px 0px'});
+  }, {rootMargin:'0px 0px 24px 0px'});
   const sections = new Set([
-    ...document.querySelectorAll('main .light-sections > section'),
+    ...document.querySelectorAll('main .light-sections > section:not(#teach)'),
     ...document.querySelectorAll('main > section:not(.hero)')
   ]);
   sections.forEach(section => {
     // Reveal independent columns as they enter, including when stacked on mobile.
-    const parts = section.querySelectorAll('[data-reveal]');
+    const parts = section.querySelectorAll('[data-reveal], .b-copy');
     for (const part of parts.length ? parts : [section]) {
-      if (part.getBoundingClientRect().top > innerHeight * .9) observer.observe(part);
+      if (part.getBoundingClientRect().top >= innerHeight) observer.observe(part);
     }
   });
   reduced.addEventListener('change', () => {

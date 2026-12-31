@@ -150,8 +150,25 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
       assert.equal(await fallback.locator('.hero-cell').getAttribute('data-render'),'fallback');
       assert.equal(await fallback.locator('.hero .factory-fallback').evaluate(el=>el.complete&&el.naturalWidth>0),true);
       assert.equal(await fallback.locator('.hero .factory-canvas').evaluate(el=>getComputedStyle(el).visibility),'hidden');
-      assert.equal(await fallback.locator('.hero .factory-scene .scene-play').isDisabled(),true);
-      await fallback.screenshot({path:path.join(artifacts,`factory-${mode}.png`)});await fallbackContext.close();
+      const play=fallback.locator('.hero .factory-scene .scene-play');
+      const pixels=fallback.locator('.hero-cell[data-render="fallback"] canvas.duet-pixels');
+      if(mode==='no-js') {
+        assert.equal(await play.isDisabled(),true);
+      } else {
+        await pixels.waitFor({state:'visible', timeout:8000});
+        assert.ok(await play.isVisible() && await play.isEnabled(),mode);
+        const first=await pixels.evaluate(canvas=>canvas.toDataURL());
+        await fallback.waitForFunction(frame=>document.querySelector('.hero canvas.duet-pixels').toDataURL()!==frame,
+          first,{polling:100,timeout:4000});
+      }
+      await fallback.screenshot({path:path.join(artifacts,`factory-${mode}.png`)});
+      if(mode!=='no-js') {
+        await fallback.emulateMedia({reducedMotion:'reduce'});
+        await fallback.locator('.hero .factory-scene .scene-play:disabled').waitFor({state:'attached',timeout:4000});
+        await pixels.waitFor({state:'hidden',timeout:4000});
+        assert.ok(await fallback.locator('.hero .factory-fallback').isVisible(),mode);
+      }
+      await fallbackContext.close();
     }
     const mobileContext=await browser.newContext({viewport:{width:390,height:1000},deviceScaleFactor:2,isMobile:true,hasTouch:true});
     const mobile=await mobileContext.newPage();mobile.on('pageerror',error=>errors.push(error.message));

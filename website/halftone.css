@@ -90,3 +90,45 @@
     -webkit-text-fill-color: currentColor;
   }
 }
+
+/* The loading and low-power views keep the same fine raster as the
+   live stage. It sits on the artwork alone, never the text or play button. */
+@media screen {
+  .hero-cell .factory-fallback,
+  .studio-still, .job-frame > img, .duet-pixels {
+    --dot-step: 3.9px;
+    mask-image: radial-gradient(circle,#000 22%,transparent 56%), linear-gradient(#0008,#0008);
+    mask-size: var(--dot-step) var(--dot-step), 100% 100%;
+  }
+  .duet-pixels {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .duet-pixels[hidden] { display: none; }
+  .hero-cell.has-pixels .factory-fallback { opacity: 0; animation: none; }
+}
+@media (pointer:coarse), (max-width:600px) {
+  .hero-cell .factory-fallback, .studio-still, .job-frame > img, .duet-pixels { --dot-step: 3.2px; }
+}
+@media print { .duet-pixels { display: none; } }
+
+
+/* A small patch of the same blue raster identifies sections across the site. */
+@media screen and (forced-colors:none) {
+  :is(.section-index, .t-label:not(:has(svg)), .journal-meta > span:first-child,
+      .pitch-page .tech-label)::before {
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: 18px;
+    height: 12px;
+    vertical-align: -.07em;
+    background: linear-gradient(90deg, #5686ff, #99c1ff);
+    mask: radial-gradient(circle, #000 1.15px, transparent 1.38px) 0 0 / 4px 4px;
+  }
+  :is(.section-index,.journal-meta > span:first-child)::before { margin-right: 10px; }
+}
