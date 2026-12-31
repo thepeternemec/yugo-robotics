@@ -1,3 +1,4 @@
+import { seat, half, assemblyPose } from './job-paths.js';
 import * as T from './assets/three.module.min.js';
 import { turned } from './job-studio.js';
 
@@ -28,7 +29,6 @@ export function createAssembly({scene, camera, mesh, cylinder, metal, wrist}) {
     parent.add(instances);
   }
   const tau = Math.PI*2;
-  const seat = -151, half = 25, fitted = seat + half;
   const motor = new T.Group();
   scene.add(motor);
   cylinder(motor,graphite,321,-444,-315);
@@ -131,22 +131,15 @@ export function createAssembly({scene, camera, mesh, cylinder, metal, wrist}) {
     block(jaw,polished,29,8,55,98,107,0,1.5);
     fingers.push(jaw);
   }
-  const step = T.MathUtils.smootherstep;
-  const approach = 92, clearance = 450, pitch = 795;
   return time => {
-    const t = time % 5.3;
-    const down = approach + (fitted-approach)*step(t,.12,1.64);
-    const open = step(t,1.81,2.25) - step(t,3.46,3.82);
-    const retract = step(t,2.34,3.42);
-    const arrive = step(t,4.23,5.3);
-    const index = step(t,3.33,4.53);
-    tool.position.y = down + (clearance-fitted)*retract - (clearance-approach)*arrive;
-    fingers[0].position.x = -28*open;
-    fingers[1].position.x = 28*open;
-    motor.position.x = -pitch*index;
-    next.position.x = pitch*(1-index);
-    next.visible = index > 0;
-    motor.visible = index < 1;
+    const {t, down, spread, height, motorX, nextX} = assemblyPose(time);
+    tool.position.y = height;
+    fingers[0].position.x = -spread;
+    fingers[1].position.x = spread;
+    motor.position.x = motorX;
+    next.position.x = nextX;
+    next.visible = motorX < 0;
+    motor.visible = nextX > 0;
     // Leave the fitted bearing on the departing motor. The next one enters
     // already held by the gripper from above the frame.
     if (t < 4.53) bearing.position.set(motor.position.x,down,0);

@@ -1,11 +1,7 @@
 import * as T from './assets/three.module.min.js';
 import { turned } from './job-studio.js';
 
-// Surface of a pressed wing. The crown and rolled wheel opening follow
-// different radii so a strip light wraps across both changes of curvature.
-function crown(x) {
-  return -77 - .00036 * (x - 295) ** 2;
-}
+import { crown, sprayX } from './job-paths.js';
 
 function fender(scene, mesh, pass) {
   const panel = new T.PlaneGeometry(1, 1, 88, 52);
@@ -175,7 +171,7 @@ export function createPaint(studio) {
   return seconds => {
     time.value = seconds;
     const phase = seconds * 1.21;
-    const x = -103 + Math.sin(phase)*120;
+    const x = sprayX(seconds);
     // Keep a fixed stand-off while following the curved metal.
     normal.set(.52 - x*.00032, .82, -.55).normalize();
     side.set(normal.y, -normal.x, 0).normalize();

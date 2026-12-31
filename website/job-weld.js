@@ -1,12 +1,6 @@
 import * as T from './assets/three.module.min.js';
 
-// The two perpendicular tubes meet along this saddle. The bead, arc, torch
-// and particle sources all use the same surface intersection.
-const rootX = -176, axisY = -204, mainR = 128, branchR = 113;
-function seam(a, v) {
-  const h = branchR * Math.cos(a);
-  return v.set(rootX + Math.sqrt(mainR * mainR - h * h), axisY + h, branchR * Math.sin(a));
-}
+import { rootX, axisY, mainR, branchR, seam, weldAngle } from './job-paths.js';
 
 export function createWeld({scene, camera, mesh, metal, wrist}) {
   camera.position.set(-530, 610, 1800);
@@ -50,7 +44,7 @@ export function createWeld({scene, camera, mesh, metal, wrist}) {
     mesh(scene, g, main ? returnSteel : steel, rootX, axisY, 0);
   }
 
-  const joint = new T.CatmullRomCurve3(Array.from({length: 81}, (_,i) => seam(-.6 + i*.035, new T.Vector3())));
+  const joint = new T.CatmullRomCurve3(Array.from({length: 81}, (_,i) => new T.Vector3(...seam(-.6 + i*.035))));
   mesh(scene, new T.TubeGeometry(joint, 96, 9.5, 10), metal(0x413837,.52));
   const bead = new T.TubeGeometry(joint, 360, 10, 14);
   const pos = bead.attributes.position;
@@ -139,8 +133,8 @@ export function createWeld({scene, camera, mesh, metal, wrist}) {
   scene.add(sparks);
   const direction = new T.Vector3();
   return time => {
-    const angle = .62 + .525 * Math.cos(time * 1.08 + .85);
-    seam(angle, torch.position);
+    const angle = weldAngle(time);
+    torch.position.fromArray(seam(angle));
     direction.set(.262,.924,.295 + angle*.18).normalize();
     torch.position.addScaledVector(direction, 5);
     torch.quaternion.setFromUnitVectors(up,direction);

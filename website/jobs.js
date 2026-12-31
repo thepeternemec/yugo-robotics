@@ -4,7 +4,7 @@
   const stage = document.querySelector('.job-stage');
   const section = stage.closest('#teach');
   // Native radio controls work independently of enhanced scrolling and 3D.
-  if (!window.IntersectionObserver || !window.ResizeObserver) return;
+  if (!window.IntersectionObserver) return;
   const picker = stage.querySelector('.job-picker');
   const choices = [...picker.querySelectorAll('input')];
   const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 635px)');
@@ -24,22 +24,20 @@
   const preload = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     preload.disconnect();
-    async function load() {
+    function load() {
       if (reduced.matches) return;
       reduced.removeEventListener('change', load);
-      await window.yugoScenes?.cover;
-      if (!window.yugoScenes?.canRender(photos.querySelector('canvas'))) return;
-      import('./job-motion.js?v=adaptive-1').then(({ startStudio }) => {
-        updateShot = startStudio(photos, selected, reduced, stage.hasAttribute('data-cycle') ? advance : null);
+      import('./job-player.js').then(({startPlayer}) => {
+        updateShot = startPlayer(photos, selected, reduced, stage.hasAttribute('data-cycle') ? advance : null);
       }).catch(() => { /* Keep the native photo picker. */ });
     }
     reduced.addEventListener('change', load);
     load();
   }, {rootMargin:'250px 0px'});
-  if (window.yugoScenes && !window.yugoScenes.lite) preload.observe(photos);
+  preload.observe(photos);
   picker.addEventListener('click', () => { manual = true; });
   picker.addEventListener('change', () => { manual = true; updateShot?.(); });
-  if (!section) return;
+  if (!section || !window.ResizeObserver) return;
 
   function show() {
     frame = 0;

@@ -1,4 +1,4 @@
-/* Homepage fallbacks in constrained browsers.
+/* Mobile job animations and constrained-browser fallbacks.
  * PLAYWRIGHT_PATH=/absolute/path/to/playwright CHROMIUM_PATH=/absolute/path/to/chrome \
  * node tests/website-constrained.cjs
  */
@@ -23,6 +23,7 @@ const server = http.createServer((request, response) => {
 });
 
 const scenarios = [
+  {name:'Mobile touch', jobsOnly:true},
   {name:'Twitter on iPhone', checkControls:true, userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Twitter for iPhone'},
   {name:'Android X WebView', userAgent:'Mozilla/5.0 (Linux; Android 15; Pixel 8; wv) AppleWebKit/537.36 Mobile Safari/537.36'},
   {name:'Save-Data', connection:{saveData:true, effectiveType:'4g'}},
@@ -46,7 +47,50 @@ async function checkMotion(pixels, expected, message) {
   assert.equal(changed, expected, message);
 }
 
-async function checkFallback(browser, url, {name, userAgent, connection, noWebGL, checkControls, reducedMotion='no-preference'}) {
+async function checkJobs(page, {name, jobsOnly, userAgent, checkControls, reducedMotion}, pitch = false) {
+  const scene = name + (pitch ? ' pitch' : ' landing');
+  // Keep the original element so replacing it between shots fails the test.
+  const canvas = await page.locator('canvas.job-motion').elementHandle();
+  const playback = page.locator('.job-playback');
+  const cycle = pitch && checkControls;
+  await page.locator('.job-picker').evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
+  const jobs = jobsOnly || userAgent || pitch ? ['weld', 'paint', 'assemble'] : ['paint'];
+  for (const job of jobs) {
+    const choice = page.getByRole('radio', {name:new RegExp('^' + job, 'i')});
+    // Let the first 5.3 s pitch demonstration finish before taking control.
+    if (!cycle || job === 'assemble') await choice.tap();
+    if (reducedMotion === 'reduce') {
+      assert.ok(await choice.isChecked(), scene);
+      const photo = page.locator(`.job-frame[data-job="${job}"] img`);
+      await photo.waitFor({state:'visible'});
+      await photo.evaluate(img => img.decode());
+      assert.ok(await canvas.isHidden() && await playback.isHidden(), scene);
+      continue;
+    }
+    await page.locator(`canvas.job-motion[data-job="${job}"]`).waitFor({state:'visible', timeout:12000});
+    assert.ok(await choice.isChecked(), scene + ' ' + job);
+    assert.equal(await page.locator('.job-photos canvas').count(), 1, scene);
+    assert.ok(await canvas.evaluate(el => el.isConnected && !!el.getContext('2d')), scene + ' should reuse its Canvas2D element');
+    await checkMotion(canvas, true, scene + ' should animate ' + job);
+  }
+  if (cycle) {
+    // Focus itself suppresses cycling. A manual selection must outlast the next cycle.
+    await page.locator('.job-picker input:checked').blur();
+    await page.waitForTimeout(5700);
+    assert.equal(await page.locator('.job-picker input:checked').inputValue(), 'assemble', scene);
+    assert.equal(await canvas.getAttribute('data-job'), 'assemble', scene);
+    await checkMotion(canvas, true, scene + ' should keep animating the chosen job');
+  }
+  if (checkControls) {
+    await playback.tap();
+    await checkMotion(canvas, false, scene + ' should pause');
+    await playback.tap();
+    await checkMotion(canvas, true, scene + ' should resume');
+  }
+}
+
+async function checkScenario(browser, url, scenario) {
+  const {name, userAgent, connection, noWebGL, jobsOnly, reducedMotion='no-preference'} = scenario;
   const page = await browser.newPage({viewport:{width:390,height:844}, isMobile:true, hasTouch:true, userAgent, reducedMotion});
   page.setDefaultTimeout(8000);
   const errors = [], downloads = [];
@@ -54,7 +98,8 @@ async function checkFallback(browser, url, {name, userAgent, connection, noWebGL
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('request', request => {
     const file = new URL(request.url()).pathname;
-    if (/\/(?:three[^/]*|factory-3d|duet|job-motion|recovery-3d)\.js$/i.test(file) || file.endsWith('/yam-v1.bin')) downloads.push(file);
+    if (/\/job-(?:motion|studio|weld|field|paint|assemble)\.js$/i.test(file)) downloads.push(file);
+    if (!jobsOnly && (/\/(?:three[^/]*|factory-3d|duet|recovery-3d)\.js$/i.test(file) || file.endsWith('/yam-v1.bin'))) downloads.push(file);
   });
   await page.addInitScript(({connection, noWebGL}) => {
     if (connection) Object.defineProperty(navigator, 'connection', {value:connection});
@@ -66,6 +111,19 @@ async function checkFallback(browser, url, {name, userAgent, connection, noWebGL
     }
   }, {connection, noWebGL});
   await page.goto(url, {waitUntil:'domcontentloaded', timeout:30000});
+  if (jobsOnly) await checkJobs(page, scenario);
+  else await checkFallback(page, scenario);
+  if (jobsOnly || userAgent || reducedMotion === 'reduce') {
+    await page.goto(new URL('/pitch/#solution', url).href, {waitUntil:'domcontentloaded', timeout:30000});
+    await checkJobs(page, scenario, true);
+  }
+  assert.deepEqual(downloads, [], name + ' should skip 3D modules' + (jobsOnly ? ' for jobs' : ''));
+  assert.deepEqual(errors, [], name + ' should have no errors');
+  await page.close();
+}
+
+async function checkFallback(page, scenario) {
+  const {name, reducedMotion, checkControls} = scenario;
   const hero = page.locator('.hero-cell[data-render="fallback"]');
   const poster = hero.locator('.factory-fallback');
   const pixels = hero.locator('canvas.duet-pixels');
@@ -98,13 +156,7 @@ async function checkFallback(browser, url, {name, userAgent, connection, noWebGL
       await checkMotion(pixels, true, name + ' should resume');
     }
   }
-  const paint = page.getByRole('radio', {name:'Paint a body panel'});
-  await paint.evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
-  await paint.tap();
-  assert.ok(await paint.isChecked(), name);
-  const photo = page.locator('.job-frame[data-job="paint"] img');
-  await photo.waitFor({state:'visible'});
-  await photo.evaluate(img => img.decode());
+  await checkJobs(page, scenario);
 
   // Exercise the last lazy scene, then let its intersection observer run.
   await page.locator('#recovery').scrollIntoViewIfNeeded();
@@ -116,9 +168,6 @@ async function checkFallback(browser, url, {name, userAgent, connection, noWebGL
     await hero.scrollIntoViewIfNeeded();
     await checkMotion(pixels, true, name + ' should restart on return');
   }
-  assert.deepEqual(downloads, [], name + ' should skip 3D modules');
-  assert.deepEqual(errors, [], name + ' should have no errors');
-  await page.close();
 }
 
 (async () => {
@@ -126,8 +175,8 @@ async function checkFallback(browser, url, {name, userAgent, connection, noWebGL
   const url = process.env.SITE_URL || `http://127.0.0.1:${server.address().port}/`;
   const browser = process.env.WK ? await webkit.launch() : await chromium.launch({headless:true, ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})});
   try {
-    for (const scenario of scenarios) await checkFallback(browser, url, scenario);
-    if (!process.env.SITE_URL) await checkFallback(browser, url + '?slow-poster', {name:'Slow poster', connection:{}});
-    console.log('PASS: pixel animation, controls, offscreen suspension, reduced-motion poster, navigation, Paint and recovery without 3D downloads.');
+    for (const scenario of scenarios) await checkScenario(browser, url, scenario);
+    if (!process.env.SITE_URL) await checkScenario(browser, url + '?slow-poster', {name:'Slow poster', connection:{}});
+    console.log('PASS: mobile Weld, Paint and Assemble pixels, pitch cycling, controls, offscreen suspension, reduced motion, navigation and constrained recovery.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
