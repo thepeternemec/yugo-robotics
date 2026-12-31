@@ -148,6 +148,14 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     page.setDefaultTimeout(16000);
     await page.goto(url, {timeout:45000});
     await page.waitForSelector('.hero-cell[data-render="ready"]', {timeout:30000});
+    const signal = page.locator('.hero-stage .studio-signal');
+    await signal.waitFor({state:'visible'});
+    assert.ok(await signal.evaluate(el => {
+      const layer = getComputedStyle(el), art = getComputedStyle(el, '::before');
+      return layer.pointerEvents === 'none' && art.pointerEvents === 'none' &&
+        art.content !== 'none' && art.display !== 'none' && art.visibility === 'visible' &&
+        Number(layer.opacity) > 0 && Number(art.opacity) > 0 && art.backgroundImage.includes('/assets/tool-traces.svg');
+    }), 'Hero tool traces are visible and let pointer input reach the robot controls');
     assert.doesNotMatch(await page.locator('main').innerHTML(), /syringe|plunger/i);
     assert.doesNotMatch(await page.locator('meta[property="og:image:alt"]').getAttribute('content'), /syringe|plunger/i);
     assert.equal(await activeStep(page), 'task');
