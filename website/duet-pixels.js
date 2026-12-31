@@ -1,7 +1,7 @@
 // The same articulated YAM duet on phones without a reliable WebGL context.
 // This path uses a small depth buffer and a sampled mesh, no GPU or video decoder.
-import { solveJoints, cycleMs, duetClock } from './duet-score.js?v=precision-2';
-import { createPrecision, start as initial } from './precision.js?v=2';
+import { solveJoints, cycleMs, duetClock } from './duet-score.js?v=precision-3';
+import { createPrecision, start as initial } from './precision.js?v=3';
 
 const width=320, height=224, degrees=180/Math.PI;
 const view = new DOMMatrix().rotateSelf(-14,0,0).rotateSelf(0,4,0).translateSelf(0,-2.45,.4);
@@ -134,6 +134,15 @@ export async function playPixels(host,reduced) {
     timeline?.(t,phase);
     if(host.dataset.phase!==phase) host.dataset.phase=phase;
   }
+  let start=initial;
+  const editor=host.hasAttribute('data-duet-editor');
+  precision.connectEditor((time,hold) => {
+    paused=hold;
+    start=time;
+    elapsed=0;
+    paint(time);
+    sync();
+  });
   paint(initial);
   function tick(time) {
     if(last===undefined) last=time;
@@ -141,7 +150,7 @@ export async function playPixels(host,reduced) {
       const delta=Math.min(time-last,80);
       elapsed+=delta;
       last=time;
-      paint(finish ? finish(delta,window.scrollY/Math.max(1,window.innerHeight)) : (initial+elapsed/cycleMs)%1);
+      paint(finish ? finish(delta,window.scrollY/Math.max(1,window.innerHeight)) : (start+elapsed/cycleMs)%1);
     }
     if(finish?.parked) sync();
     else frame=requestAnimationFrame(tick);
@@ -150,12 +159,12 @@ export async function playPixels(host,reduced) {
     cancelAnimationFrame(frame);
     last=undefined;
     // The pitch moves the same stage to a different study on the product slide.
-    const active=!reduced.matches && !printing.matches &&
+    const active=(editor || !reduced.matches) && !printing.matches &&
       (!host.hasAttribute('data-pitch-studies') || !!host.closest('#vision'));
     canvas.hidden=!active;
     host.classList.toggle('has-pixels',active);
-    play.disabled=!active;
-    const playing=active && !paused && !finish?.parked;
+    play.disabled=!active || reduced.matches;
+    const playing=!play.disabled && !paused && !finish?.parked;
     play.setAttribute('aria-pressed',String(playing));
     play.setAttribute('aria-label',playing?'Pause robot animation':'Play robot animation');
     play.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+

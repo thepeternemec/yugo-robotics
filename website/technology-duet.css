@@ -1,0 +1,223 @@
+/* Pair the editable example with the same live scene as the cover. */
+#main #architecture {
+  row-gap: 0;
+  grid-template-columns: minmax(330px, .78fr) minmax(0, 1.22fr);
+  grid-template-areas: "intro scene" "editor scene" "links scene";
+  column-gap: clamp(32px, 5vw, 78px);
+  align-content: center;
+  align-items: start;
+  padding-block: clamp(46px, 7svh, 90px);
+}
+#architecture > :first-child { grid-area: intro; }
+#architecture .stack-actions { grid-area: links; margin-top: 24px; }
+#architecture .hero-cell {
+  grid-area: scene;
+  align-self: center;
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+  margin: 0;
+}
+#architecture .hero-cell::after {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: -1;
+  background: radial-gradient(ellipse, #17347473, #08132f44 49%, transparent 70%);
+  pointer-events: none;
+}
+#architecture .factory-viewport {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 224;
+  overflow: visible;
+}
+#architecture .factory-fallback { mix-blend-mode: normal; filter: brightness(1.38); }
+#architecture .precision-readout { top: -4%; }
+#architecture .duet-playback {
+  position: absolute;
+  inset: auto 0 -12px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+#architecture .scene-play {
+  position: static;
+  opacity: 1;
+  width: auto;
+  height: 44px;
+  padding: 0 16px 0 12px;
+  border-radius: 24px;
+  border: 1px solid #ffffff36;
+  background: #0c0e12;
+  color: #edf2ff;
+  font: 460 14px/1 var(--sans);
+  pointer-events: auto;
+  cursor: pointer;
+}
+#architecture .scene-play:not(:disabled) { display: flex; align-items: center; gap: 6px; }
+#architecture .scene-play svg { width: 18px; height: 18px; fill: currentColor; }
+#architecture .scene-play::after { content: "Play demo"; }
+#architecture .scene-play[aria-pressed="true"]::after { content: "Pause demo"; }
+#architecture .custom-pose .scene-play::after { content: "Play"; }
+#architecture .custom-pose .scene-play[aria-pressed="true"]::after { content: "Pause"; }
+#architecture .scene-play:hover { background: #191e2f; border-color: #8396be; }
+#architecture .duet-editor {
+  grid-area: editor;
+  min-width: 0;
+  margin: 24px 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #282d38;
+  border-radius: 14px;
+  background: #0a0c11;
+  color: #dadee9;
+  text-align: left;
+  --pad: clamp(14px, 1.6vw, 22px);
+}
+.duet-heading, .duet-heading span, .duet-heading button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.duet-heading {
+  justify-content: space-between;
+  padding: 0 var(--pad);
+  background: linear-gradient(110deg,#111b31,#0e121c);
+  border-bottom: 1px solid #272e3a;
+  font: 400 14px/1 var(--mono);
+}
+.duet-heading svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.duet-heading span svg { color: #91b1ff; }
+.duet-heading button {
+  padding: 0 8px;
+  margin-right: -8px;
+  min-height: 46px;
+  font: 440 14px/1 var(--sans);
+  color: #b6c0d3;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+.duet-heading button:hover { color: #fff; }
+.duet-params { padding: 6px var(--pad) 0; }
+.duet-param {
+  --signal: #91b1ff;
+  display: grid;
+  grid-template-columns: 13ch 5ch 1fr;
+  gap: 8px;
+  align-items: center;
+  font: 400 clamp(14px, 1.14vw, 16px)/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.duet-param:nth-child(2) { --signal: #80decb; }
+.duet-param:last-child { --signal: #c3cced; }
+.duet-param code { font: inherit; white-space: pre; }
+.duet-param i { color: var(--signal); font-style: normal; }
+.duet-param input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--signal);
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+.duet-param input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+  cursor: text;
+  text-align: center;
+  background: #171d29;
+  border: 1px solid #2d364b;
+  border-radius: 6px;
+  height: 32px;
+}
+.duet-param input::-webkit-inner-spin-button,
+.duet-param input::-webkit-outer-spin-button { appearance: none; }
+.duet-param input[type="range"] {
+  justify-self: end;
+  width: calc(100% - 8px);
+  height: 44px;
+  appearance: none;
+  background: linear-gradient(90deg, var(--signal) var(--fill), #303746 var(--fill)) center / 100% 3px no-repeat;
+  touch-action: pan-y;
+}
+.duet-param input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--signal);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #0a0c11, 0 0 0 5px #858ea82b;
+}
+.duet-param input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--signal);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #0a0c11, 0 0 0 5px #858ea82b;
+}
+.duet-help {
+  display: block;
+  padding: 5px var(--pad) 15px;
+  color: #a7afbe;
+  font: 410 14px/1.35 var(--sans);
+}
+#architecture .duet-editor:disabled { pointer-events: none; }
+.duet-editor:disabled :is(.duet-help,button) { visibility: hidden; }
+
+.routing-example { margin-top: clamp(24px, 3.2vw, 46px); }
+@media (min-width: 901px) {
+  .routing-example .interval-lab .routing-demo {
+    display: grid;
+    grid-template-columns: .92fr 1.08fr;
+    align-items: stretch;
+    gap: 0;
+  }
+  .routing-example .interval-command { grid-column: 1 / -1; }
+  .routing-example .routing-map {
+    border-left: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .routing-example .routing-map[hidden] { display: none; }
+}
+@media (max-width: 900px) {
+  #main #architecture {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "intro" "scene" "editor" "links";
+    gap: 20px;
+    padding-block: 36px;
+  }
+  #architecture .hero-cell { width: min(94%, 560px); margin: 16px auto 0; }
+  #architecture .duet-editor { width: min(100%, 470px); margin: 0 auto; }
+  #architecture .stack-actions { margin-top: 0; }
+  #architecture .duet-playback { bottom: 0; }
+  .duet-param input[type="number"] { font-size: 16px; height: 36px; }
+}
+@media (max-width: 600px) {
+  #main #architecture { gap: 16px; padding-block: 28px 36px; }
+  #architecture .hero-cell { width: 100%; margin-top: 8px; padding-bottom: 22px; }
+  #architecture .precision-readout { top: -5%; }
+  #architecture .stack-lead { margin-top: 12px; }
+  #architecture .duet-playback { bottom: -3px; }
+  .duet-heading button { min-height: 44px; }
+  .duet-param { grid-template-columns: 13ch 46px 1fr; gap: 5px; }
+  .duet-param input[type="range"] { width: calc(100% - 4px); }
+  .duet-help { font-size: 13px; padding-block: 2px 12px; }
+}
+@media (max-width: 360px) {
+  .duet-param { font-size: 12px; }
+  #architecture .duet-editor { --pad: 10px; }
+}

@@ -1,6 +1,6 @@
-// Home motion study. A scene unit represents 100 mm in this simulation.
+// Shared dual-arm motion study. A scene unit represents 100 mm in this simulation.
 // TCP is the midpoint between the two jaw tips, 0.129 past the grip centre.
-import {cycleMs, driveTool} from './duet-score.js?v=precision-2';
+import {cycleMs, driveTool} from './duet-score.js?v=precision-3';
 
 const half=cycleMs/2000, mm=100, deg=Math.PI/180;
 export const start=3100/cycleMs;
@@ -111,7 +111,7 @@ export function createPrecision(host) {
   view.append(overlay);
   const gap=host.querySelector('[data-mm]');
   const angles=host.querySelectorAll('[data-deg]');
-  let spacing=120, frame, lastRead, tips, paths;
+  let spacing=120, frame, lastRead, tips, paths, wrists;
   const samples=600;
   function sample() {
     paths=Array.from({length:samples},(_,i)=>targets(i/samples,spacing));
@@ -119,8 +119,15 @@ export function createPrecision(host) {
   sample();
 
   function move(t,left,right) {
+    // Edited values apply to the coordinated pass. Its end pose matches
+    // its start, so the tips stay the chosen distance apart across loops.
+    if (wrists) t=.5 + t % .5;
     frame=t;
     tips=targets(t,spacing);
+    if (wrists) {
+      tips[0].wrist=wrists[0];
+      tips[1].wrist=wrists[1];
+    }
     const a=driveTool(left,-1,tips[0],1.895);
     const b=driveTool(right,1,tips[1],1.895);
     // The animation runs at display speed. Keep small numerals easy to read.
@@ -162,7 +169,18 @@ export function createPrecision(host) {
       const color=colors[i];
       // Short, time-based tails, with the most recent points brightest.
       const points=[];
-      for(let j=0;j<90;j++) points.push(at(paths[(index+samples-89+j)%samples][i]));
+      for(let j=0;j<90;j++) {
+        const k=index+samples-89+j;
+        const pair=paths[wrists ? samples/2 + k%(samples/2) : k%samples];
+        // Scale the paired trace around its centre without resampling the
+        // full trajectory on each slider event.
+        const p=pair[i];
+        if (!wrists || spacing===120) points.push(at(p));
+        else {
+          const q=pair[1-i], scale=(spacing-120)/240;
+          points.push(at({x:p.x+(p.x-q.x)*scale, y:p.y+(p.y-q.y)*scale, z:p.z+(p.z-q.z)*scale}));
+        }
+      }
       points.push(centres[i]);
       ctx.strokeStyle=color;
       ctx.lineJoin='round';
@@ -206,7 +224,17 @@ export function createPrecision(host) {
     updateTracks(host,paths);
     return attachTimeline(host,seek);
   }
-  return {move,trace,attach};
+  function connectEditor(redraw) {
+    if (!host.hasAttribute('data-duet-editor')) return;
+    host.addEventListener('duetedit', ({detail}) => {
+      wrists=detail ? [detail[0]*deg,detail[1]*deg] : null;
+      spacing=detail ? detail[2] : 120;
+      lastRead=undefined;
+      const pose=frame>=.5 ? frame : 13700/cycleMs;
+      redraw(detail ? pose : start, !!detail);
+    });
+  }
+  return {move,trace,attach,connectEditor};
 }
 
 function updateTracks(host,paths) {

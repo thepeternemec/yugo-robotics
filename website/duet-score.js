@@ -72,7 +72,7 @@ export function driveTool(pose,side,p,offset=1.766) {
   const roll=Math.atan2(-Math.sin(a)*cos,Math.cos(a));
   const r=Math.hypot(dx,dz)-.2-.67*Math.cos(pitch);
   const h=p.y+offset*cos-1.135-.67*Math.sin(pitch);
-  const wrist=roll+(p.spin ?? 0);
+  const wrist=p.wrist ?? (roll+(p.spin ?? 0));
   pose(yaw,r,h,pitch,wrist,(p.gap-.24)/.154,bank);
   return wrist;
 }

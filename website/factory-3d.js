@@ -1,6 +1,6 @@
 /* Yugo robot motion studies. I2RT YAM v1 model © I2RT Robotics, MIT license in assets/yam-license.txt. Geometry and timing are illustrative, not robot telemetry. */
 import * as THREE from './assets/three.module.min.js';
-import { solveJoints, cycleMs, duetClock } from './duet-score.js?v=precision-2';
+import { solveJoints, cycleMs, duetClock } from './duet-score.js?v=precision-3';
 import { halftone } from './halftone.js';
 
 // Let secondary pitch studies reuse the decoded arm meshes.
@@ -10,7 +10,7 @@ if (host) {
   try {
     const [response, duet] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-precision') ? import('./precision.js?v=2') : null
+      host.hasAttribute('data-precision') ? import('./precision.js?v=3') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
     studioModels = initializeFactory(host, {buffer: await response.arrayBuffer(), duet});
@@ -112,7 +112,7 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   // orbit stays independent, so reverse scrolling restores the user's view.
   const entrance = host.closest('.hero-camera');
   const presentation = host.hasAttribute('data-pitch-studies');
-  const darkStage = Boolean(entrance) || presentation || studioFinish;
+  const darkStage = Boolean(duet) || studioFinish;
   function cameraPose() {
     const progress = entrance && !motionReduced && !printing
       ? THREE.MathUtils.smoothstep(window.scrollY, 0, window.innerHeight * .74) : 0;
@@ -170,11 +170,11 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   const rim = new THREE.DirectionalLight('#e4edff', daylight.rim); rim.position.set(4,4,-5); scene.add(rim);
 
   const material = (color, metalness = 0, roughness = .5) => new THREE.MeshStandardMaterial({color,metalness,roughness});
-  const graphite=material('#2c3037',.54,.285), carbon=material(entrance || presentation ? '#222936':'#17191e',.32,.34);
+  const graphite=material('#2c3037',.54,.285), carbon=material(duet ? '#222936':'#17191e',.32,.34);
   const plate=material('#989fa7',.65,.48);
   if (darkStage) {
-    const spacing = host.closest('.technology-page') ? (compact ? 2.5 : 3) : (compact ? 3.2 : 3.9);
-    metalFinish([graphite, carbon, plate], renderer.getPixelRatio() * spacing, entrance || presentation ? .56 : .66);
+    const spacing = !duet && host.closest('.technology-page') ? (compact ? 2.5 : 3) : (compact ? 3.2 : 3.9);
+    metalFinish([graphite, carbon, plate], renderer.getPixelRatio() * spacing, duet ? .56 : .66);
   }
   const indicator=new THREE.MeshBasicMaterial({color:'#3a7eff'});
   const cube=new THREE.BoxGeometry(),round=new THREE.CylinderGeometry(1,1,1,24);
@@ -339,6 +339,13 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
     if (host.dataset.phase !== phase) host.dataset.phase = phase;
   }
   selectStudy();
+  precision?.connectEditor((time,hold) => {
+    paused=hold;
+    start=time;
+    elapsed=0;
+    drawPose(time);
+    sync();
+  });
   // Batch repeated hardware while leaving the moving links independent.
   table.updateMatrixWorld(true);
   const batches=new Map();

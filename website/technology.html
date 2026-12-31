@@ -59,8 +59,8 @@
     <link rel="stylesheet" href="/landing.css?v=type-1" />
     <link rel="stylesheet" href="/story.css?v=python-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
-    <script src="/hero-signal.js?v=timeline-1" defer></script>
-    <script src="/technology.js?v=runtime-1" defer></script>
+    <script src="/hero-signal.js?v=precision-3" defer></script>
+    <script src="/technology.js?v=duet-1" defer></script>
     <link rel="stylesheet" href="/studio.css?v=1" />
     <noscript
       ><style>
@@ -113,6 +113,8 @@
     <link rel="stylesheet" href="/engineering-dark.css?v=runtime-1" />
     <link rel="stylesheet" href="/chrome.css?v=1" />
     <link rel="stylesheet" href="/halftone.css?v=duet-2" />
+    <link rel="stylesheet" href="/precision.css?v=1" />
+    <link rel="stylesheet" href="/technology-duet.css?v=1" />
   </head>
   <body class="landing-page technology-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -146,52 +148,52 @@
         <div>
           <p class="t-label"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 6 9-4 9 4-9 4zM1 10l9 4 9-4M1 14l9 4 9-4"/></svg>Technology</p>
           <h1 id="tech-title">New tasks for<br><em>existing robots.</em></h1>
-          <p class="stack-lead">Tell Yugo what changed. It adapts a saved skill into Python your engineers can review. Reuse skills across brands and run <strong>entirely on premises.</strong></p>
-          <div class="stack-actions">
-            <a class="button hero-primary" href="#runtime">Explore the code <span aria-hidden="true">↓</span></a>
-            <a class="t-link" href="#benchmark">Motion test <span aria-hidden="true">↘</span></a>
+          <p class="stack-lead">Describe the task. Yugo turns it into Python that works across brands and runs <strong>entirely on premises.</strong></p>
+        </div>
+        <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-precision data-duet-editor data-render="fallback">
+          <svg class="motion-field" viewBox="0 0 1000 800" aria-hidden="true" focusable="false"></svg>
+          <div class="factory-viewport">
+            <div class="precision-readout" role="group" aria-label="Simulated wrist angles and distance between tool tips">
+              <span><small>Wrist A</small> <b data-deg>-31.8</b>°</span>
+              <span><small>Tip gap</small> <b data-mm>334.7</b> mm</span>
+              <span><small>Wrist B</small> <b data-deg>47.2</b>°</span>
+            </div>
+            <img class="factory-fallback" src="/assets/precision-duet.webp?v=1" width="1632" height="1142"
+              alt="Two robotic arms tracing coordinated paths in a Yugo motion simulation" fetchpriority="high" />
+            <canvas class="factory-canvas" tabindex="0" role="img"
+              aria-label="Two simulated arms cross at different heights, then move together at a programmed tip spacing. Drag or use arrow keys to rotate the view. Press Home to reset the view."></canvas>
+          </div>
+          <div class="duet-playback">
+            <button type="button" class="scene-play" aria-label="Pause robot animation" disabled></button>
           </div>
         </div>
-        <div id="skill-grid" class="interval-lab" data-rule="sample" role="group" aria-label="Interactive Python inspection example">
-          <div class="routing-demo">
-            <div class="interval-command">
-              <span>Inspect every <strong data-ordinal>5th</strong> part.</span>
-              <div class="routing-options" role="group" aria-label="Change the sampling interval" hidden>
-                <button type="button" data-adjust="-1" aria-label="Decrease inspection interval">−</button>
-                <button type="button" data-adjust="1" aria-label="Increase inspection interval">+</button>
-              </div>
-            </div>
-            <div class="routing-editor">
-              <div class="routing-file">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
-                inspect.py <span>Example Python</span>
-              </div>
-              <pre aria-label="Illustrative Python routing program"><code><span><b>def</b> <i>route</i>(part):</span>
-<span>    arm.<i>pick</i>(part)</span>
-<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
-<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
-<span>    <b>else</b>:</span>
-<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
-            </div>
-            <figure class="routing-map" hidden>
-              <div class="routing-bar">
-                <div class="routing-label">Simulated run</div>
-                <div class="routing-key">
-                  <span>Packing <b data-packed>280</b></span>
-                  <span>Inspection <b data-inspected>70</b></span>
-                </div>
-                <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
-                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
-                </button>
-              </div>
-              <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
-              <figcaption>
-                <span>1 pixel = 1 part</span>
-                <span data-route-detail aria-hidden="true"></span>
-              </figcaption>
-              <span data-result aria-live="off"></span>
-            </figure>
+        <fieldset class="duet-editor" aria-label="Edit the simulated Python motion" disabled>
+          <div class="duet-heading">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>duet.py</span>
+            <button type="button" data-reset-duet><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
           </div>
+          <div class="duet-params">
+            <div class="duet-param">
+              <code>wrist_a.<i>deg</i> =</code>
+              <input type="number" min="-120" max="120" step="1" value="-30" aria-label="Wrist A angle in degrees" autocomplete="off">
+              <input type="range" min="-120" max="120" step="1" value="-30" aria-label="Adjust wrist a angle in degrees">
+            </div>
+            <div class="duet-param">
+              <code>wrist_b.<i>deg</i> =</code>
+              <input type="number" min="-120" max="120" step="1" value="45" aria-label="Wrist B angle in degrees" autocomplete="off">
+              <input type="range" min="-120" max="120" step="1" value="45" aria-label="Adjust wrist b angle in degrees">
+            </div>
+            <div class="duet-param">
+              <code>tips.<i>gap_mm</i> =</code>
+              <input type="number" min="100" max="160" step="1" value="120" aria-label="Tip spacing in millimeters" autocomplete="off">
+              <input type="range" min="100" max="160" step="1" value="120" aria-label="Adjust tip spacing in millimeters">
+            </div>
+          </div>
+          <span class="duet-help">Edit the angles (°) or tip gap (mm) to set a pose.</span>
+        </fieldset>
+        <div class="stack-actions">
+          <a class="button hero-primary" href="#runtime">Explore the code <span aria-hidden="true">↓</span></a>
+          <a class="t-link" href="#benchmark">Motion test <span aria-hidden="true">↘</span></a>
         </div>
       </section>
 
@@ -270,6 +272,49 @@ target = line_b.controller
 <b>else</b>:
 <mark data-hold>    flag_incompatibility()</mark></code></template>
                 <small>Example Python <span data-branch>Normal path</span></small>
+              </div>
+            </div>
+          </div>
+          <div class="routing-example" data-reveal>
+            <div id="skill-grid" class="interval-lab" data-rule="sample" role="group" aria-label="Interactive Python inspection example">
+              <div class="routing-demo">
+                <div class="interval-command">
+                  <span>Inspect every <strong data-ordinal>5th</strong> part.</span>
+                  <div class="routing-options" role="group" aria-label="Change the sampling interval" hidden>
+                    <button type="button" data-adjust="-1" aria-label="Decrease inspection interval">−</button>
+                    <button type="button" data-adjust="1" aria-label="Increase inspection interval">+</button>
+                  </div>
+                </div>
+                <div class="routing-editor">
+                  <div class="routing-file">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                    inspect.py <span>Example Python</span>
+                  </div>
+                  <pre aria-label="Illustrative Python routing program"><code><span><b>def</b> <i>route</i>(part):</span>
+<span>    arm.<i>pick</i>(part)</span>
+<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
+<span>    <b>else</b>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
+                </div>
+                <figure class="routing-map" hidden>
+                  <div class="routing-bar">
+                    <div class="routing-label">Simulated run</div>
+                    <div class="routing-key">
+                      <span>Packing <b data-packed>280</b></span>
+                      <span>Inspection <b data-inspected>70</b></span>
+                    </div>
+                    <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
+                      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
+                    </button>
+                  </div>
+                  <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
+                  <figcaption>
+                    <span>1 pixel = 1 part</span>
+                    <span data-route-detail aria-hidden="true"></span>
+                  </figcaption>
+                  <span data-result aria-live="off"></span>
+                </figure>
               </div>
             </div>
           </div>

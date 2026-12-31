@@ -48,26 +48,51 @@ const server = http.createServer((request, response) => {
     await page.goto(pageUrl);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('main h1').count(), 1);
-    const grid = page.locator('#skill-grid');
-    const pixels = grid.locator('[data-grid]');
-    const increase = grid.locator('[data-adjust="1"]');
-    const decrease = grid.locator('[data-adjust="-1"]');
-    await increase.click();
-    assert.equal(await grid.locator('[data-ordinal]').innerText(), '6th');
-    assert.equal(await grid.locator('[data-expression]').innerText(), 'part.number % 6 == 0');
-    assert.equal(await grid.locator('[data-inspected]').innerText(), '58');
-    assert.equal(await grid.locator('[data-packed]').innerText(), '292');
-    await pixels.press('End');
-    assert.match(await pixels.getAttribute('aria-valuetext'), /350 → Packing/);
-    await decrease.click();
-    assert.match(await pixels.getAttribute('aria-valuetext'), /350 → Inspection/);
-    await grid.locator('[data-grid-play]').click();
+    const architecture = page.locator('#architecture');
+    const duet = architecture.locator('[data-precision][data-factory-scene]');
+    const renderState = webgl ? 'ready' : 'fallback';
+    await page.waitForSelector('#architecture [data-precision][data-render="' + renderState + '"]', {timeout:30000});
+    if (webgl) {
+      const numbers = architecture.locator('input[type="number"]');
+      const ranges = architecture.locator('input[type="range"]');
+      const values = inputs => inputs.evaluateAll(nodes => nodes.map(input => input.valueAsNumber));
+      const pose = [26, -34, 160];
+      const readout = architecture.locator('.precision-readout');
+      assert.ok(await readout.isVisible());
+      assert.equal(await readout.locator('[data-deg]').count(), 2);
+      assert.equal(await readout.locator('[data-mm]').count(), 1);
+      const waitForPose = elapsed => page.waitForFunction(({pose, elapsed}) => {
+        const {running, paused, elapsed: now} = document.querySelector('#architecture [data-precision]').factorySnapshot();
+        const read = node => Number(node.textContent.trim().replace('−', '-'));
+        const panel = document.querySelector('#architecture .precision-readout');
+        const angles = [...panel.querySelectorAll('[data-deg]')].map(read);
+        const gap = read(panel.querySelector('[data-mm]'));
+        const expected = elapsed === null ? paused && !running : !paused && running && now !== elapsed;
+        return expected && [...angles, gap].every((value, i) => value === pose[i]);
+      }, {pose, elapsed});
+      // Exercise both directions of the linked number and slider controls.
+      await numbers.nth(0).fill('26');
+      await numbers.nth(1).fill('-34');
+      await ranges.nth(2).fill('160');
+      await waitForPose(null);
+      for (const inputs of [numbers, ranges]) assert.deepEqual(await values(inputs), pose);
+      const held = await duet.evaluate(host => host.factorySnapshot().elapsed);
+      await duet.locator('.scene-play').click();
+      await waitForPose(held);
+      await architecture.locator('[data-reset-duet]').click();
+      await page.waitForFunction(() => {
+        const host = document.querySelector('#architecture [data-precision]');
+        const gap = Number(document.querySelector('#architecture .precision-readout [data-mm]').textContent);
+        return host.factorySnapshot().running && gap > 0 && gap !== 160;
+      });
+    }
     const view = page.locator('#runtime #example-view');
     const recovery = page.locator('#recovery');
     assert.equal(await page.locator('#pipeline + #recovery + #benchmark').count(), 1);
     assert.equal(await recovery.locator('#recovery-title').count(), 1);
     for (const selector of ['.factory-canvas', '.scene-play']) {
-      assert.equal(await page.locator(selector).count(), 2);
+      assert.equal(await page.locator(selector).count(), 3);
+      assert.equal(await duet.locator(selector).count(), 1);
       assert.equal(await view.locator('.skill-art ' + selector).count(), 1);
       assert.equal(await recovery.locator('.recovery-scene ' + selector).count(), 1);
     }
@@ -77,7 +102,7 @@ const server = http.createServer((request, response) => {
     for (const block of await blocks.all()) {
       assert.ok(await block.locator('img').evaluate(img => img.complete && img.naturalWidth > 0));
     }
-    assert.match(await page.locator('#architecture').innerText(), /across brands.*entirely on premises/i);
+    assert.match(await architecture.innerText(), /across brands.*entirely on premises/i);
     assert.doesNotMatch(await page.locator('main').textContent(), /assembly|scann|housing|insert|gauge|kitting/i);
     for (const id of ['runtime','architecture','training','foundation','pipeline','boundary','recovery','benchmark','deploy','faq']) {
       assert.equal(await page.locator('#' + id).count(), 1, 'Expected one #' + id);
@@ -92,7 +117,6 @@ const server = http.createServer((request, response) => {
     const programs = new Set();
     const fault = page.locator('#runtime [data-fault]');
     const outcome = page.locator('#runtime [data-outcome]');
-    const renderState = webgl ? 'ready' : 'fallback';
     await view.scrollIntoViewIfNeeded();
     await page.waitForSelector('#example-view[data-render="' + renderState + '"]');
     assert.ok(!requests.includes('/recovery-3d.js'), 'Defer the recovery simulation while using the runtime');
@@ -185,7 +209,7 @@ const server = http.createServer((request, response) => {
       assert.match(await decision.innerText(), decisions[selected]);
     }
 
-    // Both simulations share the robot model, with independent playback and camera controls.
+    // All three simulations share the robot model, with independent playback and camera controls.
     await recovery.scrollIntoViewIfNeeded();
     await page.waitForSelector('#recovery[data-render="' + renderState + '"]');
     assert.equal(requests.filter(path => path === '/recovery-3d.js').length, 1);
@@ -228,6 +252,22 @@ const server = http.createServer((request, response) => {
     } else {
       await checkStaticRecovery(recovery);
     }
+
+    const grid = page.locator('#skill-grid');
+    assert.equal(await architecture.locator('#skill-grid').count(), 0);
+    const pixels = grid.locator('[data-grid]');
+    const increase = grid.locator('[data-adjust="1"]');
+    const decrease = grid.locator('[data-adjust="-1"]');
+    await increase.click();
+    assert.equal(await grid.locator('[data-ordinal]').innerText(), '6th');
+    assert.equal(await grid.locator('[data-expression]').innerText(), 'part.number % 6 == 0');
+    assert.equal(await grid.locator('[data-inspected]').innerText(), '58');
+    assert.equal(await grid.locator('[data-packed]').innerText(), '292');
+    await pixels.press('End');
+    assert.match(await pixels.getAttribute('aria-valuetext'), /350 → Packing/);
+    await decrease.click();
+    assert.match(await pixels.getAttribute('aria-valuetext'), /350 → Inspection/);
+    await grid.locator('[data-grid-play]').click();
 
     const benchmark = page.locator('#benchmark');
     assert.match(await benchmark.innerText(), /4\.3×/);
@@ -301,6 +341,8 @@ const server = http.createServer((request, response) => {
     assert.equal((await fallback.locator('#example-file').innerText()).trim(), 'mirror.py');
     assert.ok((await fallback.locator('#policy-code').innerText()).trim().length > 0);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.ok(await fallback.locator('#architecture .factory-fallback').evaluate(img => img.naturalWidth > 0));
+    assert.ok(await fallback.locator('#architecture .duet-editor input').first().isDisabled());
     await checkStaticRecovery(fallback.locator('#recovery'));
     await fallback.close();
     if (webgl) {
@@ -312,13 +354,26 @@ const server = http.createServer((request, response) => {
         };
       });
       await noWebGL.goto(pageUrl);
+      const phone = noWebGL.locator('#architecture');
+      await phone.locator('.duet-pixels').waitFor();
+      const gap = phone.locator('input[type="number"]').last();
+      await gap.fill('175');
+      await gap.press('Enter');
+      await noWebGL.waitForFunction(() => document.querySelector('#architecture [data-mm]').textContent === '160.0');
+      assert.equal(await gap.inputValue(), '160');
+      await phone.locator('.scene-play').click();
+      await noWebGL.waitForFunction(() => document.querySelector('#architecture .scene-play').getAttribute('aria-pressed') === 'true');
+      await noWebGL.emulateMedia({reducedMotion:'reduce'});
+      await phone.locator('input[type="range"]').first().fill('-52');
+      await noWebGL.waitForFunction(() => document.querySelector('#architecture [data-deg]').textContent === '-52.0');
+      assert.ok(await phone.locator('.scene-play').isDisabled());
       await noWebGL.locator('#recovery').scrollIntoViewIfNeeded();
       await noWebGL.waitForSelector('#recovery[data-render="fallback"]');
       await checkStaticRecovery(noWebGL.locator('#recovery'));
       await noWebGL.close();
     }
     assert.deepEqual(errors, [], 'No uncaught errors or contact submissions');
-    console.log('PASS: technology sections, Python examples and copy, fault handling, recovery decisions and replay, camera controls, shared robot model, benchmark, FAQ, deployment dialog, mobile navigation, responsive widths, reduced motion and static fallback.');
+    console.log('PASS: technology sections, dual-arm pose controls and reset, Python examples and copy, fault handling, recovery decisions and replay, camera controls, shared robot model, benchmark, FAQ, deployment dialog, mobile navigation, responsive widths, reduced motion and static fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

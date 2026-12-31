@@ -38,31 +38,6 @@
   background: radial-gradient(ellipse at 56% 48%, #315ff039, #101c3f50 42%, transparent 68%);
 }
 #main .hero-stage .hero-cell::after { content: none; }
-.motion-field {
-  position: absolute;
-  width: 100%;
-  height: auto;
-  inset: 50% 0 auto;
-  transform: translateY(-50%);
-  pointer-events: none;
-  overflow: visible;
-  opacity: .73;
-}
-.motion-field g { transform-origin: 60% 48%; }
-/* Pan the camera over static linework on handhelds. Moving individual SVG
-   paths under a transformed canvas forces another paint in WebKit. */
-@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
-  .hero-cell .motion-field g {
-    animation: drift 11s ease-in-out infinite alternate;
-  }
-  .hero-cell:not(.motion-running) .motion-field g { animation-play-state: paused; }
-  .hero-cell .motion-field g:nth-of-type(2) { animation-delay: -3s; }
-  .hero-cell .motion-field g:nth-of-type(3) { animation-delay: -6s; }
-}
-@keyframes drift {
-  0% { transform: rotate(-6deg) scaleY(.88) translateY(-1.5%); }
-  100% { transform: rotate(7deg) scaleY(1.11) translateY(3%); }
-}
 #main .hero-cell .factory-fallback { mix-blend-mode: normal; filter: brightness(1.38); }
 #main .hero-cell .factory-viewport { margin: auto; width: 100%; }
 #main .hero-cell .scene-play {
@@ -361,43 +336,6 @@
 }
 
 /* Simulated tool coordinates share the same colours as the two tracks. */
-.hero-cell[data-precision] .motion-field { opacity: .46; }
-.hero-cell[data-render="fallback"]:not(.has-pixels) .precision-paths { display: none; }
-.precision-paths {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: -1;
-}
-.precision-readout {
-  position: absolute;
-  top: 3%;
-  left: 50%;
-  transform: translateX(-50%);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  width: min(81%, 532px);
-  text-align: center;
-  font: 400 clamp(12px,1vw,15px)/1.3 var(--mono);
-  font-variant-numeric: tabular-nums;
-  color: #e3ebff;
-  pointer-events: none;
-  z-index: 1;
-}
-.precision-readout small {
-  display: block;
-  margin-bottom: 4px;
-  color: #a4acbd;
-  font: 400 clamp(10px,.8vw,12px)/1.3 var(--mono);
-  letter-spacing: .075em;
-  text-transform: uppercase;
-}
-.precision-readout b { font-weight: 450; }
-.precision-readout span:first-child small { color: #87aeff; }
-.precision-readout span:last-child small { color: #80decb; }
-.precision-readout span:nth-child(2) { border-inline: 1px solid #96b1ed2b; }
 #precision-program .duet-note {
   display: flex;
   gap: 14px;
@@ -416,15 +354,12 @@
 }
 #precision-program [data-spacing] { color: #80decb; }
 @media (max-width: 600px) {
-  .precision-readout { top: 0; width: 92%; font-size: 11px; }
-  .precision-readout small { font-size: 9px; margin-bottom: 2px; }
   #precision-program .duet-note { padding: 0 15px; font-size: 12px; }
 }
 @media (max-height: 635px) and (max-width: 900px) {
   .hero-cell:has(.duet-code[aria-expanded=true]) .precision-readout { display: none; }
   #precision-program .duet-source button { min-height: 34px; }
 }
-@media print { .precision-paths { display: none; } }
 
 /* Product chapters share a measure, with full-bleed dividers. */
 #main > .light-sections { width: 100%; }

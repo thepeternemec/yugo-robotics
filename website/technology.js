@@ -1,6 +1,74 @@
 // Keep existing links to the old interactive section useful.
 if (location.hash === '#sketch') location.replace('#recovery');
 
+// The three numeric literals are the only editable parts of the example.
+// Send a bounded pose to the local simulation at most once per display frame.
+(() => {
+  const host = document.querySelector('[data-duet-editor]');
+  const editor = document.querySelector('.duet-editor');
+  const help = editor.querySelector('.duet-help');
+  const play = host.querySelector('.scene-play');
+  const prompt = help.textContent;
+  const fields = [...editor.querySelectorAll('input[type="number"]')];
+  const ranges = [...editor.querySelectorAll('input[type="range"]')];
+  let pending;
+  function status() {
+    editor.disabled = host.dataset.render !== 'ready' && !host.classList.contains('has-pixels');
+    if (editor.disabled) return;
+    const custom = host.classList.contains('custom-pose');
+    const playing = play.getAttribute('aria-pressed') === 'true';
+    const caption = !custom ? prompt :
+      play.disabled || playing ? 'Wrist angles and tip spacing locked.' : 'Press play to move with these settings.';
+    if (help.textContent !== caption) help.textContent = caption;
+  }
+  const state = new MutationObserver(status);
+  state.observe(host, {attributes:true, attributeFilter:['data-render','class']});
+  state.observe(play, {attributes:true, attributeFilter:['aria-pressed','disabled']});
+  status();
+
+  function drawSlider(range) {
+    const progress = (range.valueAsNumber - range.min) / (range.max - range.min);
+    range.style.setProperty('--fill', (progress * 100) + '%');
+  }
+  function showPose(custom) {
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(() => {
+      ranges.forEach(drawSlider);
+      const detail = custom ? ranges.map(input => input.valueAsNumber) : null;
+      host.classList.toggle('custom-pose', custom);
+      host.dispatchEvent(new CustomEvent('duetedit', {detail}));
+    });
+  }
+  ranges.forEach((range,i) => {
+    const field = fields[i];
+    drawSlider(range);
+    range.addEventListener('input', () => {
+      field.value = range.value;
+      showPose(true);
+    });
+    field.addEventListener('input', () => {
+      // Allow incomplete input, including a leading minus sign.
+      if (field.value === '' || !field.validity.valid) return;
+      range.value = field.value;
+      showPose(true);
+    });
+    field.addEventListener('blur', () => {
+      if (field.value !== '' && !field.validity.valid) {
+        range.value = field.value;
+        showPose(true);
+      }
+      field.value = range.value;
+    });
+    field.addEventListener('keydown', event => {
+      if (event.key === 'Enter') field.blur();
+    });
+  });
+  editor.querySelector('[data-reset-duet]').addEventListener('click', () => {
+    ranges.forEach((range,i) => { fields[i].value = range.value = range.defaultValue; });
+    showPose(false);
+  });
+})();
+
 // Animate the stack only while it is visible.
 (() => {
   if (!('IntersectionObserver' in window)) return;
@@ -16,16 +84,6 @@ if (location.hash === '#sketch') location.replace('#recovery');
 // Each scene loads on approach. Only the renderer and decoded YAM meshes are shared.
 (() => {
   if (!('IntersectionObserver' in window)) return;
-  let factory;
-  async function loadFactory() {
-    const [{initializeFactory, decodeModels}, response] = await Promise.all([
-      import('./factory-3d.js?v=policy-1'),
-      fetch('/assets/yam-v1.bin')
-    ]);
-    if (!response.ok) throw Error('Missing YAM model');
-    return {initializeFactory, models: decodeModels(await response.arrayBuffer())};
-  }
-
   function observeScene(host, module) {
     if (!window.yugoScenes || window.yugoScenes.lite) {
       host.dataset.render = 'fallback';
@@ -35,17 +93,14 @@ if (location.hash === '#sketch') location.replace('#recovery');
     const near = new IntersectionObserver(async ([entry]) => {
       if (!entry.isIntersecting) return;
       near.disconnect();
-      if (!window.yugoScenes.canRender(host.querySelector('canvas'))) {
-        host.dataset.render = 'fallback';
-        return;
-      }
       try {
-        factory ??= loadFactory().catch(error => {
-          factory = undefined;
-          throw error;
-        });
-        const [{initializeFactory, models}, skills] = await Promise.all([factory, import(module)]);
-        initializeFactory(host, {models, skills, studioFinish: true});
+        const factory = await window.yugoScenes.cover;
+        if (!factory?.studioModels || !window.yugoScenes.canRender(host.querySelector('canvas'))) {
+          host.dataset.render = 'fallback';
+          return;
+        }
+        const skills = await import(module);
+        factory.initializeFactory(host, {models: factory.studioModels, skills, studioFinish: true});
       } catch (error) {
         host.dataset.render = 'fallback';
         console.warn('Using the static fallback for ' + host.id, error);
