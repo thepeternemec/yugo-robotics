@@ -52,6 +52,15 @@ const server = http.createServer((request, response) => {
     const duet = architecture.locator('[data-precision][data-factory-scene]');
     const renderState = webgl ? 'ready' : 'fallback';
     await page.waitForSelector('#architecture [data-precision][data-render="' + renderState + '"]', {timeout:30000});
+    const signal = architecture.locator('.studio-signal');
+    await signal.waitFor({state:'visible'});
+    assert.ok(await signal.evaluate(el => {
+      const layer = getComputedStyle(el), art = getComputedStyle(el, '::before');
+      return layer.pointerEvents === 'none' && art.pointerEvents === 'none' &&
+        art.content !== 'none' && art.display !== 'none' && art.visibility === 'visible' &&
+        Number(layer.opacity) > 0 && Number(art.opacity) > 0 && art.backgroundImage.includes('/assets/tool-traces.svg');
+    }), 'Technology hero traces are visible and let pointer input reach the robot controls');
+    assert.equal(await page.locator('#pipeline .motion-field path').count(), 0, 'Keep generated hero paths out of the pipeline');
     if (webgl) {
       const numbers = architecture.locator('input[type="number"]');
       const ranges = architecture.locator('input[type="range"]');

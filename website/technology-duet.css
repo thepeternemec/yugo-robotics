@@ -9,6 +9,14 @@
   padding-block: clamp(46px, 7svh, 90px);
 }
 #architecture > :first-child { grid-area: intro; }
+#main #architecture #tech-title {
+  font-weight: 490 !important;
+  line-height: 1.045;
+  letter-spacing: -.056em;
+}
+@media (min-width: 901px) {
+  #main #architecture #tech-title { font-size: clamp(42px, 4.62vw, 62px) !important; }
+}
 #architecture .stack-actions { grid-area: links; margin-top: 24px; }
 #architecture .hero-cell {
   grid-area: scene;
@@ -17,14 +25,6 @@
   min-width: 0;
   isolation: isolate;
   margin: 0;
-}
-#architecture .hero-cell::after {
-  content: "";
-  position: absolute;
-  inset: -8%;
-  z-index: -1;
-  background: radial-gradient(ellipse, #17347473, #08132f44 49%, transparent 70%);
-  pointer-events: none;
 }
 #architecture .factory-viewport {
   width: 100%;
