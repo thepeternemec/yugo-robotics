@@ -361,9 +361,36 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.notEqual(await play.getAttribute('aria-pressed'), before);
     await play.click();
 
+    // A rollout preview changes only the chosen cells and resets locally.
+    const preview = page.locator('#origin .fleet-preview');
+    const versions = () => preview.locator('.fleet-cells label').allInnerTexts();
+    const originalVersions = await versions();
+    assert.match(originalVersions[0], /v2/);
+    assert.match(originalVersions[1], /v1/);
+    await preview.locator('label').nth(1).click();
+    assert.deepEqual(await versions(), [originalVersions[0], originalVersions[1].replace('v1', 'v2'), originalVersions[2]]);
+    await preview.locator('[type="reset"]').click();
+    assert.deepEqual(await versions(), originalVersions);
+
     // FAQ and deployment brief.
-    await page.locator('#questions details').first().locator('summary').click();
-    assert.equal(await page.locator('#questions details').first().evaluate(el => el.open), true);
+    const questions = page.locator('#questions details[name="home-faq"]');
+    const visibleQuestions = questions.locator('summary:visible');
+    const more = page.locator('#questions details.faq-more > summary');
+    assert.equal(await questions.count(), 11);
+    assert.equal(await visibleQuestions.count(), 3);
+    await visibleQuestions.first().click();
+    assert.ok(await questions.first().evaluate(el => el.open));
+    await visibleQuestions.nth(1).click();
+    assert.deepEqual(await questions.evaluateAll(items => items.slice(0, 2).map(el => el.open)), [false, true]);
+    await more.click();
+    assert.equal(await visibleQuestions.count(), 11);
+    await visibleQuestions.last().click();
+    await more.click();
+    assert.equal(await visibleQuestions.count(), 3);
+    await page.waitForFunction(() => {
+      const control = document.querySelector('#questions .faq-more');
+      return !control.querySelector('details[open]') && control.getBoundingClientRect().top >= 60;
+    });
     await page.locator('.header-cta').click();
     const deployment = page.locator('#deployment-panel');
     assert.ok(await deployment.isVisible());

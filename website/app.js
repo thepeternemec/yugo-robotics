@@ -42,3 +42,16 @@
   select(0);
   next.hidden = false;
 })();
+
+// The sticky disclosure can be closed from the end of the list. Keep the
+// shortened FAQ in view and clear the hidden answer for the next visit.
+const moreQuestions = document.querySelector('#questions .faq-more');
+moreQuestions?.addEventListener('toggle', () => {
+  if (moreQuestions.open) return;
+  const answer = moreQuestions.querySelector('details[open]');
+  if (answer) answer.open = false;
+  const header = document.querySelector('.site-header');
+  if (moreQuestions.getBoundingClientRect().top < (header?.offsetHeight || 0)) {
+    moreQuestions.closest('#questions').scrollIntoView({behavior: 'instant', block: 'start'});
+  }
+});

@@ -28,6 +28,14 @@ const server = http.createServer((request, response) => {
     page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
     page.setDefaultTimeout(10000);
     await page.goto(pageUrl);
+    const signal = page.locator('.editorial-intro .studio-signal');
+    await signal.waitFor({state:'visible'});
+    assert.ok(await signal.evaluate(el => {
+      const layer = getComputedStyle(el), art = getComputedStyle(el, '::before');
+      return layer.pointerEvents === 'none' && art.pointerEvents === 'none' &&
+        art.content !== 'none' && art.display !== 'none' && art.visibility === 'visible' &&
+        Number(layer.opacity) > 0 && Number(art.opacity) > 0 && art.backgroundImage.includes('/assets/tool-traces.svg');
+    }), 'Benchmark traces are visible and let pointer input reach the links');
     const nav = page.locator('#main-nav a[href="/benchmarks"]');
     assert.equal(await nav.getAttribute('aria-current'), 'page');
     assert.match(await page.locator('.stack-lead').innerText(), /existing robots.*entirely on premises/i);
@@ -61,6 +69,9 @@ const server = http.createServer((request, response) => {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.reload();
     await page.evaluate(() => document.fonts.ready);
+    await signal.scrollIntoViewIfNeeded();
+    assert.equal(await signal.evaluate(el => el.getAnimations({subtree:true})
+      .filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length), 0, 'Reduced motion keeps the traces still');
     async function check(id, expected) {
       const chart = page.locator('#' + id + ' figure');
       await chart.scrollIntoViewIfNeeded();
@@ -81,9 +92,13 @@ const server = http.createServer((request, response) => {
         .filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length), 0);
     }
     for (const [id, values] of Object.entries(scores)) await check(id, values);
-    for (const width of [1440,940,768,390,320]) {
+    for (const width of [1440,1024,940,768,390,320]) {
       await page.setViewportSize({width,height:900});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width);
+      assert.equal(await links.locator('i:visible').count(), 5, 'All overview bars visible at ' + width);
+      assert.ok(await links.evaluateAll(items => items.every(link =>
+        link.style.getPropertyValue('--score') === link.querySelector('strong').textContent
+      )));
     }
     for (const [style, values] of Object.entries({
       vague: [84,79.8,46.2,28.4,15.2], specific: [87.1,82.8,47.2,41.9,28.1], default: scores['RoboLab-120']

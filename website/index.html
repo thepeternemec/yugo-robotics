@@ -67,7 +67,7 @@
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
     </style>
     <script src="/hero-signal.js?v=precision-5" defer></script>
-    <script src="/app.js?v=workflow-1" defer></script>
+    <script src="/app.js?v=workflow-2" defer></script>
     <script src="/story.js?v=wordmark-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
     <link rel="stylesheet" href="/studio.css?v=jobs-2" />
@@ -120,7 +120,7 @@
     <script src="/site.js?v=tasks-1" defer></script>
     <link rel="stylesheet" href="/skill-grid.css?v=3" />
     <script defer src="/skill-grid.js?v=3"></script>
-    <link rel="stylesheet" href="/home-dark.css?v=cover-3" />
+    <link rel="stylesheet" href="/home-dark.css?v=fleet-1" />
     <link rel="stylesheet" href="/precision.css?v=wave-2" />
     <link rel="stylesheet" href="/duet-editor.css?v=2" />
     <script defer src="/duet-editor.js?v=1"></script>
@@ -857,128 +857,105 @@ if not arms.in_sync():
             </div>
           </div>
         </section>
-        <section id="origin">
+        <section id="origin" aria-labelledby="fleet-title">
           <div class="section-heading">
             <span class="section-index">08 / Training</span>
-            <h2>New skills for <em>your fleet.</em></h2>
-            <p>
-              We use GPT-6.3 Astra for robot training and track advances in models like Claude Mythos 5.2. Your team decides which improvements reach the line.</p>
+            <h2 id="fleet-title">New skills for <em>your fleet.</em></h2>
+            <p>Teach a new weld path on one arm and reuse it across brands. Your team checks each <a href="#cell">cell’s tooling and limits</a>, tests the new path and decides where to run it.</p>
+            <a class="fleet-link" href="#platform">See the workflow <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="origin-grid">
-            <article>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3" />
+          <form class="fleet-preview" aria-labelledby="fleet-label">
+            <div class="fleet-head">
+              <span class="section-index" id="fleet-label">Rollout simulation</span>
+              <button type="reset">Reset <span aria-hidden="true">↺</span></button>
+            </div>
+            <p id="fleet-instruction">Choose cells for the new weld path.</p>
+            <div class="fleet-map" role="group" aria-labelledby="fleet-instruction">
+              <div class="fleet-skill"><span>weld.py</span><strong>v2</strong></div>
+              <svg class="fleet-lines" viewBox="0 0 200 210" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M0 105 C90 105 85 35 162 35 H200"/>
+                <path d="M0 105 H200"/>
+                <path d="M0 105 C90 105 85 175 162 175 H200"/>
               </svg>
-              <h3>Define the job</h3>
-              <p>Describe the task, the available tools and how to check the result.</p>
-              <a href="#cell">Cell hardware →</a>
-            </article>
-            <article>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
-              </svg>
-              <h3>Test the skill</h3>
-              <p>Review the Python program. Test the new version against your cycle time, quality targets and known failures.</p>
-              <a href="#platform">See the workflow →</a>
-            </article>
-            <article>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6M7 12l5-5 5 5-5 5z" />
-              </svg>
-              <h3>Deploy across brands</h3>
-              <p>Run the approved skill locally. Reuse it on the next compatible arm after checking its controller, tooling and tolerances.</p>
-              <a href="#pilot">Request a demo →</a>
-            </article>
-          </div>
+              <div class="fleet-cells">
+                <label><input type="checkbox" checked aria-label="Use version 2 on Cell 01">Cell 01<span>v1</span><strong>v2</strong></label>
+                <label><input type="checkbox" aria-label="Use version 2 on Cell 02">Cell 02<span>v1</span><strong>v2</strong></label>
+                <label><input type="checkbox" aria-label="Use version 2 on Cell 03">Cell 03<span>v1</span><strong>v2</strong></label>
+              </div>
+            </div>
+            <p class="fleet-note">Unselected cells keep running v1.</p>
+          </form>
         </section>
-        <section id="questions">
-          <h2>Frequently asked questions</h2>
+        <section id="questions" aria-labelledby="faq-title">
+          <div class="faq-intro">
+            <h2 id="faq-title">Common questions</h2>
+            <button type="button" class="fleet-link" data-open-contact>Ask our team <span aria-hidden="true">↗</span></button>
+          </div>
           <div class="faq-list">
-            <details>
-              <summary>When can I see a Yugo cell in action?</summary>
-              <p>Hardware demos are coming soon. The interactive workcell above is a simulation. <a href="#pilot">Request a demo</a> and tell us what task you’d like to see.</p>
+            <details name="home-faq">
+              <summary>Can I use my existing robots?</summary>
+              <p>Yes. Yugo works with arms from different brands. Share your robot model, controller and tooling so we can check compatibility for your task.</p>
             </details>
-            <details>
+            <details name="home-faq">
               <summary>Does anything go to the cloud?</summary>
               <p>
                 No. Policy generation, processing, review, and execution run on premises. Factory images, instructions,
                 robot state, and policies stay inside your factory network.
               </p>
             </details>
-            <details>
-              <summary>What does the 4.3× result measure?</summary>
-              <p>
-                It compares motion time against a VLA baseline on one simulated task. See <a href="/technology#benchmark">how we compared the two motions</a>.
-              </p>
+            <details name="home-faq">
+              <summary>When can I see a Yugo cell in action?</summary>
+              <p>Hardware demos are coming soon. The interactive workcell above is a simulation. <a href="#pilot">Request a demo</a> and tell us what task you’d like to see.</p>
             </details>
-            <details>
-              <summary>Can I use my existing robots?</summary>
-              <p>You can use the robotic arms you already own. Yugo works with arms from different brands through integration with their controllers and tooling. Tell us your robot models and task so we can scope the connection. We can also help you deploy a complete cell.</p>
-            </details>
-            <details>
-              <summary>How does pricing work?</summary>
-              <p>We tailor pricing to your robots and tasks. It covers task training and a software subscription based on agreed working hours.</p>
-            </details>
-            <details>
-              <summary>What happens when a new AI model comes out?</summary>
-              <p>We evaluate whether it can improve a skill, such as recovering from a missed pick. Your team tests and approves any change before deployment. A model release never changes the program running on your line automatically.</p>
-            </details>
-            <details>
-              <summary>Who approves the robot policy?</summary>
-              <p>
-                Your team reviews, tests, and approves the policy for the defined task and cell before execution. The
-                cell’s safety controls remain part of the deployment.
-              </p>
-            </details>
-            <details>
-              <summary>Can the same arm handle different jobs?</summary>
-              <p>Yes, within its reach and payload limits. A new task may need different tooling. Your team checks the motion and approves the new program before it runs.</p>
-            </details>
-            <details>
-              <summary>Do operators need to code?</summary>
-              <p>
-                Operators describe the task and review the policy. Your engineering team configures the robot
-                interfaces, skills, and cell constraints.
-              </p>
-            </details>
-            <details>
-              <summary>Can it run without an internet connection?</summary>
-              <p>
-                The policy loop runs on your factory network. Generation, processing, review, and execution operate
-                without cloud processing.
-              </p>
-            </details>
-            <details>
-              <summary>How do we plan our deployment?</summary>
-              <p>
-                Describe your workspace, the task you want to automate, and the cycle-time and quality targets
-                you want to achieve. Share these requirements with
-                <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a> to discuss your deployment.
-              </p>
+            <details class="faq-more">
+              <summary><span>Show 8 more questions</span><span>Show fewer questions</span></summary>
+              <details name="home-faq">
+                <summary>Can the same arm handle different jobs?</summary>
+                <p>Yes, within its reach and payload limits. A new task may need different tooling. Your team checks the motion and approves the new program before it runs.</p>
+              </details>
+              <details name="home-faq">
+                <summary>Do operators need to code?</summary>
+                <p>
+                  Operators describe the task and review the policy. Your engineering team configures the robot
+                  interfaces, skills, and cell constraints.
+                </p>
+              </details>
+              <details name="home-faq">
+                <summary>What does the 4.3× result measure?</summary>
+                <p>
+                  It compares motion time against a VLA baseline on one simulated task. See <a href="/technology#benchmark">how we compared the two motions</a>.
+                </p>
+              </details>
+              <details name="home-faq">
+                <summary>How does pricing work?</summary>
+                <p>We tailor pricing to your robots and tasks. It covers task training and a software subscription based on agreed working hours.</p>
+              </details>
+              <details name="home-faq">
+                <summary>What happens when a new AI model comes out?</summary>
+                <p>We use GPT-6.3 Astra for robot training and track advances in models like Claude Mythos 5.2. A model release never changes the program on your line automatically. Your team tests and approves each update.</p>
+              </details>
+              <details name="home-faq">
+                <summary>Who approves the robot policy?</summary>
+                <p>
+                  Your team reviews, tests, and approves the policy for the defined task and cell before execution. The
+                  cell’s safety controls remain part of the deployment.
+                </p>
+              </details>
+              <details name="home-faq">
+                <summary>Can it run without an internet connection?</summary>
+                <p>
+                  The policy loop runs on your factory network. Generation, processing, review, and execution operate
+                  without cloud processing.
+                </p>
+              </details>
+              <details name="home-faq">
+                <summary>How do we plan our deployment?</summary>
+                <p>
+                  Describe your workspace, the task you want to automate, and the cycle-time and quality targets
+                  you want to achieve. Share these requirements with
+                  <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a> to discuss your deployment.
+                </p>
+              </details>
             </details>
           </div>
         </section>

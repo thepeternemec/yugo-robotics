@@ -59,7 +59,7 @@
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
-    <link rel="stylesheet" href="/benchmarks.css?v=type-3" />
+    <link rel="stylesheet" href="/benchmarks.css?v=signal-1" />
     <script src="/benchmarks.js?v=lab-1" defer></script>
     <noscript
       ><style>
@@ -109,6 +109,7 @@
     <link rel="stylesheet" href="/editorial-dark.css?v=journal-2" />
     <link rel="stylesheet" href="/chrome.css?v=2" />
     <link rel="stylesheet" href="/halftone.css?v=duet-2" />
+    <link rel="stylesheet" href="/precision.css?v=wave-3" />
   </head>
   <body class="landing-page benchmarks-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -142,8 +143,6 @@
         <div>
           <p class="t-label">Benchmarks</p>
           <h1 id="bench-title">What makes a<br><em>skill reusable?</em></h1>
-        </div>
-        <div>
           <p class="stack-lead">Yugo adapts Python skills to teach existing robots new tasks across brands. Approved programs run <strong>entirely on premises.</strong></p>
           <p class="bench-method">Apple’s AMP1 research measures task success across five benchmarks. We pair each result with a proposed Yugo test on your hardware.</p>
           <div class="stack-actions">
@@ -151,14 +150,29 @@
             <a class="t-link" href="https://apple-aiml-research.github.io/ml-amp/#benchmarks">Apple research <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+        <div class="bench-overview">
+          <div class="studio-signal" aria-hidden="true"></div>
+          <p class="bench-caption">AMP1 task success</p>
+          <nav class="benchmark-jump" aria-label="Jump to a benchmark" aria-describedby="benchmark-source">
+              <a href="#RoboLab-120" style="--score:85.6%">
+                <span>RoboLab-120</span><strong>85.6%</strong><i aria-hidden="true"></i>
+              </a>
+              <a href="#LIBERO-PRO" style="--score:95.2%">
+                <span>LIBERO-PRO</span><strong>95.2%</strong><i aria-hidden="true"></i>
+              </a>
+              <a href="#robosuite" style="--score:100%">
+                <span>robosuite</span><strong>100%</strong><i aria-hidden="true"></i>
+              </a>
+              <a href="#BEHAVIOR-1K" style="--score:96%">
+                <span>BEHAVIOR-1K</span><strong>96%</strong><i aria-hidden="true"></i>
+              </a>
+              <a href="#RoboDojo" style="--score:84.1%">
+                <span>RoboDojo</span><strong>84.1%</strong><i aria-hidden="true"></i>
+              </a>
+          </nav>
+          <p id="benchmark-source">AMP1 with Gemini 4 Argon and default instructions. RoboDojo uses AMP1+.</p>
+        </div>
       </header>
-      <nav class="benchmark-jump t-frame" aria-label="Jump to a benchmark. Scores show AMP1 with Gemini 4 Argon under default instructions, or AMP1+ for RoboDojo.">
-        <a href="#RoboLab-120"><span>01</span>RoboLab-120<strong>85.6%</strong><i aria-hidden="true">↓</i></a>
-        <a href="#LIBERO-PRO"><span>02</span>LIBERO-PRO<strong>95.2%</strong><i aria-hidden="true">↓</i></a>
-        <a href="#robosuite"><span>03</span>robosuite<strong>100%</strong><i aria-hidden="true">↓</i></a>
-        <a href="#BEHAVIOR-1K"><span>04</span>BEHAVIOR-1K<strong>96%</strong><i aria-hidden="true">↓</i></a>
-        <a href="#RoboDojo"><span>05</span>RoboDojo<strong>84.1%</strong><i aria-hidden="true">↓</i></a>
-      </nav>
       <section id="RoboLab-120" class="b-study t-block" aria-labelledby="RoboLab-120-title">
         <div class="t-frame t-split">
           <div class="b-copy">
