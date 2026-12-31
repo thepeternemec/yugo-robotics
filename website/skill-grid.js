@@ -21,6 +21,7 @@
   let interval = 5;
   const editor = section.querySelector('code');
   const condition = editor.querySelector('[data-expression]');
+  const steps = [...editor.children].filter(line => !line.hasAttribute('data-previous'));
   const play = section.querySelector('[data-grid-play]');
   const detail = section.querySelector('[data-route-detail]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,9 +56,98 @@
   const partMs = 920;
   const running = () => visible && !document.hidden && !paused && !reduced.matches;
 
+  // The homepage compares two simulated cells. Technology and pitch share
+  // the single-cell grid, with no release controls or Python export.
+  const reference = section.querySelector('[data-reference]');
+  const approve = section.querySelector('[data-approve]');
+  const baseline = { expression: 'part.number % 10 == 0', inspect: n => n % 10 === 0 };
+  let deployed = baseline;
+  let proposal;
+
+  function updateRelease(rule) {
+    proposal = rule;
+    const pending = deployed !== rule;
+    const restored = !pending && deployed === baseline;
+    const previous = section.querySelector('[data-previous]');
+    previous.textContent = '    if ' + deployed.expression + ':';
+    previous.hidden = !pending;
+    section.dataset.release = pending ? 'preview' : restored ? 'original' : 'applied';
+    section.querySelector('[data-release]').textContent = pending ? 'Preview' : restored ? 'Original' : 'Applied';
+    const changed = active.reduce((sum, inspect, i) => sum + (inspect !== deployed.inspect(i + 1)), 0);
+    section.querySelector('[data-check]').textContent = pending
+      ? changed + ' parts would change destination on Cell 02.'
+      : restored ? 'Original rule restored on both cells.' : 'Cell 02 updated. Cell 01 is unchanged.';
+    approve.textContent = pending ? 'Apply to Cell 02' : restored ? 'Preview a change' : 'Restore original';
+    approve.closest('.release-bar').hidden = false;
+
+    // Run the displayed function with an offline test double, never a controller.
+    const source = steps.map(line => line.textContent).join('\n');
+    const script = `"""Yugo routing example. Run with Python 3. No hardware or network required."""
+from collections import Counter
+from types import SimpleNamespace
+
+
+class SimulatedArm:
+    def __init__(self):
+        self.routes = {}
+
+    def pick(self, part):
+        self.part = part
+
+    def place(self, destination):
+        self.routes[self.part.number] = destination
+
+
+arm = SimulatedArm()
+
+
+${source}
+
+
+if __name__ == "__main__":
+    for i in range(${total}):
+        part = SimpleNamespace(number=i + 1, position=i % ${rows} + 1)
+        batch = SimpleNamespace(number=i // ${rows} + 1)
+        route(part, batch)
+    counts = Counter(arm.routes.values())
+    assert len(arm.routes) == ${total}
+    assert counts["inspection"] == ${active.filter(Boolean).length}
+    print(dict(counts))
+`;
+    const download = section.querySelector('[data-download]');
+    download.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(script);
+    download.hidden = false;
+  }
+
+  approve?.addEventListener('click', () => {
+    firstPart = Math.max(0, lastPart);
+    if (proposal !== deployed) {
+      deployed = proposal;
+      updateRelease(deployed);
+      elapsed = 0;
+    } else if (deployed === baseline) {
+      choose(0);
+    } else {
+      deployed = baseline;
+      choose(-1);
+    }
+    sync();
+  });
+
+  function drawReference() {
+    reference.width = canvas.width;
+    reference.height = canvas.height;
+    const fixed = reference.getContext('2d');
+    if (!fixed) return;
+    cells.forEach((cell, i) => {
+      fixed.fillStyle = baseline.inspect(i + 1) ? inspection : packing;
+      fixed.fill(cell);
+    });
+  }
+
   function resize() {
     if (!canvas.clientWidth) return;
-    // The homepage stacks two bands on phones. The shorter slide uses a single strip.
+    // Stack batches only in layouts that reserve space for two bands.
     columns = canvas.clientHeight > canvas.clientWidth * .3 ? batches/2 : batches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(canvas.clientWidth*dpr);
@@ -74,26 +164,28 @@
       else path.rect(x,y,size,size);
       return path;
     });
+    if (reference) drawReference();
     draw();
   }
 
   function choose(index) {
     const button = buttons[index];
-    const key = ordinal ? 'sample' : button.dataset.rule;
+    const key = ordinal ? 'sample' : button?.dataset.rule || 'original';
     section.dataset.rule = key;
     for (const item of buttons) item.setAttribute('aria-pressed',String(item === button));
     const rule = ordinal
       ? { expression: 'part.number % ' + interval + ' == 0', inspect: n => n % interval === 0 }
-      : rules[key];
+      : key === 'original' ? baseline : rules[key];
     condition.textContent = rule.expression;
     const result = section.querySelector('[data-result]');
     result.setAttribute('aria-live', active ? 'polite' : 'off');
     const updating = !!active;
     active = Array.from({length:total}, (_,i) => rule.inspect(i+1));
+    if (reference) updateRelease(rule);
     const count = active.filter(Boolean).length;
     section.querySelector('[data-inspected]').textContent = count;
     section.querySelector('[data-packed]').textContent = total-count;
-    const request = ordinal ? 'Inspect every ' + ordinal.textContent + ' part.' : button.textContent;
+    const request = ordinal ? 'Inspect every ' + ordinal.textContent + ' part.' : button?.textContent || 'Inspect every tenth part.';
     result.textContent = request + ' ' + count +
       ' parts go to inspection and ' + (total-count) + ' to packing.';
     lastPart = -1;
@@ -111,8 +203,8 @@
     const t = elapsed%partMs / partMs;
     const line = hovered >= 0 || paused || still || t>=.56 ? (active[part] ? 3 : 5) : t<.24 ? 1 : 2;
     if (currentLine !== line) {
-      editor.children[currentLine]?.classList.remove('executing');
-      editor.children[line].classList.add('executing');
+      steps[currentLine]?.classList.remove('executing');
+      steps[line].classList.add('executing');
       currentLine = line;
     }
     if (lastPart !== part) {
@@ -213,10 +305,10 @@
   });
   canvas.addEventListener('click', event => selectPart(cellAt(event)));
   canvas.addEventListener('keydown', event => {
-    const steps = { ArrowRight:1, ArrowLeft:-1, ArrowUp:1, ArrowDown:-1, PageUp:rows, PageDown:-rows };
+    const increments = { ArrowRight:1, ArrowLeft:-1, ArrowUp:1, ArrowDown:-1, PageUp:rows, PageDown:-rows };
     if (event.key==='Home') selectPart(0);
     else if (event.key==='End') selectPart(total-1);
-    else if (steps[event.key]) selectPart(lastPart + steps[event.key]);
+    else if (increments[event.key]) selectPart(lastPart + increments[event.key]);
     else return;
     event.preventDefault();
   });

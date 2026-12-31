@@ -98,7 +98,7 @@ window.yugoScenes = (() => {
 (() => {
   const word = document.querySelector('[data-hero-rotator]');
   if (!word || !window.IntersectionObserver) return;
-  const words = [word.textContent, 'Set the spacing', 'Sync two arms', 'Adapt a skill'];
+  const words = [word.textContent, 'Change a rule', 'Sync two arms', 'Adapt a skill'];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0, visible = false, timer;
   function rotate() {
@@ -117,4 +117,32 @@ window.yugoScenes = (() => {
   }).observe(word.parentElement);
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
+})();
+
+(() => {
+  const flow = document.querySelector('.software-flow');
+  if (flow && window.IntersectionObserver) {
+    new IntersectionObserver(([entry]) => {
+      flow.classList.toggle('in-view', entry.isIntersecting);
+    }).observe(flow);
+  }
+})();
+
+// Read from the same timeline as the code panel, including user-edited spacing.
+// Only mirror an instruction on a step or parameter change, never per frame.
+(() => {
+  const preview = document.querySelector('[data-hero-line]');
+  const source = document.querySelector('#precision-program .duet-source');
+  if (!preview || !source) return;
+  const refresh = () => {
+    const current = source.querySelector('.current');
+    if (!current || preview.textContent === current.textContent) return;
+    preview.replaceChildren(...Array.from(current.childNodes, node =>
+      node.nodeName === 'I' ? node.cloneNode(true) : document.createTextNode(node.textContent)
+    ));
+  };
+  new MutationObserver(refresh).observe(source, {
+    attributes: true, attributeFilter: ['class'], childList: true, subtree: true
+  });
+  refresh();
 })();

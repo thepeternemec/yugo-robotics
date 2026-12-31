@@ -121,6 +121,30 @@ async function checkSkillGrid(page, { reducedMotion = false, noJs = false } = {}
     assert.deepEqual(routes, expected, rule);
   }
 
+  // A local release must never change the other simulated cell.
+  const baseline = () => section.locator('[data-reference]').evaluate(canvas => canvas.toDataURL());
+  const original = await baseline();
+  const apply = section.locator('[data-approve]');
+  const changed = section.locator('[data-check]');
+  await section.locator('[data-rule="start"]').click();
+  assert.match(await changed.innerText(), /^115 parts/);
+  const download = section.locator('[data-download]');
+  const src = decodeURIComponent((await download.getAttribute('href')).split(',')[1]);
+  assert.match(src, /if part.position <= 2:/);
+  assert.doesNotMatch(src, /if part.number % 10 == 0:/);
+  await apply.click();
+  assert.equal(await section.getAttribute('data-release'), 'applied');
+  assert.ok(await section.locator('[data-previous]').isHidden());
+  await section.locator('[data-rule="batch"]').click();
+  assert.match(await section.locator('[data-previous]').textContent(), /part.position <= 2/);
+  await apply.click();
+  await apply.click();
+  assert.equal(await section.getAttribute('data-release'), 'original');
+  assert.equal(await section.locator('[data-inspected]').textContent(), '35');
+  assert.equal(await baseline(), original);
+  await apply.click();
+  assert.equal(await section.getAttribute('data-rule'), 'sample');
+
   const play = section.locator('button[data-grid-play]');
   assert.ok(await section.locator('canvas[data-grid]').isVisible());
   if (reducedMotion) {
@@ -201,7 +225,7 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     await page.locator('[data-feature-tab="policy"]').click();
     assert.equal(await page.locator('[data-feature-panel="policy"]').isVisible(), true);
     await page.waitForTimeout(600);
-    assert.match(await page.locator('.hero-result').innerText(), /4.3× faster motion.*one simulated task/);
+    assert.match(await page.locator('#performance .section-heading').innerText(), /4.3× faster[\s\S]*one simulated task/);
     await page.locator('h1').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('.hero-cell').factorySnapshot().elapsed > 200);
     const first = await page.locator('[data-hero-rotator]').innerText();
@@ -239,6 +263,7 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
       assert.equal(await current.getAttribute('data-at'), String(time / 1000));
       assert.equal(await hero.getAttribute('data-phase'), phase);
       assert.equal(await hero.locator('[data-action]').textContent(), label);
+      assert.equal(await hero.locator('[data-hero-line]').textContent(), await current.textContent());
       assert.match((await distance.textContent()).trim(), /^\d+(?:\.\d+)?$/);
       const degrees = await angles.allTextContents();
       assert.equal(degrees.length, 2);
@@ -322,7 +347,7 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
       await page.keyboard.press('Escape');
     }
     await page.setViewportSize(originalSize);
-    assert.equal(await page.locator('#platform + #skill-grid + #applications').count(), 1);
+    assert.equal(await page.locator('.light-sections > #skill-grid:first-child + #cell + #platform').count(), 1);
     await checkSkillGrid(page);
     assert.equal(requests.filter(request => new URL(request).pathname === '/assets/yam-v1.bin').length, 1, 'Only load the hero robot model once');
 
@@ -434,12 +459,12 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     }
     assert.deepEqual(await page.locator('#main-nav > a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
       ['/', '/technology', '/benchmarks', '/blog', '/about']);
-    assert.equal(await page.locator('.hero-result').getAttribute('href'), '/technology#benchmark');
-    assert.equal(await page.locator('.hero-stage .hero-primary').getAttribute('href'), '#teach');
+    assert.equal(await page.locator('.hero-architecture').getAttribute('href'), '#cell');
+    assert.equal(await page.locator('.hero-stage .hero-primary').getAttribute('href'), '#skill-grid');
     assert.equal(await page.locator('.cx-logo-cloud, .capability-track, #robot-skills, .skills-gallery').count(), 0);
     await checkLesson(page);
     assert.equal(await page.locator('.cx-demo-rail [role="tab"]').count(), 6);
-    assert.equal(await page.locator('.cx-integration-icon').count(), 6);
+    assert.deepEqual(await page.locator('.software-flow h3').allTextContents(), ['Saved skills', 'Python program', 'Controller adapters']);
     assert.equal(await page.locator('.step-icon').count(), 6);
     assert.equal(await page.locator('.motion-chart').count(), 1);
     assert.equal(await page.locator('.header-actions').count(), 1);

@@ -66,7 +66,7 @@
     <style>
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
     </style>
-    <script src="/hero-signal.js?v=precision-5" defer></script>
+    <script src="/hero-signal.js?v=software-1" defer></script>
     <script src="/app.js?v=workflow-2" defer></script>
     <script src="/story.js?v=rollout-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
@@ -119,13 +119,14 @@
     >
     <script src="/site.js?v=forms-1" defer></script>
     <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
-    <script defer src="/skill-grid.js?v=rollout-1"></script>
+    <script defer src="/skill-grid.js?v=software-1"></script>
     <link rel="stylesheet" href="/home-dark.css?v=rollout-1" />
     <link rel="stylesheet" href="/precision.css?v=wave-2" />
     <link rel="stylesheet" href="/duet-editor.css?v=2" />
     <script defer src="/duet-editor.js?v=1"></script>
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <link rel="stylesheet" href="/halftone.css?v=rollout-1" />
+    <link rel="stylesheet" href="/software.css?v=1" />
   </head>
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -163,11 +164,11 @@
               <span class="hero-highlight">easy to reprogram.</span>
             </h1>
             <p class="hero-product">
-              <span class="hero-example"><span data-hero-rotator>Teach new tasks</span> <span>in plain language.</span></span>
-              Yugo writes Python for your existing arms. It works <strong>across robot brands</strong> and runs <strong>entirely on premises.</strong>
+              <span class="hero-example"><span data-hero-rotator>Teach a new task</span> <span>in plain language.</span></span>
+              Yugo’s AI updates the Python behind each skill. Run it <strong>across robot brands</strong>, <strong>entirely on premises.</strong>
             </p>
             <div class="hero-actions">
-              <a class="button hero-primary" href="#teach">See how it works <span aria-hidden="true">↓</span></a>
+              <a class="button hero-primary" href="#skill-grid">Try a changeover <span aria-hidden="true">↓</span></a>
               <button type="button" class="button hero-outline" data-open-contact>Talk to us <span aria-hidden="true">↗</span></button>
             </div>
             <div class="duet-program" id="precision-program" role="group" aria-label="Example Python for coordinated arm motion" hidden>
@@ -232,7 +233,10 @@
               </div>
               <div class="duet-transport" role="group" aria-label="Dual-arm motion simulation">
                 <button type="button" class="scene-play" aria-label="3D animation unavailable" aria-pressed="false" disabled></button>
-                <div class="duet-label"><small>Simulation</small><span data-action>Sweep</span></div>
+                <div class="duet-label">
+                  <small>Simulation · <span data-action>Sweep</span></small>
+                  <code data-hero-line aria-hidden="true">left.<i>sweep</i>(upper_arc)</code>
+                </div>
                 <div class="duet-tracks">
                   <svg viewBox="0 0 496 40" preserveAspectRatio="none" fill="none" stroke-width="2.6" aria-hidden="true">
                     <path stroke="#81a6ff"/><path stroke="#80decb"/>
@@ -245,7 +249,7 @@
                 <button type="button" disabled class="duet-code" aria-expanded="false" aria-controls="precision-program">
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true">
                     <path d="m5 6-4 4 4 4m10-8 4 4-4 4M12 3 8 17"/>
-                  </svg>Code
+                  </svg>Edit code
                 </button>
               </div>
             </div>
@@ -263,106 +267,168 @@
                 </defs>
                 <rect y="0" width="76" height="40" fill="url(#batches)"/>
               </svg>
-              <small>Interactive demo</small>
+              <small>Reprogramming</small>
               <span>Change an inspection rule</span>
             </a>
-            <a class="hero-result" href="/technology#benchmark">
-              <svg class="rail-art" viewBox="0 0 80 46" fill="none" stroke-dasharray="3 2" stroke-width="12" aria-hidden="true">
-                <path d="M0 12h18" stroke="#647391"/>
-                <path d="M0 33h78" stroke="#82a8ff"/>
+            <a class="hero-architecture" href="#cell">
+              <svg class="rail-art" viewBox="0 0 80 46" fill="none" aria-hidden="true">
+                <path d="M0 23h10c17 0 12-14 28-14M10 23c17 0 12 14 28 14" stroke="#739bea" stroke-width="2.5" stroke-dasharray="2 2"/>
+                <path d="M39 6h39M39 34h27M51 40h27M39 12h21" stroke="#82a8ff" stroke-width="4" stroke-dasharray="4 2"/>
+                <path d="M63 12h15M39 40h10" stroke="#92f5de" stroke-width="4" stroke-dasharray="4 2"/>
               </svg>
-              <small>Motion benchmark</small>
-              <span><strong>4.3× faster motion</strong> on one simulated task</span>
+              <small>Architecture</small>
+              <span>Reuse a skill across brands</span>
             </a>
-            <a href="/technology">
+            <a href="#platform">
               <svg class="rail-art" viewBox="0 0 80 46" fill="none" stroke-linecap="round" stroke-width="3" aria-hidden="true">
                 <path d="M2 3h12M12 19h8M2 35h13" stroke="#b09bff"/>
                 <path d="M20 3h27M12 11h18M26 19h24M21 27h17M12 43h26" stroke="#6797f7"/>
                 <path d="M53 3h10M36 11h31M56 19h15M44 27h9M44 43h20" stroke="#73948f"/>
               </svg>
-              <small>Technology</small>
-              <span>From plain language to Python</span>
+              <small>Local execution</small>
+              <span>Trace a program on site</span>
             </a>
           </div>
         </div>
       </section>
 
       <div class="light-sections">
-        <section id="teach" data-scroll-jobs aria-labelledby="teach-title">
-          <div class="job-stage">
-            <div class="job-copy section-heading">
-              <span class="section-index">01 / Robot skills</span>
-              <h2 id="teach-title">Teach it to
-                <em class="job-verbs">
-                  <span class="job-verb" data-job="weld">weld.</span>
-                  <span class="job-verb" data-job="paint">paint.</span>
-                  <span class="job-verb" data-job="assemble">assemble.</span>
-                </em>
-              </h2>
-              <p>Change the tool and describe the job. Yugo adapts the program for the same arm.</p>
-              <div class="job-picker" role="radiogroup" aria-label="Explore the same arm with different tools">
-                <label data-job="weld">
-                  <input type="radio" name="lesson" value="weld" aria-label="Weld a steel joint" checked>
-                  <span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="m20 2-7 7 3 3 7-7M14 10l-4 4m-2 2-1 1M9 10V7m-4 6-2-1m1 5H1m10 2h11M2 21h6"/>
-                    </svg>
-                    Weld
-                  </span>
-                </label>
-                <label data-job="paint">
-                  <input type="radio" name="lesson" value="paint" aria-label="Paint a body panel">
-                  <span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M3 8h13v6H6l-2 7H1l2-7V8Zm13 2h2v2h-2M6 2h7l-1 4H7L6 2Zm3.5 4v2M9 14v3m11-9 2-1m-2 4h3m-3 3 2 1"/>
-                    </svg>
-                    Paint
-                  </span>
-                </label>
-                <label data-job="assemble">
-                  <input type="radio" name="lesson" value="assemble" aria-label="Assemble a motor">
-                  <span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M9 2v4m6-4v4M4 6h16v4H4zM6 10v6l2 2m10-8v6l-2 2M9.5 15h5v6h-5z"/>
-                    </svg>
-                    Assemble
-                  </span>
-                </label>
+        <section id="skill-grid" data-rule="sample" data-changeover aria-labelledby="skill-title">
+          <div class="section-heading software-intro">
+            <span class="section-index">01 / Interactive simulation</span>
+            <h2 id="skill-title">Change the rule. <em>Keep the skill.</em></h2>
+            <p>Both robots send every tenth part to inspection. Choose a new rule for Cell 02. Watch the Python change while the robot keeps its pick and place motions.</p>
+          </div>
+          <div class="routing-demo" data-reveal>
+            <div class="routing-request">
+              <div class="routing-label" id="rule-label">Choose an instruction</div>
+              <div class="routing-options" role="group" aria-labelledby="rule-label" hidden>
+                <button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>
+                <button type="button" data-rule="start" aria-pressed="false">Inspect the first two in each batch.</button>
+                <button type="button" data-rule="batch" aria-pressed="false">Inspect every fourth batch.</button>
               </div>
-              <div class="job-instruction">
-                <span>Example instruction</span>
-                <q data-job="weld">Follow the seam. Pause at the end of the joint.</q>
-                <q data-job="paint">Spray the panel in overlapping passes.</q>
-                <q data-job="assemble">Line up the bearing and seat it on the shaft.</q>
-              </div>
+              <p class="routing-static">“Inspect every fifth part.”</p>
             </div>
-            <div class="job-photos">
-              <div class="job-camera">
-                <div class="job-frame" data-job="weld">
-                  <img src="/assets/robot-skills.webp" fetchpriority="low" width="1983" height="793" alt="" loading="lazy" decoding="async">
-                </div>
-                <div class="job-frame" data-job="paint">
-                  <img src="/assets/robot-skills.webp" fetchpriority="low" width="1983" height="793" alt="" loading="lazy" decoding="async">
-                </div>
-                <div class="job-frame" data-job="assemble">
-                  <img src="/assets/robot-skills.webp" fetchpriority="low" width="1983" height="793" alt="" loading="lazy" decoding="async">
-                </div>
-                <canvas class="job-motion" role="img" aria-label="Robot task simulation" hidden></canvas>
+            <div class="routing-editor">
+              <div class="routing-file">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                route.py
+                <a download="route.py" data-download hidden title="Run the simulation offline with python3 route.py">Download .py <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
               </div>
-              <button type="button" class="job-playback" aria-label="Pause job animation" hidden>
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
-                  <path d="M6 3l15 9-15 9z"/>
-                </svg>
-              </button>
+              <pre aria-label="Example Python for Cell 02"><code><span><b>def</b> <i>route</i>(part, batch):</span>
+<span>    arm.<i>pick</i>(part)</span>
+<span data-previous>    if part.number % 10 == 0:</span>
+<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
+<span>    <b>else</b>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
+            </div>
+            <figure class="routing-map" hidden>
+              <div class="routing-bar">
+                <div class="routing-label">Simulation <span> / 350 parts per cell</span></div>
+                <div class="routing-key">
+                  <span>Packing</span>
+                  <span>Inspection</span>
+                </div>
+                <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
+                </button>
+              </div>
+              <div class="compare-cells">
+                <div>
+                  <div class="cell-version">Cell 01 <span>Unchanged</span></div>
+                  <canvas data-reference aria-label="Cell 01 sends every tenth part to inspection" role="img"></canvas>
+                  <div class="cell-count">35 to inspection · 315 to packing</div>
+                </div>
+                <div>
+                  <div class="cell-version">Cell 02 <span data-release>Preview</span></div>
+                  <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part on Cell 02" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
+                  <div class="cell-count"><b data-inspected>70</b> to inspection · <b data-packed>280</b> to packing</div>
+                </div>
+              </div>
+              <figcaption>
+                <span data-route-detail aria-hidden="true"></span>
+                <span>50 batches · 7 parts per column</span>
+              </figcaption>
+              <span data-result aria-live="off"></span>
+            </figure>
+            <div class="release-bar" hidden>
+              <span data-check role="status"></span>
+              <button type="button" data-approve>Apply to Cell 02</button>
             </div>
           </div>
         </section>
+
+        <section id="cell" aria-labelledby="software-title">
+          <div class="section-heading software-intro">
+            <span class="section-index">02 / Software architecture</span>
+            <h2 id="software-title">One skill. <em>Different robots.</em></h2>
+            <p>Reuse the logic of a task across robot brands. Yugo adapts the commands to each controller, so each arm keeps its own tools, calibration and motion limits.</p>
+          </div>
+          <div class="software-flow" data-reveal>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <defs>
+                  <path id="skill-wave" pathLength="300" d="M0 64h25c21 0 22-38 39-38s18 75 37 75c21 0 24-84 47-84s24 94 44 94 17-70 36-70 11 23 43 23h29"/>
+                </defs>
+                <g stroke="#497df4" stroke-dasharray="2 3" stroke-width="2.6">
+                  <use href="#skill-wave" transform="translate(0 26) scale(1 .60)" opacity=".72"/>
+                  <use href="#skill-wave" transform="translate(0 13) scale(1 .80)"/>
+                  <use href="#skill-wave" stroke="#b6ceff"/>
+                  <use href="#skill-wave" transform="translate(0 44) scale(1 .30)" opacity=".7"/>
+                  <use href="#skill-wave" transform="translate(0 78) scale(1 -.22)" opacity=".4"/>
+                </g>
+                <use class="flow-pulse" href="#skill-wave" stroke="#fff" stroke-width="3"/>
+              </svg>
+              <h3>Saved skills</h3>
+              <p>Engineers teach a motion once. Yugo keeps the steps and the limits that matter for the next job.</p>
+            </article>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <path d="M0 64h40M258 64h42" stroke="#829acc" stroke-dasharray="2 3"/>
+                <g stroke-width="5" stroke-dasharray="5 2">
+                  <path stroke="#b19afb" d="M55 19h33M76 53h18M76 87h26"/>
+                  <path stroke="#6995ff" d="M97 19h68M76 36h103M97 70h40M97 104h47"/>
+                  <path stroke="#96b9ff" d="M174 19h40M188 36h26M104 53h53M166 53h47"/>
+                  <path stroke="#89e8cd" d="M146 70h99M153 104h63"/>
+                </g>
+                <path class="flow-pulse" d="M0 64h36v-45h195v34H76v17h185v-6h39" stroke="#d8eaff" stroke-width="2" pathLength="300"/>
+              </svg>
+              <h3>Python program</h3>
+              <p>AI turns an instruction into Python that calls those skills. Your team can inspect the changes, test them and approve a version.</p>
+            </article>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <defs>
+                  <path id="adapter-branch" d="M0 64h30c38 0 39-31 81-31h166"/>
+                  <pattern id="adapter-stream" width="14" height="14" patternUnits="userSpaceOnUse">
+                    <path fill="#6194fa" d="M0 0h5v5H0zM7 7h5v5H7z"/>
+                    <path fill="#adc8ff" d="M7 0h5v5H7z"/>
+                  </pattern>
+                </defs>
+                <g stroke="#719eff" stroke-width="2" stroke-dasharray="2 3">
+                  <use href="#adapter-branch"/><use href="#adapter-branch" transform="translate(0 128) scale(1 -1)"/>
+                </g>
+                <path fill="#090d15" d="M112 10h170v108H112z"/>
+                <path fill="url(#adapter-stream)" d="M112 21h49v26h-49zM168 21h21v26h-21zM196 21h77v26h-77zM112 84h77v26h-77zM196 84h42v26h-42zM245 84h28v26h-28z"/>
+                <path stroke="#92f5de" stroke-dasharray="5 2" stroke-width="5" d="M196 30h68M112 94h61M245 101h26"/>
+                <path class="flow-pulse" d="M0 64h30c38 0 39-31 81-31h166" stroke="#daeaff" stroke-width="2" pathLength="300"/>
+              </svg>
+              <h3>Controller adapters</h3>
+              <p>Each adapter translates the skill into commands for a compatible robot. Its controller executes the motion locally.</p>
+            </article>
+          </div>
+          <div class="software-links">
+            <a href="/technology">Explore the technology <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Read the proposed test protocol <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+
         <section id="platform" class="platform">
           <div class="section-heading">
-            <span class="section-index">02 / Workflow</span>
+            <span class="section-index">03 / Workflow</span>
             <h2>From instruction <em>to motion.</em></h2>
-            <p>See how an operator’s request becomes a program that runs on the factory floor.</p>
+            <p>Follow a change to the dual-arm routine above. AI writes the program. Once approved, Python runs it locally without calling a model for each move.</p>
           </div>
           <div class="cx-demo python-demo">
             <div class="cx-demo-rail" role="tablist" aria-label="Explore the Yugo workflow">
@@ -471,58 +537,80 @@
           <p class="model-credit">3D simulations · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
         </section>
 
-        <section id="skill-grid" data-rule="sample" aria-labelledby="skill-title">
-          <div class="routing-demo" data-reveal>
-            <div class="section-heading">
-              <span class="section-index">03 / Reprogramming</span>
-              <h2 id="skill-title">Change the rule. <em>Keep the skill.</em></h2>
-              <p>Choose which parts to inspect. One line of Python changes where the robot sends them.</p>
-            </div>
-            <div class="routing-request">
-              <div class="routing-label" id="rule-label">Choose an instruction</div>
-              <div class="routing-options" role="group" aria-labelledby="rule-label" hidden>
-                <button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>
-                <button type="button" data-rule="start" aria-pressed="false">Inspect the first two in each batch.</button>
-                <button type="button" data-rule="batch" aria-pressed="false">Inspect every fourth batch.</button>
+        <section id="teach" data-scroll-jobs aria-labelledby="teach-title">
+          <div class="job-stage">
+            <div class="job-copy section-heading">
+              <span class="section-index">04 / Robot skills</span>
+              <h2 id="teach-title">Teach it to
+                <em class="job-verbs">
+                  <span class="job-verb" data-job="weld">weld.</span>
+                  <span class="job-verb" data-job="paint">paint.</span>
+                  <span class="job-verb" data-job="assemble">assemble.</span>
+                </em>
+              </h2>
+              <p>Change the tool and describe the job. Yugo adapts the program for the same arm.</p>
+              <div class="job-picker" role="radiogroup" aria-label="Explore the same arm with different tools">
+                <label data-job="weld">
+                  <input type="radio" name="lesson" value="weld" aria-label="Weld a steel joint" checked>
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m20 2-7 7 3 3 7-7M14 10l-4 4m-2 2-1 1M9 10V7m-4 6-2-1m1 5H1m10 2h11M2 21h6"/>
+                    </svg>
+                    Weld
+                  </span>
+                </label>
+                <label data-job="paint">
+                  <input type="radio" name="lesson" value="paint" aria-label="Paint a body panel">
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 8h13v6H6l-2 7H1l2-7V8Zm13 2h2v2h-2M6 2h7l-1 4H7L6 2Zm3.5 4v2M9 14v3m11-9 2-1m-2 4h3m-3 3 2 1"/>
+                    </svg>
+                    Paint
+                  </span>
+                </label>
+                <label data-job="assemble">
+                  <input type="radio" name="lesson" value="assemble" aria-label="Assemble a motor">
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 2v4m6-4v4M4 6h16v4H4zM6 10v6l2 2m10-8v6l-2 2M9.5 15h5v6h-5z"/>
+                    </svg>
+                    Assemble
+                  </span>
+                </label>
               </div>
-              <p class="routing-static">“Inspect every fifth part.”</p>
-            </div>
-            <div class="routing-editor">
-              <div class="routing-file">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
-                route.py <span>Example Python</span>
+              <div class="job-instruction">
+                <span>Example instruction</span>
+                <q data-job="weld">Follow the seam. Pause at the end of the joint.</q>
+                <q data-job="paint">Spray the panel in overlapping passes.</q>
+                <q data-job="assemble">Line up the bearing and seat it on the shaft.</q>
               </div>
-              <pre aria-label="Illustrative Python routing program"><code><span><b>def</b> <i>route</i>(part, batch):</span>
-<span>    arm.<i>pick</i>(part)</span>
-<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
-<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
-<span>    <b>else</b>:</span>
-<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
             </div>
-            <figure class="routing-map" hidden>
-              <div class="routing-bar">
-                <div class="routing-label">Simulated run</div>
-                <div class="routing-key">
-                  <span>Packing <b data-packed>280</b></span>
-                  <span>Inspection <b data-inspected>70</b></span>
+            <div class="job-photos">
+              <div class="job-camera">
+                <div class="job-frame" data-job="weld">
+                  <img src="/assets/robot-skills.webp" fetchpriority="low" width="1983" height="793" alt="" loading="lazy" decoding="async">
                 </div>
-                <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
-                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
-                </button>
+                <div class="job-frame" data-job="paint">
+                  <img src="/assets/robot-skills.webp" fetchpriority="low" width="1983" height="793" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="job-frame" data-job="assemble">
+                  <img src="/assets/robot-skills.webp" fetchpriority="low" width="1983" height="793" alt="" loading="lazy" decoding="async">
+                </div>
+                <canvas class="job-motion" role="img" aria-label="Robot task simulation" hidden></canvas>
               </div>
-              <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
-              <figcaption>
-                <span>50 batches · 7 parts per column</span>
-                <span data-route-detail aria-hidden="true"></span>
-              </figcaption>
-              <span data-result aria-live="off"></span>
-            </figure>
+              <button type="button" class="job-playback" aria-label="Pause job animation" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+                  <path d="M6 3l15 9-15 9z"/>
+                </svg>
+              </button>
+            </div>
           </div>
         </section>
 
         <section id="applications" aria-labelledby="industries-title">
           <div class="section-heading" data-reveal>
-            <span class="section-index">04 / Our 2030 vision</span>
+            <span class="section-index">05 / Our 2030 vision</span>
             <h2 id="industries-title">New products. <em>Same robots.</em></h2>
             <p>We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking. <a href="/technology#runtime">Explore a robot skill <span aria-hidden="true">↗</span></a></p>
           </div>
@@ -570,137 +658,38 @@
           </figure>
         </section>
 
-        <section id="cell">
+        <section id="origin" aria-labelledby="fleet-title">
           <div class="section-heading">
-            <span class="section-index">05 / Hardware</span>
-            <h2>Built for the robots <em>you already own.</em></h2>
-            <p>Yugo connects to your robot controllers. Keep the grippers, fixtures and vision systems your team already knows.</p>
+            <span class="section-index">06 / Fleet rollout</span>
+            <h2 id="fleet-title">New skills for <em>your fleet.</em></h2>
+            <p>Teach a new weld path on one arm and reuse it across brands. Your team checks each <a href="#cell">cell’s tooling and limits</a>, tests the new path and decides where to run it.</p>
+            <a class="fleet-link" href="#platform">See the workflow <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="cx-integration-grid">
-            <div class="cx-integration">
-              <span class="cx-integration-icon"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M4 20h16M6 20V9h12v11M9 9V5h6v4M9 13h6M9 16h6" /></svg
-              ></span>
-              <h3>Six-axis arm</h3>
-              <p>Connect compatible arms across brands.</p>
+          <!-- site-fleet:start -->
+          <form class="fleet-preview" aria-labelledby="fleet-label">
+            <div class="fleet-head">
+              <span class="section-index" id="fleet-label">Rollout simulation</span>
+              <button type="reset">Reset <span aria-hidden="true">↺</span></button>
             </div>
-            <div class="cx-integration">
-              <span class="cx-integration-icon"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm4 7.5L12 15l-4-4.5M4 7.5l8 4.5 8-4.5M12 12v9" /></svg
-              ></span>
-              <h3>Gripper</h3>
-              <p>Match the grip to the part and its fixture.</p>
+            <p id="fleet-instruction">Choose cells for the new weld path.</p>
+            <div class="fleet-map" role="group" aria-labelledby="fleet-instruction">
+              <div class="fleet-skill"><span>weld.py</span><strong>v2</strong></div>
+              <svg class="fleet-lines" viewBox="0 0 200 210" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M0 105 C90 105 85 35 162 35 H200"/>
+                <path d="M0 105 H200"/>
+                <path d="M0 105 C90 105 85 175 162 175 H200"/>
+              </svg>
+              <div class="fleet-cells">
+                <label><input type="checkbox" checked aria-label="Use version 2 on Cell 01">Cell 01<span>v1</span><strong>v2</strong></label>
+                <label><input type="checkbox" aria-label="Use version 2 on Cell 02">Cell 02<span>v1</span><strong>v2</strong></label>
+                <label><input type="checkbox" aria-label="Use version 2 on Cell 03">Cell 03<span>v1</span><strong>v2</strong></label>
+              </div>
             </div>
-            <div class="cx-integration">
-              <span class="cx-integration-icon"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Zm10 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"
-                  /></svg
-              ></span>
-              <h3>Sensors</h3>
-              <p>Use vision and signals from the cell.</p>
-            </div>
-            <div class="cx-integration">
-              <span class="cx-integration-icon"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m9 12 2 2 4-4M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" /></svg
-              ></span>
-              <h3>Safety controls</h3>
-              <p>The cell’s existing interlocks.</p>
-            </div>
-            <div class="cx-integration">
-              <span class="cx-integration-icon"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" /></svg
-              ></span>
-              <h3>Factory network</h3>
-              <p>Local compute keeps execution on site.</p>
-            </div>
-            <div class="cx-integration">
-              <span class="cx-integration-icon"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m9 8-4 4 4 4m6-8 4 4-4 4M13 5l-2 14" /></svg
-              ></span>
-              <h3>Skill API</h3>
-              <p>Limit the program to approved robot actions.</p>
-            </div>
-          </div>
+            <p class="fleet-note">Unselected cells keep running v1.</p>
+          </form>
+          <!-- site-fleet:end -->
         </section>
-        <section id="performance" class="performance">
-          <div class="section-heading">
-            <span class="section-index">06 / Performance</span>
-            <h2><em>4.3× faster</em> robot motion.</h2>
-            <p>On one simulated task, a Python program completed the same motion in less than a quarter of the time taken by a vision-language-action (VLA) model.</p>
-          </div>
-          <div class="motion-chart" id="motion-chart">
-            <div class="panel-top">
-              <span>Motion speed · Simulation</span>
-              <button type="button" class="speed-replay" hidden aria-label="Replay speed comparison">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg>
-                Replay
-              </button>
-            </div>
-            <div class="chart-body" role="img" aria-label="Relative motion speed in one simulation. VLA baseline 1 times. Yugo 4.3 times as fast. Higher is faster.">
-              <div class="bar-label">VLA baseline <span>1×</span></div>
-              <div class="track"><i></i></div>
-              <div class="bar-label">Yugo <span>4.3×</span></div>
-              <div class="track"><i></i></div>
-            </div>
-          </div>
-          <p class="fine">This simulation measures motion only. Cell throughput and accuracy still need hardware testing. <a href="/technology#benchmark">See the comparison ↗</a></p>
-          <a class="model-result" href="/technology#training">
-            <span class="model-score">96<span>/100</span></span>
-            <span class="model-text"><strong>GPT-6.3 Astra on AA-Robotics v0.1</strong>
-              <span>We use Astra to help develop robot skills. Each new version of a skill goes through testing and approval before production.</span>
-            </span>
-            <span class="model-link">See results <span aria-hidden="true">→</span></span>
-          </a>
-        </section>
+
         <section class="cx-feature-section" id="technology" data-feature-section>
           <div class="section-heading">
             <span class="section-index">07 / Local execution</span>
@@ -856,36 +845,35 @@ if not arms.in_sync():
             </div>
           </div>
         </section>
-        <section id="origin" aria-labelledby="fleet-title">
+
+        <section id="performance" class="performance">
           <div class="section-heading">
-            <span class="section-index">08 / Training</span>
-            <h2 id="fleet-title">New skills for <em>your fleet.</em></h2>
-            <p>Teach a new weld path on one arm and reuse it across brands. Your team checks each <a href="#cell">cell’s tooling and limits</a>, tests the new path and decides where to run it.</p>
-            <a class="fleet-link" href="#platform">See the workflow <span aria-hidden="true">↗</span></a>
+            <span class="section-index">08 / Simulation study</span>
+            <h2><em>4.3× faster</em> robot motion.</h2>
+            <p>On one simulated task, a Python program completed the same motion in less than a quarter of the time taken by a vision-language-action (VLA) model.</p>
           </div>
-          <!-- site-fleet:start -->
-          <form class="fleet-preview" aria-labelledby="fleet-label">
-            <div class="fleet-head">
-              <span class="section-index" id="fleet-label">Rollout simulation</span>
-              <button type="reset">Reset <span aria-hidden="true">↺</span></button>
+          <div class="motion-chart" id="motion-chart">
+            <div class="panel-top">
+              <span>Motion speed · Simulation</span>
+              <button type="button" class="speed-replay" hidden aria-label="Replay speed comparison">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg>
+                Replay
+              </button>
             </div>
-            <p id="fleet-instruction">Choose cells for the new weld path.</p>
-            <div class="fleet-map" role="group" aria-labelledby="fleet-instruction">
-              <div class="fleet-skill"><span>weld.py</span><strong>v2</strong></div>
-              <svg class="fleet-lines" viewBox="0 0 200 210" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                <path d="M0 105 C90 105 85 35 162 35 H200"/>
-                <path d="M0 105 H200"/>
-                <path d="M0 105 C90 105 85 175 162 175 H200"/>
-              </svg>
-              <div class="fleet-cells">
-                <label><input type="checkbox" checked aria-label="Use version 2 on Cell 01">Cell 01<span>v1</span><strong>v2</strong></label>
-                <label><input type="checkbox" aria-label="Use version 2 on Cell 02">Cell 02<span>v1</span><strong>v2</strong></label>
-                <label><input type="checkbox" aria-label="Use version 2 on Cell 03">Cell 03<span>v1</span><strong>v2</strong></label>
-              </div>
+            <div class="chart-body" role="img" aria-label="Relative motion speed in one simulation. VLA baseline 1 times. Yugo 4.3 times as fast. Higher is faster.">
+              <div class="bar-label">VLA baseline <span>1×</span></div>
+              <div class="track"><i></i></div>
+              <div class="bar-label">Yugo <span>4.3×</span></div>
+              <div class="track"><i></i></div>
             </div>
-            <p class="fleet-note">Unselected cells keep running v1.</p>
-          </form>
-          <!-- site-fleet:end -->
+          </div>
+          <p class="fine">This simulation measures motion only. Cell throughput and accuracy still need hardware testing. <a href="/technology#benchmark">See the comparison ↗</a></p>
+          <a class="model-result" href="/benchmarks">
+            <span class="model-text"><strong>Research behind Yugo</strong>
+              <span>Explore Apple’s five AMP1 benchmarks and the tests we propose for Yugo on physical robots.</span>
+            </span>
+            <span class="model-link">Explore benchmarks <span aria-hidden="true">→</span></span>
+          </a>
         </section>
         <section id="questions" aria-labelledby="faq-title">
           <div class="faq-intro">
