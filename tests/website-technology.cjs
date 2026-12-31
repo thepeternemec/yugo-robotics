@@ -48,6 +48,20 @@ const server = http.createServer((request, response) => {
     await page.goto(pageUrl);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('main h1').count(), 1);
+    const grid = page.locator('#skill-grid');
+    const pixels = grid.locator('[data-grid]');
+    const increase = grid.locator('[data-adjust="1"]');
+    const decrease = grid.locator('[data-adjust="-1"]');
+    await increase.click();
+    assert.equal(await grid.locator('[data-ordinal]').innerText(), '6th');
+    assert.equal(await grid.locator('[data-expression]').innerText(), 'part.number % 6 == 0');
+    assert.equal(await grid.locator('[data-inspected]').innerText(), '58');
+    assert.equal(await grid.locator('[data-packed]').innerText(), '292');
+    await pixels.press('End');
+    assert.match(await pixels.getAttribute('aria-valuetext'), /350 → Packing/);
+    await decrease.click();
+    assert.match(await pixels.getAttribute('aria-valuetext'), /350 → Inspection/);
+    await grid.locator('[data-grid-play]').click();
     const view = page.locator('#runtime #example-view');
     const recovery = page.locator('#recovery');
     assert.equal(await page.locator('#pipeline + #recovery + #benchmark').count(), 1);
@@ -112,6 +126,7 @@ const server = http.createServer((request, response) => {
       assert.equal((await page.locator('#example-file').innerText()).trim(), task + '.py');
       const text = (await code.innerText()).trim();
       assert.ok(text.length > 0);
+      assert.equal(text, (await code.textContent()).trim(), 'Keep Python indentation intact for copy');
       programs.add(text);
       await checkBranch(task, false);
       const initial = await outcome.innerText();
@@ -121,12 +136,28 @@ const server = http.createServer((request, response) => {
       await fault.click();
       await checkBranch(task, false);
       assert.equal(await outcome.innerText(), initial);
+      await code.locator('[data-hold]').click();
+      await checkBranch(task, true);
+      assert.equal(await code.locator('[data-hold]').getAttribute('aria-pressed'),'true');
+      await code.locator('[data-pass]').press('Enter');
+      await checkBranch(task, false);
       await page.locator('[data-copy-code]').click();
       assert.equal((await page.evaluate(() => window.copiedText)).trim(), text);
     }
     assert.equal(programs.size, 3);
     if (webgl) {
       const play = view.locator('.scene-play');
+      const scrub = view.locator('.policy-time input');
+      await scrub.fill('500');
+      assert.equal(await view.locator('[data-clock]').innerText(), '2.2 s');
+      assert.equal(await play.getAttribute('aria-pressed'), 'false');
+      const frozen = await view.evaluate(el => el.factorySnapshot().elapsed);
+      await view.locator('[data-fault]').click();
+      assert.ok(await scrub.isDisabled());
+      await view.locator('[data-fault]').click();
+      assert.equal(await view.evaluate(el => el.factorySnapshot().elapsed), frozen);
+      await play.click();
+      await page.waitForFunction(t => document.querySelector('#example-view').factorySnapshot().elapsed > t, frozen);
       await play.click();
       assert.equal(await play.getAttribute('aria-pressed'), 'false');
       await play.click();
@@ -237,6 +268,9 @@ const server = http.createServer((request, response) => {
 
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.reload({waitUntil:'domcontentloaded', timeout:30000});
+    assert.ok(await grid.locator('[data-grid-play]').isHidden());
+    await decrease.click();
+    assert.equal(await grid.locator('[data-inspected]').innerText(), '87');
     await recovery.scrollIntoViewIfNeeded();
     await page.waitForSelector('#recovery[data-render="' + renderState + '"]');
     if (webgl) {
@@ -256,6 +290,7 @@ const server = http.createServer((request, response) => {
     await view.scrollIntoViewIfNeeded();
     await page.waitForSelector('#example-view[data-render="' + renderState + '"]');
     assert.ok(await view.locator('.scene-play').isDisabled());
+    assert.ok(await view.locator('.policy-time').isHidden());
 
     const fallback = await browser.newPage({viewport:{width:390,height:900}, javaScriptEnabled:false});
     await fallback.goto(pageUrl);

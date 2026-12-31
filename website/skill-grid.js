@@ -15,7 +15,10 @@
     flagged: { expression: 'batch.flagged', inspect: n => flagged.has(Math.ceil(n/rows)) }
   };
   const options = section.querySelector('.routing-options');
-  const buttons = [...options.querySelectorAll('button')];
+  const buttons = [...options.querySelectorAll('button[data-rule]')];
+  const adjustments = options.querySelectorAll('[data-adjust]');
+  const ordinal = section.querySelector('[data-ordinal]');
+  let interval = 5;
   const editor = section.querySelector('code');
   const condition = editor.querySelector('[data-expression]');
   const play = section.querySelector('[data-grid-play]');
@@ -61,7 +64,7 @@
     canvas.height = Math.round(canvas.clientHeight*dpr);
     step = canvas.width/columns;
     // Keep the entire cell clickable. On tight grids, leave at least 30% for spacing.
-    size = Math.min(step * .70, Math.max(8.5 * dpr, step * .55));
+    size = ordinal ? step * .62 : Math.min(step * .70, Math.max(8.5 * dpr, step * .55));
     cells = Array.from({length:total}, (_,i) => {
       const col = Math.floor(i/rows);
       const x = (col%columns)*step + (step-size)/2;
@@ -77,10 +80,12 @@
   function choose(index) {
     selected = index;
     const button = buttons[index];
-    const key = button.dataset.rule;
+    const key = ordinal ? 'sample' : button.dataset.rule;
     section.dataset.rule = key;
     for (const item of buttons) item.setAttribute('aria-pressed',String(item === button));
-    const rule = rules[key];
+    const rule = ordinal
+      ? { expression: 'part.number % ' + interval + ' == 0', inspect: n => n % interval === 0 }
+      : rules[key];
     condition.textContent = rule.expression;
     const result = section.querySelector('[data-result]');
     result.setAttribute('aria-live', manual ? 'polite' : 'off');
@@ -89,7 +94,8 @@
     const count = active.filter(Boolean).length;
     section.querySelector('[data-inspected]').textContent = count;
     section.querySelector('[data-packed]').textContent = total-count;
-    result.textContent = button.textContent + ' ' + count +
+    const request = ordinal ? 'Inspect every ' + ordinal.textContent + ' part.' : button.textContent;
+    result.textContent = request + ' ' + count +
       ' parts go to inspection and ' + (total-count) + ' to packing.';
     lastPart = -1;
     elapsed = 0;
@@ -144,7 +150,7 @@
     const now = performance.now();
     elapsed += now-last;
     last = now;
-    if (!manual && elapsed >= exampleMs) {
+    if (buttons.length && !manual && elapsed >= exampleMs) {
       firstPart = (firstPart + rows) % total;
       choose((selected+1)%buttons.length);
     }
@@ -170,6 +176,19 @@
     manual = true;
     firstPart = index === 2 ? 2*rows : 0;
     choose(index);
+    sync();
+  }));
+  adjustments.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    interval += Number(button.dataset.adjust);
+    for (const control of adjustments) {
+      const next = interval + Number(control.dataset.adjust);
+      control.setAttribute('aria-disabled', String(next < 2 || next > 20));
+    }
+    ordinal.textContent = interval + (interval === 2 ? 'nd' : interval === 3 ? 'rd' : 'th');
+    manual = true;
+    firstPart = paused || reduced.matches ? lastPart : interval-1;
+    choose(0);
     sync();
   }));
   play.addEventListener('click', () => {

@@ -575,3 +575,183 @@
   .technology-page .tech-final .hero-actions { flex-direction: column; gap: 8px; }
   .tech-final .cx-final-inner { padding-block: 70px; }
 }
+
+/* The first instruction, its Python and its result stay together at every width. */
+#main #architecture {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  gap: 5%;
+  padding-block: clamp(52px, 6vw, 94px);
+}
+#main #architecture h1 { font-size: min(4.65vw, 64px) !important; font-weight: 490 !important; }
+#skill-grid.interval-lab {
+  --signal: #91b2ff;
+  --rule: #272d38;
+  --pad: clamp(20px, 2vw, 28px);
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #090b0f;
+}
+.interval-lab .routing-demo { display: block; margin: 0; }
+.interval-lab :is(.routing-editor, .routing-map) {
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid var(--rule);
+}
+.interval-command {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--pad);
+  background: linear-gradient(110deg, #121f3a, #0d111b 90%);
+  font-size: clamp(19px, 1.72vw, 25px);
+  font-weight: 480;
+  letter-spacing: -.04em;
+  color: #f3f5ff;
+}
+.interval-command strong { color: #a4c1ff; font-weight: inherit; font-variant-numeric: tabular-nums; }
+.interval-command .routing-options:not([hidden]) { display: flex; margin: 0 -7px 0 0; gap: 2px; }
+.interval-command .routing-options button {
+  justify-content: center;
+  padding: 0;
+  min-height: 44px;
+  width: 44px;
+  font-size: 22px;
+  color: #ecf1ff;
+}
+.interval-command button::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid #ffffff36;
+}
+.interval-command button:hover { background: transparent; }
+.interval-command button:is(:hover, :focus-visible)::before { border-color: var(--signal); background: #9abbff18; }
+.interval-command button[aria-disabled=true] { opacity: .35; cursor: default; }
+.interval-lab .routing-map { background: linear-gradient(165deg, #0d121d, #090b0f); }
+.interval-lab .routing-bar { gap: 14px; }
+.interval-lab .routing-key { gap: 16px; }
+.interval-lab .routing-bar button { width: 44px; height: 44px; }
+.interval-lab .routing-map canvas { aspect-ratio: 50/7; }
+.interval-lab .routing-map figcaption { margin-top: 13px; }
+.interval-lab .routing-editor pre { margin-top: 16px; }
+#main #pipeline .stack-art { width: min(100%, 430px); margin: 28px auto 0; }
+#pipeline #deploy { align-self: center; }
+
+/* Code branches are controls as well as a copyable, plain Python example. */
+#policy-code code { counter-reset: row; }
+.policy-line {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  min-height: 1lh;
+  counter-increment: row;
+  padding-left: 2.4em;
+  position: relative;
+}
+.policy-line::before {
+  content: counter(row);
+  position: absolute;
+  left: 0;
+  color: #79859d;
+  user-select: none;
+}
+#policy-code mark[role=button] {
+  display: inline-block;
+  width: 100%;
+  cursor: pointer;
+  color: #bccefb;
+}
+#policy-code mark::before { inset: 0 calc(-1 * var(--pad)) 0 calc(-1 * var(--pad) - 2.4em); }
+#policy-code mark[role=button]::after {
+  content: '↵';
+  position: absolute;
+  right: 0;
+  color: #87a7e6;
+}
+#policy-code mark[role=button]:is(:focus-visible,:hover) { color: #fff; outline: 1px solid #88a6eb; }
+#policy-code mark[aria-pressed=true]:after { color: #fff; }
+.policy-file [data-branch] { color: #a4c0ff; }
+
+/* The playhead follows the 3D renderer's clock, including pauses and manual seeks. */
+#example-view .skill-art { margin-bottom: 8px; }
+.policy-time {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 12px/1.4 var(--mono);
+  color: #a9b5ce;
+  margin-bottom: 9px;
+}
+.policy-time[hidden], #example-view:not([data-render=ready]) .policy-time { display: none; }
+.on-hold .policy-track { opacity: .35; }
+.on-hold .policy-track i { visibility: hidden; }
+.on-hold .policy-track input { cursor: default; }
+.policy-track { display: block; position: relative; flex: 1; height: 44px; overflow: clip; }
+.policy-track svg { position: absolute; width: 100%; height: 28px; top: 8px; stroke: #638add; stroke-width: 2.3; }
+.policy-track i { position: absolute; inset: 5px 0; border-left: 2px solid white; }
+.policy-track input { position: absolute; inset: 0; width: 100%; height: 100%; cursor: ew-resize; opacity: 0; margin: 0; }
+.policy-track:focus-within { outline: 2px solid #95b9ff; outline-offset: 3px; }
+.policy-time [data-clock] { min-width: 5ch; text-align: right; color: #d3ddfa; }
+#benchmark .speed-scale i {
+  -webkit-mask-image: repeating-linear-gradient(90deg, black 0 4px, transparent 4px 6px);
+  mask-image: repeating-linear-gradient(90deg, black 0 4px, transparent 4px 6px);
+  mask-size: 100% 100%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #architecture > div:first-child > * { animation: console-in .56s cubic-bezier(.2,.8,.25,1) both; }
+  #architecture #tech-title { animation-delay: 50ms; }
+  #architecture .stack-lead { animation-delay: 100ms; }
+  #architecture .stack-actions { animation-delay: 150ms; }
+  .interval-lab { animation: console-in .64s cubic-bezier(.2,.8,.25,1) both; }
+  @keyframes console-in { from { opacity: .35; transform: translateY(14px) scale(.986); } }
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 45%) {
+    .technology-page :is(.policy-demo,.recovery-lab,.race):not(:focus-within) {
+      animation: tech-approach linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    @keyframes tech-approach { from { scale: .975; } to { scale: 1; } }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .policy-time { display: none; }
+}
+@media (max-width: 1090px) {
+  .interval-lab .routing-key { gap: 10px; font-size: 12px; }
+  .interval-lab .routing-bar { gap: 9px; }
+  .interval-lab .routing-label { font-size: 10px; }
+  #policy-code { font-size: clamp(12px,1.3vw,14px); }
+}
+@media (max-width: 900px) {
+  #main #architecture {
+    grid-template-columns: minmax(0,1fr);
+    gap: 34px;
+    min-height: 0;
+    padding-block: 48px;
+    text-align: left;
+  }
+  #main #architecture h1 { font-size: min(10.65vw, 58px) !important; }
+  #architecture :is(.t-label,.stack-actions) { justify-content: flex-start; }
+  #architecture .stack-lead { margin-inline: 0; text-wrap: pretty; }
+  #policy-code { font-size: 15px; }
+}
+@media (max-width: 600px) {
+  #main #architecture { gap: 26px; padding-block: 32px 38px; }
+  #skill-grid.interval-lab { --pad: clamp(12px, 4vw, 21px); }
+  .interval-command { font-size: clamp(16px,4.7vw,21px); padding-block: 8px; }
+  .interval-lab .routing-editor { padding-block: 15px; }
+  .interval-lab .routing-editor pre { margin-top: 11px; }
+  .interval-lab .routing-bar { gap: 4px; }
+  .interval-lab .routing-map { padding-block: 10px 13px; }
+  .interval-lab .routing-key { gap: 12px; }
+  .interval-lab .routing-map figcaption { margin-top: 10px; }
+  .policy-line { padding-left: 1.8em; }
+  #policy-code { font-size: clamp(11px,3.26vw,15px); line-height: 2.05; }
+  #policy-code mark::before { left: calc(-1 * var(--pad) - 1.8em); }
+  #policy-code mark[role=button] { line-height: 44px; }
+  .policy-file [data-copy-code] { min-height: 44px; }
+  .policy-time { gap: 9px; font-size: 11px; }
+}

@@ -1,5 +1,5 @@
 const speakerNotes = {
-  vision: "Yugo makes industrial robots easy to reprogram. In this simulation, one arm steadies a sample vial while the other unscrews the cap and sets it aside. We help teams teach new tasks across robot brands, entirely on premises.",
+  vision: "Yugo makes industrial robots easy to reprogram. In this simulation, two arms cross at different heights, then turn together while maintaining a programmed gap between their tips. We help teams teach new tasks across robot brands, entirely on premises.",
   problem: "Customer interviews changed our focus. If a robot already does one job well, the plant leaves it alone. The opening comes when the plant needs a second job or a new arm. Automotive teams also told us they cannot depend on cloud AI.",
   solution: "The same arm can take a welding torch, a paint nozzle or a gripper. Choose a job to hold that simulation on screen. Yugo adapts an existing skill into Python. Engineers test it with the new tool and approve it on site before the robot runs.",
   product: "Here the instruction is to mirror a motion. Watch the arms stay in sync. This is a simulation. The Python view illustrates the steps an engineer would review.",
@@ -54,7 +54,7 @@ function showSlide(index, updateHash = true) {
     fallback.height = Number(still.getAttribute('height'));
     fallback.alt = still.alt;
     const canvas = studio.querySelector('canvas');
-    const action = active.id === 'vision' ? 'open a sample vial and set the cap aside' : 'follow mirrored paths in sync';
+    const action = active.id === 'vision' ? 'cross at different heights, then move together at a programmed tip spacing' : 'follow mirrored paths in sync';
     canvas.setAttribute('aria-label', 'Two simulated arms ' + action + '. Drag to rotate, or use arrow keys. Press Home to reset the view.');
     studio.dispatchEvent(new Event('studychange'));
   }

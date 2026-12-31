@@ -19,7 +19,7 @@ if (location.hash === '#sketch') location.replace('#recovery');
   let factory;
   async function loadFactory() {
     const [{initializeFactory, decodeModels}, response] = await Promise.all([
-      import('./factory-3d.js?v=duet-2'),
+      import('./factory-3d.js?v=policy-1'),
       fetch('/assets/yam-v1.bin')
     ]);
     if (!response.ok) throw Error('Missing YAM model');
@@ -53,7 +53,7 @@ if (location.hash === '#sketch') location.replace('#recovery');
     }, {rootMargin:'350px'});
     near.observe(host);
   }
-  observeScene(document.querySelector('#example-view'), './skills-3d.js?v=tech-field-1');
+  observeScene(document.querySelector('#example-view'), './skills-3d.js?v=policy-1');
   observeScene(document.querySelector('#recovery'), './recovery-3d.js?v=1');
 })();
 
@@ -91,10 +91,32 @@ if (location.hash === '#sketch') location.replace('#recovery');
   };
   const fault = view.querySelector('[data-fault]');
   const choices = document.querySelectorAll('[data-example]');
+  const status = view.querySelector('[data-branch]');
+  for (const program of Object.values(programs)) {
+    // Keep literal line breaks in the clipboard. CSS supplies the line numbers.
+    program.innerHTML = program.innerHTML.split('\n').map(line =>
+      '<span class="policy-line">' + line + '</span>').join('\n');
+    for (const mark of program.querySelectorAll('mark')) {
+      const hold = mark.hasAttribute('data-hold');
+      mark.setAttribute('role','button');
+      mark.tabIndex = 0;
+      mark.setAttribute('aria-pressed',String(!hold));
+      mark.addEventListener('click', () => setFault(hold));
+      mark.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        if (!event.repeat) setFault(hold);
+      });
+    }
+  }
   function setFault(hold) {
     const example = examples[view.dataset.task];
     fault.setAttribute('aria-pressed', String(hold));
     view.classList.toggle('on-hold', hold);
+    status.textContent = hold ? 'Fault path' : 'Normal path';
+    for (const mark of code.querySelectorAll('mark')) {
+      mark.setAttribute('aria-pressed',String(mark.hasAttribute('data-hold') === hold));
+    }
     outcome.textContent = hold ? example.hold : example.pass;
     view.querySelector('.skill-label').textContent = hold ? 'Simulation paused' : '3D simulation';
     view.dispatchEvent(new Event('skillchange'));

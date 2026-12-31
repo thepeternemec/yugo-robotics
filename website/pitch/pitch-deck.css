@@ -597,6 +597,11 @@
 #advantage .reuse-table { font-size: clamp(16px, 1.32vw, 20px); }
 #advantage .reuse-table thead th { background: var(--surface); }
 #advantage .reuse-table tbody th { font-weight: 480; }
+/* The cover and Product share a single viewport, with different studies. */
+#product :is(.precision-paths, .precision-readout) { display: none; }
+#founders .founder-art { aspect-ratio: 1; align-self: start; }
+#founders .founder-art img.peter { width: 112%; left: -4%; }
+#founders .founder-art img.rok { width: 103%; left: 1%; }
 #founders .company-people {
   padding: 0;
   margin: clamp(26px, 5dvh, 58px) auto 0;

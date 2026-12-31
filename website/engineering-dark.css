@@ -196,27 +196,28 @@
 .technology-page #main { overflow: clip; }
 
 /* Keep each block's original silhouette, hit area and entrance animation. */
-#architecture .software-blocks {
+#pipeline .software-blocks {
   background: radial-gradient(ellipse at 54% 51%, #315ff039, #101c3f50 42%, transparent 70%);
 }
-#architecture .motion-field {
+#pipeline .motion-field {
   width: 116%;
   left: -6%;
-  overflow: visible;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, black 68%, transparent);
   opacity: .8;
   z-index: -1;
 }
-#architecture .motion-field g { transform-origin: 60% 48%; }
-#architecture .software-blocks img {
+#pipeline .motion-field g { transform-origin: 60% 48%; }
+#pipeline .software-blocks img {
   filter: url(#stack-metal);
 }
-#architecture .software-blocks a svg { color: #7793ca; }
-#architecture .software-blocks a:is(:hover, :focus-visible) svg { color: #b7d1ff; }
-#architecture .software-blocks a:is(:hover, :focus-visible) img { filter: url(#stack-metal) brightness(1.16); }
-@media (prefers-reduced-motion:no-preference) {
-  #architecture .in-view .motion-field g { animation: stack-drift 11s ease-in-out infinite alternate; }
-  #architecture .in-view .motion-field g:nth-of-type(2) { animation-delay: -3s; }
-  #architecture .in-view .motion-field g:nth-of-type(3) { animation-delay: -6s; }
+#pipeline .software-blocks a svg { color: #7793ca; }
+#pipeline .software-blocks a:is(:hover, :focus-visible) svg { color: #b7d1ff; }
+#pipeline .software-blocks a:is(:hover, :focus-visible) img { filter: url(#stack-metal) brightness(1.16); }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  #pipeline .in-view .motion-field g { animation: stack-drift 11s ease-in-out infinite alternate; }
+  #pipeline .in-view .motion-field g:nth-of-type(2) { animation-delay: -3s; }
+  #pipeline .in-view .motion-field g:nth-of-type(3) { animation-delay: -6s; }
 }
 @keyframes stack-drift {
   from { transform: rotate(-6deg) scaleY(.88) translateY(-1.5%); }

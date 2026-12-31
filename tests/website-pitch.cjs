@@ -10,7 +10,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const root = path.resolve(__dirname, '../website');
 const artifacts = path.resolve(process.env.ARTIFACTS_DIR || path.join(require('node:os').tmpdir(), 'yugo-pitch-tests'));
 fs.mkdirSync(artifacts, { recursive: true });
-const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
+const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'};
 const server = http.createServer((request, response) => {
   let file;
   try { file = path.resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname)); }
@@ -74,16 +74,17 @@ async function checkJobs(page, {animated = false} = {}) {
 
 async function checkFounderArt(page) {
   const founders = [
-    ['Peter Nemec', '/assets/news-terminal.svg'],
-    ['Rok Benko', '/assets/robot-gripper.svg']
+    ['Peter Nemec', '/assets/peter-nemec.jpeg'],
+    ['Rok Benko', '/assets/rok-benko.png']
   ];
-  assert.equal(await page.locator('#founders :is(.portrait, canvas, #peter-outline)').count(), 0);
+  assert.equal(await page.locator('#founders canvas').count(), 0);
+  assert.equal(await page.locator('#founders svg #peter-outline').count(), 1);
   assert.equal(await page.locator('#founders img').count(), founders.length);
   for (const [name, src] of founders) {
     const person = page.locator('#founders article').filter({hasText:name});
     const art = person.locator('.founder-art img');
     assert.equal(await art.getAttribute('src'), src);
-    assert.equal(await art.getAttribute('alt'), '');
+    assert.equal(await art.getAttribute('alt'), name);
     await art.scrollIntoViewIfNeeded();
     await art.evaluate(img => img.decode());
     assert.equal(await art.evaluate(img => img.currentSrc), new URL(src, page.url()).href);
@@ -123,7 +124,7 @@ async function checkRecovery(page) {
     page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
     page.on('request', request => requests.push(request.url()));
     await page.goto(url + 'pitch/');
-    await page.waitForSelector('#vision .factory-scene[data-duet][data-render="ready"]', {timeout:30000});
+    await page.waitForSelector('#vision .factory-scene[data-duet][data-precision][data-render="ready"]', {timeout:30000});
     const mainSlides = ['vision','problem','solution','product','recovery','performance','milestones','market','revenue','founders','next'];
     const mainCount = mainSlides.length;
     assert.equal(await page.locator('.slide.appendix').count(), 4);
@@ -139,20 +140,29 @@ async function checkRecovery(page) {
     assert.ok(await page.locator('#vision .motion-field path').count() > 0);
     assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
     const studio = page.locator('.slide:not([hidden]) [data-factory-scene]');
-    assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => new URL(i.src).pathname)), ['/assets/arm-duet.webp', '/assets/arm-motion.webp']);
+    assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => new URL(i.src).pathname)), ['/assets/precision-duet.webp', '/assets/arm-motion.webp']);
     assert.doesNotMatch(await page.locator('#presentation').textContent(), /assembly|scanner|housing|insert|fit check/i);
     assert.match(await page.locator('#product').textContent(), /entirely on premises/);
     assert.equal(await studio.locator('.studio-caption').count(), 0);
     assert.equal(await studio.evaluate(el => getComputedStyle(el, '::before').content), 'none');
+    const outdatedTask = /\b(?:syringe|plunger|vial)s?\b/i;
+    assert.doesNotMatch(await page.locator('#presentation').innerHTML(), outdatedTask);
     const checkCover = async () => {
-      assert.equal(await studio.locator('.factory-fallback').evaluate(i => new URL(i.src).pathname), '/assets/arm-duet.webp');
-      assert.match(await studio.locator('.factory-canvas').getAttribute('aria-label'), /two simulated arms open a sample vial and set the cap aside/i);
-      assert.match(await studio.getAttribute('data-phase'), /^(grip|align|open|close|separate|place|parked)$/);
+      assert.doesNotMatch(await page.locator('#notes-content').textContent(), outdatedTask);
+      const readout = page.locator('#vision .precision-readout');
+      assert.ok(await readout.isVisible());
+      assert.match((await readout.locator('[data-mm]').innerText()).trim(), /^\d+\.\d$/);
+      const degrees = await readout.locator('[data-deg]').allInnerTexts();
+      assert.equal(degrees.length, 2);
+      for (const value of degrees) assert.match(value.trim(), /^[+−-]?\d+\.\d$/);
+      assert.equal(await studio.locator('.factory-fallback').evaluate(i => new URL(i.src).pathname), '/assets/precision-duet.webp');
+      assert.match(await studio.locator('.factory-canvas').getAttribute('aria-label'), /^Two simulated arms cross/i);
+      assert.match(await studio.getAttribute('data-phase'), /^(reach|sweep|cross|roll|align|lock|orbit|tilt|level|trim|parked)$/);
     };
     await checkCover();
     assert.match(await page.locator('#vision .tech-lead').innerText(), /new and existing robots.*entirely on premises/i);
     await page.waitForFunction(() => document.querySelector('#vision .tech-studio').factorySnapshot().elapsed > 200);
-    assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The vial opening renders on slide 1');
+    assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The precision duet renders on slide 1');
     await studio.locator('.scene-play').click();
     assert.ok(await studio.evaluate(el => el.factorySnapshot().paused && !el.factorySnapshot().running));
     await studio.locator('.scene-play').click();
@@ -198,6 +208,7 @@ async function checkRecovery(page) {
       assert.equal((await page.locator('.deck-counter').textContent()).trim(), index < mainCount ? String(index + 1).padStart(2, '0') + ' / ' + mainCount : 'A' + (index + 1 - mainCount) + ' / 04');
       assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
       const slide = page.locator('.slide:not([hidden])');
+      assert.doesNotMatch(await page.locator('#notes-content').textContent(), outdatedTask);
       const fit = await slide.evaluate(el => ({scroll:el.scrollHeight, client:el.clientHeight, overflow:el.scrollHeight - el.clientHeight}));
       assert.ok(fit.overflow <= 4, `Slide ${index + 1} overflows by ${fit.overflow}px`);
       if (ids[index] === '#solution') await checkJobs(page, {animated:true});
@@ -234,6 +245,7 @@ async function checkRecovery(page) {
     await play.click();
     assert.ok(await studio.evaluate(el => el.factorySnapshot().paused));
     assert.ok(await page.locator('#product .cycle-readout').isVisible());
+    assert.ok(await page.locator('#product .precision-readout').isHidden());
     assert.match(await studio.locator('.factory-fallback').getAttribute('src'), /arm-motion\.webp$/);
     assert.match(await studio.getAttribute('data-phase'), /^(lift|inward|return)$/);
     await page.locator('#product summary').click();
@@ -245,7 +257,7 @@ async function checkRecovery(page) {
     assert.equal(highlight, 'rgb(141, 255, 237)');
     await page.locator('#product summary').click();
     await play.click();
-    await page.locator('#product canvas').focus();
+    await page.locator('#product .factory-canvas').focus();
     await page.keyboard.press('ArrowLeft');
     assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'product');
     await page.keyboard.press('Tab');
@@ -258,7 +270,7 @@ async function checkRecovery(page) {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(() => document.querySelector('#vision .scene-play').disabled);
     assert.equal(await studio.evaluate(el => el.factorySnapshot().running), false);
-    assert.equal(await studio.getAttribute('data-phase'), 'align');
+    assert.equal(await studio.getAttribute('data-phase'), 'sweep');
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
     await checkJobs(page);
@@ -336,7 +348,7 @@ async function checkRecovery(page) {
 
     const staticPage = await browser.newPage({javaScriptEnabled:false});
     await staticPage.goto(url + 'pitch/');
-    assert.ok(await staticPage.locator('#vision img[src^="/assets/arm-duet.webp"]:visible').count() > 0);
+    assert.ok(await staticPage.locator('#vision img[src^="/assets/precision-duet.webp"]:visible').count() > 0);
     await checkJobs(staticPage);
     await checkFounderArt(staticPage);
     await staticPage.close();
@@ -357,7 +369,7 @@ async function checkRecovery(page) {
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: 11 main slides, 4 appendix slides, navigation, slide fit, overview, notes, vial opening and mirrored scenes, job controls, recovery decisions and replay, reduced motion, no-JS and no-WebGL fallback, print, responsive widths, and no remote runtime dependencies.');
+    console.log('PASS: 11 main slides, 4 appendix slides, navigation, slide fit, overview, notes, precision duet and mirrored scenes, job controls, recovery decisions and replay, reduced motion, no-JS and no-WebGL fallback, print, responsive widths, and no remote runtime dependencies.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

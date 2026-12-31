@@ -12,8 +12,8 @@
     <meta property="og:site_name" content="Yugo Robotics" />
     <meta property="og:title" content="Yugo Robotics | AI Software for Industrial Robot Arms" />
     <meta property="og:description" content="Yugo makes industrial robots easy to reprogram. Teach new tasks in plain language across robot brands, entirely on premises." />
-    <meta property="og:image" content="https://yugorobotics.com/assets/arm-duet.webp?v=vial-1" />
-    <meta property="og:image:alt" content="Two robotic arms opening a blue-capped sample vial" />
+    <meta property="og:image" content="https://yugorobotics.com/assets/precision-duet.webp?v=1" />
+    <meta property="og:image:alt" content="Two robotic arms tracing coordinated paths in a Yugo motion simulation" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
     {
@@ -57,7 +57,7 @@
     <link rel="icon" href="/assets/favicon-mono.svg?v=yugo" type="image/svg+xml" />
     <link rel="preload" href="/assets/geist-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/factory-3d.css?v=studio-2" />
+    <link rel="stylesheet" href="/factory-3d.css?v=precision-2" />
     <link rel="stylesheet" href="/landing.css?v=motion-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=inquiry-3" />
@@ -66,7 +66,7 @@
     <style>
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
     </style>
-    <script src="/hero-signal.js?v=timeline-1" defer></script>
+    <script src="/hero-signal.js?v=precision-2" defer></script>
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=grid-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
@@ -120,7 +120,7 @@
     <script src="/site.js?v=tasks-1" defer></script>
     <link rel="stylesheet" href="/skill-grid.css?v=3" />
     <script defer src="/skill-grid.js?v=3"></script>
-    <link rel="stylesheet" href="/home-dark.css?v=timeline-2" />
+    <link rel="stylesheet" href="/home-dark.css?v=precision-2" />
     <link rel="stylesheet" href="/chrome.css?v=1" />
     <link rel="stylesheet" href="/halftone.css?v=duet-2" />
   </head>
@@ -167,44 +167,52 @@
               <a class="button hero-primary" href="#teach">See how it works <span aria-hidden="true">↓</span></a>
               <button type="button" class="button hero-outline" data-open-contact>Talk to us <span aria-hidden="true">↗</span></button>
             </div>
-            <div class="duet-program" id="vial-program" role="group" aria-label="Illustrative Python for the vial simulation" hidden>
+            <div class="duet-program" id="precision-program" role="group" aria-label="Example Python for coordinated arm motion" hidden>
               <div class="duet-file">
-                <span>vial.py</span> Example Python
+                <span>precision.py</span> Example Python
                 <button type="button" aria-label="Close code view">
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg>
                 </button>
               </div>
               <div class="duet-source">
-                <div data-pass="open">
-                  <button type="button" data-at="1.7">left.<i>grip</i>(vial)</button>
-                  <button type="button" data-at="4.3">right.<i>align</i>(cap)</button>
-                  <button type="button" data-at="5.8">right.<i>unscrew</i>(cap)</button>
-                  <button type="button" data-at="7.6">right.<i>lift</i>(cap)</button>
-                  <button type="button" data-at="9.9">cell.<i>place</i>(vial, cap)</button>
+                <div data-pass="independent">
+                  <button type="button" data-at="1.7">arms.<i>reach</i>(start_points)</button>
+                  <button type="button" data-at="3.1">left.<i>sweep</i>(upper_arc)</button>
+                  <button type="button" data-at="5.8">right.<i>pass_under</i>(left)</button>
+                  <button type="button" data-at="8.5">arms.<i>roll</i>(opposed=True)</button>
+                  <button type="button" data-at="10.7">arms.<i>align</i>(tips)</button>
                 </div>
-                <div data-pass="close" hidden>
-                  <button type="button" data-at="15.6">cell.<i>pick</i>(vial, cap)</button>
-                  <button type="button" data-at="17.3">right.<i>align</i>(cap)</button>
-                  <button type="button" data-at="18.6">right.<i>tighten</i>(cap)</button>
-                  <button type="button" data-at="21.4">left.<i>place</i>(vial)</button>
-                  <button type="button" data-at="23.2">left.<i>release</i>(vial)</button>
+                <div data-pass="coupled" hidden>
+                  <button type="button" data-at="13.7">arms.<i>lock_gap</i>(mm=<span data-spacing>120</span>)</button>
+                  <button type="button" data-at="16.3">arms.<i>orbit</i>(pivot)</button>
+                  <button type="button" data-at="18.6">arms.<i>tilt</i>(together=True)</button>
+                  <button type="button" data-at="21.4">arms.<i>level</i>(tips)</button>
+                  <button type="button" data-at="23.2">arms.<i>align</i>(datum)</button>
                 </div>
               </div>
-              <div class="duet-note">Select a line to pause at that step.</div>
+              <label class="duet-note" for="tip-spacing">Tip spacing
+                <input type="range" id="tip-spacing" min="100" max="160" step="1" value="120" aria-valuetext="120 millimeters">
+                <span><output for="tip-spacing">120</output> mm</span>
+              </label>
             </div>
           </div>
           <div class="hero-camera">
-            <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-render="fallback">
+            <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-precision data-render="fallback">
               <svg class="motion-field" viewBox="0 0 1000 800" aria-hidden="true" focusable="false"></svg>
               <div class="factory-viewport">
-                <img class="factory-fallback" src="/assets/arm-duet.webp?v=vial-1" width="1632" height="1142"
-                  alt="Two robotic arms opening a blue-capped sample vial" fetchpriority="high" />
+                <div class="precision-readout" role="group" aria-label="Simulated wrist angles and distance between tool tips">
+                  <span><small>Wrist A</small> <b data-deg>-31.8</b>°</span>
+                  <span><small>Simulated gap</small> <b data-mm>334.7</b> mm</span>
+                  <span><small>Wrist B</small> <b data-deg>47.2</b>°</span>
+                </div>
+                <img class="factory-fallback" src="/assets/precision-duet.webp?v=1" width="1632" height="1142"
+                  alt="Two robotic arms tracing coordinated paths in a Yugo motion simulation" fetchpriority="high" />
                 <canvas class="factory-canvas" tabindex="0" role="img"
-                  aria-label="Two simulated arms open a sample vial and set the cap aside. Drag or use arrow keys to rotate the view. Press Home to reset the view."></canvas>
+                  aria-label="Two simulated arms cross at different heights, then move together at a programmed tip spacing. Drag or use arrow keys to rotate the view. Press Home to reset the view."></canvas>
               </div>
-              <div class="duet-transport" role="group" aria-label="Vial handling simulation">
+              <div class="duet-transport" role="group" aria-label="Dual-arm motion simulation">
                 <button type="button" class="scene-play" aria-label="3D animation unavailable" aria-pressed="false" disabled></button>
-                <div class="duet-label"><small>Simulation</small><span data-action>Align the arms</span></div>
+                <div class="duet-label"><small>Simulation</small><span data-action>Sweep</span></div>
                 <div class="duet-tracks">
                   <svg viewBox="0 0 496 40" preserveAspectRatio="none" fill="none" stroke-width="2.6" aria-hidden="true">
                     <path stroke="#81a6ff"/><path stroke="#80decb"/>
@@ -214,7 +222,7 @@
                     aria-label="Scrub both arms through the simulated cycle" title="Drag to inspect the two arms. Press play to resume.">
                 </div>
                 <span class="duet-time" aria-hidden="true">03.1s</span>
-                <button type="button" class="duet-code" aria-expanded="false" aria-controls="vial-program">
+                <button type="button" class="duet-code" aria-expanded="false" aria-controls="precision-program">
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true">
                     <path d="m5 6-4 4 4 4m10-8 4 4-4 4M12 3 8 17"/>
                   </svg>Code

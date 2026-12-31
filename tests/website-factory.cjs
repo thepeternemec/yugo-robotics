@@ -39,9 +39,9 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.equal(await page.locator('[data-factory-scene]').count(), 1);
     assert.equal(await page.locator('#platform canvas, #platform .trial').count(), 0);
     assert.equal((await snapshot(page)).elapsed, 0);
-    assert.equal((await snapshot(page)).phase, 'align');
-    assert.match(await page.locator('.hero .factory-canvas').getAttribute('aria-label'), /two simulated arms open a sample vial and set the cap aside/i);
-    assert.match(await page.locator('.hero .factory-fallback').getAttribute('src'), /arm-duet\.webp(?:\?|$)/);
+    assert.equal((await snapshot(page)).phase, 'sweep');
+    assert.match(await page.locator('.hero .factory-canvas').getAttribute('aria-label'), /^Two simulated arms/i);
+    assert.match(await page.locator('.hero .factory-fallback').getAttribute('src'), /^\/assets\/precision-duet\.webp(?:\?|$)/);
     assert.ok(!requests.some(u=>u.includes('pitch/coupling.js')), 'Only the pitch loads the pump assembly');
     assert.equal(requests.filter(u=>u.includes('yam-v1.bin')).length, 1, 'Download one model for the landing page');
     assert.equal(await page.locator('.hero .factory-scene .scene-play').isDisabled(), true);
@@ -123,7 +123,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.emulateMedia({media:'screen',reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.hero .factory-scene .scene-play').disabled);
     assert.equal((await snapshot(page)).elapsed,0);
-    assert.equal((await snapshot(page)).phase,'align');
+    assert.equal((await snapshot(page)).phase,'sweep');
     // A real GPU context-loss/restoration cycle, not just a synthetic DOM event.
     await page.evaluate(()=>{window.__loseContext=document.querySelector('.hero .factory-canvas').getContext('webgl2').getExtension('WEBGL_lose_context');window.__loseContext.loseContext();});
     await page.waitForSelector('.hero [data-render="fallback"]');
@@ -175,10 +175,10 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     const mobileContext=await browser.newContext({viewport:{width:390,height:1000},deviceScaleFactor:2,isMobile:true,hasTouch:true,reducedMotion:'no-preference'});
     const mobile=await mobileContext.newPage();mobile.on('pageerror',error=>errors.push(error.message));
     await mobile.goto(url);await mobile.waitForSelector('.hero-cell[data-render="ready"]');
-    // At the top, the capped vial should progress to separation without scrolling.
+    // Both arms should sweep into crossed paths without scrolling.
     await mobile.waitForFunction(()=>{
       const {phase,elapsed}=document.querySelector('.hero-cell').factorySnapshot();
-      return phase==='separate' && elapsed>1000;
+      return phase==='cross' && elapsed>1000;
     },null,{timeout:15000});
     console.log('Mobile rendering:',await mobile.locator('.hero-cell').evaluate(el=>el.factorySnapshot()));await mobileContext.close();
     assert.deepEqual(errors,[],'No uncaught page exceptions');

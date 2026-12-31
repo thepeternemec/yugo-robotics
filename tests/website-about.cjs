@@ -18,23 +18,24 @@ const server = http.createServer((request, response) => {
 
 async function checkFounders(page) {
   const founders = [
-    ['Peter Nemec','/assets/news-terminal.svg','https://peternemec.me','https://newsapi.ai'],
-    ['Rok Benko','/assets/robot-gripper.svg','https://www.rokbenko.com','https://github.com/rokbenko/quackd']
+    ['Peter Nemec','/assets/peter-nemec.jpeg','https://peternemec.me','https://newsapi.ai'],
+    ['Rok Benko','/assets/rok-benko.png','https://www.rokbenko.com','https://github.com/rokbenko/quackd']
   ];
   const people = page.locator('#founders article');
   assert.equal(await people.count(), founders.length);
-  assert.equal(await page.locator('#founders :is(.portrait, canvas, #peter-outline)').count(), 0);
+  assert.equal(await page.locator('#founders canvas').count(), 0);
   assert.equal(await page.locator('#founders img').count(), founders.length);
   for (const [name, src, profile, work] of founders) {
     const person = people.filter({hasText:name});
     assert.equal(await person.count(), 1);
     const art = person.locator('.founder-art img');
     assert.equal(await art.getAttribute('src'), src);
-    assert.equal(await art.getAttribute('alt'), '');
+    assert.equal(await art.getAttribute('alt'), name);
     await art.scrollIntoViewIfNeeded();
     await art.evaluate(img => img.decode());
     assert.equal(await art.evaluate(img => img.currentSrc), new URL(src, page.url()).href);
-    assert.ok(await art.isVisible() && await art.evaluate(img => Number(getComputedStyle(img).opacity) > 0), name);
+    assert.ok(await art.evaluate(img => img.naturalWidth >= 256 && img.naturalHeight >= 256), name);
+    assert.ok(await art.isVisible() && await art.evaluate(img => img.checkVisibility({opacityProperty:true})), name);
     for (const href of [profile, work]) assert.ok(await person.locator('a[href^="' + href + '"]').isVisible());
   }
 }
@@ -71,6 +72,10 @@ async function checkFounders(page) {
     for (const width of [1440,1024,768,390,320]) {
       await page.setViewportSize({width,height:900});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width);
+      const [a,b] = await page.locator('#founders .founder-art').evaluateAll(frames =>
+        frames.map(frame => frame.getBoundingClientRect().toJSON()));
+      assert.ok([a,b].every(box => box.width > 0 && box.height > 0 && box.left >= 0 && box.right <= width), 'Portrait bounds at ' + width);
+      assert.ok(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top, 'Portraits overlap at ' + width);
     }
     await page.locator('main [data-open-contact]').first().click();
     assert.ok(await page.locator('#contact-panel').isVisible());
@@ -85,6 +90,6 @@ async function checkFounders(page) {
     await fallback.goto(about);
     await checkFounders(fallback);
     assert.deepEqual(errors, []);
-    console.log('PASS: About navigation, mission, founder artwork with and without JS, links, contact dialog, responsive layout and reduced motion.');
+    console.log('PASS: About navigation, mission, founder portraits with and without JS, links, contact dialog, responsive layout and reduced motion.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

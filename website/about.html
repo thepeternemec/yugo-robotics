@@ -30,11 +30,15 @@
           "founder": [
             {
               "@type": "Person",
-              "name": "Peter Nemec"
+              "name": "Peter Nemec",
+              "url": "https://peternemec.me",
+              "image": "https://yugorobotics.com/assets/peter-nemec.jpeg"
             },
             {
               "@type": "Person",
-              "name": "Rok Benko"
+              "name": "Rok Benko",
+              "url": "https://www.rokbenko.com",
+              "image": "https://yugorobotics.com/assets/rok-benko.png"
             }
           ]
         },
@@ -119,7 +123,8 @@
     <link rel="stylesheet" href="/editorial-dark.css?v=team-art-1" />
     <link rel="stylesheet" href="/chrome.css?v=1" />
     <link rel="stylesheet" href="/halftone.css?v=duet-2" />
-    <link rel="stylesheet" href="/about.css?v=team-art-1" />
+    <link rel="stylesheet" href="/founders.css?v=1" />
+    <link rel="stylesheet" href="/about.css?v=portraits-2" />
   </head>
   <body class="landing-page company-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -151,64 +156,99 @@
     <main id="main" class="about">
       <header class="editorial-intro company-intro t-frame">
         <div>
-          <p class="t-label">About Yugo Robotics</p>
-          <h1><span>New tasks.</span> <em>Same robots.</em></h1>
+          <p class="t-label">About us</p>
+          <h1><span>The people behind</span> <em>Yugo Robotics.</em></h1>
         </div>
         <div>
-          <p class="stack-lead">We build software that lets factory teams teach one robot multiple tasks in plain language. Yugo works across robot brands and runs <strong>entirely on premises.</strong></p>
-          <div class="stack-actions">
-            <a class="button hero-primary" href="#founders">Meet the founders <span aria-hidden="true">↓</span></a>
-            <a class="t-link" href="#mission">Our mission <span aria-hidden="true">↘</span></a>
-          </div>
+          <p class="stack-lead">We build software that lets factory teams teach one robot multiple tasks in plain language. Yugo works across brands and runs <strong>entirely on premises.</strong></p>
+          <nav class="stack-actions" aria-label="On this page">
+            <a href="#founders">Founders <span aria-hidden="true">↓</span></a>
+            <a href="#mission">Our mission <span aria-hidden="true">↓</span></a>
+          </nav>
         </div>
       </header>
 
-      <section id="founders" class="t-block t-frame" aria-labelledby="founders-title">
-        <h2 class="t-label" id="founders-title">01 / TEAM</h2>
+      <section id="founders" class="t-block t-frame" aria-label="Founders">
+        <!-- Match the cutout in Rok’s PNG without a second copy of Peter’s photo. -->
+        <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+          <defs>
+            <clipPath id="peter-outline" clipPathUnits="objectBoundingBox">
+              <path transform="scale(.00125)" d="M2 800Q20 680 57 595Q57 567 71 567L161 537L228 509Q259 493 288 488C299 475 283 457 289 446L280 405Q258 402 259 363Q251 310 264 311L258 274Q235 208 262 181L266 162Q276 149 298 140L321 130Q348 100 385 112Q400 115 411 109L424 121Q450 128 469 130Q482 136 491 154Q507 166 503 181Q517 197 514 206L511 210Q519 222 511 239L501 312Q514 297 512 359Q515 401 490 403L484 444Q488 453 481 473L504 500Q522 502 580 529L686 574L716 582Q724 583 726 605Q750 694 768 800Z"/>
+            </clipPath>
+            <linearGradient id="trace">
+              <stop stop-color="#476bff" stop-opacity=".12"/>
+              <stop offset=".29" stop-color="#79aeff"/>
+              <stop offset=".55" stop-color="#8bcaff" stop-opacity=".12"/>
+              <stop offset=".75" stop-color="#467eff" stop-opacity=".12"/>
+              <stop offset=".91" stop-color="#488dff" stop-opacity=".72"/>
+              <stop offset="1" stop-color="#3666ff" stop-opacity=".1"/>
+            </linearGradient>
+            <g id="trajectories" stroke="url(#trace)" fill="none" stroke-width=".92">
+              <path d="M-20 174C114 217 168 48 335 144S535 174 630 36"/>
+              <path d="M-20 171C114 208 168 56 335 146S535 170 630 47"/>
+              <path d="M-20 168C114 199 168 64 335 148S535 166 630 58"/>
+              <path d="M-20 165C114 190 168 72 335 150S535 162 630 69"/>
+              <path d="M-20 162C114 181 168 80 335 152S535 158 630 80"/>
+              <path d="M-20 159C114 172 168 88 335 154S535 154 630 91"/>
+              <path d="M-20 156C114 163 168 96 335 156S535 150 630 102"/>
+              <path d="M-20 153C114 154 168 104 335 158S535 146 630 113"/>
+              <path d="M-20 150C114 145 168 112 335 160S535 142 630 124"/>
+              <path d="M-20 147C114 136 168 120 335 162S535 138 630 135"/>
+              <path d="M-20 144C114 127 168 128 335 164S535 134 630 146"/>
+              <path d="M-20 141C114 118 168 136 335 166S535 130 630 157"/>
+            </g>
+          </defs>
+        </svg>
         <div class="company-people">
-          <article data-reveal>
+          <article aria-labelledby="peter">
             <figure class="founder-art">
-              <img loading="lazy" src="/assets/news-terminal.svg" width="240" height="240" alt="">
+              <svg class="founder-wave" viewBox="0 0 600 350" preserveAspectRatio="none" aria-hidden="true">
+                <use href="#trajectories"/>
+              </svg>
+              <img class="peter" src="/assets/peter-nemec.jpeg" width="800" height="800" alt="Peter Nemec">
             </figure>
-            <div>
+            <header>
               <span class="founder-role">Co-founder</span>
-              <h3>Peter Nemec</h3>
-              <p>Former Chief Product Officer at <a href="https://newsapi.ai">NewsAPI.ai</a> and product consultant at Bloomberg Media.</p>
-              <a class="t-link" href="https://peternemec.me">peternemec.me <span aria-hidden="true">↗</span></a>
-            </div>
+              <h2 id="peter">Peter Nemec</h2>
+            </header>
+            <p>Former Chief Product Officer at <a href="https://newsapi.ai">NewsAPI.ai</a> and product consultant at Bloomberg Media.</p>
+            <a class="t-link" href="https://peternemec.me">peternemec.me <span aria-hidden="true">↗</span></a>
           </article>
-          <article data-reveal>
+          <article aria-labelledby="rok">
             <figure class="founder-art">
-              <img loading="lazy" src="/assets/robot-gripper.svg" width="240" height="240" alt="">
+              <svg class="founder-wave" viewBox="0 0 600 350" preserveAspectRatio="none" aria-hidden="true">
+                <use href="#trajectories" transform="translate(0 287) scale(1 -1)"/>
+              </svg>
+              <img class="rok" src="/assets/rok-benko.png" width="256" height="256" alt="Rok Benko">
             </figure>
-            <div>
+            <header>
               <span class="founder-role">Co-founder</span>
-              <h3>Rok Benko</h3>
-              <p>AI engineer and creator of <a href="https://github.com/rokbenko/quackd">quackd</a>, an open-source tool for coordinating multiple robots. Previously at Andiron AI.</p>
-              <a class="t-link" href="https://www.rokbenko.com">rokbenko.com <span aria-hidden="true">↗</span></a>
-            </div>
+              <h2 id="rok">Rok Benko</h2>
+            </header>
+            <p>AI engineer and creator of <a href="https://github.com/rokbenko/quackd">quackd</a>, an open-source tool for coordinating multiple robots. Previously at Andiron AI.</p>
+            <a class="t-link" href="https://www.rokbenko.com">rokbenko.com <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </section>
 
       <section id="mission" class="t-block" aria-labelledby="mission-title">
         <div class="t-frame t-split direction">
-          <div data-reveal>
-            <p class="t-label">02 / Our mission</p>
+          <div>
+            <p class="t-label">Our mission</p>
             <h2 id="mission-title">Let the people who know the job <em>teach the robot.</em></h2>
           </div>
           <div class="about-story">
-            <div data-reveal>
-              <h3>Where Yugo started.</h3>
-              <p>Rok Benko’s <a href="https://github.com/rokbenko/caap">CaaP (Code as a Policy)</a> project used AI to write a Python program for a robot. Once the program was ready, the robot could run it without calling the model again.</p>
+            <div>
+              <h3>How Yugo started</h3>
+              <p>Yugo grew out of Rok Benko’s <a href="https://github.com/rokbenko/caap">CaaP</a> project. It used AI to write Python programs that robots could run without calling the model on every move.</p>
             </div>
-            <div data-reveal>
-              <h3>What manufacturers told us.</h3>
-              <p>In customer interviews, factory teams asked us to leave proven programs in place. For automotive teams, the software and production data also had to stay on site.</p>
+            <div>
+              <h3>What factory teams told us</h3>
+              <p>In customer interviews, manufacturers wanted to keep the programs that already worked. They needed a faster way to add new jobs. Automotive teams also needed their software and data to stay on site.</p>
             </div>
-            <div data-reveal>
-              <h3>A new task for the same arm.</h3>
-              <p>Describe the next job. Yugo adapts a proven skill into a new Python program your team can review, test and run locally.</p>
+            <div>
+              <h3>How that shaped Yugo</h3>
+              <p>When a team describes a new job, Yugo adapts a saved skill into a separate Python program. The team can review, test and run it on site while keeping the original program intact.</p>
               <a class="t-link" href="/technology">Explore the technology <span aria-hidden="true">↗</span></a>
             </div>
           </div>

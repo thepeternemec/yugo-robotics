@@ -1,6 +1,6 @@
 /* Yugo robot motion studies. I2RT YAM v1 model © I2RT Robotics, MIT license in assets/yam-license.txt. Geometry and timing are illustrative, not robot telemetry. */
 import * as THREE from './assets/three.module.min.js';
-import { solveJoints, startPhase, cycleMs, vialClock, attachTimeline } from './duet-score.js?v=timeline-1';
+import { solveJoints, cycleMs, duetClock } from './duet-score.js?v=precision-2';
 import { halftone } from './halftone.js';
 
 // Let secondary pitch studies reuse the decoded arm meshes.
@@ -10,7 +10,7 @@ if (host) {
   try {
     const [response, duet] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-duet') ? import('./duet.js?v=timeline-1') : null
+      host.hasAttribute('data-precision') ? import('./precision.js?v=2') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
     studioModels = initializeFactory(host, {buffer: await response.arrayBuffer(), duet});
@@ -170,10 +170,11 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   const rim = new THREE.DirectionalLight('#e4edff', daylight.rim); rim.position.set(4,4,-5); scene.add(rim);
 
   const material = (color, metalness = 0, roughness = .5) => new THREE.MeshStandardMaterial({color,metalness,roughness});
-  const graphite=material('#2c3037',.54,.285), carbon=material('#17191e',.32,.34);
+  const graphite=material('#2c3037',.54,.285), carbon=material(entrance || presentation ? '#222936':'#17191e',.32,.34);
   const plate=material('#989fa7',.65,.48);
   if (darkStage) {
-    metalFinish([graphite, carbon, plate], renderer.getPixelRatio() * (compact ? 3.2 : 3.9), .66);
+    const spacing = host.closest('.technology-page') ? (compact ? 2.5 : 3) : (compact ? 3.2 : 3.9);
+    metalFinish([graphite, carbon, plate], renderer.getPixelRatio() * spacing, entrance || presentation ? .56 : .66);
   }
   const indicator=new THREE.MeshBasicMaterial({color:'#3a7eff'});
   const cube=new THREE.BoxGeometry(),round=new THREE.CylinderGeometry(1,1,1,24);
@@ -218,10 +219,10 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
       solveJoints(Math.hypot(dx,dz)-.2,p.y+toolLength-1.135,-pi/2,open,setJoints);
       hand.rotation.x=yaw.rotation.y+(tool?.visible ? 0 : (side>0?pi:0)+pi/2-roll);
     };
-    pose.positionGrip=(turn,r,h,pitch,roll,open)=>{
+    pose.positionGrip=(turn,r,h,pitch,roll,open,bank=0)=>{
       yaw.rotation.y=turn;
       solveJoints(r,h,pitch,open,setJoints);
-      swivel.rotation.y=0;
+      swivel.rotation.y=bank;
       hand.rotation.x=roll;
     };
     // Attach the technology demos’ tools at the physical flange.
@@ -299,17 +300,18 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   }
   const lesson=skills?.createSkills({host,scene,target,left,right,group,mesh,box,material,graphite,carbon,plate});
   // The pitch reuses the same joints and WebGL context for the opening
-  // vial demonstration and the mirrored Python example.
+  // precision duet and the mirrored Python example.
   if (!lesson) mountArms();
-  const vialLayer = duet && group(scene);
-  const vialStudy = duet?.createDuet(vialLayer,left,right);
-  let finish = entrance && duet ? vialClock() : null;
-  const timeline = finish && attachTimeline(host, t => {
+  const precision = duet?.createPrecision(host);
+  const initial = duet?.start;
+  let finish = precision && entrance ? duetClock(initial) : null;
+  const timeline = finish && precision.attach(t => {
     paused = true;
     finish.seek(t);
     drawPose(t);
     sync();
   });
+  const followTips = t => precision.move(t,left.positionGrip,right.positionGrip);
   const mirror = !lesson && (!duet || presentation) ? mirrorStudy() : null;
   let start, duration, study;
   function selectStudy() {
@@ -321,16 +323,15 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
       study=lesson.draw;
       return;
     }
-    const showDuet = !!vialStudy && (!presentation || !!host.closest('#vision'));
+    const showDuet = !!precision && (!presentation || !!host.closest('#vision'));
     motionLayer.visible = !showDuet;
-    if (vialLayer) vialLayer.visible = showDuet;
     const atHome = azimuth === home.azimuth && elevation === home.elevation;
     target.y = showDuet ? 2.45 : 2.02;
     home.elevation = showDuet ? .24 : .3;
     if (atHome) elevation = home.elevation;
-    start = showDuet ? startPhase : .335;
+    start = showDuet ? initial : .335;
     duration = showDuet ? cycleMs : 4200;
-    study = showDuet ? vialStudy : mirror;
+    study = showDuet ? followTips : mirror;
   }
   function drawPose(t) {
     const phase = study(t);
@@ -377,16 +378,26 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   let elapsed=0,last=0,request=0,visible=false,paused=false,lost=false,disposed=false;
   const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z"/></svg>';
   const pauseIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h3v12H7zm7 0h3v12h-3z"/></svg>';
-  function render() {if(!lost&&!disposed){cameraPose();renderer.render(scene,camera);}}
+  const screenPoint=new THREE.Vector3();
+  function screen(p) {
+    screenPoint.copy(p).project(camera);
+    return {x:(screenPoint.x+1)/2,y:(1-screenPoint.y)/2};
+  }
+  function render() {
+    if(lost||disposed) return;
+    cameraPose();
+    renderer.render(scene,camera);
+    if (study === followTips) precision.trace(screen,canvas.width,canvas.height);
+  }
   function running() {return visible&&!paused&&!lesson?.held&&!document.hidden&&!motionReduced&&!printing&&!lost&&!disposed;}
   // An absolute deadline keeps uneven mobile vsync intervals from
   // repeatedly skipping an extra frame at 30 Hz.
-  const interval=1000/(compact ? 30 : 60);
+  const interval=1000/(compact && !duet ? 30 : 60);
   let nextDraw=0;
   function tick(time) {
     request=0;if(!running())return;
     if(last && time<nextDraw-1){request=requestAnimationFrame(tick);return;}
-    nextDraw=last ? Math.max(nextDraw+interval,time+interval*.6) : time+interval;
+    nextDraw=!last || time-nextDraw>=interval ? time+interval : nextDraw+interval;
     const delta=last ? Math.min(time-last,80) : 0;
     elapsed+=delta;
     last=time;
@@ -419,7 +430,7 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
     host.classList.toggle('motion-running',running());host.closest('.hero')?.classList.toggle('motion-paused',!running());
     if(motionReduced) {
       elapsed=0;
-      if(finish) finish=vialClock();
+      if(finish) finish=duetClock(initial);
       drawPose(lesson?.still ?? start);
     }
     render();if(running())request=requestAnimationFrame(tick);
@@ -434,6 +445,13 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
     camera.updateProjectionMatrix();
     if(!request && host.dataset.render==='ready')render();
   }
+  if(lesson && host.hasAttribute('data-policy-scene'))host.addEventListener('skillseek',event=>{
+    if(lesson.held || motionReduced || lost || disposed) return;
+    paused=true;
+    elapsed=((event.detail-start+1)%1)*duration;
+    drawPose(event.detail);
+    sync();
+  });
   if(lesson)host.addEventListener('skillchange',event=>{
     if(event.detail?.restart) {
       if (event.detail.resume) paused=false;

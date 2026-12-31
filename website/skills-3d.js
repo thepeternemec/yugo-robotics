@@ -26,10 +26,10 @@ export function createSkills({host,scene,target,left,right,group,mesh,box,materi
   }
   const floor=-.271;
   // A faint metric grid gives the moving arc a fixed reference.
-  const grid=new THREE.GridHelper(16,32,0x7183ae,0xadbfdd);
+  const grid=new THREE.GridHelper(16,policy?48:32,0x7183ae,0xadbfdd);
   grid.position.y=floor;
   grid.material.transparent=true;
-  grid.material.opacity=.17;
+  grid.material.opacity=policy ? .11 : .17;
   grid.material.depthWrite=false;
   stage.add(grid);
   const shade=new THREE.Mesh(new THREE.PlaneGeometry(18,18),new THREE.ShadowMaterial({opacity:.105}));
@@ -132,9 +132,27 @@ export function createSkills({host,scene,target,left,right,group,mesh,box,materi
   // landing page studies. On a fault, hold a representative pose for review.
   if(policy) {
     let transfer, arc, held;
+    const timeline=host.querySelector('.policy-time');
+    const slider=timeline.querySelector('input');
+    const cursor=timeline.querySelector('i');
+    const clock=timeline.querySelector('[data-clock]');
+    // Sample the speed of the eased path parameter over a full return cycle.
+    let bars='', lastTenth=-1;
+    for(let i=0;i<90;i++) {
+      const h=2+Math.round(13*Math.abs(Math.sin((i+.5)*2*Math.PI/90)));
+      bars+='M'+(4*i+2)+' '+(17-h)+'v'+(2*h);
+    }
+    timeline.querySelector('path').setAttribute('d',bars);
+    slider.addEventListener('input',()=>{
+      host.dispatchEvent(new CustomEvent('skillseek',{detail:slider.valueAsNumber/1000}));
+    });
+    timeline.hidden=false;
     function selectExample() {
       const task=host.dataset.task;
       held=host.classList.contains('on-hold');
+      slider.disabled=held;
+      lastTenth=-1;
+      if(held) clock.textContent='Hold';
       paired=task==='mirror';
       transfer=task==='transfer';
       arc=task==='path'?1.6:1.2;
@@ -152,6 +170,16 @@ export function createSkills({host,scene,target,left,right,group,mesh,box,materi
       period, distance,
       get held() { return held; },
       draw(t) {
+        if(!held) {
+          cursor.style.transform='translateX('+(100*t)+'%)';
+          const tenth=Math.round(t*period/100);
+          if(tenth!==lastTenth || document.activeElement===slider) {
+            lastTenth=tenth;
+            clock.textContent=(tenth/10).toFixed(1)+' s';
+            slider.value=Math.round(t*1000);
+            slider.setAttribute('aria-valuetext',clock.textContent);
+          }
+        }
         const u=position(t);
         if(!transfer)first.move(held ? .5 : u,arc);
         if(paired||transfer)second.move(held ? (paired ? .24 : 0) : u,1.2);

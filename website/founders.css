@@ -1,0 +1,55 @@
+.company-people .founder-art {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 1.72;
+  align-self: stretch;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 68% 50%, #334c79, #182840 35%, #0c1421 68%, #090d14);
+}
+.founder-wave {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: .76;
+  mask-image: radial-gradient(circle,#000 .8px,transparent 1.8px), linear-gradient(#0006,#0006);
+  mask-size: 4px 4px, 100% 100%;
+}
+.company-people .founder-art img {
+  position: absolute;
+  width: 68%;
+  left: 32%;
+  top: -5%;
+  filter: grayscale(1) contrast(1.09);
+  mask-image: radial-gradient(circle, #000 1px, transparent 1.65px),
+              radial-gradient(ellipse at 50% 36%, #000 24%, #000e 40%, #0003 70%);
+  mask-size: 4px 4px, 100% 100%;
+}
+.founder-art .peter { clip-path: url(#peter-outline); }
+.founder-art img.rok {
+  width: 62%;
+  left: 35.6%;
+  top: -2%;
+  filter: grayscale(1) contrast(1.23) brightness(.98);
+}
+/* Fine halftone at the edges, with an open area over each face. */
+.founder-art::before, .founder-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.founder-art::before {
+  background: radial-gradient(circle, #81acff 1px, transparent 1.25px) 0 0 / 5px 5px;
+  mask-image: radial-gradient(ellipse at 71% 75%, #0008, transparent 68%);
+}
+.founder-art::after {
+  background:
+    linear-gradient(0deg,#060910 0%, #060b1680 13%,transparent 42%),
+    linear-gradient(90deg, #070b1361,transparent 47%),
+    radial-gradient(ellipse at 66% 38%, #518dff0c 13%, #376aff30 77%);
+  box-shadow: inset 0 0 0 1px #b1caff1a;
+  border-radius: inherit;
+}

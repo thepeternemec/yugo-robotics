@@ -18,7 +18,7 @@ const server = http.createServer((request, response) => {
   if (!fs.existsSync(file)) { response.writeHead(404).end(); return; }
   response.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
   const send = () => fs.createReadStream(file).pipe(response);
-  if (file.endsWith('arm-duet.webp') && request.headers.referer?.includes('slow-poster')) setTimeout(send,2600);
+  if (file.endsWith('precision-duet.webp') && request.headers.referer?.includes('slow-poster')) setTimeout(send,2600);
   else send();
 });
 
@@ -130,6 +130,7 @@ async function checkFallback(page, scenario) {
   const play = hero.locator('.scene-play');
   await poster.waitFor({state:'visible'});
   await poster.evaluate(img => img.decode());
+  assert.match(await poster.getAttribute('src'), /^\/assets\/precision-duet\.webp(?:\?|$)/);
   assert.ok(await page.locator('h1').isVisible(), name);
   await page.evaluate(() => {
     for (const type of ['pagehide', 'pageshow']) window.dispatchEvent(new PageTransitionEvent(type, {persisted:true}));
@@ -156,7 +157,7 @@ async function checkFallback(page, scenario) {
       await checkMotion(pixels, true, name + ' should resume');
       await page.evaluate(() => scrollTo({top:innerHeight*.45,behavior:'instant'}));
       await page.waitForSelector('.hero-cell.has-pixels[data-phase="parked"]');
-      await checkMotion(pixels, false, name + ' should hold the settled vial');
+      await checkMotion(pixels, false, name + ' should hold the settled arms');
       await page.evaluate(() => scrollTo({top:0,behavior:'instant'}));
       await checkMotion(pixels, true, name + ' should start the return pass');
     }

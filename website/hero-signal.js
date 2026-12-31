@@ -49,7 +49,7 @@ window.yugoScenes = (() => {
       return;
     }
     await new Promise(requestAnimationFrame);
-    return import('./factory-3d.js?v=timeline-1');
+    return import('./factory-3d.js?v=precision-2');
   }
   // Recovery reuses the cover's decoded geometry and stays readable if it failed.
   scenes.recovery = async host => {
@@ -83,7 +83,7 @@ window.yugoScenes = (() => {
         near.disconnect();
         reduced.removeEventListener('change',start);
         document.removeEventListener('visibilitychange',start);
-        import('./duet-pixels.js?v=timeline-1').then(m => m.playPixels(host,reduced))
+        import('./duet-pixels.js?v=precision-2').then(m => m.playPixels(host,reduced))
           .catch(() => { /* Keep the accessible poster on a failed download. */ });
       }
       reduced.addEventListener('change',start);
@@ -98,7 +98,7 @@ window.yugoScenes = (() => {
 (() => {
   const word = document.querySelector('[data-hero-rotator]');
   if (!word || !window.IntersectionObserver) return;
-  const words = [word.textContent, 'Change a routine', 'Adapt a skill'];
+  const words = [word.textContent, 'Set the spacing', 'Sync two arms', 'Adapt a skill'];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0, visible = false, timer;
   function rotate() {

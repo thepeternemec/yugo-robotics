@@ -148,6 +148,8 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     page.setDefaultTimeout(16000);
     await page.goto(url, {timeout:45000});
     await page.waitForSelector('.hero-cell[data-render="ready"]', {timeout:30000});
+    assert.doesNotMatch(await page.locator('main').innerHTML(), /syringe|plunger/i);
+    assert.doesNotMatch(await page.locator('meta[property="og:image:alt"]').getAttribute('content'), /syringe|plunger/i);
     assert.equal(await activeStep(page), 'task');
     assert.equal(await page.locator('.hero-cell .factory-canvas').count(), 1);
     assert.equal(await page.locator('[data-hero-rotator]').count(), 1);
@@ -189,15 +191,46 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     const hero = page.locator('.hero-cell');
     await toggleCode.click();
     assert.equal(await toggleCode.getAttribute('aria-expanded'), 'true');
-    for (const [time, phase] of [[5800, 'open'], [18600, 'close']]) {
+    assert.equal(await toggleCode.getAttribute('aria-controls'), 'precision-program');
+    assert.equal(await page.locator('#precision-program .duet-file span').innerText(), 'precision.py');
+    const distance = page.locator('.precision-readout [data-mm]');
+    const angles = page.locator('.precision-readout [data-deg]');
+    const steps = [
+      [1700, 'reach', 'Reach out'],
+      [3100, 'sweep', 'Sweep'],
+      [5800, 'cross', 'Cross paths'],
+      [8500, 'roll', 'Roll wrists'],
+      [10700, 'align', 'Align tips'],
+      [13700, 'lock', 'Lock spacing'],
+      [16300, 'orbit', 'Orbit'],
+      [18600, 'tilt', 'Tilt together'],
+      [21400, 'level', 'Level tips'],
+      [23200, 'trim', 'Fine adjust']
+    ];
+    for (const [time, phase, label] of steps) {
       await seek.fill(String(time));
       const current = page.locator('.duet-source button.current');
+      assert.ok(await current.isVisible());
       assert.equal(await current.getAttribute('data-at'), String(time / 1000));
       assert.equal(await hero.getAttribute('data-phase'), phase);
+      assert.equal(await hero.locator('[data-action]').textContent(), label);
+      assert.match((await distance.textContent()).trim(), /^\d+(?:\.\d+)?$/);
+      const degrees = await angles.allTextContents();
+      assert.equal(degrees.length, 2);
+      for (const value of degrees) assert.match(value.trim(), /^[+−-]?\d+(?:\.\d+)?$/);
       assert.equal(await hero.locator('.scene-play').getAttribute('aria-pressed'), 'false');
     }
-    await page.locator('[data-pass="close"] button').first().click();
-    assert.equal(await seek.inputValue(), '15600');
+    await page.locator('.duet-source button[data-at="13.7"]').click();
+    assert.equal(await seek.inputValue(), '13700');
+    assert.equal(await hero.getAttribute('data-phase'), 'lock');
+    assert.equal((await distance.textContent()).trim(), '120.0');
+    const spacing = page.locator('#tip-spacing');
+    await spacing.press('ArrowRight');
+    assert.equal(await distance.textContent(), '121.0');
+    assert.equal(await page.locator('[data-spacing]').textContent(), '121');
+    await seek.fill('18600');
+    assert.equal(await distance.textContent(), '121.0', 'The tilted pair keeps the requested spacing');
+    await spacing.fill('120');
     await page.keyboard.press('Escape');
     assert.equal(await toggleCode.getAttribute('aria-expanded'), 'false');
     assert.ok(await page.locator('h1').isVisible());
