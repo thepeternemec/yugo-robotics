@@ -226,16 +226,66 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.equal((await distance.textContent()).trim(), '120.0');
     const spacing = page.locator('#tip-spacing');
     await spacing.press('ArrowRight');
+    await page.waitForFunction(() => document.querySelector('.duet-tracks input').min === '12100' &&
+      Number(document.querySelector('.precision-readout [data-mm]').textContent) === 121);
     assert.equal(await distance.textContent(), '121.0');
     assert.equal(await page.locator('[data-spacing]').textContent(), '121');
     await seek.fill('18600');
     assert.equal(await distance.textContent(), '121.0', 'The tilted pair keeps the requested spacing');
     await spacing.fill('120');
+    await page.waitForFunction(() => Number(document.querySelector('.precision-readout [data-mm]').textContent) === 120);
     await page.keyboard.press('Escape');
     assert.equal(await toggleCode.getAttribute('aria-expanded'), 'false');
+    assert.ok(await page.locator('#precision-program').isHidden());
     assert.ok(await page.locator('h1').isVisible());
     await hero.locator('.scene-play').click();
     assert.equal(await hero.locator('.scene-play').getAttribute('aria-pressed'), 'true');
+    await toggleCode.click();
+    const program = page.locator('#precision-program');
+    const editor = program.locator('.duet-editor');
+    const numbers = editor.locator('input[type="number"]');
+    const ranges = editor.locator('input[type="range"]');
+    const values = inputs => inputs.evaluateAll(nodes => nodes.map(input => input.valueAsNumber));
+    const defaults = await ranges.evaluateAll(nodes => nodes.map(input => Number(input.defaultValue)));
+    const pose = [26, -34, 160];
+    const assertPose = async () => {
+      for (const inputs of [numbers, ranges]) assert.deepEqual(await values(inputs), pose);
+      assert.deepEqual(await hero.locator('.precision-readout').evaluate(panel => {
+        const angles = [...panel.querySelectorAll('[data-deg]')];
+        return [...angles, panel.querySelector('[data-mm]')].map(el => Number(el.textContent.replace('−', '-')));
+      }), pose);
+    };
+    assert.ok(await editor.isVisible());
+    await numbers.nth(0).fill('26');
+    await ranges.nth(1).fill('-34');
+    await numbers.nth(2).fill('160');
+    await page.waitForFunction(() => {
+      const host = document.querySelector('.hero-cell');
+      const {paused, running} = host.factorySnapshot();
+      return paused && !running && Number(host.querySelector('[data-mm]').textContent) === 160;
+    });
+    await assertPose();
+    const held = await hero.evaluate(el => el.factorySnapshot().elapsed);
+    await hero.locator('.scene-play').click();
+    await page.waitForFunction(t => {
+      const {elapsed, running} = document.querySelector('.hero-cell').factorySnapshot();
+      return running && elapsed !== t;
+    }, held);
+    await assertPose();
+    await program.locator('[data-reset-duet]').click();
+    await page.waitForFunction(() => {
+      const host = document.querySelector('.hero-cell');
+      const gap = Number(host.querySelector('[data-mm]').textContent);
+      return host.factorySnapshot().running && gap > 0 && gap !== 160;
+    });
+    for (const inputs of [numbers, ranges]) assert.deepEqual(await values(inputs), defaults);
+    assert.equal(Number(await seek.getAttribute('min')), 0);
+    await seek.fill('3100');
+    assert.equal(await hero.getAttribute('data-phase'), 'sweep');
+    await hero.locator('.scene-play').click();
+    await program.locator('[data-close-duet]').click();
+    assert.equal(await toggleCode.getAttribute('aria-expanded'), 'false');
+    assert.ok(await program.isHidden());
     assert.ok(await page.locator('.rail-links a[href="#skill-grid"]').isVisible());
     const originalSize = page.viewportSize();
     for (const [width, height] of [[320,568], [375,667], [390,844]]) {

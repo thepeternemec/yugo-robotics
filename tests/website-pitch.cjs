@@ -166,6 +166,57 @@ async function checkRecovery(page) {
     await studio.locator('.scene-play').click();
     assert.ok(await studio.evaluate(el => el.factorySnapshot().paused && !el.factorySnapshot().running));
     await studio.locator('.scene-play').click();
+    const toggleCode = page.locator('#vision .duet-code');
+    assert.equal(await toggleCode.getAttribute('aria-controls'), 'precision-program');
+    await toggleCode.click();
+    assert.equal(await toggleCode.getAttribute('aria-expanded'), 'true');
+    const program = page.locator('#precision-program');
+    const editor = program.locator('.duet-editor');
+    const numbers = editor.locator('input[type="number"]');
+    const ranges = editor.locator('input[type="range"]');
+    const values = inputs => inputs.evaluateAll(nodes => nodes.map(input => input.valueAsNumber));
+    const defaults = await ranges.evaluateAll(nodes => nodes.map(input => Number(input.defaultValue)));
+    const pose = [26, -34, 160];
+    const assertPose = async () => {
+      for (const inputs of [numbers, ranges]) assert.deepEqual(await values(inputs), pose);
+      assert.deepEqual(await studio.locator('.precision-readout').evaluate(panel => {
+        const angles = [...panel.querySelectorAll('[data-deg]')];
+        return [...angles, panel.querySelector('[data-mm]')].map(el => Number(el.textContent.replace('−', '-')));
+      }), pose);
+    };
+    assert.ok(await editor.isVisible());
+    await numbers.nth(0).fill('26');
+    await ranges.nth(1).fill('-34');
+    await numbers.nth(2).fill('160');
+    await page.waitForFunction(() => {
+      const host = document.querySelector('#vision .tech-studio');
+      const {paused, running} = host.factorySnapshot();
+      return paused && !running && Number(host.querySelector('[data-mm]').textContent) === 160;
+    });
+    await assertPose();
+    const held = await studio.evaluate(el => el.factorySnapshot().elapsed);
+    await studio.locator('.scene-play').click();
+    await page.waitForFunction(t => {
+      const {elapsed, running} = document.querySelector('#vision .tech-studio').factorySnapshot();
+      return running && elapsed !== t;
+    }, held);
+    await assertPose();
+    await program.locator('[data-reset-duet]').click();
+    await page.waitForFunction(() => {
+      const host = document.querySelector('#vision .tech-studio');
+      const gap = Number(host.querySelector('[data-mm]').textContent);
+      return host.factorySnapshot().running && gap > 0 && gap !== 160;
+    });
+    for (const inputs of [numbers, ranges]) assert.deepEqual(await values(inputs), defaults);
+    await program.locator('[data-close-duet]').click();
+    assert.equal(await toggleCode.getAttribute('aria-expanded'), 'false');
+    assert.ok(await program.isHidden());
+    await toggleCode.click();
+    await numbers.first().focus();
+    await page.keyboard.press('Escape');
+    assert.ok(await program.isHidden());
+    assert.equal(await toggleCode.getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.locator('.slide:not([hidden])').getAttribute('id'), 'vision');
     await page.locator('#presentation').focus();
     assert.equal(await page.locator('.slide:has-text("AMP1")').count(), 1);
     assert.match(await page.locator('#foundation').innerText(), /AMP1/);

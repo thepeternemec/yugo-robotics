@@ -66,7 +66,7 @@
     <style>
       #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
     </style>
-    <script src="/hero-signal.js?v=precision-3" defer></script>
+    <script src="/hero-signal.js?v=precision-4" defer></script>
     <script src="/app.js?v=workflow-1" defer></script>
     <script src="/story.js?v=grid-1" defer></script>
     <link rel="stylesheet" href="/production.css?v=single-cell" />
@@ -120,8 +120,10 @@
     <script src="/site.js?v=tasks-1" defer></script>
     <link rel="stylesheet" href="/skill-grid.css?v=3" />
     <script defer src="/skill-grid.js?v=3"></script>
-    <link rel="stylesheet" href="/home-dark.css?v=precision-3" />
+    <link rel="stylesheet" href="/home-dark.css?v=precision-4" />
     <link rel="stylesheet" href="/precision.css?v=1" />
+    <link rel="stylesheet" href="/duet-editor.css?v=1" />
+    <script defer src="/duet-editor.js?v=1"></script>
     <link rel="stylesheet" href="/chrome.css?v=1" />
     <link rel="stylesheet" href="/halftone.css?v=duet-2" />
   </head>
@@ -170,8 +172,9 @@
             </div>
             <div class="duet-program" id="precision-program" role="group" aria-label="Example Python for coordinated arm motion" hidden>
               <div class="duet-file">
-                <span>precision.py</span> Example Python
-                <button type="button" aria-label="Close code view">
+                <span>precision.py</span>
+                <button type="button" data-reset-duet><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+                <button type="button" data-close-duet aria-label="Close code view">
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg>
                 </button>
               </div>
@@ -191,14 +194,30 @@
                   <button type="button" data-at="23.2">arms.<i>align</i>(datum)</button>
                 </div>
               </div>
-              <label class="duet-note" for="tip-spacing">Tip spacing
-                <input type="range" id="tip-spacing" min="100" max="160" step="1" value="120" aria-valuetext="120 millimeters">
-                <span><output for="tip-spacing">120</output> mm</span>
-              </label>
+              <fieldset class="duet-editor" aria-label="Edit the simulated Python motion" disabled>
+                <div class="duet-params">
+                  <div class="duet-param">
+                    <code>wrist_a.<i>deg</i> =</code>
+                    <input type="number" min="-120" max="120" step="1" value="-30" aria-label="Wrist A angle in degrees" autocomplete="off">
+                    <input type="range" min="-120" max="120" step="1" value="-30" aria-label="Adjust wrist a angle in degrees">
+                  </div>
+                  <div class="duet-param">
+                    <code>wrist_b.<i>deg</i> =</code>
+                    <input type="number" min="-120" max="120" step="1" value="45" aria-label="Wrist B angle in degrees" autocomplete="off">
+                    <input type="range" min="-120" max="120" step="1" value="45" aria-label="Adjust wrist b angle in degrees">
+                  </div>
+                  <div class="duet-param">
+                    <code>tips.<i>gap_mm</i> =</code>
+                    <input type="number" min="100" max="160" step="1" value="120" aria-label="Tip spacing in millimeters" autocomplete="off">
+                    <input type="range" id="tip-spacing" min="100" max="160" step="1" value="120" aria-label="Adjust tip spacing in millimeters">
+                  </div>
+                </div>
+                <span class="duet-help">Edit the angles (°) or tip gap (mm) to set a pose.</span>
+              </fieldset>
             </div>
           </div>
           <div class="hero-camera">
-            <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-precision data-render="fallback">
+            <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-precision data-duet-editor="panel" data-render="fallback">
               <svg class="motion-field" viewBox="0 0 1000 800" aria-hidden="true" focusable="false"></svg>
               <div class="factory-viewport">
                 <div class="precision-readout" role="group" aria-label="Simulated wrist angles and distance between tool tips">
@@ -223,7 +242,7 @@
                     aria-label="Scrub both arms through the simulated cycle" title="Drag to inspect the two arms. Press play to resume.">
                 </div>
                 <span class="duet-time" aria-hidden="true">03.1s</span>
-                <button type="button" class="duet-code" aria-expanded="false" aria-controls="precision-program">
+                <button type="button" disabled class="duet-code" aria-expanded="false" aria-controls="precision-program">
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true">
                     <path d="m5 6-4 4 4 4m10-8 4 4-4 4M12 3 8 17"/>
                   </svg>Code

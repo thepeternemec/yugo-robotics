@@ -108,74 +108,6 @@
   background: transparent;
 }
 .duet-heading button:hover { color: #fff; }
-.duet-params { padding: 6px var(--pad) 0; }
-.duet-param {
-  --signal: #91b1ff;
-  display: grid;
-  grid-template-columns: 13ch 5ch 1fr;
-  gap: 8px;
-  align-items: center;
-  font: 400 clamp(14px, 1.14vw, 16px)/1.4 var(--mono);
-  font-variant-numeric: tabular-nums;
-}
-.duet-param:nth-child(2) { --signal: #80decb; }
-.duet-param:last-child { --signal: #c3cced; }
-.duet-param code { font: inherit; white-space: pre; }
-.duet-param i { color: var(--signal); font-style: normal; }
-.duet-param input {
-  width: 100%;
-  min-width: 0;
-  font: inherit;
-  color: var(--signal);
-  cursor: pointer;
-  padding: 0;
-  margin: 0;
-}
-.duet-param input[type="number"] {
-  appearance: textfield;
-  -moz-appearance: textfield;
-  cursor: text;
-  text-align: center;
-  background: #171d29;
-  border: 1px solid #2d364b;
-  border-radius: 6px;
-  height: 32px;
-}
-.duet-param input::-webkit-inner-spin-button,
-.duet-param input::-webkit-outer-spin-button { appearance: none; }
-.duet-param input[type="range"] {
-  justify-self: end;
-  width: calc(100% - 8px);
-  height: 44px;
-  appearance: none;
-  background: linear-gradient(90deg, var(--signal) var(--fill), #303746 var(--fill)) center / 100% 3px no-repeat;
-  touch-action: pan-y;
-}
-.duet-param input::-webkit-slider-thumb {
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  background: var(--signal);
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px #0a0c11, 0 0 0 5px #858ea82b;
-}
-.duet-param input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  background: var(--signal);
-  border: 0;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px #0a0c11, 0 0 0 5px #858ea82b;
-}
-.duet-help {
-  display: block;
-  padding: 5px var(--pad) 15px;
-  color: #a7afbe;
-  font: 410 14px/1.35 var(--sans);
-}
-#architecture .duet-editor:disabled { pointer-events: none; }
-.duet-editor:disabled :is(.duet-help,button) { visibility: hidden; }
-
 .routing-example { margin-top: clamp(24px, 3.2vw, 46px); }
 @media (min-width: 901px) {
   .routing-example .interval-lab .routing-demo {
@@ -204,7 +136,6 @@
   #architecture .duet-editor { width: min(100%, 470px); margin: 0 auto; }
   #architecture .stack-actions { margin-top: 0; }
   #architecture .duet-playback { bottom: 0; }
-  .duet-param input[type="number"] { font-size: 16px; height: 36px; }
 }
 @media (max-width: 600px) {
   #main #architecture { gap: 16px; padding-block: 28px 36px; }
@@ -213,11 +144,7 @@
   #architecture .stack-lead { margin-top: 12px; }
   #architecture .duet-playback { bottom: -3px; }
   .duet-heading button { min-height: 44px; }
-  .duet-param { grid-template-columns: 13ch 46px 1fr; gap: 5px; }
-  .duet-param input[type="range"] { width: calc(100% - 4px); }
-  .duet-help { font-size: 13px; padding-block: 2px 12px; }
 }
 @media (max-width: 360px) {
-  .duet-param { font-size: 12px; }
   #architecture .duet-editor { --pad: 10px; }
 }

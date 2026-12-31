@@ -1,7 +1,7 @@
 // The same articulated YAM duet on phones without a reliable WebGL context.
 // This path uses a small depth buffer and a sampled mesh, no GPU or video decoder.
 import { solveJoints, cycleMs, duetClock } from './duet-score.js?v=precision-3';
-import { createPrecision, start as initial } from './precision.js?v=3';
+import { createPrecision, start as initial } from './precision.js?v=4';
 
 const width=320, height=224, degrees=180/Math.PI;
 const view = new DOMMatrix().rotateSelf(-14,0,0).rotateSelf(0,4,0).translateSelf(0,-2.45,.4);
@@ -131,14 +131,15 @@ export async function playPixels(host,reduced) {
   function paint(t) {
     const phase=draw(t);
     precision.trace(screen,width*2,height*2);
-    timeline?.(t,phase);
+    timeline?.();
     if(host.dataset.phase!==phase) host.dataset.phase=phase;
   }
   let start=initial;
-  const editor=host.hasAttribute('data-duet-editor');
+  const editor=host.matches('#architecture [data-duet-editor]');
   precision.connectEditor((time,hold) => {
     paused=hold;
     start=time;
+    finish?.seek(time);
     elapsed=0;
     paint(time);
     sync();

@@ -19,19 +19,21 @@
     <link rel="stylesheet" href="/assembly.css?v=line-1" />
     <link rel="stylesheet" href="/pitch/workcell.css?v=studio-2" />
     <link rel="stylesheet" href="/company.css?v=team-art-1" />
-    <link rel="stylesheet" href="/home-dark.css?v=precision-3" />
+    <link rel="stylesheet" href="/home-dark.css?v=precision-4" />
     <link rel="stylesheet" href="/precision.css?v=1" />
+    <link rel="stylesheet" href="/duet-editor.css?v=1" />
+    <script defer src="/duet-editor.js?v=1"></script>
     <link rel="stylesheet" href="/recovery.css?v=1" />
     <link rel="stylesheet" href="/skill-grid.css?v=3" />
     <link rel="stylesheet" href="/founders.css?v=1" />
-    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=precision-2" />
+    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=precision-4" />
     <script defer src="/skill-grid.js?v=3"></script>
     <link rel="stylesheet" href="/halftone.css?v=duet-2" />
-    <script defer src="/hero-signal.js?v=precision-3"></script>
+    <script defer src="/hero-signal.js?v=precision-4"></script>
     <script>
       document.documentElement.classList.remove('no-js');
     </script>
-    <script src="/pitch/pitch.js?v=precision-2" defer></script>
+    <script src="/pitch/pitch.js?v=precision-4" defer></script>
     <script src="/jobs.js?v=skills-2" defer></script>
   </head>
   <body class="pitch-page technology-page">
@@ -77,10 +79,39 @@
             <h1>New tasks.<br /><span class="hero-highlight">Same robots.</span></h1>
             <p class="tech-lead">Yugo makes new and existing robots easy to reprogram. It works across brands and runs <strong>entirely on premises.</strong></p>
             <a class="pilot-link" href="#milestones">One pilot in progress <span aria-hidden="true">→</span></a>
+            <div class="duet-program" id="precision-program" role="group" aria-label="Example Python for coordinated arm motion" hidden>
+              <div class="duet-file">
+                <span>precision.py</span>
+                <button type="button" data-reset-duet><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+                <button type="button" data-close-duet aria-label="Close code view">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg>
+                </button>
+              </div>
+              <fieldset class="duet-editor" aria-label="Edit the simulated Python motion" disabled>
+                <div class="duet-params">
+                  <div class="duet-param">
+                    <code>wrist_a.<i>deg</i> =</code>
+                    <input type="number" min="-120" max="120" step="1" value="-30" aria-label="Wrist A angle in degrees" autocomplete="off">
+                    <input type="range" min="-120" max="120" step="1" value="-30" aria-label="Adjust wrist a angle in degrees">
+                  </div>
+                  <div class="duet-param">
+                    <code>wrist_b.<i>deg</i> =</code>
+                    <input type="number" min="-120" max="120" step="1" value="45" aria-label="Wrist B angle in degrees" autocomplete="off">
+                    <input type="range" min="-120" max="120" step="1" value="45" aria-label="Adjust wrist b angle in degrees">
+                  </div>
+                  <div class="duet-param">
+                    <code>tips.<i>gap_mm</i> =</code>
+                    <input type="number" min="100" max="160" step="1" value="120" aria-label="Tip spacing in millimeters" autocomplete="off">
+                    <input type="range" id="tip-spacing" min="100" max="160" step="1" value="120" aria-label="Adjust tip spacing in millimeters">
+                  </div>
+                </div>
+                <span class="duet-help">Edit the angles (°) or tip gap (mm) to set a pose.</span>
+              </fieldset>
+            </div>
           </div>
           <div class="studio-slot">
             <img class="studio-still" src="/assets/precision-duet.webp?v=1" width="1632" height="1142" alt="Two robotic arms tracing coordinated paths in a Yugo motion simulation" decoding="async" />
-            <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-precision data-pitch-studies data-render="fallback">
+            <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-precision data-duet-editor="panel" data-pitch-studies data-render="fallback">
               <div class="studio-signal" aria-hidden="true">
                 <svg class="motion-field" viewBox="0 0 1000 800" focusable="false"></svg>
               </div>
@@ -110,6 +141,11 @@
                   disabled
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6Z" /></svg>
+                </button>
+                <button type="button" disabled class="duet-code" aria-expanded="false" aria-controls="precision-program">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true">
+                    <path d="m5 6-4 4 4 4m10-8 4 4-4 4M12 3 8 17"/>
+                  </svg>Code
                 </button>
               </div>
             </div>

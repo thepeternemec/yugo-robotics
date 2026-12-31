@@ -10,7 +10,7 @@ if (host) {
   try {
     const [response, duet] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-precision') ? import('./precision.js?v=3') : null
+      host.hasAttribute('data-precision') ? import('./precision.js?v=4') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
     studioModels = initializeFactory(host, {buffer: await response.arrayBuffer(), duet});
@@ -335,13 +335,14 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   }
   function drawPose(t) {
     const phase = study(t);
-    timeline?.(t, phase);
+    timeline?.();
     if (host.dataset.phase !== phase) host.dataset.phase = phase;
   }
   selectStudy();
   precision?.connectEditor((time,hold) => {
     paused=hold;
     start=time;
+    finish?.seek(time);
     elapsed=0;
     drawPose(time);
     sync();

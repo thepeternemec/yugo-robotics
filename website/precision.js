@@ -121,7 +121,7 @@ export function createPrecision(host) {
   function move(t,left,right) {
     // Edited values apply to the coordinated pass. Its end pose matches
     // its start, so the tips stay the chosen distance apart across loops.
-    if (wrists) t=.5 + t % .5;
+    if (wrists && t<.5) t+=.5;
     frame=t;
     tips=targets(t,spacing);
     if (wrists) {
@@ -209,24 +209,18 @@ export function createPrecision(host) {
   }
 
   function attach(seek) {
-    const control=document.getElementById('tip-spacing');
-    const value=document.querySelector('[data-spacing]');
-    const setting=document.querySelector('output[for="tip-spacing"]');
-    control.addEventListener('input',()=>{
-      spacing=Number(control.value);
-      setting.value=value.textContent=control.value;
-      control.setAttribute('aria-valuetext',spacing+' millimeters');
-      lastRead=undefined;
-      sample();
-      updateTracks(host,paths);
-      seek(frame<.5 ? 13.7*1000/cycleMs : frame);
-    });
     updateTracks(host,paths);
-    return attachTimeline(host,seek);
+    const display=attachTimeline(host,seek);
+    // The animation loops through the coordinated pass when a pose is set.
+    // Always use the simulated time, including on the lower-power renderer.
+    return () => display(frame,phaseAt(frame*cycleMs/1000),!!wrists);
   }
   function connectEditor(redraw) {
     if (!host.hasAttribute('data-duet-editor')) return;
     host.addEventListener('duetedit', ({detail}) => {
+      if (host.querySelector('.duet-tracks') && !!detail !== !!wrists) {
+        updateTracks(host,detail ? paths.slice(samples/2) : paths);
+      }
       wrists=detail ? [detail[0]*deg,detail[1]*deg] : null;
       spacing=detail ? detail[2] : 120;
       lastRead=undefined;
@@ -261,41 +255,22 @@ function attachTimeline(host, seek) {
   const cursor = bar.querySelector('.duet-cursor');
   const label = bar.querySelector('[data-action]');
   const program = document.getElementById('precision-program');
-  const toggle = bar.querySelector('.duet-code');
-  const close = program.querySelector('button');
+  const close = program.querySelector('[data-close-duet]');
   const passes = [...program.querySelectorAll('[data-pass]')];
   const lines = [...program.querySelectorAll('[data-at]')];
-  function showCode(show) {
-    toggle.setAttribute('aria-expanded', String(show));
-    program.hidden = !show;
-    for (const item of program.parentElement.children) {
-      if (item !== program) item.inert = show;
-    }
-    if (show) {
-      // On the zoomed scroll frame the normal headline has left the screen.
-      // Bring the program back beside the robots when the viewer asks for it.
-      if (window.scrollY > 24) window.scrollTo({top:0, behavior:'smooth'});
-      close.focus({preventScroll:true});
-    } else toggle.focus({preventScroll:true});
-  }
-  toggle.addEventListener('click', () => showCode(program.hidden));
-  close.addEventListener('click', () => showCode(false));
-  host.closest('.hero-stage').addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !program.hidden) showCode(false);
-  });
   for (const line of lines) {
     line.addEventListener('click', () => seek(Number(line.dataset.at) * 1000 / cycleMs));
   }
-  // Restore the headline if the browser switches to the static poster.
-  const play = bar.querySelector('.scene-play');
-  new MutationObserver(() => {
-    if (play.disabled && !program.hidden) showCode(false);
-  }).observe(play, {attributes:true, attributeFilter:['disabled']});
   slider.addEventListener('input', () => seek(Number(slider.value) / cycleMs));
-  let last, current;
-  return (t, phase) => {
+  let last, current, locked;
+  return (t, phase, paired) => {
+    if (locked !== paired) {
+      locked = paired;
+      slider.min = paired ? cycleMs / 2 : 0;
+      last = undefined;
+    }
     const tenths = Math.round(t * cycleMs / 100);
-    cursor.style.transform = 'translateX(' + t * 100 + '%)';
+    cursor.style.transform = 'translateX(' + (paired ? t*2-1 : t) * 100 + '%)';
     // Keep accessible time updates at a tenth of a second.
     const firstPass = t < .5;
     const action = actions[phase] ?? 'Aligned';

@@ -49,7 +49,7 @@ window.yugoScenes = (() => {
       return;
     }
     await new Promise(requestAnimationFrame);
-    return import('./factory-3d.js?v=precision-3');
+    return import('./factory-3d.js?v=precision-4');
   }
   // Recovery reuses the cover's decoded geometry and stays readable if it failed.
   scenes.recovery = async host => {
@@ -79,11 +79,11 @@ window.yugoScenes = (() => {
         start();
       });
       function start() {
-        if (!visible || document.hidden || (reduced.matches && !host.hasAttribute('data-duet-editor'))) return;
+        if (!visible || document.hidden || (reduced.matches && !host.matches('#architecture [data-duet-editor]'))) return;
         near.disconnect();
         reduced.removeEventListener('change',start);
         document.removeEventListener('visibilitychange',start);
-        import('./duet-pixels.js?v=precision-3').then(m => m.playPixels(host,reduced))
+        import('./duet-pixels.js?v=precision-4').then(m => m.playPixels(host,reduced))
           .catch(() => { /* Keep the accessible poster on a failed download. */ });
       }
       reduced.addEventListener('change',start);
