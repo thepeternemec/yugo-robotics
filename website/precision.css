@@ -10,9 +10,9 @@
 }
 
 /* Shared pixel headline and wave. The duet players control their own playback. */
-:is(#vision .hero-highlight, #main .hero-stage .hero-highlight, :is(#tech-title, #bench-title) em) { color: #90b0ff; }
+:is(#vision .hero-highlight, #main .hero-stage .hero-highlight, :is(#tech-title, #bench-title, .company-intro h1) em) { color: #90b0ff; }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-  :is(#vision .hero-highlight, #main .hero-stage .hero-highlight, :is(#tech-title, #bench-title) em) {
+  :is(#vision .hero-highlight, #main .hero-stage .hero-highlight, :is(#tech-title, #bench-title, .company-intro h1) em) {
     background:
       linear-gradient(112deg, transparent 38%, #e1edff 50%, transparent 62%) 100% 0 / 300% 100% no-repeat,
       linear-gradient(165deg, #d5e7ff, #92baff 45%, #527aff 95%);
@@ -43,7 +43,7 @@
   opacity: .78;
 }
 @media screen and (prefers-reduced-motion:no-preference) {
-  :is(#vision:not([hidden]) .hero-highlight, #main .hero-stage .hero-highlight, :is(#tech-title, #bench-title) em) {
+  :is(#vision:not([hidden]) .hero-highlight, #main .hero-stage .hero-highlight, :is(#tech-title, #bench-title, .company-intro h1) em) {
     animation: title-sweep 2.4s cubic-bezier(.42,0,.26,1) .25s both;
   }
   @keyframes title-sweep { to { background-position: 0 0, 0 0; } }
@@ -63,10 +63,10 @@
 }
 @media screen and (max-width:900px) {
   .studio-signal { inset: 12px -5vw 8%; }
-  :is(#vision .hero-highlight, #main .hero-stage .hero-highlight, :is(#tech-title, #bench-title) em) { mask-size: 2px 2px; }
+  :is(#vision .hero-highlight, #main .hero-stage .hero-highlight, :is(#tech-title, #bench-title, .company-intro h1) em) { mask-size: 2px 2px; }
 }
 @media print, (forced-colors:active) {
-  :is(#vision .hero-highlight, #main .hero-stage .hero-highlight, :is(#tech-title, #bench-title) em) { background: none; -webkit-text-fill-color: currentColor; mask-image: none; }
+  :is(#vision .hero-highlight, #main .hero-stage .hero-highlight, :is(#tech-title, #bench-title, .company-intro h1) em) { background: none; -webkit-text-fill-color: currentColor; mask-image: none; }
 }
 
 .hero-cell[data-render="fallback"]:not(.has-pixels) .precision-paths { display: none; }

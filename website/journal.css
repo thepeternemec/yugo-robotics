@@ -34,10 +34,25 @@
 .journal-feature:hover .t-link span { transform: translateX(4px); }
 
 /* One reading column, with research references beside the claims they support. */
-.journal-article { max-width: 720px; margin-inline: auto; padding-bottom: var(--space); }
+.journal-article { padding-bottom: var(--space); }
+.journal-prose { max-width: 720px; margin-inline: auto; }
 #main .journal-lead {
   padding-block: clamp(32px, 5vw, 68px) clamp(28px, 3vw, 42px);
   border-bottom: 1px solid var(--line);
+}
+/* The article keeps a narrow reading measure and a wider masthead. */
+#main .journal-lead .stack-lead { max-width: 56ch; text-wrap: pretty; }
+@media (min-width: 901px) {
+  #main .journal-lead .stack-lead { max-width: min(52%, 54ch); }
+  .journal-lead .studio-signal {
+    inset: 0 -4.5vw 0 49%;
+    height: auto;
+    mask-image: linear-gradient(to right,transparent 4%,black 54%,black 85%,transparent);
+  }
+  .journal-lead .studio-signal::before { inset: 0 -8%; }
+}
+@media (max-width: 900px) {
+  #main .journal-lead { padding-bottom: clamp(110px, 18vw, 156px); }
 }
 .journal-lead .t-link:hover span { transform: translateX(-3px); }
 #main .journal-lead h1 { margin-block: 22px; }
@@ -46,7 +61,7 @@
 .journal-prose section { margin-top: clamp(46px, 5vw, 70px); scroll-margin-top: 94px; }
 .journal-prose section:first-child { margin-top: 36px; }
 .journal-prose .trial + h2 { margin-top: clamp(46px, 5vw, 70px); }
-#main .journal-prose h2, #main .journal-end h2 {
+#main .journal-prose h2 {
   font-size: clamp(28px, 2.7vw, 37px);
   letter-spacing: -.036em;
   margin-bottom: 22px;
@@ -61,8 +76,6 @@
 .journal-prose p + p { margin-top: 1.15em; }
 .journal-prose strong { font-weight: 560; color: var(--ink); }
 .journal-prose a { text-decoration: underline; }
-.journal-end { margin-top: var(--space); padding-top: 38px; border-top: 1px solid var(--line); }
-.journal-end .stack-actions { margin-top: 20px; }
 
 /* Two tasks on the same hardware, with mean time next to trial counts. */
 .trial {
@@ -126,7 +139,7 @@
 @media screen and (prefers-reduced-motion:no-preference) {
   .trial-track i { transition: transform .42s cubic-bezier(.15,.72,.24,1); }
   @supports (animation-timeline: view()) and (animation-range: entry 0% cover 24%) {
-    .journal-prose h2, .trial, .journal-end {
+    .journal-prose h2, .trial {
       animation: journal-enter linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 24%;

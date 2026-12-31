@@ -76,7 +76,7 @@ for url, page in pages.items():
     assert 'noindex' not in ' '.join(page.values('meta', 'content', name='robots')), url
     assert len(page.values('h1', 'id')) == 1, url
     image, = page.values('meta', 'content', property='og:image')
-    assert image.startswith(HOME) and (ROOT / image[len(HOME):]).is_file(), image
+    assert image.startswith(HOME) and (ROOT / urlsplit(image).path.lstrip('/')).is_file(), image
     graph, = page.blocks
     ids = {node['@id'] for node in graph['@graph']}
     assert {HOME + '#organization', HOME + '#website', url + '#webpage'} <= ids, url

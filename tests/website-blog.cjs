@@ -50,6 +50,15 @@ const server = http.createServer((request, response) => {
         assert.equal(await page.locator('main :is(img, picture, image, .journal-art, .journal-photo)').count(), 0, route + ' contains artwork');
         assert.doesNotMatch(await page.locator('main').innerHTML(), artwork);
         assert.equal(await page.locator('.journal-sidebar, .journal-toc, .journal-jump').count(), 0);
+        const signal = page.locator('#main .studio-signal');
+        assert.ok(await signal.isVisible());
+        assert.ok(await signal.evaluate(el => el.matches('.company-intro .studio-signal[aria-hidden="true"]:empty')
+          && getComputedStyle(el, '::before').backgroundImage.includes('/assets/tool-traces.svg')));
+        const final = page.locator('#main .tech-final');
+        assert.ok(await final.locator('[data-open-brief]').isVisible());
+        await final.scrollIntoViewIfNeeded();
+        const trace = await page.locator('#main .tech-final.in-frame').evaluate(el => getComputedStyle(el, '::before').animationName);
+        assert.equal(trace, width === 320 ? 'none' : 'trace-arrive');
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + ' overflow at ' + width);
       }
       const active = page.locator('button[data-trial][aria-pressed="true"]');

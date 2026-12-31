@@ -54,7 +54,7 @@ async function checkFounders(page) {
     await page.goto(about);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('#main-nav a[href="/about"]').getAttribute('aria-current'), 'page');
-    assert.equal(await page.locator('#main > header :is(img, svg, canvas, video)').count(), 0, 'About introduction stays text only');
+    assert.equal(await page.locator('#main > header :is(img, svg, canvas, video)').count(), 0, 'About introduction uses CSS artwork');
     for (const id of ['mission','founders']) {
       await page.locator('main a[href="#' + id + '"]').first().click();
       assert.equal(new URL(page.url()).hash, '#' + id);
@@ -66,6 +66,17 @@ async function checkFounders(page) {
     assert.match(await mission.innerText(), /Rok Benko[’']s CaaP/);
     assert.match(await mission.innerText(), /customer interviews/i);
     await checkFounders(page);
+    const signal = page.locator('#main .studio-signal');
+    assert.ok(await signal.isVisible());
+    assert.ok(await signal.evaluate(el => el.matches('.company-intro .studio-signal[aria-hidden="true"]:empty')
+      && getComputedStyle(el, '::before').backgroundImage.includes('/assets/tool-traces.svg')));
+    const final = page.locator('#main .tech-final');
+    assert.ok(await final.locator('[data-open-contact]').isVisible());
+    const trace = async () => {
+      await final.scrollIntoViewIfNeeded();
+      return page.locator('#main .tech-final.in-frame').evaluate(el => getComputedStyle(el, '::before').animationName);
+    };
+    assert.equal(await trace(), 'trace-arrive');
     for (const path of ['/technology','/partners']) {
       assert.ok(await page.locator('main a[href="' + path + '"]').first().isVisible(), path);
     }
@@ -84,6 +95,7 @@ async function checkFounders(page) {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.reload();
     await page.evaluate(() => document.fonts.ready);
+    assert.equal(await trace(), 'none');
     assert.equal(await page.locator('main').evaluate(el => el.getAnimations({subtree:true})
       .filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length), 0);
     const fallback = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:900}});

@@ -30,9 +30,9 @@ const server = http.createServer((request, response) => {
     await page.evaluate(() => document.fonts.ready);
     const main = page.locator('main');
     assert.match(await main.locator('h1').innerText(), /partner/i);
-    assert.equal(await main.locator('img, picture, svg, canvas, video, iframe, object, model-viewer').count(), 0, 'Partners stays text only');
+    assert.equal(await main.locator('img, picture, svg, canvas, video, iframe, object, model-viewer').count(), 0, 'Partners uses CSS artwork');
     assert.ok(await main.evaluate(el => [el, ...el.querySelectorAll('*')].every(node =>
-      !getComputedStyle(node).backgroundImage.includes('url('))), 'No background artwork in main');
+      !getComputedStyle(node).backgroundImage.includes('url('))), 'Keep background artwork on pseudo-elements');
     assert.ok(await main.evaluate(el => {
       const background = [el, document.body, document.documentElement]
         .map(node => getComputedStyle(node).backgroundColor)
@@ -49,6 +49,17 @@ const server = http.createServer((request, response) => {
       await page.keyboard.press('Escape');
       await page.locator('#brief-dialog').waitFor({state:'hidden'});
     }
+    const signal = page.locator('#main .studio-signal');
+    assert.ok(await signal.isVisible());
+    assert.ok(await signal.evaluate(el => el.matches('.company-intro .studio-signal[aria-hidden="true"]:empty')
+      && getComputedStyle(el, '::before').backgroundImage.includes('/assets/tool-traces.svg')));
+    const final = page.locator('#main .tech-final');
+    assert.ok(await final.locator('[data-open-brief]').isVisible());
+    const trace = async () => {
+      await final.scrollIntoViewIfNeeded();
+      return page.locator('#main .tech-final.in-frame').evaluate(el => getComputedStyle(el, '::before').animationName);
+    };
+    assert.equal(await trace(), 'trace-arrive');
     for (const width of [1440,1024,768,390,320]) {
       await page.setViewportSize({width,height:900});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width);
@@ -56,6 +67,7 @@ const server = http.createServer((request, response) => {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.reload();
     await page.locator('article[data-reveal]').last().scrollIntoViewIfNeeded();
+    assert.equal(await trace(), 'none');
     assert.equal(await main.evaluate(el => el.getAnimations({subtree:true})
       .filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length), 0);
     const fallback = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:900}});
@@ -63,6 +75,6 @@ const server = http.createServer((request, response) => {
     assert.ok(await fallback.locator('main a[href="mailto:contact@yugorobotics.com"]').isVisible());
     assert.equal(await fallback.locator('main [data-partner]:visible').count(), 0);
     assert.deepEqual(errors, []);
-    console.log('PASS: Dark text-only Partners page, contact prompts, responsive layout, reduced motion and no-JS email fallback.');
+    console.log('PASS: Dark Partners page, trace artwork, contact prompts, responsive layout, reduced motion and no-JS email fallback.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
