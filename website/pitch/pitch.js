@@ -1,10 +1,10 @@
 const speakerNotes = {
-  vision: "Yugo makes industrial robots easy to reprogram. These two arms trace different paths and come back into sync. We help teams teach new tasks across robot brands, entirely on premises.",
+  vision: "Yugo makes industrial robots easy to reprogram. In this simulation, one arm steadies a sample vial while the other unscrews the cap and sets it aside. We help teams teach new tasks across robot brands, entirely on premises.",
   problem: "Customer interviews changed our focus. If a robot already does one job well, the plant leaves it alone. The opening comes when the plant needs a second job or a new arm. Automotive teams also told us they cannot depend on cloud AI.",
   solution: "The same arm can take a welding torch, a paint nozzle or a gripper. Choose a job to hold that simulation on screen. Yugo adapts an existing skill into Python. Engineers test it with the new tool and approve it on site before the robot runs.",
   product: "Here the instruction is to mirror a motion. Watch the arms stay in sync. This is a simulation. The Python view illustrates the steps an engineer would review.",
   recovery: "We want robots to handle unfamiliar failures without programming every exception. In this scripted example, the same initial contact leads to a retry, a stop or a call for help. The goal is less downtime without risking a damaged part.",
-  performance: "Cross-brand programming tools like RoboDK already exist. Our bet is that frontier models can make a plant’s own library of tested code easier to adapt. The production robot executes approved Python locally.",
+  performance: "Switch from sampling every fifth part to inspecting flagged batches. Watch the highlighted condition change while the pick and place commands stay the same. This scripted simulation illustrates our bet on frontier models. Engineers can adapt more of their own tested code and still approve exactly what runs on site.",
   milestones: "One pilot is in progress. Separately, we have a working simulation and a founder-reported comparison on one simulated motion. The buyer’s test is engineering time to approve a new job on real hardware. That result is still ahead.",
   market: "IFR reports 712,000 EU robots, or 84% of Europe’s installed base. That implies roughly 850,000 across Europe. The annual installations include 14,900 in EU automotive plants. We target only compatible robots with multiple jobs and on-site requirements. The figures describe the market before that filter.",
   revenue: "We plan to charge for adapting the first task, then a subscription based on working hours per robot. Once a plant approves a skill, an integrator can help apply it to more robots.",
@@ -54,7 +54,7 @@ function showSlide(index, updateHash = true) {
     fallback.height = Number(still.getAttribute('height'));
     fallback.alt = still.alt;
     const canvas = studio.querySelector('canvas');
-    const action = active.id === 'vision' ? 'sweep, twist and roll in sync, tracing blue ribbons' : 'follow mirrored paths in sync';
+    const action = active.id === 'vision' ? 'open a sample vial and set the cap aside' : 'follow mirrored paths in sync';
     canvas.setAttribute('aria-label', 'Two simulated arms ' + action + '. Drag to rotate, or use arrow keys. Press Home to reset the view.');
     studio.dispatchEvent(new Event('studychange'));
   }
@@ -161,4 +161,25 @@ document.querySelectorAll('.pilot-link').forEach((link) => {
   });
 });
 window.addEventListener('hashchange', fromHash);
+// Leave vertical reading, browser edge gestures and all demo controls alone.
+const stage = document.querySelector('#presentation');
+let swipe;
+stage.addEventListener('touchstart', event => {
+  swipe = null;
+  if (event.touches.length !== 1 || !overview.hidden || !notes.hidden ||
+      event.target.closest('button,a,canvas,summary,input,label,pre,[role="slider"]')) return;
+  const {clientX:x, clientY:y} = event.touches[0];
+  if (x > 24 && x < window.innerWidth - 24) swipe = {x, y, current};
+}, {passive:true});
+stage.addEventListener('touchcancel', () => { swipe = null; });
+stage.addEventListener('touchend', event => {
+  const start = swipe;
+  swipe = null;
+  if (!start || start.current !== current || event.touches.length) return;
+  const {clientX:x, clientY:y} = event.changedTouches[0];
+  const dx = x - start.x;
+  if (Math.abs(dx) < Math.max(54, innerWidth * .14) || Math.abs(dx) < 2 * Math.abs(y - start.y)) return;
+  if (dx > 0 && current > 0) showSlide(current - 1);
+  if (dx < 0 && current !== mainCount - 1 && current < slides.length - 1) showSlide(current + 1);
+}, {passive:true});
 fromHash();

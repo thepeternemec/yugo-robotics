@@ -33,6 +33,10 @@ async function checkScroll(page, reduced = false) {
   const {width, height} = page.viewportSize();
   const hero = page.locator('.hero-cell');
   await scroll(page, 0);
+  const animatedVial = !reduced && await page.evaluate(async () => {
+    await window.yugoScenes.cover;
+    return !window.yugoScenes.lite;
+  });
   const start = await hero.boundingBox();
   await scroll(page, 300);
   const moved = await hero.boundingBox();
@@ -43,12 +47,23 @@ async function checkScroll(page, reduced = false) {
     if (width > 900) {
       assert.ok(moved.x + moved.width / 2 < start.x + start.width / 2 - 1, 'Hero moves left');
     }
+    if (animatedVial) {
+      await scroll(page, height * .66);
+      await page.locator('.hero-cell[data-phase="parked"]').waitFor({timeout:5000});
+    }
     await scroll(page, height * 1.2);
     assert.ok((await hero.boundingBox()).width < moved.width - 1, 'Hero pulls back on exit');
   }
   await scroll(page, 0);
   const returned = await hero.boundingBox();
   assert.ok(Math.abs(returned.width - start.width) < 1, 'Hero returns to its original size');
+  if (animatedVial) {
+    const atTop = await hero.evaluate(el => el.factorySnapshot().elapsed);
+    await page.waitForFunction(before => {
+      const {running, phase, elapsed} = document.querySelector('.hero-cell').factorySnapshot();
+      return running && phase !== 'parked' && elapsed > before;
+    }, atTop, {timeout:5000});
+  }
 
   const scene = page.locator('#teach');
   assert.equal(await scene.evaluate(el => el.hasAttribute('data-scroll')), !reduced);
@@ -129,6 +144,6 @@ async function checkScroll(page, reduced = false) {
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.setViewportSize({width:390,height:900});
     await checkScroll(page);
-    console.log('PASS: reversible hero and study zoom, job changes and photo alignment, reduced motion, mobile overflow, footer and hero actions.');
+    console.log('PASS: reversible hero and study zoom, vial parking and resumption, job changes and photo alignment, reduced motion, mobile overflow, footer and hero actions.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

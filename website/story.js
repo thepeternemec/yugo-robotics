@@ -282,16 +282,3 @@
   replay.addEventListener('click', play);
   reduced.addEventListener('change', stop);
 })();
-
-// Use the cover's decoded geometry with an independent camera and playback state.
-(() => {
-  const section = document.querySelector('.light-sections #recovery');
-  if (!section || !window.yugoScenes || window.yugoScenes.lite) return;
-  section.dataset.render = 'pending';
-  const near = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    near.disconnect();
-    window.yugoScenes.recovery(section);
-  }, {rootMargin:'350px'});
-  near.observe(section);
-})();

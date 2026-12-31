@@ -19,15 +19,17 @@
     <link rel="stylesheet" href="/assembly.css?v=line-1" />
     <link rel="stylesheet" href="/pitch/workcell.css?v=studio-2" />
     <link rel="stylesheet" href="/company.css?v=team-art-1" />
-    <link rel="stylesheet" href="/home-dark.css?v=adaptive-1" />
+    <link rel="stylesheet" href="/home-dark.css?v=timeline-2" />
     <link rel="stylesheet" href="/recovery.css?v=1" />
-    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=team-art-1" />
+    <link rel="stylesheet" href="/skill-grid.css?v=3" />
+    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=skills-3" />
+    <script defer src="/skill-grid.js?v=3"></script>
     <link rel="stylesheet" href="/halftone.css?v=duet-2" />
-    <script defer src="/hero-signal.js?v=duet-2"></script>
+    <script defer src="/hero-signal.js?v=timeline-1"></script>
     <script>
       document.documentElement.classList.remove('no-js');
     </script>
-    <script src="/pitch/pitch.js?v=adaptive-1" defer></script>
+    <script src="/pitch/pitch.js?v=skills-3" defer></script>
     <script src="/jobs.js?v=skills-2" defer></script>
   </head>
   <body class="pitch-page technology-page">
@@ -70,12 +72,12 @@
           <div class="tech-copy p-hero-copy">
             <a class="brand print-brand" href="https://yugorobotics.com/"><svg aria-hidden="true" viewBox="0 0 28 28" fill="currentColor"><use href="#yugo-symbol"/></svg>Yugo Robotics</a>
             <p class="tech-label">Pre-seed / Europe</p>
-            <h1>One robot.<br /><span class="hero-highlight">Many tasks.</span></h1>
-            <p class="tech-lead">Yugo helps factories teach new and existing robots their next task faster, <strong>entirely on premises.</strong></p>
+            <h1>New tasks.<br /><span class="hero-highlight">Same robots.</span></h1>
+            <p class="tech-lead">Yugo makes new and existing robots easy to reprogram. It works across brands and runs <strong>entirely on premises.</strong></p>
             <a class="pilot-link" href="#milestones">One pilot in progress <span aria-hidden="true">→</span></a>
           </div>
           <div class="studio-slot">
-            <img class="studio-still" src="/assets/arm-duet.webp" width="1632" height="1142" alt="Two black robotic arms tracing blue ribbons in sync" decoding="async" />
+            <img class="studio-still" src="/assets/arm-duet.webp?v=vial-1" width="1632" height="1142" alt="Two robotic arms opening a blue-capped sample vial" decoding="async" />
             <div class="tech-studio factory-scene hero-cell" data-factory-scene data-duet data-pitch-studies data-render="fallback">
               <div class="studio-signal" aria-hidden="true">
                 <svg class="motion-field" viewBox="0 0 1000 800" focusable="false"></svg>
@@ -83,15 +85,15 @@
               <div class="factory-viewport">
                 <img
                   class="factory-fallback"
-                  src="/assets/arm-duet.webp"
-                  alt="Two black robotic arms tracing blue ribbons in sync"
+                  src="/assets/arm-duet.webp?v=vial-1"
+                  alt="Two robotic arms opening a blue-capped sample vial"
                   width="1632"
                   height="1142"
                 /><canvas
                   class="factory-canvas"
                   tabindex="0"
                   role="img"
-                  aria-label="Two simulated arms sweep, twist and roll in sync, tracing blue ribbons. Drag or use arrow keys to rotate the view. Press Home to reset the view."
+                  aria-label="Two simulated arms open a sample vial and set the cap aside. Drag or use arrow keys to rotate the view. Press Home to reset the view."
                 ></canvas
                 ><button
                   type="button"
@@ -112,30 +114,30 @@
         <div class="tech-split">
           <div class="tech-copy">
             <p class="tech-label">Problem / Customer interviews</p>
-            <h2>The hard part is <em>the second job.</em></h2>
-            <p>Manufacturers told us they keep a reliable robot on its first job. Every new task takes engineering time to program and test.</p>
-            <p><strong>Automotive teams also ruled out cloud AI on the factory floor.</strong></p>
+            <h2>A small order. <em>A full changeover.</em></h2>
+            <p>Factories told us why they leave a robot on one job. Programming and testing a second job can take more time than a short run is worth.</p>
+            <p><strong>Automotive teams we interviewed also ruled out cloud AI on the line.</strong></p>
           </div>
           <figure class="path-study">
-            <figcaption class="plot-caption">Same robot <span>Two tasks</span></figcaption>
-            <svg viewBox="0 0 480 252" role="img" aria-label="The robot has a tested path for its first task. A second task requires a different path and timing.">
-              <g stroke="#99a9c5" stroke-dasharray="4 6" fill="none">
-                <path d="M240 22V193M68 168H412M156 61H324"/>
+            <figcaption class="plot-caption">Time per order <span>Illustration</span></figcaption>
+            <svg viewBox="0 0 480 242" role="img" aria-label="The same setup work precedes both orders. It takes up a larger share of a short production run.">
+              <defs>
+                <pattern id="run-cells" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <rect width="7" height="7" rx="1" fill="#699aff"/>
+                </pattern>
+                <pattern id="setup-cells" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <rect width="7" height="7" rx="1" fill="#92f5de"/>
+                </pattern>
+              </defs>
+              <g class="order-label">
+                <text x="0" y="32">Large order</text>
+                <text x="0" y="142">Small order</text>
               </g>
-              <g stroke-width="4" fill="none" stroke-linecap="round">
-                <path stroke="currentColor" d="M68 168C68 91 103 34 156 61S191 154 144 178"/>
-                <path stroke="#8596b2" stroke-dasharray="6 8" d="M412 168C412 91 377 34 324 61S289 154 336 178"/>
-              </g>
-              <g fill="#fff" stroke-width="3">
-                <g stroke="currentColor"><circle cx="68" cy="168" r="6"/><circle cx="156" cy="61" r="6"/><circle cx="144" cy="178" r="6"/></g>
-                <g stroke="#8596b2"><circle cx="412" cy="168" r="6"/><circle cx="324" cy="61" r="6"/><circle cx="336" cy="178" r="6"/></g>
-              </g>
-              <g font-size="14" text-anchor="middle">
-                <text x="126" y="221" fill="currentColor">Proven task</text>
-                <text x="354" y="221" fill="#495773">New task</text>
-              </g>
+              <path fill="url(#setup-cells)" d="M0 50h110v50H0zM0 160h110v50H0z"/>
+              <path class="run-strip" fill="url(#run-cells)" d="M110 50h360v50H110zM110 160h60v50H110z"/>
+              <path stroke="#92f5de" stroke-dasharray="3 4" opacity=".8" d="M108.5 42V220"/>
             </svg>
-            <div class="path-checks"><span>Plan path</span><span>Set timing</span><span>Test motion</span></div>
+            <div class="path-checks"><span>Programming &amp; tests</span><span>Production</span></div>
           </figure>
         </div>
       </article>
@@ -151,7 +153,7 @@
                 <span class="job-verb" data-job="assemble">assemble.</span>
               </em>
             </h2>
-            <p>Swap the tool and describe the next job. Yugo adapts the robot’s Python code. Your team tests and runs it entirely on premises.</p>
+            <p>Describe the job in plain language. Yugo adapts a saved skill to the tool. Your engineers test and approve the Python on site.</p>
             <div class="job-picker" role="radiogroup" aria-label="Explore the same arm with different tools">
               <label data-job="weld">
                 <input type="radio" name="lesson" value="weld" aria-label="Weld a steel joint" checked>
@@ -209,9 +211,9 @@
         <div class="tech-hero-inner">
           <div class="tech-copy">
             <p class="tech-label">Product / Motion simulation</p>
-            <h2>Two arms. <em>One instruction.</em></h2>
+            <h2>Teach one arm. <em>Reuse the motion.</em></h2>
             <p class="tech-lead">“Mirror the left arm’s movement on the right. Keep them in sync.”</p>
-            <p class="local-note">The approved Python program runs entirely on premises. No cloud connection required.</p>
+            <p class="local-note">Yugo checks clearance. An engineer approves the program. It runs entirely on premises.</p>
             <div class="cycle-readout">
               <div class="step-lift"><span>01</span>Raise both arms together.</div>
               <div class="step-inward"><span>02</span>Follow mirrored paths toward the center.</div>
@@ -306,26 +308,53 @@ with cell.run(plan) as run:
       </article>
 
       <article class="slide" id="performance" data-page="06" aria-label="Slide 6 of 11: Why now" hidden>
-        <div class="tech-split">
-          <div class="tech-copy">
-            <p class="tech-label">Why now</p>
-            <h2>Frontier AI can write <em>robot code.</em></h2>
-            <p>We use GPT-6.3 Astra to develop reusable Python skills. On the factory floor, the approved code runs locally without a live call to an AI model.</p>
+        <div id="skill-grid" data-rule="sample">
+          <div class="routing-demo">
+            <div class="tech-copy">
+              <p class="tech-label">Why now / Interactive simulation</p>
+              <h2>Change the rule. <em>Keep the skill.</em></h2>
+              <p>We use GPT-6.3 Astra to adapt Python skills. Change one inspection rule and the robot keeps its tested motions.</p>
+            </div>
+            <div class="routing-request">
+              <div class="routing-label" id="rule-label">Choose an instruction</div>
+              <div class="routing-options" role="group" aria-labelledby="rule-label" hidden>
+                <button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>
+                <button type="button" data-rule="start" aria-pressed="false">Inspect the first two in each batch.</button>
+                <button type="button" data-rule="flagged" aria-pressed="false">Inspect only flagged batches.</button>
+              </div>
+              <p class="routing-static">“Inspect every fifth part.”</p>
+            </div>
+            <div class="routing-editor">
+              <div class="routing-file">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                route.py <span>Example Python</span>
+              </div>
+              <pre aria-label="Illustrative Python routing program"><code><span><b>def</b> <i>route</i>(part, batch):</span>
+<span>    arm.<i>pick</i>(part)</span>
+<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
+<span>    <b>else</b>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
+            </div>
+            <figure class="routing-map" hidden>
+              <div class="routing-bar">
+                <div class="routing-label">Simulated run</div>
+                <div class="routing-key">
+                  <span>Packing <b data-packed>280</b></span>
+                  <span>Inspection <b data-inspected>70</b></span>
+                </div>
+                <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
+                </button>
+              </div>
+              <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
+              <figcaption>
+                <span>One square per part</span>
+                <span data-route-detail aria-hidden="true"></span>
+              </figcaption>
+              <span data-result aria-live="off"></span>
+            </figure>
           </div>
-          <dl class="detail-list">
-            <div>
-              <dt>The alternative</dt>
-              <dd>Integrators use <a href="https://robodk.com/doc/en/PythonAPI/intro.html">RoboDK</a> to program different robot brands offline.</dd>
-            </div>
-            <div>
-              <dt>Why Yugo</dt>
-              <dd>Engineers can reuse the motion, controller code and tests from the last job.</dd>
-            </div>
-            <div>
-              <dt>A growing skill library</dt>
-              <dd>Each approved job adds a tested skill to the plant’s local library.</dd>
-            </div>
-          </dl>
         </div>
       </article>
 
@@ -334,14 +363,14 @@ with cell.run(plan) as run:
           <div class="tech-copy">
             <p class="tech-label">Traction</p>
             <h2>One pilot <em>in progress</em></h2>
-            <p>Next, we’ll measure how long it takes to teach a second task on the same robot.</p>
+            <p>Our next test is on hardware. Can a plant approve a second task in fewer engineering hours?</p>
           </div>
           <div class="pilot-plan">
-            <h3>Progress to date</h3>
+            <h3>What we know so far</h3>
             <dl class="detail-list">
-              <div><dt><svg class="p-ic" aria-hidden="true"><use href="#i-target"/></svg>Customer interviews</dt><dd>Teams wanted one arm to handle several jobs and all software to stay on site.</dd></div>
-              <div><dt><svg class="p-ic" aria-hidden="true"><use href="#i-cube"/></svg>Working simulation</dt><dd>Two virtual arms follow mirrored paths in sync.</dd></div>
-              <div><dt><svg class="p-ic" aria-hidden="true"><use href="#i-clock"/></svg>4.3× faster motion</dt><dd>Founder-reported result against a VLA model on one simulated task. Hardware testing is still ahead.</dd></div>
+              <div><dt><svg class="p-ic" aria-hidden="true"><use href="#i-target"/></svg>Customer interviews</dt><dd>Teams want one arm to do several jobs while their software stays on site.</dd></div>
+              <div><dt><svg class="p-ic" aria-hidden="true"><use href="#i-cube"/></svg>Working simulation</dt><dd>Two arms coordinate to open a vial and set the cap aside.</dd></div>
+              <div><dt><svg class="p-ic" aria-hidden="true"><use href="#i-clock"/></svg>4.3× faster motion</dt><dd>Founder-reported comparison with a VLA model on one simulated task. Factory throughput remains untested.</dd></div>
             </dl>
           </div>
         </div>
@@ -352,8 +381,8 @@ with cell.run(plan) as run:
           <div class="tech-copy">
             <p class="tech-label">Market / Europe</p>
             <h2>Start with <em>automotive plants.</em></h2>
-            <p>We target European plants where robots switch jobs often and software must stay on site.</p>
-            <p><strong>Start with an existing arm</strong> or teach a new one several tasks from day one.</p>
+            <p>We’re targeting European automotive plants that change jobs often and keep software on site.</p>
+            <p><strong>One arm, two jobs.</strong> Prove the time saved, then expand to more lines.</p>
           </div>
           <figure class="installed-base">
             <figcaption>Industrial robots / Europe / 2025</figcaption>
@@ -361,7 +390,7 @@ with cell.run(plan) as run:
             <div class="market-stat"><strong>73,054</strong><span>new installations in Europe that year</span></div>
             <div class="market-stat"><strong>14,900</strong><span>of those installations in EU automotive plants</span></div>
             <p class="chart-source">IFR, World Robotics 2026 · <a href="https://ifr.org/downloads/press_docs/EN-2026-SEP-14-IFR_Press_Release_WR-EU-27.pdf">EU data</a> · <a href="https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf#page=4">European installations</a><br />
-              Fleet estimate ≈ 712,000 EU robots ÷ 84%. Only compatible arms with multiple jobs qualify.</p>
+              Fleet estimate from 712,000 EU robots at 84% of Europe’s total. Only compatible arms with multiple jobs qualify.</p>
           </figure>
         </div>
       </article>
@@ -371,22 +400,22 @@ with cell.run(plan) as run:
           <div class="deck-intro">
             <p class="tech-label">Proposed business model</p>
             <h2>One subscription <em>per robot.</em></h2>
-            <p>We plan to sell directly to plants, then expand with local integrators.</p>
+            <p>Sell the first deployment directly. Grow through integrators who already support the plant.</p>
           </div>
           <div class="commercial-path">
             <article>
               <svg class="p-ic" aria-hidden="true"><use href="#i-code"/></svg>
-              <h3>Task training</h3>
+              <h3>First job</h3>
               <p>A setup fee covers adapting and testing the first skill on site.</p>
             </article>
             <article>
               <svg class="p-ic" aria-hidden="true"><use href="#i-clock"/></svg>
-              <h3>Recurring software fee</h3>
+              <h3>Software subscription</h3>
               <p>The subscription covers the working hours agreed for each robot.</p>
             </article>
             <article>
               <svg class="p-ic" aria-hidden="true"><use href="#i-layers"/></svg>
-              <h3>Expansion</h3>
+              <h3>More robots</h3>
               <p>Plants can add hours or license more robots as they reuse skills.</p>
             </article>
           </div>
@@ -396,12 +425,12 @@ with cell.run(plan) as run:
       <article class="slide" id="founders" data-page="10" aria-label="Slide 10 of 11: Team" hidden>
         <div>
       <p class="tech-label">Team</p>
-      <h2 id="founders-title">The founders of <em>Yugo Robotics</em></h2>
+      <h2 id="founders-title">Enterprise software <em>and robotics.</em></h2>
       <section class="company-people" aria-label="Founder profiles">
       <article>
         <figure class="founder-art"><img src="/assets/news-terminal.svg" width="240" height="240" alt=""></figure>
         <div><span class="company-kicker">Co-founder</span><h3>Peter Nemec</h3>
-        <p>Peter led enterprise product development as CPO at <a href="https://newsapi.ai">NewsAPI.ai</a>. He also worked as a product consultant at Bloomberg Media.</p>
+        <p>Former CPO at <a href="https://newsapi.ai">NewsAPI.ai</a> and product consultant at Bloomberg Media.</p>
         <a class="company-link" href="https://peternemec.me">peternemec.me ↗</a></div>
       </article>
       <article>
@@ -418,16 +447,16 @@ with cell.run(plan) as run:
         <div class="tech-hero-inner">
           <div class="tech-copy">
             <p class="tech-label">The ask</p>
-            <h2>We’re raising a <em>pre-seed round</em></h2>
-            <p class="tech-lead">We’re looking for investors to fund on-site trials and support for more robot brands. Introductions to European automotive plants are welcome.</p>
+            <h2>We’re raising a <em>pre-seed round.</em></h2>
+            <p class="tech-lead">We’re looking for investors to back on-site trials and introduce us to European automotive plants.</p>
             <a class="contact" href="mailto:contact@yugorobotics.com?subject=Yugo%20Robotics%20pre-seed%20round">contact@yugorobotics.com <span aria-hidden="true">↗</span></a>
           </div>
           <div class="round-plan">
             <h3>Milestones for this round</h3>
             <ol>
-              <li><strong>Prove offline operation</strong>Run a skill on a physical arm with internet access blocked.</li>
-              <li><strong>Measure time saved</strong>Track the engineering hours needed to approve a second task with and without Yugo.</li>
-              <li><strong>Win the first subscription</strong>Turn a successful on-site trial into a paid deployment.</li>
+              <li><strong>Prove local execution</strong>Run a physical arm with the internet disconnected.</li>
+              <li><strong>Measure time saved</strong>Compare hours to approve a second task with and without Yugo.</li>
+              <li><strong>Win the first subscription</strong>Convert a successful trial into a paid deployment.</li>
             </ol>
           </div>
         </div>
@@ -489,7 +518,7 @@ with cell.run(plan) as run:
           <div class="deck-intro">
             <p class="tech-label">Appendix / Competitive advantage</p>
             <h2>What carries over <em>to the next line</em></h2>
-            <p>A new model can improve the code. Yugo can reuse the controller connections and tests that make it work on the line. We’ll track engineering hours per installation to measure that advantage.</p>
+            <p>Tools like <a href="https://robodk.com/doc/en/PythonAPI/intro.html">RoboDK</a> already program robots across brands. Yugo lets engineers describe a change and reuse the plant’s own skills, controller connections and tests.</p>
           </div>
           <table class="reuse-table">
             <thead><tr><th scope="col">In the cell</th><th scope="col">What carries over</th><th scope="col">What each plant must validate</th></tr></thead>
@@ -524,7 +553,7 @@ with cell.run(plan) as run:
       <a href="#solution" data-go="2"><span>03</span>Solution</a>
       <a href="#product" data-go="3"><span>04</span>Product</a>
       <a href="#recovery" data-go="4"><span>05</span>Failure recovery</a>
-      <a href="#performance" data-go="5"><span>06</span>Why now and competition</a>
+      <a href="#performance" data-go="5"><span>06</span>Why now</a>
       <a href="#milestones" data-go="6"><span>07</span>Traction</a>
       <a href="#market" data-go="7"><span>08</span>Market</a>
       <a href="#revenue" data-go="8"><span>09</span>Business model</a>

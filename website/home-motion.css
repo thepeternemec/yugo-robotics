@@ -76,7 +76,7 @@
     :is(.cx-integration-grid, .origin-grid) > :nth-child(3n) {
       animation-range: entry 0% cover 35%;
     }
-    .recovery-lab {
+    .routing-editor, .routing-map {
       animation: copy-arrive ease-out both;
       animation-timeline: view();
       animation-range: entry 0% cover 20%;
@@ -125,7 +125,7 @@
     .hero.hero-composio {
       --bar: 77px;
       --stage-height: min(100svh - var(--bar), 990px);
-      --close-up: 1.4;
+      --close-up: 1.22;
       display: block;
       overflow: clip;
     }
@@ -155,18 +155,18 @@
       top: var(--bar);
     }
     .hero-camera .hero-cell {
+      transform-origin: 50% 70%;
       animation: hero-approach cubic-bezier(.42,0,.26,1) both;
       animation-timeline: scroll(root);
       animation-range: 0px 120svh;
     }
     @media (max-width: 940px) { .hero.hero-composio { --bar: 65px; } }
-    @media (min-aspect-ratio: 5/3) { .hero.hero-composio { --close-up: 1.23; } }
-    @media (min-aspect-ratio: 19/10) { .hero.hero-composio { --close-up: 1.13; } }
+    @media (max-aspect-ratio: 3/2) { .hero.hero-composio { --close-up: 1.33; } }
+    @media (min-aspect-ratio: 5/3), (max-height: 800px) { .hero.hero-composio { --close-up: 1.12; } }
   }
 
   @media screen and (prefers-reduced-motion: no-preference) and (max-width: 900px) {
     .hero.hero-composio { overflow: clip; }
-    .hero-stage .hero-cell .scene-play { right: clamp(16px, 4vw, 25px); }
     .hero-stage .hero-cell {
       width: min(100vw, 640px);
       animation: handheld-approach ease-in-out both;

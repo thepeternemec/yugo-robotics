@@ -79,6 +79,45 @@ async function checkLesson(page, { reducedMotion = false, noJs = false } = {}) {
   }
 }
 
+async function checkSkillGrid(page, { reducedMotion = false, noJs = false } = {}) {
+  const section = page.locator('#skill-grid');
+  const code = section.locator('pre code');
+  const sample = 'part.number % 5 == 0';
+  await section.scrollIntoViewIfNeeded();
+  assert.ok(await code.isVisible());
+  assert.ok((await code.textContent()).includes(sample));
+  if (noJs) {
+    assert.equal(await section.locator('button:visible').count(), 0);
+    return;
+  }
+
+  const buttons = section.locator('button[data-rule]');
+  assert.equal(await buttons.count(), 3);
+  assert.equal(await section.getAttribute('data-rule'), 'sample');
+  for (const [rule, expression, inspected] of [['start', 'part.position <= 2', 100], ['flagged', 'batch.flagged', 84], ['sample', sample, 70]]) {
+    await section.locator(`button[data-rule="${rule}"]`).click();
+    assert.equal(await section.getAttribute('data-rule'), rule);
+    assert.equal(await section.locator('button[data-rule][aria-pressed="true"]').getAttribute('data-rule'), rule);
+    assert.equal(await section.locator('button[data-rule][aria-pressed="false"]').count(), 2);
+    assert.ok((await code.textContent()).includes(expression), rule);
+    assert.equal(await section.locator('[data-inspected]').textContent(), String(inspected));
+    assert.equal(await section.locator('[data-packed]').textContent(), String(350-inspected));
+  }
+
+  const play = section.locator('button[data-grid-play]');
+  assert.ok(await section.locator('canvas[data-grid]').isVisible());
+  if (reducedMotion) {
+    assert.ok(await play.isHidden());
+    return;
+  }
+  assert.equal(await play.getAttribute('aria-pressed'), 'true');
+  await play.click();
+  assert.equal(await play.getAttribute('aria-pressed'), 'false');
+  assert.equal(await page.locator('.hero-cell').evaluate(el => el.factorySnapshot().paused), false);
+  await play.click();
+  assert.equal(await play.getAttribute('aria-pressed'), 'true');
+}
+
 async function checkSkillStudy(page, { reducedMotion = false } = {}) {
   const section = page.locator('#applications');
   assert.equal(await section.locator('canvas, details, button[aria-expanded], input[name="product"], .changeover-example, img, image, [class*="logo"], [id*="housing"]').count(), 0);
@@ -109,8 +148,6 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     page.setDefaultTimeout(16000);
     await page.goto(url, {timeout:45000});
     await page.waitForSelector('.hero-cell[data-render="ready"]', {timeout:30000});
-    const recoveryRequests = () => requests.filter(request => new URL(request).pathname === '/recovery-3d.js');
-    assert.equal(recoveryRequests().length, 0, 'Defer recovery while viewing the hero');
     assert.equal(await activeStep(page), 'task');
     assert.equal(await page.locator('.hero-cell .factory-canvas').count(), 1);
     assert.equal(await page.locator('[data-hero-rotator]').count(), 1);
@@ -145,29 +182,41 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     await page.waitForFunction(text => document.querySelector('[data-hero-rotator]').innerText !== text, first, {timeout: 6000});
     await checkHeroCopy();
 
-    // Recovery loads on approach and has its own playback controls.
-    assert.equal(await page.locator('#platform + #recovery + #applications').count(), 1);
-    const recovery = page.locator('#recovery');
-    await recovery.scrollIntoViewIfNeeded();
-    await page.waitForSelector('#recovery[data-render="ready"] .factory-canvas');
-    assert.equal(recoveryRequests().length, 1);
-    assert.equal(requests.filter(request => new URL(request).pathname === '/assets/yam-v1.bin').length, 1, 'Reuse the hero robot model');
-    assert.equal(await recovery.getAttribute('data-case'), 'shifted');
-    assert.equal(await recovery.locator('button[data-case]').count(), 3);
-    for (const [name, decision] of [['blocked', /stop/i], ['unknown', /review/i], ['shifted', /retry/i]]) {
-      await recovery.locator(`button[data-case="${name}"]`).click();
-      assert.equal(await recovery.getAttribute('data-case'), name);
-      assert.equal(await recovery.locator('button[data-case][aria-pressed="true"]').getAttribute('data-case'), name);
-      assert.match(await recovery.locator('[data-decision]:visible').innerText(), decision);
+    // Both halves of the simulation map the code, timeline and robot to one pose.
+    await page.evaluate(() => scrollTo({top:0, behavior:'instant'}));
+    const seek = page.locator('.duet-tracks input');
+    const toggleCode = page.locator('.duet-code');
+    const hero = page.locator('.hero-cell');
+    await toggleCode.click();
+    assert.equal(await toggleCode.getAttribute('aria-expanded'), 'true');
+    for (const [time, phase] of [[5800, 'open'], [18600, 'close']]) {
+      await seek.fill(String(time));
+      const current = page.locator('.duet-source button.current');
+      assert.equal(await current.getAttribute('data-at'), String(time / 1000));
+      assert.equal(await hero.getAttribute('data-phase'), phase);
+      assert.equal(await hero.locator('.scene-play').getAttribute('aria-pressed'), 'false');
     }
-    await page.waitForFunction(() => document.querySelector('#recovery').factorySnapshot().elapsed > 400);
-    await recovery.locator('.scene-play').click();
-    const paused = await recovery.evaluate(el => el.factorySnapshot());
-    assert.ok(paused.paused && !paused.running && paused.triangles > 0);
-    assert.equal(await page.locator('.hero-cell').evaluate(el => el.factorySnapshot().paused), false);
-    await recovery.locator('[data-replay-recovery]').click();
-    const restarted = await recovery.evaluate(el => el.factorySnapshot());
-    assert.ok(restarted.running && restarted.elapsed < paused.elapsed, 'Replay restarts the paused simulation');
+    await page.locator('[data-pass="close"] button').first().click();
+    assert.equal(await seek.inputValue(), '15600');
+    await page.keyboard.press('Escape');
+    assert.equal(await toggleCode.getAttribute('aria-expanded'), 'false');
+    assert.ok(await page.locator('h1').isVisible());
+    await hero.locator('.scene-play').click();
+    assert.equal(await hero.locator('.scene-play').getAttribute('aria-pressed'), 'true');
+    assert.ok(await page.locator('.rail-links a[href="#skill-grid"]').isVisible());
+    const originalSize = page.viewportSize();
+    for (const [width, height] of [[320,568], [375,667], [390,844]]) {
+      await page.setViewportSize({width,height});
+      await toggleCode.click();
+      await page.waitForFunction(() => window.scrollY < 2);
+      const bar = await seek.boundingBox();
+      assert.ok(bar.width >= 90 && bar.y + bar.height <= height, 'Usable timeline beside Code at ' + width);
+      await page.keyboard.press('Escape');
+    }
+    await page.setViewportSize(originalSize);
+    assert.equal(await page.locator('#platform + #skill-grid + #applications').count(), 1);
+    await checkSkillGrid(page);
+    assert.equal(requests.filter(request => new URL(request).pathname === '/assets/yam-v1.bin').length, 1, 'Only load the hero robot model once');
 
     const heading = page.locator('#applications .section-heading');
     assert.match(await heading.innerText(), /2030/);
@@ -245,7 +294,7 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.ok(!requests.some(request => request.includes('/api/contact')));
 
     // Content sections are present and labelled.
-    for (const selector of ['#teach','#platform','#recovery','#cell','#technology','#performance','#origin','#applications','#questions','#pilot']) {
+    for (const selector of ['#teach','#platform','#skill-grid','#cell','#technology','#performance','#origin','#applications','#questions','#pilot']) {
       assert.equal(await page.locator(selector + ' h2').count(), 1, 'Expected one heading in ' + selector);
     }
     assert.deepEqual(await page.locator('#main-nav > a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
@@ -272,7 +321,7 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
       assert.ok(tabs.every(tab => tab.top === tabs[0].top && tab.fits), `Single row of legible tabs at ${width}px`);
       for (const selector of ['.hero-stage .hero-primary','.hero-stage .hero-outline','.hero-cell .scene-play']) {
         const box = await page.locator(selector).boundingBox();
-        assert.ok(box.width >= 44 && box.height >= 40, `${selector} target at ${width}px`);
+        assert.ok(box.width >= 44 && box.height >= 40, `${selector} target at ${width}px was ${box.width} × ${box.height}`);
       }
     }
     await page.locator('#tab-task').click();
@@ -302,9 +351,8 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     // Reduced motion keeps a still 3D view and disables the motion control.
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>document.querySelector('.hero-cell .scene-play')?.disabled===true);
-    await recovery.locator('button[data-case="blocked"]').click();
-    assert.equal(await recovery.evaluate(el => el.factorySnapshot().elapsed), 0);
-    assert.ok(await recovery.locator('.scene-play').isDisabled());
+    assert.ok(await toggleCode.isHidden());
+    await checkSkillGrid(page, {reducedMotion:true});
     await checkSkillStudy(page, {reducedMotion:true});
     assert.ok(await page.locator('.study-key button').isHidden());
     await checkLesson(page, {reducedMotion:true});
@@ -321,15 +369,15 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.match(await fallback.locator('#workflow-content').innerText(), /Mirror the left arm/);
     assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await checkLesson(fallback, {noJs:true});
-    assert.equal(await fallback.locator('#recovery .recovery-fallback dd:visible').count(), 3);
-    assert.equal(await fallback.locator('#recovery button:visible, #recovery canvas:visible').count(), 0);
+    await checkSkillGrid(fallback, {noJs:true});
     await checkSkillStudy(fallback);
     assert.ok(await fallback.locator('.study-key button').isHidden());
     await noJs.close();
 
+    assert.ok(!requests.some(request => new URL(request).pathname.endsWith('/recovery-3d.js')), 'Landing page skips recovery');
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, recovery decisions and replay, motion study, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
+    console.log('PASS: teaching examples, six workflow steps, keyboard navigation, skill grid rules and playback, motion study, 3D controls, FAQ, contact and deployment dialog, site navigation, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

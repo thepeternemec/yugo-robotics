@@ -139,20 +139,20 @@ async function checkRecovery(page) {
     assert.ok(await page.locator('#vision .motion-field path').count() > 0);
     assert.equal(await page.locator('.p-ic').first().evaluate(el => getComputedStyle(el).strokeWidth), '1.35px');
     const studio = page.locator('.slide:not([hidden]) [data-factory-scene]');
-    assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => i.getAttribute('src'))), ['/assets/arm-duet.webp', '/assets/arm-motion.webp']);
+    assert.deepEqual(await page.locator('.studio-still').evaluateAll(imgs => imgs.map(i => new URL(i.src).pathname)), ['/assets/arm-duet.webp', '/assets/arm-motion.webp']);
     assert.doesNotMatch(await page.locator('#presentation').textContent(), /assembly|scanner|housing|insert|fit check/i);
     assert.match(await page.locator('#product').textContent(), /entirely on premises/);
     assert.equal(await studio.locator('.studio-caption').count(), 0);
     assert.equal(await studio.evaluate(el => getComputedStyle(el, '::before').content), 'none');
     const checkCover = async () => {
-      assert.equal(await studio.locator('.factory-fallback').getAttribute('src'), '/assets/arm-duet.webp');
-      assert.match(await studio.locator('canvas').getAttribute('aria-label'), /two simulated arms.*in sync.*blue ribbons/i);
-      assert.match(await studio.getAttribute('data-phase'), /^(sweep|twist|unison)$/);
+      assert.equal(await studio.locator('.factory-fallback').evaluate(i => new URL(i.src).pathname), '/assets/arm-duet.webp');
+      assert.match(await studio.locator('.factory-canvas').getAttribute('aria-label'), /two simulated arms open a sample vial and set the cap aside/i);
+      assert.match(await studio.getAttribute('data-phase'), /^(grip|align|open|close|separate|place|parked)$/);
     };
     await checkCover();
     assert.match(await page.locator('#vision .tech-lead').innerText(), /new and existing robots.*entirely on premises/i);
     await page.waitForFunction(() => document.querySelector('#vision .tech-studio').factorySnapshot().elapsed > 200);
-    assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The duet renders on slide 1');
+    assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The vial opening renders on slide 1');
     await studio.locator('.scene-play').click();
     assert.ok(await studio.evaluate(el => el.factorySnapshot().paused && !el.factorySnapshot().running));
     await studio.locator('.scene-play').click();
@@ -181,7 +181,7 @@ async function checkRecovery(page) {
     const sources = await page.locator('#market a').evaluateAll(as => as.map(a => a.href));
     assert.equal(sources.length, 2);
     assert.ok(sources.every(url => new URL(url).hostname === 'ifr.org'));
-    assert.match(await page.locator('#performance').textContent(), /RoboDK/);
+    assert.match(await page.locator('#advantage').textContent(), /RoboDK/);
     assert.doesNotMatch(await page.locator('#presentation').textContent(), /pre-revenue|[$€£]\s*\d/i);
 
     // Advance into the appendix only on request.
@@ -202,6 +202,16 @@ async function checkRecovery(page) {
       assert.ok(fit.overflow <= 4, `Slide ${index + 1} overflows by ${fit.overflow}px`);
       if (ids[index] === '#solution') await checkJobs(page, {animated:true});
       if (ids[index] === '#recovery') await checkRecovery(page);
+      if (ids[index] === '#performance') {
+        await slide.locator('button[data-rule="flagged"]').click();
+        assert.equal(await slide.locator('[data-expression]').textContent(), 'batch.flagged');
+        assert.equal(await slide.locator('[data-inspected]').textContent(), '84');
+        const grid = slide.locator('canvas[data-grid]');
+        await grid.press('End');
+        assert.equal(await grid.getAttribute('aria-valuenow'), '350');
+        assert.equal(await slide.getAttribute('id'), 'performance');
+        await slide.locator('button[data-rule="sample"]').click();
+      }
       if (ids[index] === '#founders') await checkFounderArt(page);
       await slide.screenshot({path:path.join(artifacts, `slide-${index + 1}.png`)});
     }
@@ -248,6 +258,7 @@ async function checkRecovery(page) {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(() => document.querySelector('#vision .scene-play').disabled);
     assert.equal(await studio.evaluate(el => el.factorySnapshot().running), false);
+    assert.equal(await studio.getAttribute('data-phase'), 'align');
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
     await checkJobs(page);
@@ -325,7 +336,7 @@ async function checkRecovery(page) {
 
     const staticPage = await browser.newPage({javaScriptEnabled:false});
     await staticPage.goto(url + 'pitch/');
-    assert.ok(await staticPage.locator('#vision img[src="/assets/arm-duet.webp"]:visible').count() > 0);
+    assert.ok(await staticPage.locator('#vision img[src^="/assets/arm-duet.webp"]:visible').count() > 0);
     await checkJobs(staticPage);
     await checkFounderArt(staticPage);
     await staticPage.close();
@@ -346,7 +357,7 @@ async function checkRecovery(page) {
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: 11 main slides, 4 appendix slides, navigation, slide fit, overview, notes, duet and mirrored scenes, job controls, recovery decisions and replay, reduced motion, no-JS and no-WebGL fallback, print, responsive widths, and no remote runtime dependencies.');
+    console.log('PASS: 11 main slides, 4 appendix slides, navigation, slide fit, overview, notes, vial opening and mirrored scenes, job controls, recovery decisions and replay, reduced motion, no-JS and no-WebGL fallback, print, responsive widths, and no remote runtime dependencies.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

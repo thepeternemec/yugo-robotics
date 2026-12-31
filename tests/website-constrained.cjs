@@ -154,15 +154,44 @@ async function checkFallback(page, scenario) {
       await checkMotion(pixels, false, name + ' should pause');
       await play.tap();
       await checkMotion(pixels, true, name + ' should resume');
+      await page.evaluate(() => scrollTo({top:innerHeight*.45,behavior:'instant'}));
+      await page.waitForSelector('.hero-cell.has-pixels[data-phase="parked"]');
+      await checkMotion(pixels, false, name + ' should hold the settled vial');
+      await page.evaluate(() => scrollTo({top:0,behavior:'instant'}));
+      await checkMotion(pixels, true, name + ' should start the return pass');
     }
   }
   await checkJobs(page, scenario);
 
-  // Exercise the last lazy scene, then let its intersection observer run.
-  await page.locator('#recovery').scrollIntoViewIfNeeded();
+  const grid = page.locator('#skill-grid');
+  const canvas = grid.locator('canvas[data-grid]');
+  await canvas.scrollIntoViewIfNeeded();
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  assert.equal(await page.locator('#recovery[data-render="fallback"] .recovery-fallback dd:visible').count(), 3, name);
+  assert.ok(await canvas.isVisible(), name);
+  assert.equal(await grid.locator('button[data-rule]:visible').count(), 3, name);
+  if (reducedMotion === 'reduce') {
+    assert.ok(await grid.locator('button[data-grid-play]').isHidden(), name);
+    await checkMotion(canvas, false, name + ' should keep the grid still');
+  }
   if (checkControls) {
+    const playGrid = grid.locator('button[data-grid-play]');
+    await checkMotion(canvas, true, name + ' should animate the grid');
+    await playGrid.tap();
+    await checkMotion(canvas, false, name + ' should pause the grid');
+    const hasTwoRoutes = await canvas.evaluate(el => {
+      const pixels = el.getContext('2d').getImageData(0,0,el.width,el.height).data;
+      let packing = false, inspection = false;
+      for (let i=0; i<pixels.length; i+=4) {
+        if (pixels[i+3] < 60) continue;
+        packing ||= pixels[i+2] > pixels[i+1]+50;
+        inspection ||= pixels[i+1] > pixels[i+2]+12;
+        if (packing && inspection) return true;
+      }
+      return false;
+    });
+    assert.ok(hasTwoRoutes, name + ' should distinguish packing and inspection');
+    await playGrid.tap();
+    await checkMotion(canvas, true, name + ' should resume the grid');
     assert.ok(await hero.evaluate(el => el.getBoundingClientRect().bottom <= 0), name);
     await checkMotion(pixels, false, name + ' should stop offscreen');
     await hero.scrollIntoViewIfNeeded();
@@ -177,6 +206,6 @@ async function checkFallback(page, scenario) {
   try {
     for (const scenario of scenarios) await checkScenario(browser, url, scenario);
     if (!process.env.SITE_URL) await checkScenario(browser, url + '?slow-poster', {name:'Slow poster', connection:{}});
-    console.log('PASS: mobile Weld, Paint and Assemble pixels, pitch cycling, controls, offscreen suspension, reduced motion, navigation and constrained recovery.');
+    console.log('PASS: mobile Weld, Paint and Assemble pixels, pitch cycling, controls, offscreen suspension, reduced motion, navigation and skill grid playback.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

@@ -1,6 +1,6 @@
 /* Yugo robot motion studies. I2RT YAM v1 model © I2RT Robotics, MIT license in assets/yam-license.txt. Geometry and timing are illustrative, not robot telemetry. */
 import * as THREE from './assets/three.module.min.js';
-import { solveJoints, startPhase, cycleMs } from './duet-score.js';
+import { solveJoints, startPhase, cycleMs, vialClock, attachTimeline } from './duet-score.js?v=timeline-1';
 import { halftone } from './halftone.js';
 
 // Let secondary pitch studies reuse the decoded arm meshes.
@@ -10,7 +10,7 @@ if (host) {
   try {
     const [response, duet] = await Promise.all([
       fetch(new URL('./assets/yam-v1.bin', import.meta.url)),
-      host.hasAttribute('data-duet') ? import('./duet.js?v=3') : null
+      host.hasAttribute('data-duet') ? import('./duet.js?v=timeline-1') : null
     ]);
     if (!response.ok) throw Error('Missing YAM model');
     studioModels = initializeFactory(host, {buffer: await response.arrayBuffer(), duet});
@@ -49,7 +49,7 @@ export function decodeModels(buffer) {
   });
 }
 
-// Shade the opaque metal in its existing pass so the ribbons, shadows and
+// Shade the opaque metal in its existing pass so the traces, shadows and
 // transparent stage stay intact. The pitch reuses these materials on slide 4.
 function metalFinish(materials, pitch, strength) {
   for (const material of materials) {
@@ -116,7 +116,7 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   function cameraPose() {
     const progress = entrance && !motionReduced && !printing
       ? THREE.MathUtils.smoothstep(window.scrollY, 0, window.innerHeight * .74) : 0;
-    const yaw = azimuth + .40 * progress;
+    const yaw = azimuth + .35 * progress;
     const pitch = elevation + .07 * progress;
     const distance = lesson ? lesson.distance(camera.aspect,pitch,yaw) : frameCell(yaw,pitch) * (entrance ? .94 : 1);
     camera.position.set(target.x + Math.sin(yaw) * Math.cos(pitch) * distance,
@@ -218,16 +218,11 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
       solveJoints(Math.hypot(dx,dz)-.2,p.y+toolLength-1.135,-pi/2,open,setJoints);
       hand.rotation.x=yaw.rotation.y+(tool?.visible ? 0 : (side>0?pi:0)+pi/2-roll);
     };
-    const tipDistance=2.565;
-    pose.dance=(turn,r,h,pitch,bank,roll,open)=>{
+    pose.positionGrip=(turn,r,h,pitch,roll,open)=>{
       yaw.rotation.y=turn;
       solveJoints(r,h,pitch,open,setJoints);
-      swivel.rotation.y=bank;
+      swivel.rotation.y=0;
       hand.rotation.x=roll;
-    };
-    pose.tip=(sign,v)=>{
-      v.set(tipDistance-flange,0,parts[sign<0?7:8].position.z);
-      return hand.localToWorld(v);
     };
     // Attach the technology demos’ tools at the physical flange.
     pose.mount=(attachment,length)=>{
@@ -304,10 +299,17 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   }
   const lesson=skills?.createSkills({host,scene,target,left,right,group,mesh,box,material,graphite,carbon,plate});
   // The pitch reuses the same joints and WebGL context for the opening
-  // duet and the mirrored Python example. Only the trails need two layers.
+  // vial demonstration and the mirrored Python example.
   if (!lesson) mountArms();
-  const ribbons = duet && group(scene);
-  const dance = duet?.createDuet(ribbons,left,right,darkStage);
+  const vialLayer = duet && group(scene);
+  const vialStudy = duet?.createDuet(vialLayer,left,right);
+  let finish = entrance && duet ? vialClock() : null;
+  const timeline = finish && attachTimeline(host, t => {
+    paused = true;
+    finish.seek(t);
+    drawPose(t);
+    sync();
+  });
   const mirror = !lesson && (!duet || presentation) ? mirrorStudy() : null;
   let start, duration, study;
   function selectStudy() {
@@ -319,19 +321,20 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
       study=lesson.draw;
       return;
     }
-    const showDuet = !!dance && (!presentation || !!host.closest('#vision'));
+    const showDuet = !!vialStudy && (!presentation || !!host.closest('#vision'));
     motionLayer.visible = !showDuet;
-    if (ribbons) ribbons.visible = showDuet;
+    if (vialLayer) vialLayer.visible = showDuet;
     const atHome = azimuth === home.azimuth && elevation === home.elevation;
     target.y = showDuet ? 2.45 : 2.02;
     home.elevation = showDuet ? .24 : .3;
     if (atHome) elevation = home.elevation;
     start = showDuet ? startPhase : .335;
     duration = showDuet ? cycleMs : 4200;
-    study = showDuet ? dance : mirror;
+    study = showDuet ? vialStudy : mirror;
   }
   function drawPose(t) {
     const phase = study(t);
+    timeline?.(t, phase);
     if (host.dataset.phase !== phase) host.dataset.phase = phase;
   }
   selectStudy();
@@ -384,20 +387,41 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
     request=0;if(!running())return;
     if(last && time<nextDraw-1){request=requestAnimationFrame(tick);return;}
     nextDraw=last ? Math.max(nextDraw+interval,time+interval*.6) : time+interval;
-    if(last)elapsed+=Math.min(time-last,80);last=time;
-    drawPose((start+elapsed/duration)%1);
+    const delta=last ? Math.min(time-last,80) : 0;
+    elapsed+=delta;
+    last=time;
+    const parked=finish?.parked;
+    drawPose(finish ? finish(delta,window.scrollY/Math.max(1,window.innerHeight)) : (start+elapsed/duration)%1);
+    if(parked!==finish?.parked) updateButton();
     if (lesson?.held) { sync(); return; }
-    render();request=requestAnimationFrame(tick);
+    render();
+    if(!finish?.parked) request=requestAnimationFrame(tick);
+  }
+  // The settled close-up only needs fresh frames for camera input or a return scroll.
+  function onScroll() {
+    if(!request && running()) {
+      last=0;
+      request=requestAnimationFrame(tick);
+    }
+  }
+  if(finish) window.addEventListener('scroll',onScroll,{passive:true});
+  function updateButton() {
+    const idle=paused || finish?.parked;
+    play.disabled=motionReduced||lost||!!lesson?.held;
+    play.setAttribute('aria-pressed',String(!idle&&!play.disabled));
+    play.setAttribute('aria-label',lost?'3D animation unavailable':motionReduced?'Animation disabled by reduced motion preference':idle?'Play workcell animation':'Pause workcell animation');
+    if(lesson)play.setAttribute('aria-label',paused?'Play simulation':'Pause simulation');
+    play.innerHTML=idle||motionReduced||lost?playIcon:pauseIcon;
   }
   function sync() {
     cancelAnimationFrame(request);request=0;last=0;
-    play.disabled=motionReduced||lost||!!lesson?.held;
-    play.setAttribute('aria-pressed',String(!paused&&!motionReduced&&!lost&&!lesson?.held));
-    play.setAttribute('aria-label',lost?'3D animation unavailable':motionReduced?'Animation disabled by reduced motion preference':paused?'Play workcell animation':'Pause workcell animation');
-    if(lesson)play.setAttribute('aria-label',paused?'Play simulation':'Pause simulation');
-    play.innerHTML=paused||motionReduced||lost?playIcon:pauseIcon;
+    updateButton();
     host.classList.toggle('motion-running',running());host.closest('.hero')?.classList.toggle('motion-paused',!running());
-    if(motionReduced) {elapsed=0;drawPose(lesson?.still ?? start);}
+    if(motionReduced) {
+      elapsed=0;
+      if(finish) finish=vialClock();
+      drawPose(lesson?.still ?? start);
+    }
     render();if(running())request=requestAnimationFrame(tick);
   }
   let lastWidth=0, lastHeight=0;
@@ -408,7 +432,7 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
     lastWidth=width;lastHeight=height;
     renderer.setSize(width,height,false);camera.aspect=width/height;
     camera.updateProjectionMatrix();
-    if(!running() && host.dataset.render==='ready')render();
+    if(!request && host.dataset.render==='ready')render();
   }
   if(lesson)host.addEventListener('skillchange',event=>{
     if(event.detail?.restart) {
@@ -428,8 +452,12 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
     resize();
     sync();
   });
-  play.addEventListener('click',()=>{paused=!paused;sync();});
-  const renderInteraction=()=>{if(!running())render();};
+  play.addEventListener('click',()=>{
+    paused=!(paused || finish?.parked);
+    if(!paused) finish?.play();
+    sync();
+  });
+  const renderInteraction=()=>{if(!request)render();};
   let drag=null;
   canvas.addEventListener('pointerdown',event=>{if(event.button!==0||lost)return;drag={x:event.clientX,y:event.clientY,azimuth,elevation};canvas.setPointerCapture(event.pointerId);canvas.classList.add('is-dragging');});
   canvas.addEventListener('pointermove',event=>{if(!drag)return;azimuth=THREE.MathUtils.clamp(drag.azimuth-(event.clientX-drag.x)*.006,-1.3,1.3);elevation=THREE.MathUtils.clamp(drag.elevation+(event.clientY-drag.y)*.004,.22,.9);renderInteraction();});
@@ -457,6 +485,7 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   host.factorySnapshot=()=>({phase:host.dataset.phase,elapsed,paused,running:running(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,azimuth,elevation,geometries:renderer.info.memory.geometries});
   window.addEventListener('pagehide',event=>{
     if(event.persisted)return;
+    if(finish) window.removeEventListener('scroll',onScroll);
     disposed=true;cancelAnimationFrame(request);visibility.disconnect();sizing.disconnect();
     document.removeEventListener('visibilitychange',sync);reduced.removeEventListener('change',onReducedMotion);print.removeEventListener('change',onPrint);
     const geometries=new Set(),materials=new Set(),textures=new Set();
