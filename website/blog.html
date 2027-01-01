@@ -104,14 +104,14 @@
         .example-picker { display: none; }
       </style></noscript
     >
-    <script src="/site.js?v=forms-2" defer></script>
+    <script src="/site.js?v=forms-3" defer></script>
     <link rel="stylesheet" href="/precision.css?v=editorial-1" />
     <link rel="stylesheet" href="/editorial-dark.css?v=editorial-1" />
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <link rel="stylesheet" href="/halftone.css?v=flow-1" />
     <link rel="stylesheet" href="/journal.css?v=editorial-1" />
-    <link rel="stylesheet" href="/planner.css?v=1" />
-    <script defer src="/planner.js?v=1"></script>
+    <link rel="stylesheet" href="/planner.css?v=2" />
+    <script defer src="/planner.js?v=2"></script>
   </head>
   <body class="landing-page blog-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -186,7 +186,7 @@
         </div>
         <div class="planner-display" data-reveal hidden>
           <div class="time-screen">
-            <div class="time-label">Weekly time back</div>
+            <div class="time-label">Estimated time back per week</div>
             <output for="changes current target" id="time-back" aria-live="polite" aria-atomic="true"></output>
             <div class="time-digits" aria-hidden="true">
               <span data-hours></span><i>:</i><span data-minutes></span>
@@ -198,8 +198,8 @@
             </div>
           </div>
           <div class="planner-actions">
-            <small>Illustrative scenario</small>
-            <button type="button" class="t-link" data-open-contact data-estimate>Discuss this target <span aria-hidden="true">↗</span></button>
+            <button type="button" data-open-contact data-estimate>Contact <span aria-hidden="true">↗</span></button>
+            <button type="button" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
           </div>
         </div>
         <!-- site-planner:end -->

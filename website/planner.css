@@ -14,7 +14,7 @@
 #main .planner h2 { max-width: 17ch; }
 .planner h2 + p { max-width: 43ch; margin-top: 18px; color: #a5a9b2; }
 .planner-inputs { margin-top: 28px; max-width: 460px; }
-.planner-inputs label, .planner-actions, .time-bars div {
+.planner-inputs label, .time-bars div {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -112,15 +112,37 @@
   background-image: linear-gradient(90deg,#487dff,#a6c2ff);
   background-size: var(--target-width) 100%;
 }
-.planner-actions { margin-top: 10px; align-items: center; }
-.planner-actions small { color: #a5a9b2; font-size: 14px; }
-#main .planner-actions button {
-  padding: 0;
-  background: transparent;
-  border: none;
-  cursor: pointer;
+.planner-actions {
+  display: grid;
+  grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  gap: 10px;
+  margin-top: 14px;
 }
-
+:is(#main, #presentation) .planner-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid #414754;
+  border-radius: 999px;
+  color: #f9fafb;
+  background: transparent;
+  cursor: pointer;
+  font: 490 clamp(13px,3.8cqw,15px)/1.3 var(--sans);
+  letter-spacing: -.015em;
+}
+:is(#main, #presentation) .planner-actions button[data-open-brief] {
+  background: #f9fafb;
+  border-color: transparent;
+  color: #090a0d;
+}
+:is(#main, #presentation) .planner-actions button:focus-visible { outline: 2px solid #92b3ff; outline-offset: 3px; }
+@media (hover:hover) {
+  :is(#main, #presentation) .planner-actions button:hover { border-color: #92b3ff; color: #a9c2ff; }
+  :is(#main, #presentation) .planner-actions button[data-open-brief]:hover { background: #c9daff; color: #090a0d; }
+}
 
 #main .planner .section-index, #presentation .planner .section-index {
   display: flex;
@@ -131,15 +153,6 @@
   color: #88abff;
   margin-bottom: 20px;
 }
-#main .planner-actions button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: #92b3ff;
-  font: 490 16px/1.4 var(--sans);
-}
-#main .planner-actions button:hover { text-decoration: underline; text-underline-offset: 4px; }
 #business-case .planner { grid-column: 1 / -1; padding-top: clamp(30px,3.8vw,52px); border-color: var(--rule); }
 #main #business-case .planner h2, #presentation .planner h2 {
   font-size: clamp(34px,3.4vw,50px);
@@ -151,7 +164,6 @@
 }
 #presentation .planner { padding: 0; border: 0; color: #f9fafb; }
 #presentation .planner h2 + p { color: #a5a9b2; font-size: clamp(16px,1.3vw,19px); line-height: 1.48; margin-top: 16px; }
-#presentation .planner .planner-actions { justify-content: center; }
 @media (prefers-reduced-motion:no-preference) {
   .time-bars div + div::after { transition: background-size .18s ease-out; }
 }
@@ -166,8 +178,6 @@
   .planner h2 + p { margin-top: 12px; }
   .planner-inputs label { font-size: 14px; }
   .planner-inputs label span { font-size: 13px; }
-  .planner-actions small { font-size: 12px; }
-  #main .planner-actions button { gap: 4px; font-size: 14px; }
 }
 @media (min-width:901px) and (max-height:760px) {
   #presentation .planner-display { width: min(100%, 70dvh); justify-self: center; }

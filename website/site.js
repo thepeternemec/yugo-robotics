@@ -1,5 +1,6 @@
 (() => {
   const header = document.querySelector('.site-header');
+  if (!header) return; // The investor deck only uses the shared inquiry dialog.
   const menu = header.querySelector('.menu-toggle');
   const nav = header.querySelector('#main-nav');
   const mobile = matchMedia('(max-width: 940px)');
@@ -46,6 +47,8 @@
    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
   }
   dialog.setAttribute('aria-labelledby', tab.id);
+  const panel = document.getElementById(tab.getAttribute('aria-controls'));
+  dialog.dispatchEvent(new CustomEvent('inquiry:select', {detail: {opener, form: panel.querySelector('form')}}));
   dialog.scrollTop = 0;
   if (dialog.open) tab.focus({preventScroll:true});
  }

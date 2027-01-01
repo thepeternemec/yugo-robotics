@@ -90,6 +90,7 @@ const server = http.createServer((req, res) => {
 
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.setViewportSize({width:320,height:640});
+    await page.locator('#planner #current').press('ArrowRight');
     assert.ok(await deployment.isVisible());
     await deployment.press('Enter');
     const brief = dialog.locator('#brief-form');
@@ -100,13 +101,22 @@ const server = http.createServer((req, res) => {
         el.scrollWidth <= el.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth &&
         !el.getAnimations({subtree:true}).some(a => a.playState === 'running' && a.effect.getTiming().duration > 1);
     }), 'The reduced-motion dialog fits a narrow phone and stays still');
-    const task = {...person, changeoverCost:'', downtime:'45 min', robots:'2', setup:'Bench and grippers', location:'Berlin', hours:'Day shift',
-      task:'Sort fittings by size', success:'Each fitting goes in its assigned bin'};
+    assert.match(await dialog.locator('#deployment-panel .inquiry-intro p').innerText(), /25 min per changeover/);
+    const task = {...person, robots:'2', setup:'Bench and grippers', location:'Berlin', hours:'Day shift',
+      task:'Sort fittings by size'};
     for (const [name, value] of Object.entries(task)) await brief.locator('[name="' + name + '"]').fill(value);
     [task.timeline] = await brief.locator('[name="timeline"]').selectOption({index:1});
+    task.changeoverCost = '';
+    task.downtime = '50 min';
+    task.success = 'Cut downtime from 50 to 25 minutes per changeover. At 8 changeovers per week, that would save 3 h 20 min.';
     await submit(brief, 'deployment', task, true);
     await submit(brief, 'deployment', task);
-    assert.equal(attempts, 3);
+    // A successful submission clears the previous draft but leaves the planner usable.
+    await dialog.locator('#contact-tab').click();
+    for (const [name, value] of Object.entries(person)) await form.locator('[name="' + name + '"]').fill(value);
+    await submit(form, 'contact', {...person, changeoverCost:'', downtime:'50 min',
+      message:'Could we cut downtime from 50 to 25 minutes per changeover? At 8 changeovers per week, that would save 3 h 20 min.'});
+    assert.equal(attempts, 4);
     await dialog.locator('.close-dialog').click();
     await dialog.waitFor({state:'hidden'});
     assert.ok(await deployment.evaluate(focused));

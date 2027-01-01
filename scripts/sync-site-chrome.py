@@ -48,9 +48,7 @@ def render_component(html, name, content, route):
             "pitch/index.html": "Set a downtime target. A pilot would test whether the line can meet it at the same quality.",
         }[route]
         label = "01 / Changeover planner" if route == "partners.html" else "Changeover planner"
-        action = "" if route == "pitch/index.html" else '<button type="button" class="t-link" data-open-contact data-estimate>Discuss this target <span aria-hidden="true">↗</span></button>'
         content = content.replace("{{planner_label}}", label).replace("{{planner_intro}}", intro)
-        content = content.replace("    {{planner_action}}\n", ("    " + action + "\n") if action else "")
     if name == "changeover":
         sample = '<button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>'
         if route == "technology.html":
@@ -78,7 +76,7 @@ def render_component(html, name, content, route):
 
 for route in (*primary, *secondary, "pitch/index.html"):
     if route == "pitch/index.html":
-        names = ("fleet", "changeover", "software-flow", "planner")
+        names = ("fleet", "changeover", "software-flow", "planner", "dialog")
     elif route in secondary:
         names = ("footer", "dialog", "planner")
     else:

@@ -138,7 +138,7 @@ document.addEventListener('fullscreenchange', () => {
   fullButton.textContent = document.fullscreenElement ? 'Exit presentation' : 'Present';
 });
 document.addEventListener('keydown', (e) => {
-  if (e.defaultPrevented) return;
+  if (e.defaultPrevented || e.target.closest('#brief-dialog')) return;
   if (e.altKey || e.ctrlKey || e.metaKey || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName))
     return;
   if (e.key === 'Escape') {
