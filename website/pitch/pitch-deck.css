@@ -799,26 +799,31 @@
   }
   #performance .deck-demo-intro .tech-label { grid-column: 1/-1; margin: 0; }
   #performance .deck-demo-intro p:last-child { margin: 0; }
-  #performance .routing-demo { --pad: clamp(18px, 2vw, 26px); }
-  #performance .routing-options button { min-height: 46px; }
-  #performance .routing-request, #performance .routing-editor { padding-block: 10px 14px; }
-  #performance .routing-map { padding-block: 8px 14px; }
-  #performance .routing-map figcaption { margin-top: 10px; }
-  #performance .release-bar { padding-block: 10px; }
 }
 @media (min-width:901px) and (max-height:800px),
        (min-width:681px) and (max-width:900px) and (max-height:950px), print {
   #performance { padding-block: 10px; }
   #performance .deck-demo-intro { margin-bottom: 14px; }
   #performance h2 { font-size: clamp(30px, 3.1vw, 41px); }
-  #performance .routing-request, #performance .routing-editor { padding-block: 6px 10px; }
-  #performance .routing-editor pre { margin-top: 4px; font-size: 13px; line-height: 1.6; min-height: 11.2em; }
-  #performance .routing-bar { margin-bottom: 4px; }
-  #performance .compare-cells canvas { margin-block: 8px; }
-  #performance .routing-map figcaption { margin-top: 6px; }
-  #performance .release-bar { padding-block: 7px; }
+  #performance #skill-grid .routing-editor pre { line-height: 1.6; min-height: 11.2em; }
+  #performance #skill-grid .routing-bar { margin-bottom: 4px; }
+  #performance #skill-grid .compare-cells canvas { margin-block: 8px; }
+  #performance #skill-grid .routing-map figcaption { margin-top: 6px; }
   #approach .software-flow { margin-top: 20px; }
   #approach .software-flow svg { max-height: 110px; margin-bottom: 12px; }
+}
+/* Keep the Python and the bearing side by side on portrait tablets. */
+@media screen and (min-width:681px) and (max-width:900px) {
+  #performance #skill-grid .routing-demo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #performance #skill-grid .routing-request { grid-column: 1/-1; padding-block: 8px; }
+  #performance .routing-request .routing-label { display: none; }
+  #performance #skill-grid .routing-editor { grid-area: 2 / 1; padding-block: 6px 12px; }
+  #performance #skill-grid .routing-editor pre { font-size: 12px; }
+  #performance #skill-grid .part-view { grid-area: 2 / 2; min-height: 200px; }
+  #performance .part-space { left: 61%; height: 95%; }
+  #performance .part-destination { bottom: 12px; }
+  #performance .part-destination [data-destination] { font-size: 16px; }
+  #performance #skill-grid .release-bar { grid-row: 4; }
 }
 @media screen and (max-width:680px) {
   .pitch-header .overview-toggle, .deck-controls button { min-height: 44px; }
@@ -846,17 +851,10 @@
   #performance .deck-demo-intro { margin-bottom: 12px; }
   #performance .tech-label { margin-bottom: 6px; }
   #performance .deck-demo-intro p:last-child { margin-top: 6px; line-height: 1.4; }
-  /* The audience sees the two changed lines on phones. The .py file keeps the full example. */
-  #performance .routing-request .routing-label, #performance .routing-map figcaption,
-  #performance .routing-editor code > span:not(.routing-rule,[data-previous]) { display: none; }
-  #performance .routing-editor pre { min-height: 3.2em; }
-  #performance .routing-editor code { display: flex; flex-direction: column; }
-  #performance .routing-editor code > span { flex: none; }
-  #performance .routing-editor, #performance .routing-map { padding-block: 0 8px; }
-  #performance .routing-request { padding-block: 5px; }
-  #performance .routing-bar { margin-bottom: 2px; }
+  #performance #skill-grid .routing-request .routing-label { display: none; }
+  #performance #skill-grid .part-view { min-height: clamp(162px,48vw,216px); }
+  #performance #skill-grid .routing-bar { margin-bottom: 2px; }
   #performance .compare-cells { gap: 9px; }
-  #performance .release-bar { padding-block: 8px; gap: 4px; }
   #performance .release-bar [data-check] { font-size: 13px; }
 }
 @media screen and (max-width:680px) and (max-height:740px) {

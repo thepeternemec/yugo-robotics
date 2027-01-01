@@ -1,5 +1,5 @@
 /* One simulation, four views: instruction, part, Python and output. */
-#main #skill-grid .routing-demo {
+#skill-grid[data-changeover] .routing-demo {
   --pad: clamp(16px,1.8vw,26px);
   --edge: #242831;
   background: none;
@@ -8,39 +8,39 @@
   overflow: visible;
   gap: 12px;
 }
-#main #skill-grid :is(.routing-request,.routing-editor,.routing-map,.part-view) {
+#skill-grid[data-changeover] :is(.routing-request,.routing-editor,.routing-map,.part-view) {
   min-width: 0;
   background: #0c0e12;
   border: 1px solid #1e222a;
   border-radius: 12px;
   overflow: hidden;
 }
-#main #skill-grid .routing-request { padding: 14px var(--pad) 16px; }
-#main #skill-grid .routing-label { color: #a7b3c9; }
-#main #skill-grid .routing-editor { padding: 12px var(--pad) 18px; }
-#main #skill-grid .routing-editor pre { margin-top: 6px; }
-#main #skill-grid .routing-options button { font-weight: 440; }
-#main #skill-grid .routing-options button[aria-pressed=true] {
+#skill-grid[data-changeover] .routing-request { padding: 14px var(--pad) 16px; }
+#skill-grid[data-changeover] .routing-label { color: #a7b3c9; }
+#skill-grid[data-changeover] .routing-editor { padding: 12px var(--pad) 18px; }
+#skill-grid[data-changeover] .routing-editor pre { margin-top: 6px; }
+#skill-grid[data-changeover] .routing-options button { font-weight: 440; }
+#skill-grid[data-changeover] .routing-options button[aria-pressed=true] {
   background: #17243b;
   border-color: #293e62;
 }
-#main #skill-grid .routing-map { padding: 10px var(--pad) 15px; }
-#main #skill-grid .routing-bar { margin-bottom: 8px; }
-#main #skill-grid .routing-bar button { min-width: 44px; min-height: 44px; }
-#main #skill-grid .routing-map figcaption { margin-top: 10px; }
-#main #skill-grid .release-bar {
+#skill-grid[data-changeover] .routing-map { padding: 10px var(--pad) 15px; }
+#skill-grid[data-changeover] .routing-bar { margin-bottom: 8px; }
+#skill-grid[data-changeover] .routing-bar button { min-width: 44px; min-height: 44px; }
+#skill-grid[data-changeover] .routing-map figcaption { margin-top: 10px; }
+#skill-grid[data-changeover] .release-bar {
   border: 0;
   background: none;
   padding: 4px 0 0;
 }
-#main #skill-grid .part-view {
+#skill-grid[data-changeover] .part-view {
   --accent: #90b4ff;
   position: relative;
   isolation: isolate;
   min-height: 255px;
   background: radial-gradient(ellipse at 60% 48%, #122344 0%, #0c121f 43%, #090b10 78%);
 }
-#main #skill-grid .part-view[data-route=inspection] { --accent: var(--inspect); }
+#skill-grid[data-changeover] .part-view[data-route=inspection] { --accent: var(--inspect); }
 .part-view::before {
   content: "";
   position: absolute;
@@ -92,53 +92,53 @@
 .part-axis { position: absolute; right: 12px; bottom: 6px; }
 
 @media (min-width: 901px) {
-  #main #skill-grid .routing-demo {
+  #skill-grid[data-changeover] .routing-demo {
     grid-template-columns: minmax(0, .87fr) minmax(0,1.13fr);
     grid-template-rows: auto 14px auto auto;
     grid-template-areas: "request part" "editor part" "editor map" "release release";
   }
-  #main #skill-grid .routing-request { grid-area: request; }
-  #main #skill-grid .routing-options { margin-block: 4px 0; gap: 4px; }
-  #main #skill-grid .routing-options button { min-height: 49px; }
-  #main #skill-grid .part-view { grid-area: part; }
-  #main #skill-grid .routing-editor { grid-area: editor; }
-  #main #skill-grid .routing-map { grid-area: map; }
-  #main #skill-grid .compare-cells { gap: var(--pad); }
-  #main #skill-grid .compare-cells canvas { margin-block: 10px; }
-  #main #skill-grid .routing-map figcaption, #main #skill-grid [data-route-detail] { font-size: 11px; }
-  #main #skill-grid .routing-key { gap: 12px; font-size: 12px; }
-  #main #skill-grid .routing-bar { gap: 14px; }
-  #main #skill-grid .routing-bar .routing-label span { display: none; }
-  #main #skill-grid .release-bar { grid-area: release; }
-  .no-js #main #skill-grid .routing-demo { grid-template-rows: auto; grid-template-areas: "request editor"; }
+  #skill-grid[data-changeover] .routing-request { grid-area: request; }
+  #skill-grid[data-changeover] .routing-options { margin-block: 4px 0; gap: 4px; }
+  #skill-grid[data-changeover] .routing-options button { min-height: 49px; }
+  #skill-grid[data-changeover] .part-view { grid-area: part; }
+  #skill-grid[data-changeover] .routing-editor { grid-area: editor; }
+  #skill-grid[data-changeover] .routing-map { grid-area: map; }
+  #skill-grid[data-changeover] .compare-cells { gap: var(--pad); }
+  #skill-grid[data-changeover] .compare-cells canvas { margin-block: 10px; }
+  #skill-grid[data-changeover] .routing-map figcaption, #skill-grid[data-changeover] [data-route-detail] { font-size: 11px; }
+  #skill-grid[data-changeover] .routing-key { gap: 12px; font-size: 12px; }
+  #skill-grid[data-changeover] .routing-bar { gap: 14px; }
+  #skill-grid[data-changeover] .routing-bar .routing-label span { display: none; }
+  #skill-grid[data-changeover] .release-bar { grid-area: release; }
+  .no-js #skill-grid[data-changeover] .routing-demo { grid-template-rows: auto; grid-template-areas: "request editor"; }
 }
 @media (min-width: 901px) and (max-height: 800px) {
   #main > .light-sections > section#skill-grid { padding-block: 22px; }
-  #main #skill-grid .software-intro { margin-bottom: 20px; gap: 10px 24px; }
-  #main #skill-grid .routing-request { padding-block: 6px 10px; }
-  #main #skill-grid .routing-options button { min-height: 44px; padding-block: 7px; }
-  #main #skill-grid .part-view { min-height: 220px; }
-  #main #skill-grid .routing-editor { padding-block: 6px 12px; }
-  #main #skill-grid .routing-editor pre { font-size: 13px; }
-  #main #skill-grid .routing-map { padding-block: 4px 10px; }
+  #skill-grid[data-changeover] .software-intro { margin-bottom: 20px; gap: 10px 24px; }
+  #skill-grid[data-changeover] .routing-request { padding-block: 6px 10px; }
+  #skill-grid[data-changeover] .routing-options button { min-height: 44px; padding-block: 7px; }
+  #skill-grid[data-changeover] .part-view { min-height: 220px; }
+  #skill-grid[data-changeover] .routing-editor { padding-block: 6px 12px; }
+  #skill-grid[data-changeover] .routing-editor pre { font-size: 13px; }
+  #skill-grid[data-changeover] .routing-map { padding-block: 4px 10px; }
 }
 @media (max-width: 900px) {
-  #main #skill-grid .part-view { grid-row: 2; }
-  #main #skill-grid .routing-map { grid-row: 3; }
-  #main #skill-grid .routing-editor { grid-row: 4; }
-  #main #skill-grid .release-bar { grid-row: 5; }
+  #skill-grid[data-changeover] .part-view { grid-row: 2; }
+  #skill-grid[data-changeover] .routing-map { grid-row: 3; }
+  #skill-grid[data-changeover] .routing-editor { grid-row: 4; }
+  #skill-grid[data-changeover] .release-bar { grid-row: 5; }
 }
 @media (max-width: 680px) {
-  #main #skill-grid .routing-demo { --pad: clamp(12px,4vw,16px); gap: 9px; }
-  #main #skill-grid .routing-request { padding-block: 6px 12px; }
-  #main #skill-grid .part-view { min-height: clamp(192px,56vw,248px); }
+  #skill-grid[data-changeover] .routing-demo { --pad: clamp(12px,4vw,16px); gap: 9px; }
+  #skill-grid[data-changeover] .routing-request { padding-block: 6px 12px; }
+  #skill-grid[data-changeover] .part-view { min-height: clamp(192px,56vw,248px); }
   .part-view .part-space { left: 62%; height: 99%; max-width: 78%; }
   .part-register, .part-destination { font-size: 10px; gap: 3px; }
   .part-register { top: 15px; }
   .part-destination { bottom: 14px; }
   .part-destination [data-destination] { font-size: 16px; gap: 6px; }
   .part-axis { width: 30px; height: 28px; bottom: 3px; right: 7px; }
-  #main #skill-grid .routing-map { padding-block: 3px 12px; }
-  #main #skill-grid .routing-editor { padding-block: 2px 14px; }
-  #main #skill-grid .routing-editor pre { margin-top: 0; }
+  #skill-grid[data-changeover] .routing-map { padding-block: 3px 12px; }
+  #skill-grid[data-changeover] .routing-editor { padding-block: 2px 14px; }
+  #skill-grid[data-changeover] .routing-editor pre { margin-top: 0; }
 }

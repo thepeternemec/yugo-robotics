@@ -298,12 +298,21 @@ async function checkRecovery(page) {
         await grid.press('End');
         assert.equal(await grid.getAttribute('aria-valuenow'), '350');
         assert.equal(await slide.getAttribute('id'), 'performance');
+        const bearing = slide.locator('#skill-grid [data-part-view]');
+        await bearing.locator('canvas').waitFor({state:'visible'});
+        await page.waitForFunction(() => {
+          const canvas = document.querySelector('#skill-grid [data-part-view] canvas');
+          return canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some(value => value > 0);
+        });
+        assert.equal(await bearing.locator('[data-part-id]').textContent(), 'Part 350');
+        assert.equal(await bearing.locator('[data-destination]').textContent(), 'Packing');
         const apply = slide.locator('[data-approve]');
         await apply.click();
         assert.equal(await slide.locator('#skill-grid').getAttribute('data-release'), 'applied');
         assert.equal(await slide.locator('[data-download]').getAttribute('download'), 'route.py');
         await apply.click();
         assert.equal(await slide.locator('[data-inspected]').textContent(), '35');
+        assert.equal(await bearing.locator('[data-destination]').textContent(), 'Inspection');
         await slide.locator('button[data-rule="sample"]').click();
       }
       if (ids[index] === '#fleet') {

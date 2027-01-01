@@ -57,7 +57,7 @@ def render_component(html, name, content, route):
                   <button type="button" data-adjust="-1" aria-label="Decrease inspection interval">−</button>
                   <button type="button" data-adjust="1" aria-label="Increase inspection interval">+</button>
                 </div>"""
-        view = (parts / "part-view.html").read_text() if route == "index.html" else ""
+        view = (parts / "part-view.html").read_text()
         content = content.replace("{{part_view}}", view).replace("{{sample_rule}}", sample)
     block = f"<!-- site-{name}:start -->\n{content}\n<!-- site-{name}:end -->"
 

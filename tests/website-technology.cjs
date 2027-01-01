@@ -278,8 +278,19 @@ const server = http.createServer((request, response) => {
     assert.equal(await grid.locator('[data-packed]').innerText(), '292');
     await pixels.press('End');
     assert.match(await pixels.getAttribute('aria-valuetext'), /350 → Packing/);
+    const bearing = grid.locator('[data-part-view]');
+    await bearing.locator('canvas').scrollIntoViewIfNeeded();
+    assert.ok(await bearing.locator('canvas').isVisible());
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('#skill-grid [data-part-view] canvas');
+      return canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some(value => value > 0);
+    });
+    assert.equal(await bearing.locator('[data-part-id]').textContent(), 'Part 350');
+    assert.equal(await bearing.locator('[data-destination]').textContent(), 'Packing');
     await decrease.click();
     assert.match(await pixels.getAttribute('aria-valuetext'), /350 → Inspection/);
+    assert.equal(await bearing.locator('[data-part-id]').textContent(), 'Part 350');
+    assert.equal(await bearing.locator('[data-destination]').textContent(), 'Inspection');
     await grid.locator('[data-grid-play]').click();
     const apply = grid.locator('[data-approve]');
     await apply.click();
