@@ -24,36 +24,32 @@ const server = http.createServer((req, res) => {
 
 async function checkPlanner(page, route, base) {
   await page.setViewportSize({width:1280, height:720});
-  await page.goto(new URL(route + '#planner', base).href);
-  const example = page.locator('#planner');
-  await example.waitFor();
-  await page.evaluate(() => document.fonts.ready);
   const pilot = ['/', '/technology', '/pitch'].includes(route);
+  await page.goto(new URL(pilot ? route + '#planner' : route, base).href);
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await page.locator('.time-screen, .time-digits').count(), 0, route);
+  assert.doesNotMatch(await page.locator('main').innerText(), /130\s+hours/i);
+  const dialog = page.locator('#brief-dialog');
+  const planner = page.locator('#planner');
   if (pilot) {
+    await planner.waitFor();
     const review = page.locator(route === '/pitch' ? 'article#planner > .pilot-review' : 'section#planner.pilot-review');
     assert.equal((await review.locator('#review-title').textContent()).trim(), 'Evaluate Yugo on your line.', route);
     assert.deepEqual(await review.locator('ol > li > h3').allTextContents(),
       ['Establish a baseline', 'Run an on-site pilot', 'Review the business case'], route);
-    assert.equal(await page.locator('.time-screen, .time-digits').count(), 0, route);
-    assert.doesNotMatch(await page.locator('main').innerText(), /130\s+hours/i);
+    if (route === '/pitch') {
+      assert.ok(await planner.evaluate(el => el.scrollHeight <= el.clientHeight + 4), 'Laptop slide fit');
+    }
   } else {
-    assert.equal(await example.locator('a,button,input,select,textarea,[tabindex]').count(), 0, route);
-    assert.match(await example.innerText(), /130 hours a year/);
-    assert.equal(await example.locator('.time-digits').getAttribute('aria-label'), '2 hours and 30 minutes');
-    assert.deepEqual(await example.locator('.time-digits span').allTextContents(), ['02', '30'], 'Reduced motion shows the final time');
-    assert.match(await example.locator('.annual-value').innerText(), /130 hours × hourly cost/i);
-  }
-  if (route === '/pitch') {
-    assert.ok(await example.evaluate(el => el.scrollHeight <= el.clientHeight + 4), 'Laptop slide fit');
+    assert.equal(await page.locator('#planner, #skill-grid, [href="#planner"], [href="#skill-grid"]').count(), 0, route);
   }
   for (const width of [1280, 320]) {
     if (width === 320) await page.setViewportSize({width, height:640});
-    assert.ok(await example.evaluate(el => document.documentElement.scrollWidth <= innerWidth &&
-      el.scrollWidth <= el.clientWidth + 1), route + ' at ' + width);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + ' at ' + width);
+    if (pilot) assert.ok(await planner.evaluate(el => el.scrollWidth <= el.clientWidth + 1), route + ' review at ' + width);
   }
-  const dialog = page.locator('#brief-dialog');
   if (pilot) {
-    await example.locator('button[data-open-brief]').click();
+    await planner.locator('button[data-open-brief]').click();
     assert.ok(await dialog.locator('#deployment-panel').isVisible());
     await page.keyboard.press('Escape');
     await dialog.waitFor({state:'hidden'});
@@ -62,44 +58,15 @@ async function checkPlanner(page, route, base) {
   for (const id of ['contact', 'brief']) {
     if (id === 'brief') await dialog.locator('#deployment-tab').click();
     const form = dialog.locator('#' + id + '-form');
+    assert.ok(await form.isVisible(), route + ' ' + id);
     assert.equal(await form.locator('[name=downtime]').inputValue(), '');
     assert.equal(await form.locator('[name=changeoverCost]').inputValue(), '');
     assert.equal(await form.locator('[name=savingsEstimate]').isDisabled(), true);
     assert.equal(await form.locator('details[open]').count(), 0, 'No preset savings');
+    assert.equal(await form.locator('summary span').innerText(), 'Optional', route + ' ' + id);
   }
   await page.keyboard.press('Escape');
   await dialog.waitFor({state:'hidden'});
-}
-
-async function checkClockMotion(page, base) {
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  await page.setViewportSize({width:390, height:844});
-  await page.goto(new URL('/partners', base).href);
-  const [first, revisit] = await page.locator('.time-screen').evaluate(async screen => {
-    await document.fonts.ready;
-    const digits = [...screen.querySelectorAll('.time-digits span')];
-    const bars = [...screen.querySelectorAll('.time-bars div')];
-    async function watch(ms) {
-      screen.scrollIntoView({block:'center', behavior:'instant'});
-      const frames = [];
-      const until = performance.now() + ms;
-      while (performance.now() < until) {
-        await new Promise(requestAnimationFrame);
-        frames.push([digits.map(el => el.textContent).join(':'),
-          ...bars.map(el => parseFloat(getComputedStyle(el, '::after').backgroundSize))]);
-      }
-      return frames;
-    }
-    const first = await watch(2200);
-    window.scrollTo({top:0, behavior:'instant'});
-    await new Promise(requestAnimationFrame);
-    await new Promise(requestAnimationFrame);
-    return [first, await watch(500)];
-  });
-  assert.ok(first.some(([time, current, target]) => time !== '02:30' && time !== '00:00' &&
-    current > 0 && current < 100 && target > 0 && target < 66.6667), 'Clock and bars animate together');
-  assert.deepEqual(first.at(-1), ['02:30', 100, 66.6667]);
-  for (const frame of revisit) assert.deepEqual(frame, first.at(-1), 'Clock stays finished on re-entry');
 }
 
 async function checkSession(page, base) {
@@ -155,7 +122,6 @@ async function checkSession(page, base) {
       await checkPlanner(page, route, base);
     }
     await checkSession(page, base);
-    await checkClockMotion(page, base);
-    console.log('PASS: Homepage, technology and pitch pilot reviews, read-only examples, mobile clock and bars, reduced motion, form estimates, session reuse and manual edits.');
+    console.log('PASS: Homepage, technology and pitch pilot reviews, streamlined secondary pages, optional form estimates, session reuse and manual edits.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => server.close());

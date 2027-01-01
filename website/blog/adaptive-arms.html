@@ -131,19 +131,14 @@
         .trial-switch { display: none !important; }
       </style></noscript
     >
-    <script src="/site.js?v=forms-4" defer></script>
+    <script src="/site.js?v=focus-1" defer></script>
     <link rel="stylesheet" href="/precision.css?v=editorial-1" />
     <link rel="stylesheet" href="/editorial-dark.css?v=bearing-1" />
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <link rel="stylesheet" href="/halftone.css?v=flow-1" />
     <link rel="stylesheet" href="/journal.css?v=editorial-1" />
-    <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
-    <link rel="stylesheet" href="/software.css?v=business-1" />
-    <link rel="stylesheet" href="/changeover.css?v=arm-1" />
-    <script defer src="/part-view.js?v=arm-1"></script>
-    <script defer src="/skill-grid.js?v=arm-1"></script>
-    <link rel="stylesheet" href="/planner.css?v=4" />
-    <script defer src="/planner.js?v=4"></script>
+    <link rel="stylesheet" href="/planner.css?v=forms-5" />
+    <script defer src="/planner.js?v=forms-5"></script>
   </head>
   <body class="landing-page blog-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -215,7 +210,7 @@
             <p>π0.5 is a vision-language-action model, or VLA. It uses camera images and an instruction to predict actions. Its developers at Physical Intelligence showed it could <a href="https://arxiv.org/abs/2504.16054">clean up unfamiliar kitchens and bedrooms</a>. Getting a robot to handle a room it has never seen is a remarkable ability. Finding the exact decision that led it to pick up the wrong tool is a different engineering problem.</p>
             <p>One way to make that decision visible is to separate choosing a tool from grasping it. In 2022, <a href="https://say-can.github.io/">SayCan</a> paired a language model’s suggestions with estimates of which skills the robot could execute. That same year, <a href="https://code-as-policies.github.io/">Code as Policies</a> showed how a model could write Python that calls perception and motion functions.</p>
             <p><a href="https://apple-aiml-research.github.io/ml-amp/">Apple’s AMP1</a> takes the idea further. A model can write code, run it, observe the outcome and revise its next move. An engineer can inspect the list of selected tools before a grasp. If the hammer is on the list, the next question is precise. Did the camera system identify it as a wrench, or did the program include a tool it knew was a hammer?</p>
-            <p>You can <a href="#skill-grid">trace a similar decision in Yugo’s bearing simulation</a>. Pick a bearing to see which line of Python sends it to inspection or packing.</p>
+            <p>You can <a href="/technology#skill-grid">trace a similar decision in Yugo’s robot simulation</a>. Pick a bearing to see which line of Python sends it to inspection or packing.</p>
           </section>
 
           <section id="results">
@@ -242,123 +237,6 @@
           </section>
         </div>
       </article>
-
-      <section id="skill-grid" class="t-block t-frame editorial-demo" data-rule="sample" data-changeover aria-labelledby="skill-title">
-        <div class="t-intro" data-reveal>
-          <div>
-            <p class="t-label">Yugo simulation</p>
-            <h2 id="skill-title">Change the rule. <em>Keep the motion.</em></h2>
-          </div>
-          <p>A packing list decides which tools go in a kit. Here, one line of Python decides which bearings go to inspection. Change the rule for Cell 02 and compare the two grids.</p>
-        </div>
-        <!-- site-changeover:start -->
-          <div class="routing-demo" data-reveal>
-            <div class="routing-request">
-              <div class="routing-label" id="rule-label">Choose an instruction</div>
-              <div class="routing-options" role="group" aria-labelledby="rule-label" hidden>
-                <button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>
-                <button type="button" data-rule="start" aria-pressed="false">Inspect the first two in each batch.</button>
-                <button type="button" data-rule="batch" aria-pressed="false">Inspect every fourth batch.</button>
-              </div>
-              <p class="routing-static">“Inspect every fifth part.”</p>
-            </div>
-            <div class="routing-editor">
-              <div class="routing-file">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
-                route.py
-                <a download="route.py" data-download hidden title="Run the simulation offline with python3 route.py">Download .py <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
-              </div>
-              <pre aria-label="Example Python for Cell 02"><code><span><b>def</b> <i>route</i>(part, batch):</span>
-<span>    arm.<i>pick</i>(part)</span>
-<span data-previous>    if part.number % 10 == 0:</span>
-<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
-<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
-<span>    <b>else</b>:</span>
-<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
-            </div>
-            <div class="part-view" data-part-view hidden aria-hidden="true">
-              <div class="part-space">
-                <canvas width="896" height="560"></canvas>
-                <div class="part-stations"><span>Inspection</span><span>Infeed</span><span>Packing</span></div>
-              </div>
-              <div class="part-register">
-                <span>Cell 02</span>
-                <span data-part-id></span>
-              </div>
-              <div class="part-destination">
-                <small>Destination</small>
-                <span data-destination></span>
-              </div>
-            </div>
-            <figure class="routing-map" hidden>
-              <div class="routing-bar">
-                <div class="routing-label">Simulation <span> / 350 parts per cell</span></div>
-                <div class="routing-key">
-                  <span>Packing</span>
-                  <span>Inspection</span>
-                </div>
-                <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
-                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
-                </button>
-              </div>
-              <div class="compare-cells">
-                <div>
-                  <div class="cell-version">Cell 01 <span>Unchanged</span></div>
-                  <canvas data-reference aria-label="Cell 01 sends every tenth part to inspection" role="img"></canvas>
-                  <div class="cell-count">35 to inspection · 315 to packing</div>
-                </div>
-                <div>
-                  <div class="cell-version">Cell 02 <span data-release>Preview</span></div>
-                  <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part on Cell 02" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
-                  <div class="cell-count"><b data-inspected>70</b> to inspection · <b data-packed>280</b> to packing</div>
-                </div>
-              </div>
-              <figcaption>
-                <span data-route-detail aria-hidden="true"></span>
-                <span>50 batches · 7 parts per column</span>
-              </figcaption>
-              <span data-result aria-live="off"></span>
-            </figure>
-            <div class="release-bar" hidden>
-              <span data-check role="status"></span>
-              <button type="button" data-approve>Apply to Cell 02</button>
-            </div>
-          </div>
-        <!-- site-changeover:end -->
-        <a class="t-link" href="#results">Back to the study <span aria-hidden="true">↑</span></a>
-      </section>
-
-      <section id="planner" class="planner t-block t-frame" aria-labelledby="planner-title">
-        <!-- site-planner:start -->
-        <div data-reveal>
-          <span class="section-index">Changeover example</span>
-          <h2 id="planner-title">15 minutes saved.<br><em>130 hours a year.</em></h2>
-          <p>Each custom batch needs two switches, one to the new tool kit and one back. Five batches a week would mean ten chances to save setup time.</p>
-          <dl class="changeover-facts">
-            <div><dt>Downtime per changeover</dt><dd>45 min → 30 min</dd></div>
-            <div><dt>Changeovers per week</dt><dd>10</dd></div>
-            <div><dt>Operating weeks per year</dt><dd>52</dd></div>
-          </dl>
-        </div>
-        <div class="planner-display" data-reveal>
-          <div class="time-screen">
-            <div class="time-label">Potential time saved per week</div>
-            <div class="time-digits" role="img" aria-label="2 hours and 30 minutes">
-              <span>02</span><i>:</i><span>30</span>
-              <small>Hours</small><small>Minutes</small>
-            </div>
-            <div class="time-bars">
-              <div>Current weekly downtime <span>7 h 30 min</span></div>
-              <div>Target weekly downtime <span>5 h 00 min</span></div>
-            </div>
-            <div class="annual-value">
-              <span>Estimated annual savings before fees</span>
-              <strong>130 hours × hourly cost of downtime</strong>
-            </div>
-          </div>
-        </div>
-        <!-- site-planner:end -->
-      </section>
 
       <section class="tech-final" aria-labelledby="next-title">
         <div class="t-frame" data-reveal>

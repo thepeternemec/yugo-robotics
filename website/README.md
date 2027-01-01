@@ -15,15 +15,12 @@ ask. Choose Appendix to open the supporting material or use Slides to jump
 directly to a topic. The closing slide is accessible at `/pitch#ask`.
 Print or save as PDF to export just the ten main slides.
 
-The landing page follows the layout and motion of [Composio](https://composio.dev).
-The hero pairs a rotating task headline with a benchmark announcement. One row
-links to use cases and equipment. The first white section pairs a six-step
-workflow with the interactive workcell. Three original isometric illustrations
-show the candidate pilot tasks. The copy, brand, artwork and examples are Yugo’s.
-The landing leads with deploying Yugo on existing robots. Research attribution
-and the AMP1 background are on the separate /technology page, linked from the
-navigation and footer. The deployment form prepares an email in the visitor’s email app, with a local
-brief download also available. The 4.3× motion-time result remains scoped to one simulated task.
+The homepage introduces robot programming in plain language. Visitors can
+explore a dual-arm simulation, select welding, painting or assembly, and
+discuss a pilot on their own equipment. The short-run example links to the
+interactive Python and inspection simulation at `/technology#skill-grid`.
+The same demonstration is available in the pitch appendix. Other public pages
+link to the technical detail where relevant.
 
 The pitch remains unlisted and disallowed in robots.txt.
 
@@ -98,17 +95,14 @@ Yugo website assets; no Odin demonstration footage or credentials are reused.
 ## Design system
 
 The [shared design specification](../DESIGN.md) came from getdesign.md.
-The landing page follows the live reference with locally served Geist Sans for
-headings and body text and JetBrains Mono for navigation, buttons and code.
+Geist Sans and JetBrains Mono are served locally.
 
 - `landing.css` covers the page foundation, header, navigation and hero.
-- `hero-signal.js` draws the edge lighting, rotates the tasks and pauses offscreen
-  or when the visitor prefers reduced motion.
-- `site.js` handles shared navigation, search and the deployment form.
-- `app.js` handles the landing page’s six-step demo.
-- `story.css` styles the workflow, equipment grid, sample tasks and policy examples.
-  `story.js` handles the policy tabs, copy control and halftone footer.
-- `light.css` covers the FAQ, closing section, footer, brief dialog and narrow layouts.
+- `home-motion.css` keeps the hero in the document flow and limits scroll
+  animations to section entrances. `jobs.js` loads the selected task view.
+- `site.js` handles navigation, bookmarks and inquiries. `planner.js` powers
+  optional estimates in the two forms.
+- `story.js` handles section reveals and the halftone footer.
 
 The landing demo and pitch opening share `factory-3d.js` and `factory-3d.css`.
 The pitch loads the landing foundation in `landing.css` and uses
@@ -158,13 +152,12 @@ CHROMIUM_PATH=/absolute/path/to/chromium \
 node tests/website-pitch.cjs
 ```
 
-The landing suite checks the animated hero canvas and rotating phrase, the white
-section canvas and blue-sky frames, the feature accordion, the illustrated task cards,
-policy copy, the six workflow steps, keyboard navigation, 3D controls, responsive
-widths, mobile navigation, reduced motion, the no-JavaScript navigation fallback,
-the static workcell fallback and the halftone wordmark. The pitch suite checks all fourteen slides,
-slide fit at 1440×900, the overview, speaker notes, the 3D control, responsive
-widths, and mobile layouts, shared fonts and icons, reduced motion, hero lighting and print visibility.
+The landing suite checks the hero controls, job selection, pilot form,
+responsive navigation, reduced motion and the linked changeover demo.
+`website-scroll.cjs` checks natural scrolling, section links and task selection.
+`website-constrained.cjs` checks embedded browsers and low-bandwidth fallbacks.
+The pitch suite checks navigation, slide fit, speaker notes, motion controls
+and print visibility.
 
 `PLAYWRIGHT_PATH` and `CHROMIUM_PATH` can be omitted when the package and its
 matching browser are available normally. `ARTIFACTS_DIR` selects screenshot
@@ -172,19 +165,10 @@ output. `UPDATE_FACTORY_POSTER=1` deliberately regenerates the fallback PNG
 from the reduced-motion desktop view. `SITE_URL` targets a deployed site instead
 of the test's temporary local server; do not combine it with poster regeneration.
 
-The shared renderer uses an alpha canvas and a transparent shadow-catching ground
-so the larger model blends into the page. The rear robot has a socket driver
-and an illustrative approach, bolt-tightening, and retract cycle on the part placed by the first robot. The rear arm waits until placement and
-primary-arm clearance before approaching the shared fixture.
-
-
 ## Shared site navigation
 
-The homepage and Technology page use the same header, announcement, footer and
-deployment dialog. Their source HTML lives in `website-source/partials/` at the
-repository root. Edit a shared partial, then run `python3 scripts/sync-site-chrome.py`
-from the repository root to update both static pages. The rendered HTML is
-committed so navigation remains available without a client-side fetch.
-
-`site.js` provides the shared dropdowns, search, mobile menu and deployment
-contact form. The Technology page retains its own diagrams and code example.
+Edit the shared HTML in `website-source/partials/`, then run
+`python3 scripts/sync-site-chrome.py` from the repository root. Commit the
+rendered HTML alongside the partials so visitors can navigate without JavaScript.
+The homepage, Technology page and pitch share the on-site evaluation in
+`pilot-review.html`. Use `--planner-only` to refresh just that section.

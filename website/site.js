@@ -5,6 +5,25 @@
   const nav = header.querySelector('#main-nav');
   const mobile = matchMedia('(max-width: 940px)');
   const route = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  // Keep bookmarked demonstrations useful after consolidating them on Technology.
+  function followBookmark() {
+    const id = location.hash.slice(1);
+    if (!id || document.getElementById(id)) return;
+    if (id === 'skill-grid' || id === 'planner') {
+      location.replace('/technology#' + id);
+      return;
+    }
+    if (route !== '/') return;
+    const target = new Map([
+      ['platform', '/technology#runtime'], ['cell', '/technology#software'],
+      ['origin', '/technology#rollout'], ['technology', '/technology#pipeline'],
+      ['performance', '/benchmarks'], ['questions', '/technology#faq'],
+      ['applications', '#teach'], ['pilot', '#planner']
+    ]).get(id);
+    if (target) location.replace(target);
+  }
+  followBookmark();
+  window.addEventListener('hashchange', followBookmark);
   nav.querySelectorAll('a[href]').forEach(link => {
     if (new URL(link.href).pathname === route) link.setAttribute('aria-current', 'page');
   });

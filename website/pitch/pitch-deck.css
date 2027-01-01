@@ -1311,3 +1311,11 @@
   .detail-jump { display: none; }
   #vision h1 { font-size: 57px; }
 }
+
+@media (max-width: 1040px) {
+  .pitch-header .deck-label { display: none; }
+}
+@media (max-width: 440px) {
+  .pitch-header { gap: 6px; padding-inline: 12px; }
+  .pitch-header button.pitch-contact { padding-inline: 6px; min-height: 44px; border-color: transparent; }
+}

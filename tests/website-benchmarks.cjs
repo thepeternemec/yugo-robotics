@@ -99,28 +99,9 @@ const server = http.createServer((request, response) => {
         .filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length), 0);
     }
     for (const [id, values] of Object.entries(scores)) await check(id, values);
-    assert.equal(await page.locator('#RoboDojo.b-study + #skill-grid + #changeover-costs').count(), 1);
-    assert.ok(await page.locator('.stack-actions [href="#skill-grid"]').isVisible());
-    const demo = page.locator('#skill-grid');
-    const bearing = demo.locator('[data-part-view]');
-    await bearing.locator('canvas').scrollIntoViewIfNeeded();
-    assert.ok(await bearing.locator('canvas').isVisible());
-    await page.waitForFunction(() => {
-      const canvas = document.querySelector('#skill-grid [data-part-view] canvas');
-      return canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some(value => value > 0);
-    });
-    const grid = demo.locator('canvas[data-grid]');
-    await grid.press('End');
-    for (const [rule, count, destination] of [['sample', '70', 'Inspection'], ['batch', '84', 'Packing']]) {
-      if (rule === 'batch') await demo.locator('button[data-rule="batch"]').click();
-      assert.equal(await demo.getAttribute('data-rule'), rule);
-      assert.equal(await demo.locator('[data-expression]').textContent(),
-        rule === 'batch' ? 'batch.number % 4 == 0' : 'part.number % 5 == 0');
-      assert.equal(await demo.locator('[data-inspected]').textContent(), count);
-      assert.ok((await grid.getAttribute('aria-valuetext')).endsWith('Part 350 → ' + destination));
-      assert.equal(await bearing.locator('[data-part-id]').textContent(), 'Part 350');
-      assert.equal(await bearing.locator('[data-destination]').textContent(), destination);
-    }
+    assert.equal(await page.locator('#RoboDojo.b-study + #changeover-costs').count(), 1);
+    await page.locator('.stack-actions a[href="#RoboLab-120"]').click();
+    assert.equal(new URL(page.url()).hash, '#RoboLab-120');
     for (const width of [1440,1024,940,768,390,320]) {
       await page.setViewportSize({width,height:900});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width);
@@ -142,6 +123,6 @@ const server = http.createServer((request, response) => {
     await page.keyboard.press('Escape');
     assert.ok(await nav.isHidden());
     assert.deepEqual(errors, []);
-    console.log('PASS: bearing preview, Python rule and synchronized routing, all five benchmarks, 50 score labels and bars, replay controls, instruction styles, responsive navigation and reduced motion.');
+    console.log('PASS: benchmark navigation, all five benchmarks, 50 score labels and bars, replay controls, instruction styles, responsive navigation and reduced motion.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

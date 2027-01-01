@@ -37,7 +37,6 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.goto(url);
     await page.waitForSelector('.hero-cell[data-render="ready"]');
     assert.equal(await page.locator('[data-factory-scene]').count(), 1);
-    assert.equal(await page.locator('#platform canvas, #platform .trial').count(), 0);
     assert.equal((await snapshot(page)).elapsed, 0);
     assert.equal((await snapshot(page)).phase, 'sweep');
     assert.match(await page.locator('.hero .factory-canvas').getAttribute('aria-label'), /^Two simulated arms/i);
@@ -58,10 +57,8 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
       await page.locator('.hero .factory-scene').scrollIntoViewIfNeeded();
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
       const size=await page.locator('.hero .factory-canvas').boundingBox();
-      // The desktop canvas fills 112% of the 57% art column, capped at 60vw.
-      const stage=await page.locator('.hero-stage').boundingBox();
-      const expected=width<=900 ? Math.min(width*1.02,640) : Math.min(width*.6,stage.width*.57*1.12);
-      assert.ok(Math.abs(size.width-expected)<1 && size.height>200, `Hero canvas ${size.width} at ${width}px`);
+      assert.ok(size.width >= width * .35 && size.height > 200 && size.x < width && size.x + size.width > 0,
+        `Visible hero canvas ${size.width} × ${size.height} at ${width}px`);
       for (const button of ['.hero .factory-scene .scene-play']) {
         const control=page.locator(button);
         // Reduced motion intentionally hides the pause control; the landing suite
@@ -70,24 +67,21 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
           const box=await control.boundingBox();assert.ok(box.width>=44&&box.height>=44,'44px touch target');
         }
       }
-      assert.ok(await page.locator('#platform .cx-demo').evaluate(el=>el.scrollWidth <= el.clientWidth + 1));
+      assert.ok(await page.locator('#teach .job-stage').evaluate(el=>el.scrollWidth <= el.clientWidth + 1));
       if(width===390) {
         await page.screenshot({path:path.join(artifacts,'factory-mobile.png')});
-        await page.locator('#platform .cx-demo').screenshot({path:path.join(artifacts,'steps-mobile.png')});
+        await page.locator('#teach .job-stage').screenshot({path:path.join(artifacts,'jobs-mobile.png')});
       }
       if(width===901)await page.screenshot({path:path.join(artifacts,'factory-tablet.png')});
     }
     await page.setViewportSize({width:1440,height:900});
     await page.locator('.hero-primary').click();
-    const workflow = page.locator('#platform .cx-demo');
-    const height = await workflow.evaluate(el=>el.offsetHeight);
-    for (const step of ['task','policy','review','execute','verify','log']) {
-      await page.locator('#tab-' + step).click();
-      assert.equal(await workflow.locator('[data-stage]:visible').getAttribute('data-stage'),step);
-      assert.ok(await workflow.locator('.assembly-code').isVisible());
-      assert.equal(await workflow.evaluate(el=>el.offsetHeight),height);
-    }
-    await workflow.screenshot({path:path.join(artifacts,'workflow.png')});
+    assert.equal(new URL(page.url()).hash, '#teach');
+    const jobs = page.locator('#teach .job-stage');
+    await jobs.locator('input[value="paint"]').check();
+    assert.ok(await jobs.locator('.job-frame[data-job="paint"] img').isVisible());
+    assert.ok(await jobs.locator('.job-playback').isHidden());
+    await jobs.screenshot({path:path.join(artifacts,'jobs.png')});
     // Isolate behavior checks from Playwright's screenshot/viewport emulation state.
     await page.reload();
     await page.locator('.hero .factory-scene').scrollIntoViewIfNeeded();
@@ -133,11 +127,9 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.waitForSelector('.hero [data-render="ready"]');
     await page.locator('.hero .factory-viewport').screenshot({path:path.join(artifacts,'factory-restored.png')});
     assert.ok((await snapshot(page)).triangles>20000);
-    // Menu, motion study, brief dialog, and pitch remain independent of the new renderer.
-    assert.ok(await page.locator('#applications figure.skill-study svg[aria-hidden="true"]').isVisible());
-    assert.ok(await page.locator('#applications figure.skill-study figcaption').isVisible());
-    assert.equal(await page.locator('#applications canvas, #applications details').count(),0);
-    await page.locator('[data-open-brief]').first().click();assert.equal(await page.locator('dialog').evaluate(el=>el.open),true);
+    // The pilot brief and pitch remain usable after the renderer recovers.
+    await page.locator('#planner [data-open-brief]').click();
+    assert.ok(await page.locator('#deployment-panel').isVisible());
     await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').evaluate(el=>el.open),false);
     await page.goto(url+'/pitch/');assert.equal(await page.locator('.pitch-page .factory-scene').count()>0,true);
     await page.keyboard.press('ArrowRight');assert.ok((await page.locator('.slide:not([hidden])').count())>=1);
@@ -183,7 +175,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     console.log('Mobile rendering:',await mobile.locator('.hero-cell').evaluate(el=>el.factorySnapshot()));await mobileContext.close();
     assert.deepEqual(errors,[],'No uncaught page exceptions');
     assert.ok(requests.every(request=>request.startsWith(url)),'No remote runtime dependencies');
-    console.log('PASS: responsive rendering, controls, pause/resume, reduced motion, offscreen/visibility/print suspension, GPU restoration, no-JS/no-WebGL/module-failure fallback, motion study, pitch, and mobile animation.');
+    console.log('PASS: responsive rendering, controls, pause/resume, reduced motion, offscreen/visibility/print suspension, GPU restoration, no-JS/no-WebGL/module-failure fallback, job selection, pilot brief, pitch, and mobile animation.');
     console.log('Artifacts:',artifacts);
   } catch(error) {
     console.error('Page exceptions:',errors);

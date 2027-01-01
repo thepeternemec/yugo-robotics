@@ -33,7 +33,7 @@ const server = http.createServer((request, response) => {
     assert.match(await main.locator('.stack-lead').innerText(), /changeover costs/i);
     assert.match(await main.locator('.partner-options').innerText(), /last good part.*first good part/i);
     assert.match(await main.locator('.tech-final').innerText(), /setup fee.*subscription/i);
-    assert.equal(await main.locator('img, picture, :is(svg, canvas):not(#skill-grid *), video, iframe, object, model-viewer').count(), 0, 'Partners uses CSS artwork outside the changeover demo');
+    assert.equal(await main.locator('img, picture, svg, canvas, video, iframe, object, model-viewer').count(), 0, 'Partners uses CSS artwork');
     assert.ok(await main.evaluate(el => [el, ...el.querySelectorAll('*')].every(node =>
       !getComputedStyle(node).backgroundImage.includes('url('))), 'Keep background artwork on pseudo-elements');
     assert.ok(await main.evaluate(el => {
@@ -43,17 +43,9 @@ const server = http.createServer((request, response) => {
       return background && background.match(/\d+/g).slice(0, 3).every(value => Number(value) < 90);
     }), 'Partners has a dark background');
 
-    assert.equal(await main.locator('#skill-grid + #planner').count(), 1);
-    const demo = main.locator('#skill-grid');
-    assert.ok(await demo.locator('[data-part-view] canvas').isVisible());
-    assert.equal(await demo.locator('canvas[data-grid]:visible, canvas[data-reference]:visible').count(), 2);
-    await demo.locator('button[data-rule="batch"]').click();
-    assert.equal(await demo.locator('code [data-expression]').textContent(), 'batch.number % 4 == 0');
-    assert.equal(await demo.locator('[data-inspected]').textContent(), '84');
-
-    const example = main.locator('#planner');
-    assert.match(await example.innerText(), /130 hours a year/);
-    assert.equal(await example.locator('input,button,select,a').count(), 0);
+    await main.locator('.stack-actions a[href="#partnerships"]').click();
+    assert.equal(new URL(page.url()).hash, '#partnerships');
+    assert.ok(await main.locator('#partnerships.partner-options').isVisible());
 
     for (const [role, prompt] of [['manufacturer', /products share a line/i], ['integrator', /robot brands/i]]) {
       const choice = main.getByRole('button', {name:new RegExp('^' + role + 's$', 'i')});
@@ -88,7 +80,8 @@ const server = http.createServer((request, response) => {
     };
     assert.equal(await trace(), 'trace-flow');
     assert.equal(await final.evaluate(el => getComputedStyle(el, '::before').animationIterationCount), 'infinite');
-    await page.locator('#planner').scrollIntoViewIfNeeded();
+    await page.setViewportSize({width:1440, height:640});
+    await page.evaluate(() => window.scrollTo({top:0, behavior:'instant'}));
     await page.locator('#main .tech-final:not(.in-frame)').waitFor({state:'attached'});
     for (const width of [1440,1024,768,390,320]) {
       await page.setViewportSize({width,height:900});
@@ -106,8 +99,8 @@ const server = http.createServer((request, response) => {
     assert.ok(await fallback.locator('main a[href="mailto:contact@yugorobotics.com"]').isVisible());
     assert.equal(await fallback.locator('main [data-partner]:visible').count(), 0);
     assert.equal(await fallback.locator('.partner-options article:visible').count(), 2);
-    assert.equal(await fallback.locator('#planner input:visible').count(), 0);
+    assert.ok(await fallback.locator('.stack-actions a[href="#partnerships"]').isVisible());
     assert.deepEqual(errors, []);
-    console.log('PASS: Partner example, trial switch, draft preservation, trace artwork, responsive layout, reduced motion and no-JS email fallback.');
+    console.log('PASS: Partner navigation, trial switch, draft preservation, trace artwork, responsive layout, reduced motion and no-JS email fallback.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

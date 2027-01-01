@@ -7,10 +7,10 @@ import re
 parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--dialog-only", dest="only", action="store_const", const="dialog", help="Refresh both inquiry forms on all public pages")
-mode.add_argument("--fleet-only", dest="only", action="store_const", const="fleet", help="Refresh only the three rollout simulations")
+mode.add_argument("--fleet-only", dest="only", action="store_const", const="fleet", help="Refresh the Technology and pitch rollout simulations")
 mode.add_argument("--footer-only", dest="only", action="store_const", const="footer", help="Refresh only the footer on all public pages")
 mode.add_argument("--software-only", dest="only", action="store_const", const="software", help="Refresh the shared changeover and software architecture")
-mode.add_argument("--planner-only", dest="only", action="store_const", const="planner", help="Refresh the pilot review and changeover examples")
+mode.add_argument("--planner-only", dest="only", action="store_const", const="planner", help="Refresh the shared on-site pilot review")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 parts = root / "website-source" / "partials"
@@ -21,7 +21,7 @@ components = {
     "fleet": (parts / "fleet-preview.html").read_text().strip(),
     "software-flow": (parts / "software-flow.html").read_text().rstrip(),
     "changeover": (parts / "changeover.html").read_text().rstrip(),
-    "planner": (parts / "changeover-planner.html").read_text().strip(),
+    "planner": (parts / "pilot-review.html").read_text().strip(),
     "case-chart": (parts / "case-chart.html").read_text().strip(),
 }
 primary = ("index.html", "technology.html")
@@ -30,24 +30,14 @@ secondary = ("about.html", "partners.html", "benchmarks.html", "blog.html", "blo
 
 def render_component(html, name, content, route):
     pattern = rf"^( *)<!-- site-{name}:start -->.*?<!-- site-{name}:end -->"
+    if name == "header" and route.startswith("blog/"):
+        content = content.replace('href="/blog"', 'href="/blog" aria-current="true"')
     if name == "dialog":
         partner = route == "partners.html"
         title = "Partner with <em>Yugo.</em>" if partner else "Talk to <em>Yugo.</em>"
         hint = ("Which changeover should we test together? Rough estimates are welcome."
                 if partner else "Ask a question or tell us about your changeover costs and downtime. Estimates are fine.")
         content = content.replace("{{contact_title}}", title).replace("{{contact_hint}}", hint)
-    if name == "planner" and route in (*primary, "pitch/index.html"):
-        content = (parts / "pilot-review.html").read_text().strip()
-    elif name == "planner":
-        intro = {
-            "about.html": "A shorter setup could make a small order worth taking. Here’s what saving 15 minutes on each changeover could mean for one line.",
-            "blog.html": "Small programming changes can keep a line idle between orders. Reusing the parts of a program that still work could give that time back to production.",
-            "blog/adaptive-arms.html": "Each custom batch needs two switches, one to the new tool kit and one back. Five batches a week would mean ten chances to save setup time.",
-            "partners.html": "A pilot would compare the time from the last good part of one order to the first good part of the next. Here’s what a shorter changeover could be worth.",
-            "benchmarks.html": "A benchmark measures a specific task. On the factory floor, the test is whether the next order starts sooner at the same quality. Consider one line.",
-        }[route]
-        label = "02 / Changeover example" if route == "partners.html" else "Changeover example"
-        content = content.replace("{{planner_label}}", label).replace("{{planner_intro}}", intro)
     if name == "changeover":
         sample = '<button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>'
         if route == "technology.html":
@@ -78,7 +68,9 @@ for route in (*primary, *secondary, "pitch/index.html"):
     if route == "pitch/index.html":
         names = ("fleet", "changeover", "software-flow", "planner", "dialog")
     elif route in secondary:
-        names = ("footer", "dialog", "changeover", "planner")
+        names = ("header", "footer", "dialog")
+    elif route == "index.html":
+        names = ("header", "footer", "dialog", "case-chart", "planner")
     else:
         names = tuple(components)
     if args.only == "software":

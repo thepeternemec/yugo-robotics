@@ -14,6 +14,7 @@ const server = http.createServer((request, response) => {
   try { file = path.resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname)); }
   catch { response.writeHead(400).end(); return; }
   if (file !== root && !file.startsWith(root + path.sep)) { response.writeHead(403).end(); return; }
+  if (file === path.join(root, 'technology')) file += '.html';
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (!fs.existsSync(file)) { response.writeHead(404).end(); return; }
   response.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
@@ -191,6 +192,19 @@ async function checkFallback(page, scenario) {
   }
   await checkJobs(page, scenario);
 
+  assert.equal(await page.locator('#skill-grid').count(),0);
+  const demo = page.locator('a[href="/technology#skill-grid"]');
+  await demo.scrollIntoViewIfNeeded();
+  if (checkControls) {
+    assert.ok(await hero.evaluate(el => el.getBoundingClientRect().bottom <= 0), name);
+    // Let the browser deliver the exit observation before comparing frames.
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await checkMotion(pixels, false, name + ' should stop offscreen');
+    await hero.scrollIntoViewIfNeeded();
+    await checkMotion(pixels, true, name + ' should restart on return');
+  }
+  if (!checkControls && reducedMotion !== 'reduce') return;
+  await demo.tap();
   const grid = page.locator('#skill-grid');
   const canvas = grid.locator('canvas[data-grid]');
   await canvas.scrollIntoViewIfNeeded();
@@ -203,7 +217,9 @@ async function checkFallback(page, scenario) {
   }
   if (checkControls) {
     const playGrid = grid.locator('button[data-grid-play]');
-    await checkMotion(canvas, true, name + ' should animate the grid');
+    const arm = grid.locator('[data-part-view] canvas');
+    await arm.scrollIntoViewIfNeeded();
+    await checkMotion(arm, true, name + ' should move the arm with the grid');
     await playGrid.tap();
     await checkMotion(canvas, false, name + ' should pause the grid');
     const hasTwoRoutes = await canvas.evaluate(el => {
@@ -219,11 +235,8 @@ async function checkFallback(page, scenario) {
     });
     assert.ok(hasTwoRoutes, name + ' should distinguish packing and inspection');
     await playGrid.tap();
-    await checkMotion(canvas, true, name + ' should resume the grid');
-    assert.ok(await hero.evaluate(el => el.getBoundingClientRect().bottom <= 0), name);
-    await checkMotion(pixels, false, name + ' should stop offscreen');
-    await hero.scrollIntoViewIfNeeded();
-    await checkMotion(pixels, true, name + ' should restart on return');
+    await arm.scrollIntoViewIfNeeded();
+    await checkMotion(arm, true, name + ' should resume the arm with the grid');
   }
 }
 
