@@ -40,6 +40,7 @@ const server = http.createServer((request, response) => {
       await page.goto(new URL('/blog', url).href);
       for (const route of ['/blog', article]) {
         if (route === article) {
+          assert.match(await page.locator('.stack-lead').innerText(), /changeover costs/i);
           const feature = page.locator('a.journal-feature');
           assert.equal(await feature.getAttribute('href'), article);
           await feature.click();
@@ -70,6 +71,8 @@ const server = http.createServer((request, response) => {
       }
     }
     const prose = page.locator('article .journal-prose');
+    assert.match(await prose.innerText(), /two changeovers/i);
+    assert.ok(await prose.locator('a[href="/benchmarks#changeover-costs"]').isVisible());
     assert.ok(await prose.isVisible());
     for (const source of ['arxiv.org/html/2611.09892v1', 'code-as-policies.github.io', 'artificialanalysis.ai']) {
       assert.ok(await prose.locator('p a[href^="https://' + source + '"]').first().isVisible(), 'Missing inline reference to ' + source);

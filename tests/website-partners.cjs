@@ -30,6 +30,9 @@ const server = http.createServer((request, response) => {
     await page.evaluate(() => document.fonts.ready);
     const main = page.locator('main');
     assert.match(await main.locator('h1').innerText(), /partner/i);
+    assert.match(await main.locator('.stack-lead').innerText(), /changeover costs/i);
+    assert.match(await main.locator('.partner-options').innerText(), /last good part.*first good part/i);
+    assert.match(await main.locator('.tech-final').innerText(), /setup fee.*subscription/i);
     assert.equal(await main.locator('img, picture, svg, canvas, video, iframe, object, model-viewer').count(), 0, 'Partners uses CSS artwork');
     assert.ok(await main.evaluate(el => [el, ...el.querySelectorAll('*')].every(node =>
       !getComputedStyle(node).backgroundImage.includes('url('))), 'Keep background artwork on pseudo-elements');

@@ -65,6 +65,8 @@ async function checkFounders(page) {
     assert.ok(await mission.locator('a[href="https://github.com/rokbenko/caap"]').isVisible());
     assert.match(await mission.innerText(), /Rok Benko[’']s CaaP/);
     assert.match(await mission.innerText(), /customer interviews/i);
+    assert.match(await page.locator('.stack-lead').innerText(), /changeover costs/i);
+    assert.match(await mission.innerText(), /small order/i);
     await checkFounders(page);
     const signal = page.locator('#main .studio-signal');
     assert.ok(await signal.isVisible());

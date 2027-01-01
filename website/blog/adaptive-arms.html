@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#030405" />
     <title>The Hammer Test for Robot AI | Yugo Robotics</title>
-    <meta name="description" content="What Apple’s robot trials tell us about vision-language-action models, Python policies and the time it takes to change a factory job." />
+    <meta name="description" content="What does a change to a packing list cost? From Apple’s hammer test to a proposed factory trial of Yugo, learn how to measure robot changeover costs." />
     <link rel="canonical" href="https://yugorobotics.com/blog/adaptive-arms" />
     <meta property="og:url" content="https://yugorobotics.com/blog/adaptive-arms" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Yugo Robotics" />
     <meta property="og:title" content="The Hammer Test for Robot AI | Yugo Robotics" />
-    <meta property="og:description" content="What Apple’s robot trials tell us about vision-language-action models, Python policies and the time it takes to change a factory job." />
+    <meta property="og:description" content="What does a change to a packing list cost? From Apple’s hammer test to a proposed factory trial of Yugo, learn how to measure robot changeover costs." />
     <meta property="og:image" content="https://yugorobotics.com/assets/yugo-editorial.jpg" />
     <meta property="og:image:alt" content="Yugo Robotics in blue pixels over a wave of light" />
     <meta property="og:image:width" content="1200" />
@@ -44,7 +44,7 @@
           "@id": "https://yugorobotics.com/blog/adaptive-arms#webpage",
           "url": "https://yugorobotics.com/blog/adaptive-arms",
           "name": "The Hammer Test for Robot AI | Yugo Robotics",
-          "description": "What Apple’s robot trials tell us about vision-language-action models, Python policies and the time it takes to change a factory job.",
+          "description": "What does a change to a packing list cost? From Apple’s hammer test to a proposed factory trial of Yugo, learn how to measure robot changeover costs.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://yugorobotics.com/#website"
@@ -59,7 +59,7 @@
           "url": "https://yugorobotics.com/blog/adaptive-arms",
           "headline": "The hammer test",
           "image": "https://yugorobotics.com/assets/yugo-editorial.jpg",
-          "description": "What Apple’s robot trials tell us about vision-language-action models, Python policies and the time it takes to change a factory job.",
+          "description": "What does a change to a packing list cost? From Apple’s hammer test to a proposed factory trial of Yugo, learn how to measure robot changeover costs.",
           "datePublished": "2026-12-15",
           "citation": [
             "https://arxiv.org/abs/2611.09892",
@@ -171,7 +171,7 @@
           <div class="studio-signal" aria-hidden="true"></div>
           <a class="t-link" href="/blog"><span aria-hidden="true">←</span> All articles</a>
           <h1><span>The hammer</span> <em>test.</em></h1>
-          <p class="stack-lead">A robot that can pick up every tool on a bench still has to know which one to leave behind. How often should it have to make that decision?</p>
+          <p class="stack-lead">A customer wants a small batch of your standard tool kit, minus the hammer. Before you quote the job, how much time will your team need to reprogram the robot?</p>
           <div class="journal-meta"><span>By Yugo Robotics</span><time datetime="2026-12-15">15 December 2026</time><span>4 min read</span></div>
         </header>
         <div class="journal-prose">
@@ -219,25 +219,26 @@
 
           <section id="clock">
             <h2>Five minutes of thinking</h2>
-            <p>Of the 403 seconds AMP1 averaged on the hammer task, Apple attributed 102 to execution and <strong>301 to reasoning</strong>. That split is the most interesting result for Yugo.</p>
-            <p>Some decisions really do need a fresh look. A wrench may have slipped under another tool. But the rule that the hammer stays behind might hold for the next thousand trays. Why spend time deciding it again?</p>
+            <p>Of the 403 seconds AMP1 averaged on the hammer task, Apple attributed 102 to execution and <strong>301 to reasoning</strong>. Those are seconds spent on a single run. They tell us little about the cost of switching orders.</p>
+            <p>A wrench may slip under another tool, so the robot still needs to check each tray. The packing list, though, might stay the same for the whole order. An engineer could review that rule once and save it with the program.</p>
             <p>A newer benchmark raises the same question. The <a href="https://www.withplayground.ai/leaderboard/benchmarks/aa-robotics">AA-Robotics results</a> list GPT-6.3 Astra at 96 out of 100. <a href="https://artificialanalysis.ai/articles/aa-robotics">Artificial Analysis awards partial credit</a> across eight tasks. The score measures task performance. To estimate trays per hour, we’d also need timings and failure rates on the line.</p>
           </section>
 
           <section id="fleet">
-            <h2>The test we’d run on a factory floor</h2>
-            <p>Imagine a supplier makes two versions of a valve. One needs a seal at this station. The other goes straight to inspection. On Friday, the customer adds a third version.</p>
-            <p>We’re building Yugo so an engineer can describe that change in plain language, review the Python Yugo writes and test it on site. The approved program runs locally. It checks each part against the order and can reuse the existing handling skill. An unknown part should trigger a review.</p>
-            <p>We’d put all three versions on the line, along with one the program has never seen. We’d time the changeover, count correctly routed parts and record every intervention. Then we’d run the original order again.</p>
-            <p>That last run tells us something a new-task demo can’t. <strong>Did teaching the robot Friday’s job break the one it already knew on Thursday?</strong></p>
+            <h2>Would you take the order?</h2>
+            <p>Back to the tool kits. Your customer wants a short run without the hammer. The next order needs it back. That small batch has to cover the cost of <strong>two changeovers</strong>.</p>
+            <p>Here’s how we’d test Yugo. An engineer describes the exception in plain language. Yugo drafts a separate Python program that changes the packing list and reuses the robot’s existing grips and moves. The team reviews, tests and runs it entirely on premises, then restores the standard program.</p>
+            <p>We’d repeat both switches using the factory’s usual process. For each switch, we’d record engineering hours and measure downtime from the last correct kit of one order to the first correct kit of the next. We’d also count missing tools and rework across both runs. A faster restart means little if more kits come back.</p>
+            <p>With quality held steady, what is the recovered time worth? An hour freed on a fully booked line might let you ship another order. On a line that would sit idle anyway, the benefit may come entirely from engineering time.</p>
+            <p>Use your actual mix of orders to <a href="/benchmarks#changeover-costs">estimate annual savings</a>. Count each cost once, then compare the first year’s savings with Yugo’s proposed setup fee and a year of subscriptions for the robots involved. That’s the test we’d use before buying.</p>
           </section>
         </div>
       </article>
 
       <section class="tech-final" aria-labelledby="next-title">
         <div class="t-frame" data-reveal>
-          <h2 id="next-title">What changes <em>between batches?</em></h2>
-          <p>Tell us which steps stay the same and which ones your team has to teach again.</p>
+          <h2 id="next-title">What does your <em>changeover cost?</em></h2>
+          <p>Bring two orders that run on the same robot. We’ll help you compare the programming work and downtime each switch requires.</p>
           <div class="hero-actions">
             <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
             <a class="button" href="/benchmarks">Explore benchmarks <span aria-hidden="true">↗</span></a>
