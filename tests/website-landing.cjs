@@ -381,6 +381,7 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.equal(await page.locator('.light-sections > #skill-grid:first-child + #cell + #platform').count(), 1);
     assert.equal(await page.locator('#platform ~ #performance + #business-case + #questions').count(), 1);
     assert.equal(await page.locator('#business-case #planner').count(), 1);
+    assert.equal(await page.locator('#business-case .pilot-review ol > li:visible').count(), 3);
     assert.ok(await page.locator('.rail-links a[href="#business-case"]').isVisible());
     assert.ok(await page.locator('.rail-links a[href="#cell"]').isVisible());
     assert.match(await page.locator('#business-case').innerText(),/engineering time[\s\S]*downtime[\s\S]*quality[\s\S]*subscription/i);
@@ -520,7 +521,7 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
         items.map(tab => ({top: tab.offsetTop, fits: tab.scrollWidth <= tab.clientWidth && tab.clientHeight >= 44}))
       );
       assert.ok(tabs.every(tab => tab.top === tabs[0].top && tab.fits), `Single row of legible tabs at ${width}px`);
-      for (const selector of ['.hero-stage .hero-primary','.hero-stage .hero-outline','.hero-cell .scene-play']) {
+      for (const selector of ['.hero-stage .hero-primary','.hero-stage .hero-outline','.hero-cell .scene-play','#planner button[data-open-brief]']) {
         const box = await page.locator(selector).boundingBox();
         assert.ok(box.width >= 44 && box.height >= 40, `${selector} target at ${width}px was ${box.width} × ${box.height}`);
       }

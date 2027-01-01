@@ -28,21 +28,32 @@ async function checkPlanner(page, route, base) {
   const example = page.locator('#planner');
   await example.waitFor();
   await page.evaluate(() => document.fonts.ready);
-  assert.equal(await example.locator('a,button,input,select,textarea,[tabindex]').count(), 0, route);
-  assert.match(await example.innerText(), /130 hours a year/);
-  assert.equal(await example.locator('.time-digits').getAttribute('aria-label'), '2 hours and 30 minutes');
-  assert.deepEqual(await example.locator('.time-digits span').allTextContents(), ['02', '30'], 'Reduced motion shows the final time');
-  assert.match(await example.locator('.annual-value').innerText(), /130 hours × hourly cost/i);
-  if (route === '/pitch') {
-    assert.ok(await example.evaluate(el => el.scrollHeight <= el.clientHeight + 4), 'Laptop slide fit');
+  if (route === '/') {
+    assert.equal(await page.locator('.time-screen, .time-digits').count(), 0);
+    assert.doesNotMatch(await page.locator('main').innerText(), /130\s+hours/i);
+  } else {
+    assert.equal(await example.locator('a,button,input,select,textarea,[tabindex]').count(), 0, route);
+    assert.match(await example.innerText(), /130 hours a year/);
+    assert.equal(await example.locator('.time-digits').getAttribute('aria-label'), '2 hours and 30 minutes');
+    assert.deepEqual(await example.locator('.time-digits span').allTextContents(), ['02', '30'], 'Reduced motion shows the final time');
+    assert.match(await example.locator('.annual-value').innerText(), /130 hours × hourly cost/i);
+    if (route === '/pitch') {
+      assert.ok(await example.evaluate(el => el.scrollHeight <= el.clientHeight + 4), 'Laptop slide fit');
+    }
   }
   for (const width of [1280, 320]) {
     if (width === 320) await page.setViewportSize({width, height:640});
     assert.ok(await example.evaluate(el => document.documentElement.scrollWidth <= innerWidth &&
       el.scrollWidth <= el.clientWidth + 1), route + ' at ' + width);
   }
-  await page.locator(route === '/pitch' ? '.pitch-contact' : '.site-footer [data-open-contact]').click();
   const dialog = page.locator('#brief-dialog');
+  if (route === '/') {
+    await example.locator('button[data-open-brief]').click();
+    assert.ok(await dialog.locator('#deployment-panel').isVisible());
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'hidden'});
+  }
+  await page.locator(route === '/pitch' ? '.pitch-contact' : '.site-footer [data-open-contact]').click();
   for (const id of ['contact', 'brief']) {
     if (id === 'brief') await dialog.locator('#deployment-tab').click();
     const form = dialog.locator('#' + id + '-form');
@@ -140,6 +151,6 @@ async function checkSession(page, base) {
     }
     await checkSession(page, base);
     await checkClockMotion(page, base);
-    console.log('PASS: Read-only examples, mobile clock and bars, reduced motion, form estimates, session reuse and manual edits.');
+    console.log('PASS: Homepage pilot review, read-only examples, mobile clock and bars, reduced motion, form estimates, session reuse and manual edits.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => server.close());

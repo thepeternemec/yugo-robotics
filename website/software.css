@@ -332,3 +332,64 @@
   .case-runs { gap: 10px; padding-block: 18px; }
   .case-key { font-size: clamp(11px,3.38vw,14px); }
 }
+
+/* The pilot review keeps the original homepage #planner deep link. */
+#business-case .pilot-review {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 3vw, 40px);
+  border-top: 1px solid var(--rule);
+  padding-top: clamp(32px, 4vw, 56px);
+}
+#review-title {
+  font-size: clamp(34px, 3.5vw, 50px);
+  line-height: 1.08;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+#review-title em { color: #90b0ff; font-style: normal; }
+.pilot-review ol {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(24px, 4vw, 62px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: stage;
+}
+.pilot-review li { counter-increment: stage; }
+.pilot-review li::before {
+  content: counter(stage, decimal-leading-zero);
+  display: block;
+  margin-bottom: 16px;
+  color: #93b3ff;
+  font: 13px/1.3 var(--mono);
+  background: linear-gradient(var(--rule),var(--rule)) 100% 50% / calc(100% - 32px) 1px no-repeat;
+}
+.pilot-review h3 { font-size: clamp(21px,1.9vw,27px); letter-spacing: -.032em; line-height: 1.2; }
+#business-case .pilot-review p { margin-top: 10px; font-size: clamp(16px,1.15vw,17px); }
+#planner.pilot-review .button {
+  grid-area: 1 / 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  min-height: 44px;
+  border: 1px solid #444a54;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font: 470 15px/1.3 var(--sans);
+  letter-spacing: -.018em;
+}
+#planner.pilot-review .button:hover { background: #17191f; border-color: #ffffff75; }
+@media (max-width: 820px) {
+  #business-case .pilot-review, .pilot-review ol { grid-template-columns: minmax(0,1fr); }
+  #planner.pilot-review .button { grid-area: auto; }
+  .pilot-review li::before { margin-bottom: 10px; }
+  #business-case .pilot-review p { margin-top: 6px; }
+}

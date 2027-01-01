@@ -127,7 +127,7 @@
     <script defer src="/duet-editor.js?v=1"></script>
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <link rel="stylesheet" href="/halftone.css?v=flow-1" />
-    <link rel="stylesheet" href="/software.css?v=business-2" />
+    <link rel="stylesheet" href="/software.css?v=pilot-1" />
     <link rel="stylesheet" href="/planner.css?v=4" />
     <link rel="stylesheet" href="/changeover.css?v=2" />
     <script defer src="/planner.js?v=4"></script>
@@ -917,37 +917,24 @@ if not arms.in_sync():
             <div class="case-key" aria-hidden="true"><span>Programming &amp; tests</span><span>Production</span></div>
           </figure>
           <!-- site-case-chart:end -->
-          <div id="planner" class="planner" role="region" aria-labelledby="planner-title">
-            <!-- site-planner:start -->
-            <div data-reveal>
-              <span class="section-index">Changeover example</span>
-              <h2 id="planner-title">15 minutes saved.<br><em>130 hours a year.</em></h2>
-              <p>Suppose reusing a program cuts each setup from 45 minutes to 30. At ten changeovers a week, that would free up two and a half hours of production.</p>
-              <dl class="changeover-facts">
-                <div><dt>Downtime per changeover</dt><dd>45 min → 30 min</dd></div>
-                <div><dt>Changeovers per week</dt><dd>10</dd></div>
-                <div><dt>Operating weeks per year</dt><dd>52</dd></div>
-              </dl>
-            </div>
-            <div class="planner-display" data-reveal>
-              <div class="time-screen">
-                <div class="time-label">Potential time saved per week</div>
-                <div class="time-digits" role="img" aria-label="2 hours and 30 minutes">
-                  <span>02</span><i>:</i><span>30</span>
-                  <small>Hours</small><small>Minutes</small>
-                </div>
-                <div class="time-bars">
-                  <div>Current weekly downtime <span>7 h 30 min</span></div>
-                  <div>Target weekly downtime <span>5 h 00 min</span></div>
-                </div>
-                <div class="annual-value">
-                  <span>Estimated annual savings before fees</span>
-                  <strong>130 hours × hourly cost of downtime</strong>
-                </div>
-              </div>
-            </div>
-            <!-- site-planner:end -->
-          </div>
+          <section id="planner" class="pilot-review" aria-labelledby="review-title" data-reveal>
+            <h2 id="review-title">Evaluate Yugo <em>on your line.</em></h2>
+            <ol>
+              <li>
+                <h3>Establish a baseline</h3>
+                <p>Choose a recurring changeover. Record engineering hours, line downtime and the share of parts that pass inspection without rework.</p>
+              </li>
+              <li>
+                <h3>Run an on-site pilot</h3>
+                <p>Your engineers review the revised program and test it on the same robot, with the same parts and quality checks.</p>
+              </li>
+              <li>
+                <h3>Review the business case</h3>
+                <p>Use the pilot results and each cell’s changeover schedule to decide where a wider rollout would pay off.</p>
+              </li>
+            </ol>
+            <button type="button" class="button" data-open-brief>Discuss a pilot <span aria-hidden="true">↗</span></button>
+          </section>
         </section>
 
         <section id="questions" aria-labelledby="faq-title">
