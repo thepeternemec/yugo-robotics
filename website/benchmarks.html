@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#030405" />
-    <title>Robot Skill Benchmarks and On-Premises Testing | Yugo Robotics</title>
-    <meta name="description" content="Explore five AMP1 benchmarks and how Yugo proposes to test faster task setup and skill reuse on existing robots, entirely on premises." />
+    <title>Changeover Costs and Robot Skill Benchmarks | Yugo Robotics</title>
+    <meta name="description" content="Explore five AMP1 benchmarks and how to test whether Yugo can reduce robot changeover costs, engineering time and downtime on your line." />
     <link rel="canonical" href="https://yugorobotics.com/benchmarks" />
     <meta property="og:url" content="https://yugorobotics.com/benchmarks" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Yugo Robotics" />
-    <meta property="og:title" content="Robot Skill Benchmarks and On-Premises Testing | Yugo Robotics" />
-    <meta property="og:description" content="Explore five AMP1 benchmarks and how Yugo proposes to test faster task setup and skill reuse on existing robots, entirely on premises." />
+    <meta property="og:title" content="Changeover Costs and Robot Skill Benchmarks | Yugo Robotics" />
+    <meta property="og:description" content="Explore five AMP1 benchmarks and how to test whether Yugo can reduce robot changeover costs, engineering time and downtime on your line." />
     <meta property="og:image" content="https://yugorobotics.com/assets/yugo-editorial.jpg" />
     <meta property="og:image:alt" content="Yugo Robotics in blue pixels over a wave of light" />
     <meta property="og:image:width" content="1200" />
@@ -43,8 +43,8 @@
           "@type": "WebPage",
           "@id": "https://yugorobotics.com/benchmarks#webpage",
           "url": "https://yugorobotics.com/benchmarks",
-          "name": "Robot Skill Benchmarks and On-Premises Testing | Yugo Robotics",
-          "description": "Explore five AMP1 benchmarks and how Yugo proposes to test faster task setup and skill reuse on existing robots, entirely on premises.",
+          "name": "Changeover Costs and Robot Skill Benchmarks | Yugo Robotics",
+          "description": "Explore five AMP1 benchmarks and how to test whether Yugo can reduce robot changeover costs, engineering time and downtime on your line.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://yugorobotics.com/#website"
@@ -63,7 +63,7 @@
     <link rel="stylesheet" href="/light.css?v=forms-1" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
-    <link rel="stylesheet" href="/benchmarks.css?v=signal-1" />
+    <link rel="stylesheet" href="/benchmarks.css?v=changeover-1" />
     <script src="/benchmarks.js?v=lab-1" defer></script>
     <noscript
       ><style>
@@ -146,9 +146,9 @@
       <header class="editorial-intro t-frame">
         <div>
           <p class="t-label">Benchmarks</p>
-          <h1 id="bench-title">What makes a<br><em>skill reusable?</em></h1>
-          <p class="stack-lead">Yugo adapts Python skills to teach existing robots new tasks across brands. Approved programs run <strong>entirely on premises.</strong></p>
-          <p class="bench-method">Apple’s AMP1 research measures task success across five benchmarks. We pair each result with a proposed Yugo test on your hardware.</p>
+          <h1 id="bench-title">What slows a<br><em>changeover?</em></h1>
+          <p class="stack-lead">On small orders, setup costs can erase your margin. Yugo helps engineers reuse programs on existing robots across brands, <strong>entirely on premises.</strong></p>
+          <p class="bench-method">Apple’s AMP1 benchmarks measure task success. We propose five tests to see whether Yugo can <a href="#changeover-costs">cut changeover costs on your line</a>.</p>
           <div class="stack-actions">
             <a class="button hero-primary" href="#RoboLab-120">Compare results <span aria-hidden="true">↓</span></a>
             <a class="t-link" href="https://apple-aiml-research.github.io/ml-amp/#benchmarks">Apple research <span aria-hidden="true">↗</span></a>
@@ -174,18 +174,20 @@
                 <span>RoboDojo</span><strong>84.1%</strong><i aria-hidden="true"></i>
               </a>
           </nav>
-          <p id="benchmark-source">AMP1 with Gemini 4 Argon and default instructions. RoboDojo uses AMP1+.</p>
+          <p id="benchmark-source">AMP1 with Gemini 4 Argon. RoboLab-120 shows default instructions. RoboDojo shows AMP1+ after practice.</p>
         </div>
       </header>
       <section id="RoboLab-120" class="b-study t-block" aria-labelledby="RoboLab-120-title">
         <div class="t-frame t-split">
           <div class="b-copy">
-            <p class="t-label">01 / Following instructions</p>
+            <p class="t-label">01 / Operator instructions</p>
             <h2 id="RoboLab-120-title">RoboLab-120</h2>
-            <p>Can operators describe a task in their own words? Apple tested 120 tasks over 1,200 trials per instruction style. With Gemini 4 Argon, AMP1 succeeded in 84% of trials with vague instructions and 87.1% with specific ones.</p><small>* Astranomy ran separately with five attempts per task. Missing results are omitted.</small>
+            <p>Apple tested 120 tasks with 1,200 trials per instruction style. AMP1 with Gemini 4 Argon succeeded in 84% of trials with vague instructions and 87.1% with specific ones.</p><small>* Astranomy ran separately with five attempts per task. Missing results are omitted.</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
-              <strong>Teach a change in plain language</strong><p>Ask several operators to describe a wider turn with the same start and end points. Count how often Yugo proposes the intended path without a second instruction.</p><small>Measure · First drafts that match the request</small>
+              <strong>How much time goes into revisions?</strong>
+              <p>A new order calls for inspecting every fifth part. Have operators describe the change in their own words. Track how long an engineer spends correcting the program before approval.</p>
+              <small>Measure · Engineering minutes per rule change</small>
             </div>
           </div>
           <figure>
@@ -232,12 +234,14 @@
       <section id="LIBERO-PRO" class="b-study t-block" aria-labelledby="LIBERO-PRO-title">
         <div class="t-frame t-split">
           <div class="b-copy">
-            <p class="t-label">02 / Adapting to new tasks</p>
+            <p class="t-label">02 / New part layouts</p>
             <h2 id="LIBERO-PRO-title">LIBERO-PRO</h2>
-            <p>How much practice does a new task need? AMP1 with Gemini 4 Argon succeeded in 95.2% of 3,000 trials without practicing on these tasks. HarnessPAI reached 96.5% after adapting its code on evaluation examples.</p><small>CaP-Gym · 50 trials per task</small>
+            <p>LIBERO-PRO changes object positions and instructions. AMP1 with Gemini 4 Argon succeeded in 95.2% of 3,000 trials without prior practice on those tasks. HarnessPAI reached 96.5% after adapting its code on evaluation examples.</p><small>CaP-Gym · 50 trials per task</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
-              <strong>Time the first approved run</strong><p>Give the same arm a new route. Compare adapting a saved skill in Yugo with programming the route using the plant’s current tools. Keep the approval criteria identical.</p><small>Measure · Minutes from instruction to approval</small>
+              <strong>Can the line restart sooner?</strong>
+              <p>A supplier changes the tray layout. Compare adapting a saved pick sequence in Yugo with the plant’s usual method. Use the same robot, tray and quality checks.</p>
+              <small>Measure · Minutes until the first good part of the next order</small>
             </div>
           </div>
           <figure>
@@ -266,12 +270,14 @@
       <section id="robosuite" class="b-study t-block" aria-labelledby="robosuite-title">
         <div class="t-frame t-split">
           <div class="b-copy">
-            <p class="t-label">03 / Coordinating two arms</p>
+            <p class="t-label">03 / Two-arm coordination</p>
             <h2 id="robosuite-title">robosuite</h2>
-            <p>AMP1 with Gemini 4 Argon completed all 700 trials across seven tasks. Two tasks required both arms to work together. On a factory floor, the challenge is keeping two controllers in sync.</p><small>CaP-Gym · 100 trials per task</small>
+            <p>AMP1 with Gemini 4 Argon completed all 700 trials across seven tasks. Two tasks required both arms to work together.</p><small>CaP-Gym · 100 trials per task</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
-              <strong>Mirror a motion on a second arm</strong><p>Ask Yugo to mirror a saved path on the other arm. Run both arms offline and compare the timestamps in their local controller logs at matching points along the paths.</p><small>Measure · Timing difference in milliseconds</small>
+              <strong>How many trial runs does a handoff take?</strong>
+              <p>A wider part moves the handoff point between two arms. Reuse the saved timing in Yugo and count the trial cycles needed to meet the plant’s timing and quality limits.</p>
+              <small>Measure · Trial cycles before approval</small>
             </div>
           </div>
           <figure>
@@ -296,12 +302,14 @@
       <section id="BEHAVIOR-1K" class="b-study t-block" aria-labelledby="BEHAVIOR-1K-title">
         <div class="t-frame t-split">
           <div class="b-copy">
-            <p class="t-label">04 / Positioning and handling</p>
+            <p class="t-label">04 / Changes in reach and position</p>
             <h2 id="BEHAVIOR-1K-title">BEHAVIOR-1K</h2>
             <p>A mobile robot had to move into position and handle objects. Both AMP1 models succeeded in 48 of 50 trials. ASPIRE refined its programs over repeated attempts.</p><small>CaP-Gym · Two tasks with 25 trials each</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
-              <strong>Reuse a skill across brands</strong><p>A different workstation changes the arm’s reach and starting position. Adapt the same path for a second robot brand and compare the setup effort with programming it from scratch.</p><small>Measure · Engineering hours per workstation</small>
+              <strong>What can a second line reuse?</strong>
+              <p>Move the job to a compatible arm with a different reach. Compare a saved skill with a fresh program, including the time to check the tool, clearances and grip on each setup.</p>
+              <small>Measure · Engineering hours to qualify the second line</small>
             </div>
           </div>
           <figure>
@@ -330,10 +338,12 @@
           <div class="b-copy">
             <p class="t-label">05 / Learning from practice</p>
             <h2 id="RoboDojo-title">RoboDojo</h2>
-            <p>AMP1+ reached 84.1% after practice, 15.2 percentage points ahead of Q0-Preview. For a factory team, the next question is whether a fix holds up on a new run.</p><small>AMP1+ · After practice</small>
+            <p>Practice raised AMP1+ task success from 26.4% to 84.1% on RoboDojo. That puts it 15.2 percentage points ahead of Q0-Preview.</p><small>AMP1+ · After practice</small>
             <div class="b-context">
               <span>Proposed Yugo test</span>
-              <strong>Test a fix before deployment</strong><p>Replay a timing fault in a local simulation. Test the revised Python skill against delays it hasn’t seen before. The robot keeps its current program until your team approves the change.</p><small>Measure · Test runs that pause both arms together</small>
+              <strong>Will a fix prevent repeat stops?</strong>
+              <p>Late parts keep stopping the line after a changeover. Test the fix against new delays in simulation. After approval, compare repeat stops over equal production runs.</p>
+              <small>Measure · Downtime from recurring faults per shift</small>
             </div>
           </div>
           <figure>
@@ -357,10 +367,34 @@
           </figure>
         </div>
       </section>
+      <section id="changeover-costs" class="t-block" aria-labelledby="changeover-title">
+        <div class="t-frame t-split" data-reveal>
+          <div>
+            <p class="t-label">Factory evaluation</p>
+            <h2 id="changeover-title">What to measure <em>on your line.</em></h2>
+            <p>Pick a changeover you repeat often. Run it with your current process and with Yugo, using the same robot, parts and acceptance criteria.</p>
+            <a class="t-link" href="/technology#skill-grid">Try a changeover <span aria-hidden="true">↗</span></a>
+          </div>
+          <dl class="b-measures">
+            <div>
+              <dt>Engineering time</dt>
+              <dd>Count the hours spent programming, testing and approving the new job.</dd>
+            </div>
+            <div>
+              <dt>Line downtime</dt>
+              <dd>Time the gap between the last good part of one order and the first good part of the next. Count overlapping costs only once.</dd>
+            </div>
+            <div>
+              <dt>First-pass quality</dt>
+              <dd>Check that the share of parts passing inspection without rework holds steady or improves.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
       <aside class="cx-final tech-final">
         <div class="cx-final-inner">
-          <h2>How fast could you <em>switch tasks?</em></h2>
-          <p>Choose a new task for a robot you already own. We’ll compare time to the first approved run with your current process and check that the program runs offline.</p>
+          <h2>Would Yugo <em>pay for itself?</em></h2>
+          <p>Multiply the savings per changeover by the number of changes you make each year. Does that cover the proposed setup fee and subscription for each robot?</p>
           <div class="hero-actions">
             <button type="button" class="button" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
             <a class="button" href="/technology">Explore technology</a>

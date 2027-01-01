@@ -245,3 +245,32 @@
   .style-picker button { padding-inline: 7px; }
   .b-key small { margin-left: 0; }
 }
+
+/* Connect the research to measurements on a production line. */
+#main .bench-method a, #main #changeover-costs .t-link { color: #9ebbff; text-underline-offset: .18em; }
+#main .bench-method a:hover, #main #changeover-costs .t-link:hover { text-decoration: underline; }
+#main #changeover-costs { border-top: 1px solid var(--line); }
+#main #changeover-title em { color: #90b0ff; }
+.b-measures { margin: 0; }
+.b-measures > div { border-top: 1px solid var(--line); padding-block: 20px; }
+.b-measures > div:last-child { padding-bottom: 0; }
+.b-measures dt {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font: 470 clamp(20px,1.66vw,25px)/1.25 var(--sans);
+  letter-spacing: -.03em;
+}
+.b-measures dt::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: radial-gradient(circle,#8caeff 52%,transparent 56%) 0 0 / 5px 5px;
+}
+.b-measures dd {
+  margin: 8px 0 0 27px;
+  color: var(--text);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  text-wrap: pretty;
+}

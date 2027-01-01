@@ -44,6 +44,13 @@ const server = http.createServer((request, response) => {
     assert.match(method, /\bApple\b/);
     assert.match(method, /task success/i);
     assert.equal(await page.locator('.b-study .b-context').count(), 5);
+    assert.deepEqual(await page.locator('.b-context > span').allTextContents(), Array(5).fill('Proposed Yugo test'));
+    assert.match(await page.locator('#bench-title').innerText(), /changeover/i);
+    assert.deepEqual(await page.locator('#changeover-costs dt').allTextContents(),
+      ['Engineering time', 'Line downtime', 'First-pass quality']);
+    assert.equal(await page.locator('.bench-method a').getAttribute('href'), '#changeover-costs');
+    assert.equal(await page.locator('#changeover-costs .t-link').getAttribute('href'), '/technology#skill-grid');
+    assert.match(await page.locator('.tech-final').innerText(), /setup fee and subscription/i);
     assert.doesNotMatch(await page.locator('main').textContent(), /assembly|scanner|housing|insert|seated/i);
     const scores = {
       'RoboLab-120': [85.6,82.8,74.8,57.1,51,49.2,40.2,28],
