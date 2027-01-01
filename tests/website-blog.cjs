@@ -60,17 +60,29 @@ const server = http.createServer((request, response) => {
         await final.scrollIntoViewIfNeeded();
         const trace = await page.locator('#main .tech-final.in-frame').evaluate(el => getComputedStyle(el, '::before').animationName);
         assert.equal(trace, width === 320 ? 'none' : 'trace-flow');
-        if (route === '/blog') {
-          assert.equal(await page.locator('#skill-grid + #planner').count(), 1);
-          await final.locator('a[href="#skill-grid"]').click();
-          await page.waitForURL(new URL('/blog#skill-grid', url).href);
-          await page.locator('#skill-grid [data-part-view] canvas').scrollIntoViewIfNeeded();
-          await page.waitForFunction(() => {
-            const canvas = document.querySelector('#skill-grid [data-part-view] canvas');
-            return canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some(value => value > 0);
-          });
-        } else {
-          assert.equal(await page.locator('#skill-grid').count(), 0);
+        assert.equal(await page.locator('#skill-grid + #planner').count(), 1);
+        const linkScope = route === article ? page.locator('#code') : final;
+        await linkScope.locator('a[href="#skill-grid"]').click();
+        await page.waitForURL(new URL(route + '#skill-grid', url).href);
+        const demo = page.locator('#skill-grid');
+        const bearing = demo.locator('[data-part-view]');
+        await bearing.locator('canvas').scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => {
+          const canvas = document.querySelector('#skill-grid [data-part-view] canvas');
+          return canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some(value => value > 0);
+        });
+        if (route === article) {
+          const grid = demo.locator('canvas[data-grid]');
+          await grid.press('End');
+          async function checkRoute(expression, destination) {
+            assert.equal(await demo.locator('code [data-expression]').textContent(), expression);
+            assert.equal(await bearing.locator('[data-part-id]').textContent(), 'Part 350');
+            assert.equal(await bearing.locator('[data-destination]').textContent(), destination);
+            assert.ok((await grid.getAttribute('aria-valuetext')).endsWith('Part 350 → ' + destination));
+          }
+          await checkRoute('part.number % 5 == 0', 'Inspection');
+          await demo.locator('button[data-rule="batch"]').click();
+          await checkRoute('batch.number % 4 == 0', 'Packing');
         }
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + ' overflow at ' + width);
       }
@@ -96,6 +108,6 @@ const server = http.createServer((request, response) => {
     await page.locator('main a[href="/blog"]').first().click();
     await page.waitForURL(new URL('/blog', url).href);
     assert.deepEqual(errors, []);
-    console.log('PASS: blog navigation, inline references, trial comparison, deployment dialog and responsive layout.');
+    console.log('PASS: blog navigation, changeover routing, inline references, trial comparison, deployment dialog and responsive layout.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

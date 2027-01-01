@@ -78,8 +78,6 @@ def render_component(html, name, content, route):
 for route in (*primary, *secondary, "pitch/index.html"):
     if route == "pitch/index.html":
         names = ("fleet", "changeover", "software-flow", "planner", "dialog")
-    elif route == "blog/adaptive-arms.html":
-        names = ("footer", "dialog", "planner")
     elif route in secondary:
         names = ("footer", "dialog", "changeover", "planner")
     else:
