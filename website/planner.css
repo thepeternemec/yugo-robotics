@@ -73,12 +73,22 @@
   content: "";
   width: 100%;
   height: 8px;
-  background: linear-gradient(#768399,#768399) left / 100% 100% no-repeat,#283244;
+  background: #283244 linear-gradient(#768399,#768399) left / 100% 100% no-repeat;
   mask-image: repeating-linear-gradient(90deg,black 0 6px, transparent 6px 8px);
 }
 .time-bars div + div::after {
   background-image: linear-gradient(90deg,#487dff,#a6c2ff);
   background-size: 66.6667% 100%;
+}
+/* Reveal the fill under the fixed pixel mask, keeping every segment the same width. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .time-bars.waiting div::after { background-size: 0% 100%; }
+  .time-bars.counting div::after {
+    animation: downtime-fill 1550ms cubic-bezier(.33333, 0, .66667, 1);
+  }
+  @keyframes downtime-fill {
+    from { background-size: 0% 100%; }
+  }
 }
 .annual-value {
   display: grid;

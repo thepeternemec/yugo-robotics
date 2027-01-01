@@ -31,6 +31,7 @@ async function checkPlanner(page, route, base) {
   assert.equal(await example.locator('a,button,input,select,textarea,[tabindex]').count(), 0, route);
   assert.match(await example.innerText(), /130 hours a year/);
   assert.equal(await example.locator('.time-digits').getAttribute('aria-label'), '2 hours and 30 minutes');
+  assert.deepEqual(await example.locator('.time-digits span').allTextContents(), ['02', '30'], 'Reduced motion shows the final time');
   assert.match(await example.locator('.annual-value').innerText(), /130 hours × hourly cost/i);
   if (route === '/pitch') {
     assert.ok(await example.evaluate(el => el.scrollHeight <= el.clientHeight + 4), 'Laptop slide fit');
@@ -52,6 +53,37 @@ async function checkPlanner(page, route, base) {
   }
   await page.keyboard.press('Escape');
   await dialog.waitFor({state:'hidden'});
+}
+
+async function checkClockMotion(page, base) {
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.setViewportSize({width:390, height:844});
+  await page.goto(new URL('/partners', base).href);
+  const [first, revisit] = await page.locator('.time-screen').evaluate(async screen => {
+    await document.fonts.ready;
+    const digits = [...screen.querySelectorAll('.time-digits span')];
+    const bars = [...screen.querySelectorAll('.time-bars div')];
+    async function watch(ms) {
+      screen.scrollIntoView({block:'center', behavior:'instant'});
+      const frames = [];
+      const until = performance.now() + ms;
+      while (performance.now() < until) {
+        await new Promise(requestAnimationFrame);
+        frames.push([digits.map(el => el.textContent).join(':'),
+          ...bars.map(el => parseFloat(getComputedStyle(el, '::after').backgroundSize))]);
+      }
+      return frames;
+    }
+    const first = await watch(2200);
+    window.scrollTo({top:0, behavior:'instant'});
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+    return [first, await watch(500)];
+  });
+  assert.ok(first.some(([time, current, target]) => time !== '02:30' && time !== '00:00' &&
+    current > 0 && current < 100 && target > 0 && target < 66.6667), 'Clock and bars animate together');
+  assert.deepEqual(first.at(-1), ['02:30', 100, 66.6667]);
+  for (const frame of revisit) assert.deepEqual(frame, first.at(-1), 'Clock stays finished on re-entry');
 }
 
 async function checkSession(page, base) {
@@ -107,6 +139,7 @@ async function checkSession(page, base) {
       await checkPlanner(page, route, base);
     }
     await checkSession(page, base);
-    console.log('PASS: Static examples, mobile layout, optional costs, form estimates, session reuse and manual edits.');
+    await checkClockMotion(page, base);
+    console.log('PASS: Read-only examples, mobile clock and bars, reduced motion, form estimates, session reuse and manual edits.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => server.close());

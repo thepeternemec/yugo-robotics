@@ -1,4 +1,61 @@
-// The page example is static. Only a visitor's own figures belong in an inquiry.
+// Reveal the read-only example once. The original figures are the source of truth
+// for the final frame, reduced motion, printing and browsers without scripting.
+(() => {
+  const panel = document.querySelector('#planner .time-screen');
+  const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)');
+  if (!panel || !motion.matches || !('IntersectionObserver' in window)) return;
+
+  const [hours, minutes] = panel.querySelectorAll('.time-digits span');
+  const total = Number(hours.textContent) * 60 + Number(minutes.textContent);
+  const bars = panel.querySelector('.time-bars');
+  let frame, start, previous = total;
+
+  function display(value) {
+    if (value === previous) return;
+    if (Math.floor(value / 60) !== Math.floor(previous / 60)) {
+      hours.firstChild.data = String(Math.floor(value / 60)).padStart(2, '0');
+    }
+    minutes.firstChild.data = String(value % 60).padStart(2, '0');
+    previous = value;
+  }
+
+  function finish() {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    bars.classList.remove('waiting', 'counting');
+    display(total);
+    motion.removeEventListener('change', finish);
+    window.removeEventListener('beforeprint', finish);
+  }
+
+  function tick(now) {
+    const t = (now - start) / 1550;
+    if (t >= 1) return finish();
+    // Match the bar easing and keep the clock in minutes through hour rollovers.
+    display(Math.round(total * t * t * (3 - 2 * t)));
+    frame = requestAnimationFrame(tick);
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    const entry = entries[entries.length - 1];
+    if (frame !== undefined) {
+      if (!entry.isIntersecting) finish();
+      return;
+    }
+    if (entry.intersectionRatio < 0.35) return;
+    bars.classList.replace('waiting', 'counting');
+    start = performance.now();
+    frame = requestAnimationFrame(tick);
+  }, {threshold: [0, 0.35]});
+
+  display(0);
+  bars.classList.add('waiting');
+  observer.observe(panel);
+  motion.addEventListener('change', finish);
+  window.addEventListener('beforeprint', finish);
+})();
+
+// Only a visitor's own figures belong in an inquiry.
 (() => {
   const dialog = document.querySelector('#brief-dialog');
   const template = dialog.querySelector('#estimate-fields');
