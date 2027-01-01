@@ -13,13 +13,13 @@ module.exports = async function handler(req, res) {
  const required=['name','email',...(d.kind==='deployment'?['organization','robots','setup','location','timeline','hours','task','success']:['message'])];
  if(!['contact','deployment'].includes(d.kind)||required.some(k=>!String(d[k]||'').trim()))return fail(400,'Please complete all required fields.');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)||/[\r\n]/.test(d.email)||d.email.length>254)return fail(400,'Enter a valid email address.');
- const limits={name:120,organization:180,setup:500,location:180,timeline:80,hours:180,task:4000,message:4000,success:2000,robots:6};
+ const limits={name:120,organization:180,setup:500,location:180,timeline:80,hours:180,task:4000,message:4000,changeoverCost:120,downtime:120,success:2000,robots:6};
  if(Object.entries(limits).some(([k,n])=>d[k]!=null&&(typeof d[k]!=='string'||d[k].length>n)))return fail(400,'Please shorten the form fields.');
  if(d.kind==='deployment'&&(!/^\d+$/.test(d.robots)||Number(d.robots)<1||Number(d.robots)>100000))return fail(400,'Enter a valid robot count.');
  if(!/^[a-f0-9-]{36}$/i.test(d.requestId||''))return fail(400,'Please reload and try again.');
  if(!process.env.RESEND_API_KEY||!process.env.CONTACT_FROM_EMAIL)return fail(503,'Online sending is temporarily unavailable. Please email contact@yugorobotics.com.');
- const fields={name:'Name',email:'Reply email',organization:'Company',robots:'Robot count',setup:'Robot and tooling',location:'Location',timeline:'Timeline',hours:'Working hours per robot',task:'Task',success:'Success criteria',message:'Message'};
- const text=Object.entries(fields).filter(([k])=>d[k]).map(([k,label])=>label+'\n'+d[k].trim()).join('\n\n');
+ const fields={name:'Name',email:'Reply email',organization:'Company',robots:'Robot count',setup:'Robot and tooling',location:'Location',timeline:'Timeline',hours:'Working hours per robot',task:'Task',success:'Success criteria',changeoverCost:'Cost per changeover',downtime:'Downtime per changeover',message:'Message'};
+ const text=Object.entries(fields).filter(([k])=>d[k]?.trim()).map(([k,label])=>label+'\n'+d[k].trim()).join('\n\n');
  try {
   const response=await fetch('https://api.resend.com/emails',{
    method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':createHash('sha256').update(d.requestId+JSON.stringify(d)).digest('hex')},

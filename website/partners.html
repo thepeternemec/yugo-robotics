@@ -98,13 +98,13 @@
         }
       </style></noscript
     >
-    <script src="/site.js?v=forms-1" defer></script>
-    <script src="/partners.js?v=1" defer></script>
+    <script src="/site.js?v=forms-2" defer></script>
+    <script src="/partners.js?v=trial-1" defer></script>
     <link rel="stylesheet" href="/precision.css?v=editorial-1" />
     <link rel="stylesheet" href="/editorial-dark.css?v=editorial-1" />
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <link rel="stylesheet" href="/halftone.css?v=rollout-1" />
-    <link rel="stylesheet" href="/partners.css?v=company-1" />
+    <link rel="stylesheet" href="/partners.css?v=trial-1" />
   </head>
   <body class="landing-page partners-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -144,23 +144,72 @@
           <p class="stack-lead">We’re looking for our first partners to test whether reusing robot programs cuts changeover costs. We’ll run the trial on your equipment, <strong>entirely on premises.</strong></p>
           <div class="stack-actions">
             <button type="button" class="button hero-primary" data-open-contact>Get in touch <span aria-hidden="true">↗</span></button>
-            <a class="t-link" href="/technology#skill-grid">Try a changeover <span aria-hidden="true">↗</span></a>
+            <a class="t-link" href="#planner">Try the planner <span aria-hidden="true">↓</span></a>
             <noscript><a class="t-link" href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a></noscript>
           </div>
         </div>
       </header>
 
-      <section class="partner-options t-frame" aria-label="Partnership opportunities">
-        <article data-reveal>
-          <p class="t-label">01 / Manufacturers</p>
-          <h2>How long is the line idle?</h2>
-          <p>Pick a changeover you repeat often. We’ll time it with your usual process and with Yugo, from the last good part of one order to the first good part of the next. We’ll check that quality holds up across the run.</p>
+      <section class="t-block t-frame planner" id="planner" aria-labelledby="planner-title">
+        <div data-reveal>
+          <p class="t-label">01 / Changeover planner</p>
+          <h2 id="planner-title">How much time could you <em>get back?</em></h2>
+          <p>Try a week on one line. Set a target for downtime between orders and see how the minutes add up.</p>
+          <div class="planner-inputs" hidden>
+            <label for="changes">Changeovers per week <span data-value="changes"></span></label>
+            <input id="changes" type="range" min="1" max="24" value="8">
+            <label for="current">Downtime per changeover <span data-value="current"></span></label>
+            <input id="current" type="range" min="10" max="240" step="5" value="45">
+            <label for="target">Target downtime <span data-value="target"></span></label>
+            <input id="target" type="range" min="5" max="45" step="5" value="25">
+          </div>
+          <noscript><p>Subtract your target downtime from today’s downtime, then multiply by the number of changeovers each week.</p></noscript>
+        </div>
+        <div class="planner-display" data-reveal hidden>
+          <div class="time-screen">
+            <div class="time-label">Weekly time back</div>
+            <output for="changes current target" id="time-back" aria-live="polite" aria-atomic="true"></output>
+            <div class="time-digits" aria-hidden="true">
+              <span data-hours></span><i>:</i><span data-minutes></span>
+              <small>Hours</small><small>Minutes</small>
+            </div>
+            <div class="time-bars">
+              <div>Current downtime <span id="week-now"></span></div>
+              <div>Target downtime <span id="week-target"></span></div>
+            </div>
+          </div>
+          <div class="planner-actions">
+            <small>Illustrative scenario</small>
+            <button type="button" class="t-link" data-open-contact data-estimate>Discuss this target <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="partner-options t-frame t-block" aria-labelledby="trial-title">
+        <div data-reveal>
+          <p class="t-label">02 / On-site trial</p>
+          <h2 id="trial-title">What would we <em>test together?</em></h2>
+          <div class="trial-pick" role="group" aria-label="Choose a trial plan" hidden>
+            <button type="button" aria-pressed="true" aria-controls="factory-trial">Manufacturers</button>
+            <button type="button" aria-pressed="false" aria-controls="integration-trial">Integrators</button>
+          </div>
+        </div>
+        <article id="factory-trial" aria-label="Manufacturers" data-reveal>
+          <h3>Can you fit a short run between two orders?</h3>
+          <ol>
+            <li><strong>Time the switch.</strong> Choose two orders on the same line. Measure from the last good part of one order to the first good part of the next.</li>
+            <li><strong>Change one rule.</strong> Say the new order needs more frequent inspections. We’ll adapt the rule, reuse the robot’s moves and test the program with your team.</li>
+            <li><strong>Switch back.</strong> Run the original job again. Compare downtime, engineering hours and rejected parts across both switches.</li>
+          </ol>
           <button type="button" class="t-link" data-open-contact data-partner="manufacturer">Discuss a changeover <span aria-hidden="true">↗</span></button>
         </article>
-        <article data-reveal>
-          <p class="t-label">02 / Integrators</p>
-          <h2>What can you reuse?</h2>
-          <p>Bring a tested program. We’ll adapt it to another robot brand and track the hours your engineers spend programming and testing. How does that compare with setting up the second cell from scratch?</p>
+        <article id="integration-trial" aria-label="Integrators" data-reveal>
+          <h3>How much work carries over to another robot brand?</h3>
+          <ol>
+            <li><strong>Start with a working cell.</strong> Bring a tested program and the acceptance checks your customer uses.</li>
+            <li><strong>Adapt it to a second arm.</strong> Keep the job logic. Map the tooling and positions to the new controller, then review and test the changes on site.</li>
+            <li><strong>Compare commissioning time.</strong> Run the same acceptance checks. Compare engineering hours and time on the line with your usual installation process.</li>
+          </ol>
           <button type="button" class="t-link" data-open-contact data-partner="integrator">Discuss an integration <span aria-hidden="true">↗</span></button>
         </article>
       </section>
@@ -238,14 +287,16 @@
   <section id="contact-panel" role="tabpanel" aria-labelledby="contact-tab">
     <div class="inquiry-intro">
       <h2 id="brief-title">Partner with <em>Yugo.</em></h2>
-      <p>Tell us about your team, the robot you use and the next task you want to teach it.</p>
+      <p>Which changeover should we test together? Rough estimates are welcome.</p>
     </div>
     <form id="contact-form" data-inquiry="contact">
       <div class="inquiry-fields">
         <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
         <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
         <label class="wide"><span>Company <small>Optional</small></span><input name="organization" autocomplete="organization" maxlength="180"></label>
-        <label class="wide">Your message<textarea name="message" required rows="4" maxlength="4000" placeholder="How can we help?"></textarea></label>
+        <label><span>Cost per changeover <small>Optional</small></span><input name="changeoverCost" maxlength="120" placeholder="Amount and currency"></label>
+        <label><span>Downtime per changeover <small>Optional</small></span><input name="downtime" maxlength="120" placeholder="Minutes or hours"></label>
+        <label class="wide">Your message<textarea name="message" required rows="3" maxlength="4000" placeholder="What slows you down between orders?"></textarea></label>
       </div>
       <label class="inquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="inquiry-actions">
@@ -258,7 +309,7 @@
   <section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden>
     <div class="inquiry-intro">
       <h2>Plan your <em>deployment.</em></h2>
-      <p>Which robots do you use, and what should they do?</p>
+      <p>What does each changeover cost, and how long is the line idle? Estimates are fine.</p>
     </div>
     <form id="brief-form" data-inquiry="deployment">
       <div class="inquiry-fields">
@@ -274,8 +325,10 @@
           <option>Within 3 months</option><option>3–6 months</option>
           <option>6–12 months</option><option>Exploring options</option>
         </select></label>
-        <label>Task to automate<textarea name="task" required rows="2" maxlength="4000" placeholder="What should the robot do?"></textarea></label>
-        <label>Success criteria<textarea name="success" required rows="2" maxlength="2000" placeholder="Target speed, accuracy or output"></textarea></label>
+        <label><span>Cost per changeover <small>Optional</small></span><input name="changeoverCost" maxlength="120" placeholder="Amount and currency"></label>
+        <label><span>Downtime per changeover <small>Optional</small></span><input name="downtime" maxlength="120" placeholder="Minutes or hours"></label>
+        <label>Task to automate<textarea name="task" required rows="2" maxlength="4000" placeholder="What changes between orders, and how often?"></textarea></label>
+        <label>Success criteria<textarea name="success" required rows="2" maxlength="2000" placeholder="Target setup time, quality or output"></textarea></label>
       </div>
       <label class="inquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="inquiry-actions">

@@ -67,6 +67,12 @@ const server = http.createServer((req, res) => {
         assert.equal(await form.locator('[name="email"]').inputValue(), '');
       }
     }
+    const estimates = {changeoverCost:'Amount pending', downtime:'Half an hour'};
+    for (const name of Object.keys(estimates)) {
+      const inputs = dialog.locator('input[name="' + name + '"]');
+      assert.equal(await inputs.count(), 2);
+      assert.ok(await inputs.evaluateAll(nodes => nodes.every(node => !node.required && node.maxLength === 120)));
+    }
     const person = {name:'Sam Example', email:'sam@example.test', organization:'Example'};
     await contact.press('Enter');
     assert.ok(await dialog.locator('#contact-panel').isVisible());
@@ -74,7 +80,7 @@ const server = http.createServer((req, res) => {
     await dialog.locator('#contact-tab').focus();
     await switchTab('ArrowRight', 'deployment');
     await switchTab('ArrowLeft', 'contact');
-    const message = {...person, message:'Please send details about local execution.'};
+    const message = {...person, ...estimates, message:'Please send details about local execution.'};
     const form = dialog.locator('#contact-form');
     for (const [name, value] of Object.entries(message)) await form.locator('[name="' + name + '"]').fill(value);
     await submit(form, 'contact', message);
@@ -94,7 +100,7 @@ const server = http.createServer((req, res) => {
         el.scrollWidth <= el.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth &&
         !el.getAnimations({subtree:true}).some(a => a.playState === 'running' && a.effect.getTiming().duration > 1);
     }), 'The reduced-motion dialog fits a narrow phone and stays still');
-    const task = {...person, robots:'2', setup:'Bench and grippers', location:'Berlin', hours:'Day shift',
+    const task = {...person, changeoverCost:'', downtime:'45 min', robots:'2', setup:'Bench and grippers', location:'Berlin', hours:'Day shift',
       task:'Sort fittings by size', success:'Each fitting goes in its assigned bin'};
     for (const [name, value] of Object.entries(task)) await brief.locator('[name="' + name + '"]').fill(value);
     [task.timeline] = await brief.locator('[name="timeline"]').selectOption({index:1});

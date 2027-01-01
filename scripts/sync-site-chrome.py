@@ -30,9 +30,9 @@ def render_component(html, name, content, route):
     pattern = rf"^( *)<!-- site-{name}:start -->.*?<!-- site-{name}:end -->"
     if name == "dialog":
         partner = route == "partners.html"
-        title = "Partner with <em>Yugo.</em>" if partner else "Let’s talk <em>robotics.</em>"
-        hint = ("Tell us about your team, the robot you use and the next task you want to teach it."
-                if partner else "Have a question or a project in mind?")
+        title = "Partner with <em>Yugo.</em>" if partner else "Talk to <em>Yugo.</em>"
+        hint = ("Which changeover should we test together? Rough estimates are welcome."
+                if partner else "Ask a question or tell us about your changeover costs and downtime. Estimates are fine.")
         content = content.replace("{{contact_title}}", title).replace("{{contact_hint}}", hint)
     if name == "changeover":
         sample = '<button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>'

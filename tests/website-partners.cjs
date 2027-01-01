@@ -43,8 +43,25 @@ const server = http.createServer((request, response) => {
       return background && background.match(/\d+/g).slice(0, 3).every(value => Number(value) < 90);
     }), 'Partners has a dark background');
 
+    const result = main.locator('#time-back');
+    const hours = main.locator('[data-hours]');
+    const minutes = main.locator('[data-minutes]');
+    const current = main.locator('#current');
+    assert.equal(await result.textContent(), '2 h 40 min back per week');
+    await main.locator('#changes').press('ArrowRight');
+    assert.equal(await hours.innerText(), '03');
+    assert.equal(await minutes.innerText(), '00');
+    await current.press('Home');
+    assert.equal(await main.locator('#target').inputValue(), '10');
+    assert.equal(await result.textContent(), '0 h 00 min back per week');
+    await current.press('ArrowRight');
+    assert.equal(await result.textContent(), '0 h 45 min back per week');
+
     for (const [role, prompt] of [['manufacturer', /products share a line/i], ['integrator', /robot brands/i]]) {
-      assert.match(await main.innerText(), new RegExp(role, 'i'));
+      const choice = main.getByRole('button', {name:new RegExp('^' + role + 's$', 'i')});
+      await choice.click();
+      assert.equal(await choice.getAttribute('aria-pressed'), 'true');
+      assert.equal(await main.locator('.partner-options article:visible').count(), 1);
       await main.locator('button[data-partner="' + role + '"]').click();
       const hint = page.locator('#contact-panel #brief-title + p');
       assert.ok(await hint.isVisible());
@@ -52,6 +69,20 @@ const server = http.createServer((request, response) => {
       await page.keyboard.press('Escape');
       await page.locator('#brief-dialog').waitFor({state:'hidden'});
     }
+    const estimate = main.locator('[data-estimate]');
+    await estimate.click();
+    const message = page.locator('#contact-form [name=message]');
+    const downtime = page.locator('#contact-form [name=downtime]');
+    assert.equal(await downtime.inputValue(), '15 min');
+    assert.match(await message.inputValue(), /15 to 10 minutes.*9 changeovers/);
+    await message.fill('Please keep my notes.');
+    await page.keyboard.press('Escape');
+    await current.press('ArrowRight');
+    await estimate.click();
+    assert.equal(await message.inputValue(), 'Please keep my notes.');
+    assert.equal(await downtime.inputValue(), '20 min');
+    await page.keyboard.press('Escape');
+
     const signal = page.locator('#main .studio-signal');
     assert.ok(await signal.isVisible());
     assert.ok(await signal.evaluate(el => el.matches('.company-intro .studio-signal[aria-hidden="true"]:empty')
@@ -69,7 +100,8 @@ const server = http.createServer((request, response) => {
     }
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.reload();
-    await page.locator('article[data-reveal]').last().scrollIntoViewIfNeeded();
+    await main.locator('.trial-pick button[aria-controls="integration-trial"]').click();
+    await main.locator('#integration-trial').scrollIntoViewIfNeeded();
     assert.equal(await trace(), 'none');
     assert.equal(await main.evaluate(el => el.getAnimations({subtree:true})
       .filter(a => a.playState === 'running' && a.effect.getTiming().duration > 1).length), 0);
@@ -77,7 +109,9 @@ const server = http.createServer((request, response) => {
     await fallback.goto(partners);
     assert.ok(await fallback.locator('main a[href="mailto:contact@yugorobotics.com"]').isVisible());
     assert.equal(await fallback.locator('main [data-partner]:visible').count(), 0);
+    assert.equal(await fallback.locator('.partner-options article:visible').count(), 2);
+    assert.equal(await fallback.locator('#planner input:visible').count(), 0);
     assert.deepEqual(errors, []);
-    console.log('PASS: Dark Partners page, trace artwork, contact prompts, responsive layout, reduced motion and no-JS email fallback.');
+    console.log('PASS: Partner planner, trial switch, draft preservation, trace artwork, responsive layout, reduced motion and no-JS email fallback.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

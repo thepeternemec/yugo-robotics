@@ -75,7 +75,7 @@
   opener?.focus({preventScroll:true});
  });
  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
- const labels={name:'Name',email:'Reply email',organization:'Company',robots:'Robot count',setup:'Robot and tooling',location:'Location',timeline:'Timeline',hours:'Working hours per robot',task:'Task',success:'Success criteria',message:'Message'};
+ const labels={name:'Name',email:'Reply email',organization:'Company',robots:'Robot count',setup:'Robot and tooling',location:'Location',timeline:'Timeline',hours:'Working hours per robot',task:'Task',success:'Success criteria',changeoverCost:'Cost per changeover',downtime:'Downtime per changeover',message:'Message'};
  function emailDraft(data,kind){
   const lines=Object.entries(labels).filter(([key])=>data[key]&&String(data[key]).trim()).map(([key,label])=>label+': '+String(data[key]).trim());
   const subject=kind==='deployment'?'Yugo deployment request':'Yugo contact inquiry';

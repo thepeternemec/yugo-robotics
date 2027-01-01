@@ -117,7 +117,7 @@
         }
       </style></noscript
     >
-    <script src="/site.js?v=forms-1" defer></script>
+    <script src="/site.js?v=forms-2" defer></script>
     <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
     <script defer src="/skill-grid.js?v=software-1"></script>
     <link rel="stylesheet" href="/home-dark.css?v=rollout-1" />
@@ -1045,15 +1045,17 @@ if not arms.in_sync():
   </div>
   <section id="contact-panel" role="tabpanel" aria-labelledby="contact-tab">
     <div class="inquiry-intro">
-      <h2 id="brief-title">Let’s talk <em>robotics.</em></h2>
-      <p>Have a question or a project in mind?</p>
+      <h2 id="brief-title">Talk to <em>Yugo.</em></h2>
+      <p>Ask a question or tell us about your changeover costs and downtime. Estimates are fine.</p>
     </div>
     <form id="contact-form" data-inquiry="contact">
       <div class="inquiry-fields">
         <label>Your name<input name="name" autocomplete="name" required maxlength="120"></label>
         <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
         <label class="wide"><span>Company <small>Optional</small></span><input name="organization" autocomplete="organization" maxlength="180"></label>
-        <label class="wide">Your message<textarea name="message" required rows="4" maxlength="4000" placeholder="How can we help?"></textarea></label>
+        <label><span>Cost per changeover <small>Optional</small></span><input name="changeoverCost" maxlength="120" placeholder="Amount and currency"></label>
+        <label><span>Downtime per changeover <small>Optional</small></span><input name="downtime" maxlength="120" placeholder="Minutes or hours"></label>
+        <label class="wide">Your message<textarea name="message" required rows="3" maxlength="4000" placeholder="What slows you down between orders?"></textarea></label>
       </div>
       <label class="inquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="inquiry-actions">
@@ -1066,7 +1068,7 @@ if not arms.in_sync():
   <section id="deployment-panel" role="tabpanel" aria-labelledby="deployment-tab" hidden>
     <div class="inquiry-intro">
       <h2>Plan your <em>deployment.</em></h2>
-      <p>Which robots do you use, and what should they do?</p>
+      <p>What does each changeover cost, and how long is the line idle? Estimates are fine.</p>
     </div>
     <form id="brief-form" data-inquiry="deployment">
       <div class="inquiry-fields">
@@ -1082,8 +1084,10 @@ if not arms.in_sync():
           <option>Within 3 months</option><option>3–6 months</option>
           <option>6–12 months</option><option>Exploring options</option>
         </select></label>
-        <label>Task to automate<textarea name="task" required rows="2" maxlength="4000" placeholder="What should the robot do?"></textarea></label>
-        <label>Success criteria<textarea name="success" required rows="2" maxlength="2000" placeholder="Target speed, accuracy or output"></textarea></label>
+        <label><span>Cost per changeover <small>Optional</small></span><input name="changeoverCost" maxlength="120" placeholder="Amount and currency"></label>
+        <label><span>Downtime per changeover <small>Optional</small></span><input name="downtime" maxlength="120" placeholder="Minutes or hours"></label>
+        <label>Task to automate<textarea name="task" required rows="2" maxlength="4000" placeholder="What changes between orders, and how often?"></textarea></label>
+        <label>Success criteria<textarea name="success" required rows="2" maxlength="2000" placeholder="Target setup time, quality or output"></textarea></label>
       </div>
       <label class="inquiry-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="inquiry-actions">
