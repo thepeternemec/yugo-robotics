@@ -35,7 +35,7 @@ const server = http.createServer((req, res) => {
     });
     await page.goto(origin + '/about.html');
     const dialog = page.locator('#brief-dialog');
-    const contact = page.locator('main [data-open-contact]');
+    const contact = page.locator('main .tech-final [data-open-contact]');
     const deployment = page.locator('.site-footer [data-open-brief]');
     const focused = el => el === document.activeElement;
     async function switchTab(key, id) {

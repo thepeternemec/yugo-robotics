@@ -38,6 +38,9 @@ def render_component(html, name, content, route):
         content = content.replace("{{contact_title}}", title).replace("{{contact_hint}}", hint)
     if name == "planner":
         intro = {
+            "about.html": "Think of a short order you’d like to take. Set a target for each changeover and see how much production time that could free up.",
+            "blog.html": "Try the numbers from your line. See how a few minutes saved between orders add up over a week.",
+            "blog/adaptive-arms.html": "For the tool kits, count two changeovers per custom batch. Include the switch back to the standard kit in your weekly total.",
             "partners.html": "Try a week on one line. Set a target for downtime between orders and see how the minutes add up.",
             "index.html": "Compare engineering time and downtime at the same quality. Would a year of savings cover setup and the per-robot subscription?",
             "technology.html": "If you could reuse the robot’s moves and change just the inspection rule, how much sooner could the line restart? Try a target for one week.",
@@ -76,10 +79,8 @@ def render_component(html, name, content, route):
 for route in (*primary, *secondary, "pitch/index.html"):
     if route == "pitch/index.html":
         names = ("fleet", "changeover", "software-flow", "planner")
-    elif route in ("partners.html", "benchmarks.html"):
-        names = ("footer", "dialog", "planner")
     elif route in secondary:
-        names = ("footer", "dialog")
+        names = ("footer", "dialog", "planner")
     else:
         names = tuple(components)
     if args.only == "software":

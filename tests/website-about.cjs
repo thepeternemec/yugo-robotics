@@ -90,7 +90,7 @@ async function checkFounders(page) {
       assert.ok([a,b].every(box => box.width > 0 && box.height > 0 && box.left >= 0 && box.right <= width), 'Portrait bounds at ' + width);
       assert.ok(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top, 'Portraits overlap at ' + width);
     }
-    await page.locator('main [data-open-contact]').first().click();
+    await final.locator('[data-open-contact]').click();
     assert.ok(await page.locator('#contact-panel').isVisible());
     await page.keyboard.press('Escape');
     assert.ok(await page.locator('#brief-dialog').isHidden());

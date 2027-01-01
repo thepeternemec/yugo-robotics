@@ -110,6 +110,8 @@
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <link rel="stylesheet" href="/halftone.css?v=flow-1" />
     <link rel="stylesheet" href="/journal.css?v=editorial-1" />
+    <link rel="stylesheet" href="/planner.css?v=1" />
+    <script defer src="/planner.js?v=1"></script>
   </head>
   <body class="landing-page blog-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -164,6 +166,43 @@
             <span class="t-link">Read the article <span aria-hidden="true">→</span></span>
           </div>
         </a>
+      </section>
+
+      <section id="planner" class="planner t-block t-frame" aria-labelledby="planner-title">
+        <!-- site-planner:start -->
+        <div data-reveal>
+          <span class="section-index">Changeover planner</span>
+          <h2 id="planner-title">How much time could you <em>get back?</em></h2>
+          <p>Try the numbers from your line. See how a few minutes saved between orders add up over a week.</p>
+          <div class="planner-inputs" hidden>
+            <label for="changes">Changeovers per week <span data-value="changes"></span></label>
+            <input id="changes" type="range" min="1" max="24" value="8">
+            <label for="current">Downtime per changeover <span data-value="current"></span></label>
+            <input id="current" type="range" min="10" max="240" step="5" value="45">
+            <label for="target">Target downtime <span data-value="target"></span></label>
+            <input id="target" type="range" min="5" max="45" step="5" value="25">
+          </div>
+          <noscript><p>Subtract your target downtime from today’s downtime, then multiply by the number of changeovers each week.</p></noscript>
+        </div>
+        <div class="planner-display" data-reveal hidden>
+          <div class="time-screen">
+            <div class="time-label">Weekly time back</div>
+            <output for="changes current target" id="time-back" aria-live="polite" aria-atomic="true"></output>
+            <div class="time-digits" aria-hidden="true">
+              <span data-hours></span><i>:</i><span data-minutes></span>
+              <small>Hours</small><small>Minutes</small>
+            </div>
+            <div class="time-bars">
+              <div>Current downtime <span id="week-now"></span></div>
+              <div>Target downtime <span id="week-target"></span></div>
+            </div>
+          </div>
+          <div class="planner-actions">
+            <small>Illustrative scenario</small>
+            <button type="button" class="t-link" data-open-contact data-estimate>Discuss this target <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <!-- site-planner:end -->
       </section>
 
       <section class="tech-final" aria-labelledby="next-title">

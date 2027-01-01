@@ -7,7 +7,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 const root = path.resolve(__dirname, '../website');
 const pages = {
   '/':'index.html', '/partners':'partners.html', '/pitch':'pitch/index.html',
-  '/technology':'technology.html', '/benchmarks':'benchmarks.html'
+  '/technology':'technology.html', '/benchmarks':'benchmarks.html',
+  '/about':'about.html', '/blog':'blog.html', '/blog/adaptive-arms':'blog/adaptive-arms.html'
 };
 const mime = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.woff2':'font/woff2',
   '.svg':'image/svg+xml', '.webp':'image/webp', '.png':'image/png', '.jpeg':'image/jpeg' };
