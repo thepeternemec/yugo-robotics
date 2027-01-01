@@ -60,6 +60,18 @@ const server = http.createServer((request, response) => {
         await final.scrollIntoViewIfNeeded();
         const trace = await page.locator('#main .tech-final.in-frame').evaluate(el => getComputedStyle(el, '::before').animationName);
         assert.equal(trace, width === 320 ? 'none' : 'trace-flow');
+        if (route === '/blog') {
+          assert.equal(await page.locator('#skill-grid + #planner').count(), 1);
+          await final.locator('a[href="#skill-grid"]').click();
+          await page.waitForURL(new URL('/blog#skill-grid', url).href);
+          await page.locator('#skill-grid [data-part-view] canvas').scrollIntoViewIfNeeded();
+          await page.waitForFunction(() => {
+            const canvas = document.querySelector('#skill-grid [data-part-view] canvas');
+            return canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some(value => value > 0);
+          });
+        } else {
+          assert.equal(await page.locator('#skill-grid').count(), 0);
+        }
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + ' overflow at ' + width);
       }
       const active = page.locator('button[data-trial][aria-pressed="true"]');

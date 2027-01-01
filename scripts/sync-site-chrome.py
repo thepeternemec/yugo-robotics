@@ -47,7 +47,7 @@ def render_component(html, name, content, route):
             "benchmarks.html": "A benchmark measures a specific task. On the factory floor, the test is whether the next order starts sooner at the same quality. Consider one line.",
             "pitch/index.html": "On a line with ten changeovers a week, saving 15 minutes each time could recover 130 production hours a year. A pilot would test that target at the same quality.",
         }[route]
-        label = "01 / Changeover example" if route == "partners.html" else "Changeover example"
+        label = "02 / Changeover example" if route == "partners.html" else "Changeover example"
         content = content.replace("{{planner_label}}", label).replace("{{planner_intro}}", intro)
     if name == "changeover":
         sample = '<button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>'
@@ -78,10 +78,10 @@ def render_component(html, name, content, route):
 for route in (*primary, *secondary, "pitch/index.html"):
     if route == "pitch/index.html":
         names = ("fleet", "changeover", "software-flow", "planner", "dialog")
-    elif route == "benchmarks.html":
-        names = ("footer", "dialog", "changeover", "planner")
-    elif route in secondary:
+    elif route == "blog/adaptive-arms.html":
         names = ("footer", "dialog", "planner")
+    elif route in secondary:
+        names = ("footer", "dialog", "changeover", "planner")
     else:
         names = tuple(components)
     if args.only == "software":

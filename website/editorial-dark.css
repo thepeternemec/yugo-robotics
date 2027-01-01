@@ -115,6 +115,29 @@
   }
 }
 
+/* Shared changeover simulation on the editorial pages. */
+#main .editorial-demo {
+  --soft: var(--text);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(32px, 5vh, 60px);
+}
+#main .editorial-demo .t-intro { margin-bottom: clamp(20px, 3vh, 38px); }
+#main .editorial-demo .t-intro > p { color: var(--text); }
+#main .editorial-demo h2 em { color: #90b0ff; font-style: normal; }
+#main .editorial-demo .t-label { margin-bottom: 14px; color: var(--text); }
+#main .editorial-demo .routing-demo:has(.routing-options[hidden]) { display: block; }
+#main .editorial-demo .routing-demo:has(.routing-options[hidden]) .routing-editor { margin-top: 12px; }
+@media (max-width: 390px) {
+  #main.about .company-intro .stack-actions { gap: 0 10px; justify-content: space-between; }
+  #main.about .company-intro .stack-actions a { gap: 4px; font-size: clamp(13px, 3.9vw, 15px); }
+}
+@media (min-width: 1100px) and (max-height: 760px) {
+  #main .editorial-demo { padding-block: 26px; }
+  #main .editorial-demo .t-intro { column-gap: 4%; }
+  #main .editorial-demo h2 { font-size: min(2.55vw, 36px); letter-spacing: -.05em; }
+  #main .editorial-demo h2 em { display: inline; }
+}
+
 /* A shallow sweep below the copy uses the same dot field as the robot stage. */
 .company-intro { position: relative; isolation: isolate; }
 .company-intro .studio-signal {

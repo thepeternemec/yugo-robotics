@@ -33,7 +33,7 @@ const server = http.createServer((request, response) => {
     assert.match(await main.locator('.stack-lead').innerText(), /changeover costs/i);
     assert.match(await main.locator('.partner-options').innerText(), /last good part.*first good part/i);
     assert.match(await main.locator('.tech-final').innerText(), /setup fee.*subscription/i);
-    assert.equal(await main.locator('img, picture, svg, canvas, video, iframe, object, model-viewer').count(), 0, 'Partners uses CSS artwork');
+    assert.equal(await main.locator('img, picture, :is(svg, canvas):not(#skill-grid *), video, iframe, object, model-viewer').count(), 0, 'Partners uses CSS artwork outside the changeover demo');
     assert.ok(await main.evaluate(el => [el, ...el.querySelectorAll('*')].every(node =>
       !getComputedStyle(node).backgroundImage.includes('url('))), 'Keep background artwork on pseudo-elements');
     assert.ok(await main.evaluate(el => {
@@ -42,6 +42,14 @@ const server = http.createServer((request, response) => {
         .find(color => color !== 'rgba(0, 0, 0, 0)');
       return background && background.match(/\d+/g).slice(0, 3).every(value => Number(value) < 90);
     }), 'Partners has a dark background');
+
+    assert.equal(await main.locator('#skill-grid + #planner').count(), 1);
+    const demo = main.locator('#skill-grid');
+    assert.ok(await demo.locator('[data-part-view] canvas').isVisible());
+    assert.equal(await demo.locator('canvas[data-grid]:visible, canvas[data-reference]:visible').count(), 2);
+    await demo.locator('button[data-rule="batch"]').click();
+    assert.equal(await demo.locator('code [data-expression]').textContent(), 'batch.number % 4 == 0');
+    assert.equal(await demo.locator('[data-inspected]').textContent(), '84');
 
     const example = main.locator('#planner');
     assert.match(await example.innerText(), /130 hours a year/);
