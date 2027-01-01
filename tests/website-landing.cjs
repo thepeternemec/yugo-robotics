@@ -79,6 +79,33 @@ async function checkLesson(page, { reducedMotion = false, noJs = false } = {}) {
   }
 }
 
+async function checkPartPreview(page, touch = false) {
+  const grid = page.locator('#skill-grid canvas[data-grid]');
+  const preview = page.locator('#skill-grid [data-part-view]');
+  assert.ok(await preview.isVisible());
+  await preview.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const canvas = document.querySelector('[data-part-view] canvas');
+    return canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.some(value => value > 0);
+  });
+  assert.equal(await preview.evaluate(el => el.hasAttribute('data-playing')),
+    !await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches));
+  const step = await grid.evaluate(el => el.clientWidth / (el.clientHeight > el.clientWidth * .3 ? 25 : 50));
+  // Under the every-fifth rule the first column switches route at part 5.
+  for (const [part, route] of [[4, 'packing'], [5, 'inspection']]) {
+    const position = {x: step / 2, y: (part - .5) * step};
+    if (touch) await grid.tap({position});
+    else await grid.hover({position});
+    assert.equal(await grid.getAttribute('aria-valuenow'), String(part));
+    assert.ok((await grid.getAttribute('aria-valuetext')).toLowerCase().endsWith(route));
+    assert.equal(await preview.getAttribute('data-route'), route);
+  }
+  await grid.press('ArrowLeft');
+  assert.equal(await preview.evaluate(el => el.hasAttribute('data-playing')), false);
+  assert.match(await grid.getAttribute('aria-valuetext'), /004 → Packing/);
+  assert.equal(await preview.getAttribute('data-route'), 'packing');
+}
+
 async function checkSkillGrid(page, { reducedMotion = false, noJs = false } = {}) {
   const section = page.locator('#skill-grid');
   const code = section.locator('pre code');
@@ -157,6 +184,9 @@ async function checkSkillGrid(page, { reducedMotion = false, noJs = false } = {}
   assert.equal(await page.locator('.hero-cell').evaluate(el => el.factorySnapshot().paused), false);
   await play.click();
   assert.equal(await play.getAttribute('aria-pressed'), 'true');
+  await checkPartPreview(page);
+  assert.equal(await play.getAttribute('aria-pressed'), 'false');
+  await play.click();
 }
 
 async function checkSkillStudy(page, { reducedMotion = false } = {}) {
@@ -348,8 +378,11 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
       await page.keyboard.press('Escape');
     }
     await page.setViewportSize(originalSize);
-    assert.equal(await page.locator('.light-sections > #business-case:first-child + #skill-grid + #cell + #platform').count(), 1);
+    assert.equal(await page.locator('.light-sections > #skill-grid:first-child + #cell + #platform').count(), 1);
+    assert.equal(await page.locator('#platform ~ #performance + #business-case + #questions').count(), 1);
+    assert.equal(await page.locator('#business-case #planner').count(), 1);
     assert.ok(await page.locator('.rail-links a[href="#business-case"]').isVisible());
+    assert.ok(await page.locator('.rail-links a[href="#cell"]').isVisible());
     assert.match(await page.locator('#business-case').innerText(),/engineering time[\s\S]*downtime[\s\S]*quality[\s\S]*subscription/i);
     assert.match(await page.locator('#questions').textContent(),/setup fee[\s\S]*subscription per robot/i);
     await checkSkillGrid(page);
@@ -525,6 +558,11 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.ok(await page.locator('.study-key button').isHidden());
     await checkLesson(page, {reducedMotion:true});
     await page.emulateMedia({reducedMotion:'no-preference'});
+
+    const phone = await browser.newPage({viewport:{width:390,height:844}, isMobile:true, hasTouch:true, reducedMotion:'reduce'});
+    await phone.goto(url);
+    await checkPartPreview(phone, true);
+    await phone.close();
 
     // No JavaScript: static workcell and CSS-only mobile navigation.
     const noJs = await browser.newContext({viewport:{width:390,height:900}, javaScriptEnabled:false});

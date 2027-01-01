@@ -119,7 +119,8 @@
     >
     <script src="/site.js?v=forms-4" defer></script>
     <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
-    <script defer src="/skill-grid.js?v=software-1"></script>
+    <script defer src="/part-view.js?v=1"></script>
+    <script defer src="/skill-grid.js?v=preview-1"></script>
     <link rel="stylesheet" href="/home-dark.css?v=rollout-1" />
     <link rel="stylesheet" href="/precision.css?v=wave-2" />
     <link rel="stylesheet" href="/duet-editor.css?v=2" />
@@ -128,6 +129,7 @@
     <link rel="stylesheet" href="/halftone.css?v=flow-1" />
     <link rel="stylesheet" href="/software.css?v=business-2" />
     <link rel="stylesheet" href="/planner.css?v=4" />
+    <link rel="stylesheet" href="/changeover.css?v=1" />
     <script defer src="/planner.js?v=4"></script>
   </head>
   <body class="landing-page" id="top">
@@ -258,14 +260,6 @@
         </div>
         <div class="hero-rail">
           <div class="rail-links">
-            <a href="#business-case">
-              <svg class="rail-art" viewBox="0 0 80 46" fill="none" stroke-width="4" stroke-dasharray="4 2" aria-hidden="true">
-                <path stroke="#92f5de" d="M0 5h22M0 11h22M0 17h22M0 29h22M0 35h22M0 41h22"/>
-                <path stroke="#6797f7" d="M24 5h52M24 11h52M24 17h52M24 29h16M24 35h16M24 41h16"/>
-              </svg>
-              <small>Business case</small>
-              <span>When Yugo pays off</span>
-            </a>
             <a href="#skill-grid" class="rail-intro">
               <svg class="rail-art" viewBox="0 0 80 46" aria-hidden="true">
                 <defs>
@@ -288,68 +282,24 @@
               <small>Existing equipment</small>
               <span>Reuse a robot program</span>
             </a>
+            <a href="#business-case">
+              <svg class="rail-art" viewBox="0 0 80 46" fill="none" stroke-width="4" stroke-dasharray="4 2" aria-hidden="true">
+                <path stroke="#92f5de" d="M0 5h22M0 11h22M0 17h22M0 29h22M0 35h22M0 41h22"/>
+                <path stroke="#6797f7" d="M24 5h52M24 11h52M24 17h52M24 29h16M24 35h16M24 41h16"/>
+              </svg>
+              <small>Business case</small>
+              <span>When Yugo pays off</span>
+            </a>
           </div>
         </div>
       </section>
 
       <div class="light-sections">
-        <section id="business-case" aria-labelledby="case-title">
-          <div class="case-copy">
-            <span class="section-index">01 / Changeover costs</span>
-            <h2 id="case-title">Same setup. <em>Fewer parts.</em></h2>
-            <p>On a short run, fewer parts absorb the cost of programming and testing. That can wipe out your margin.</p>
-            <p>Yugo reuses the motions your team already taught the robot, so engineers can focus on what changed between orders.</p>
-          </div>
-          <!-- site-case-chart:start -->
-          <figure class="case-chart">
-            <figcaption>Time per order <span>Illustration</span></figcaption>
-            <div class="case-runs" role="img" aria-label="Programming and testing take the same time for both orders, so they account for a larger share of the short run.">
-              <span>Large order</span>
-              <div class="case-bar"></div>
-              <span>Small order</span>
-              <div class="case-bar"></div>
-            </div>
-            <div class="case-key" aria-hidden="true"><span>Programming &amp; tests</span><span>Production</span></div>
-          </figure>
-          <!-- site-case-chart:end -->
-          <div id="planner" class="planner" role="region" aria-labelledby="planner-title">
-            <!-- site-planner:start -->
-            <div data-reveal>
-              <span class="section-index">Changeover example</span>
-              <h2 id="planner-title">15 minutes saved.<br><em>130 hours a year.</em></h2>
-              <p>When the next order needs a different inspection, Yugo reuses the robot’s existing moves. A shorter setup could make room for more small orders on the same line.</p>
-              <dl class="changeover-facts">
-                <div><dt>Downtime per changeover</dt><dd>45 min → 30 min</dd></div>
-                <div><dt>Changeovers per week</dt><dd>10</dd></div>
-                <div><dt>Operating weeks per year</dt><dd>52</dd></div>
-              </dl>
-            </div>
-            <div class="planner-display" data-reveal>
-              <div class="time-screen">
-                <div class="time-label">Potential time saved per week</div>
-                <div class="time-digits" role="img" aria-label="2 hours and 30 minutes">
-                  <span>02</span><i>:</i><span>30</span>
-                  <small>Hours</small><small>Minutes</small>
-                </div>
-                <div class="time-bars">
-                  <div>Current weekly downtime <span>7 h 30 min</span></div>
-                  <div>Target weekly downtime <span>5 h 00 min</span></div>
-                </div>
-                <div class="annual-value">
-                  <span>Estimated annual savings before fees</span>
-                  <strong>130 hours × hourly cost of downtime</strong>
-                </div>
-              </div>
-            </div>
-            <!-- site-planner:end -->
-          </div>
-        </section>
-
         <section id="skill-grid" data-rule="sample" data-changeover aria-labelledby="skill-title">
           <div class="section-heading software-intro">
-            <span class="section-index">02 / Interactive simulation</span>
-            <h2 id="skill-title">A new order. <em>One rule changes.</em></h2>
-            <p>A customer wants twice as many parts inspected. Preview the switch from every tenth part to every fifth on Cell 02. Yugo’s AI updates one line of Python and keeps the existing motions.</p>
+            <span class="section-index">01 / Robot programming</span>
+            <h2 id="skill-title">Change the rule. <em>Keep the motion.</em></h2>
+            <p>The next order calls for inspecting every fifth bearing instead of every tenth. Yugo updates one line of Python. Test the change on Cell 02 without reteaching the arm.</p>
           </div>
           <!-- site-changeover:start -->
           <div class="routing-demo" data-reveal>
@@ -375,6 +325,23 @@
 <span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
 <span>    <b>else</b>:</span>
 <span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
+            </div>
+            <div class="part-view" data-part-view hidden aria-hidden="true">
+              <div class="part-space">
+                <canvas width="640" height="500"></canvas>
+              </div>
+              <div class="part-register">
+                <span>Cell 02</span>
+                <span data-part-id></span>
+              </div>
+              <div class="part-destination">
+                <small>Destination</small>
+                <span data-destination></span>
+              </div>
+              <svg class="part-axis" width="48" height="45" viewBox="0 0 48 45" fill="none">
+                <path d="M22 28V4m0 24 20-7m-20 7L6 17" stroke="#7992b6" stroke-width="1.25"/>
+                <circle cx="22" cy="4" r="2" fill="#b9d1ff"/><circle cx="42" cy="21" r="2" fill="#7ef0d3"/><circle cx="6" cy="17" r="2" fill="#638ef8"/>
+              </svg>
             </div>
             <figure class="routing-map" hidden>
               <div class="routing-bar">
@@ -415,7 +382,7 @@
 
         <section id="cell" aria-labelledby="software-title">
           <div class="section-heading software-intro">
-            <span class="section-index">03 / Software architecture</span>
+            <span class="section-index">02 / Software architecture</span>
             <h2 id="software-title">Reuse the skills <em>you’ve paid for.</em></h2>
             <p>When a second line needs the same job, start with the program your team already tested. Yugo adapts it to a compatible controller. Your engineers check the new arm’s tooling, reach and limits.</p>
           </div>
@@ -482,7 +449,7 @@
 
         <section id="platform" class="platform">
           <div class="section-heading">
-            <span class="section-index">04 / Workflow</span>
+            <span class="section-index">03 / Workflow</span>
             <h2>From instruction <em>to motion.</em></h2>
             <p>Follow a change to the dual-arm routine above. AI writes the program. Once approved, Python runs it locally without calling a model for each move.</p>
           </div>
@@ -596,7 +563,7 @@
         <section id="teach" data-scroll-jobs aria-labelledby="teach-title">
           <div class="job-stage">
             <div class="job-copy section-heading">
-              <span class="section-index">05 / Robot skills</span>
+              <span class="section-index">04 / Robot skills</span>
               <h2 id="teach-title">Teach it to
                 <em class="job-verbs">
                   <span class="job-verb" data-job="weld">weld.</span>
@@ -666,7 +633,7 @@
 
         <section id="applications" aria-labelledby="industries-title">
           <div class="section-heading" data-reveal>
-            <span class="section-index">06 / Our 2030 vision</span>
+            <span class="section-index">05 / Our 2030 vision</span>
             <h2 id="industries-title">New products. <em>Same robots.</em></h2>
             <p>We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking. <a href="/technology#runtime">Explore a robot skill <span aria-hidden="true">↗</span></a></p>
           </div>
@@ -716,7 +683,7 @@
 
         <section id="origin" aria-labelledby="fleet-title">
           <div class="section-heading">
-            <span class="section-index">07 / Fleet rollout</span>
+            <span class="section-index">06 / Fleet rollout</span>
             <h2 id="fleet-title">Start with one arm. <em>Add the next line.</em></h2>
             <p>Roll out a new weld path only where you need it. Check each <a href="#cell">cell’s tooling and limits</a> before approval. The other cells keep running their existing programs.</p>
             <a class="fleet-link" href="#platform">See the workflow <span aria-hidden="true">↗</span></a>
@@ -748,7 +715,7 @@
 
         <section class="cx-feature-section" id="technology" data-feature-section>
           <div class="section-heading">
-            <span class="section-index">08 / Local execution</span>
+            <span class="section-index">07 / Local execution</span>
             <h2>Every task runs <em>on premises.</em></h2>
             <p>
               Images, instructions, robot state, and code stay on the factory network. No policy processing happens in
@@ -904,7 +871,7 @@ if not arms.in_sync():
 
         <section id="performance" class="performance">
           <div class="section-heading">
-            <span class="section-index">09 / Simulation study</span>
+            <span class="section-index">08 / Simulation study</span>
             <h2><em>4.3× faster</em> robot motion.</h2>
             <p>On one simulated task, a Python program completed the same motion in less than a quarter of the time taken by a vision-language-action (VLA) model.</p>
           </div>
@@ -931,6 +898,58 @@ if not arms.in_sync():
             <span class="model-link">Explore benchmarks <span aria-hidden="true">→</span></span>
           </a>
         </section>
+        <section id="business-case" aria-labelledby="case-title">
+          <div class="case-copy">
+            <span class="section-index">09 / Changeover costs</span>
+            <h2 id="case-title">When does a <em>small order pay?</em></h2>
+            <p>Short runs spread the cost of programming and testing over fewer parts. Reusing an approved routine can cut engineering time and downtime between orders.</p>
+            <p>Check that part quality holds, then compare the value of the time saved with the setup fee and annual subscription.</p>
+          </div>
+          <!-- site-case-chart:start -->
+          <figure class="case-chart">
+            <figcaption>Time per order <span>Illustration</span></figcaption>
+            <div class="case-runs" role="img" aria-label="Programming and testing take the same time for both orders, so they account for a larger share of the short run.">
+              <span>Large order</span>
+              <div class="case-bar"></div>
+              <span>Small order</span>
+              <div class="case-bar"></div>
+            </div>
+            <div class="case-key" aria-hidden="true"><span>Programming &amp; tests</span><span>Production</span></div>
+          </figure>
+          <!-- site-case-chart:end -->
+          <div id="planner" class="planner" role="region" aria-labelledby="planner-title">
+            <!-- site-planner:start -->
+            <div data-reveal>
+              <span class="section-index">Changeover example</span>
+              <h2 id="planner-title">15 minutes saved.<br><em>130 hours a year.</em></h2>
+              <p>Suppose reusing a program cuts each setup from 45 minutes to 30. At ten changeovers a week, that would free up two and a half hours of production.</p>
+              <dl class="changeover-facts">
+                <div><dt>Downtime per changeover</dt><dd>45 min → 30 min</dd></div>
+                <div><dt>Changeovers per week</dt><dd>10</dd></div>
+                <div><dt>Operating weeks per year</dt><dd>52</dd></div>
+              </dl>
+            </div>
+            <div class="planner-display" data-reveal>
+              <div class="time-screen">
+                <div class="time-label">Potential time saved per week</div>
+                <div class="time-digits" role="img" aria-label="2 hours and 30 minutes">
+                  <span>02</span><i>:</i><span>30</span>
+                  <small>Hours</small><small>Minutes</small>
+                </div>
+                <div class="time-bars">
+                  <div>Current weekly downtime <span>7 h 30 min</span></div>
+                  <div>Target weekly downtime <span>5 h 00 min</span></div>
+                </div>
+                <div class="annual-value">
+                  <span>Estimated annual savings before fees</span>
+                  <strong>130 hours × hourly cost of downtime</strong>
+                </div>
+              </div>
+            </div>
+            <!-- site-planner:end -->
+          </div>
+        </section>
+
         <section id="questions" aria-labelledby="faq-title">
           <div class="faq-intro">
             <h2 id="faq-title">Common questions</h2>

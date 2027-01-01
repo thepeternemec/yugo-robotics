@@ -29,6 +29,7 @@
   const steps = [...editor.children].filter(line => !line.hasAttribute('data-previous'));
   const play = section.querySelector('[data-grid-play]');
   const detail = section.querySelector('[data-route-detail]');
+  const preview = section.querySelector('[data-part-view]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   // WebKit can start the deferred script before custom properties resolve.
   const packing = '#497df4', inspection = '#92f5de';
@@ -57,7 +58,8 @@
   let columns, step, size, cells;
   let active, paused = false;
   let visible = !window.IntersectionObserver, timer = 0, last = 0, elapsed = 0, hovered = -1;
-  let currentLine, lastPart, firstPart = 0;
+  // Show the first part affected by the new rule, including with reduced motion.
+  let currentLine, lastPart, firstPart = preview ? 4 : 0;
   const partMs = 920;
   const running = () => visible && !document.hidden && !paused && !reduced.matches;
 
@@ -213,6 +215,11 @@ if __name__ == "__main__":
       const two = n => String(n).padStart(2,'0');
       detail.textContent = 'Batch ' + two(batchOf(part+1)) + ' / Part ' + String(part+1).padStart(3,'0') +
         (active[part] ? ' → Inspection' : ' → Packing');
+      if (preview) {
+        preview.dataset.route = active[part] ? 'inspection' : 'packing';
+        preview.querySelector('[data-part-id]').textContent = 'Part ' + String(part+1).padStart(3,'0');
+        preview.querySelector('[data-destination]').textContent = active[part] ? 'Inspection' : 'Packing';
+      }
       canvas.setAttribute('aria-valuenow',part+1);
       canvas.setAttribute('aria-valuetext',detail.textContent);
       lastPart = part;
@@ -249,6 +256,7 @@ if __name__ == "__main__":
 
   function sync() {
     clearTimeout(timer);
+    if (preview) preview.toggleAttribute('data-playing', running() && hovered < 0);
     play.hidden = reduced.matches;
     play.setAttribute('aria-pressed',String(!paused));
     play.setAttribute('aria-label',paused ? 'Play simulation' : 'Pause simulation');
