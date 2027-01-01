@@ -106,7 +106,7 @@ const server = http.createServer((request, response) => {
       assert.equal(await recovery.locator('.recovery-scene ' + selector).count(), 1);
     }
     assert.equal(await view.locator('.policy-file').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(16, 17, 23)');
-    assert.equal(await page.locator('#architecture + #skill-grid + #software + #runtime').count(), 1);
+    assert.equal(await page.locator('#architecture + #skill-grid + #planner + #software + #runtime').count(), 1);
     assert.deepEqual(await page.locator('#software .software-flow h3').allTextContents(),
       ['Saved skills','Python program','Controller adapters']);
     assert.equal(await page.locator('#software .flow-pulse').count(), 3);

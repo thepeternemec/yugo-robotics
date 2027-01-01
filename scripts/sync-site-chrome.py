@@ -40,6 +40,8 @@ def render_component(html, name, content, route):
         intro = {
             "partners.html": "Try a week on one line. Set a target for downtime between orders and see how the minutes add up.",
             "index.html": "Compare engineering time and downtime at the same quality. Would a year of savings cover setup and the per-robot subscription?",
+            "technology.html": "If you could reuse the robot’s moves and change just the inspection rule, how much sooner could the line restart? Try a target for one week.",
+            "benchmarks.html": "Use your line’s downtime and changeover frequency to set a weekly target. The benchmark scores don’t predict time savings.",
             "pitch/index.html": "Set a downtime target. A pilot would test whether the line can meet it at the same quality.",
         }[route]
         label = "01 / Changeover planner" if route == "partners.html" else "Changeover planner"
@@ -74,12 +76,12 @@ def render_component(html, name, content, route):
 for route in (*primary, *secondary, "pitch/index.html"):
     if route == "pitch/index.html":
         names = ("fleet", "changeover", "software-flow", "planner")
-    elif route == "partners.html":
+    elif route in ("partners.html", "benchmarks.html"):
         names = ("footer", "dialog", "planner")
     elif route in secondary:
         names = ("footer", "dialog")
     else:
-        names = tuple(name for name in components if name != "planner" or route == "index.html")
+        names = tuple(components)
     if args.only == "software":
         if route in secondary:
             continue
