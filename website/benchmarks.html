@@ -63,7 +63,8 @@
     <link rel="stylesheet" href="/light.css?v=forms-1" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
-    <link rel="stylesheet" href="/benchmarks.css?v=changeover-1" />
+    <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
+    <link rel="stylesheet" href="/benchmarks.css?v=bearing-1" />
     <script src="/benchmarks.js?v=lab-1" defer></script>
     <noscript
       ><style>
@@ -103,6 +104,8 @@
           width: 100%;
           overflow: auto;
         }
+        #main #skill-grid .routing-demo { display: block; }
+        #main #skill-grid .routing-editor { margin-top: 12px; }
         .style-picker, [data-replay] { display: none !important; }
         #RoboLab-120 ul[hidden] { display: block !important; }
         #RoboLab-120 ul::before { content: attr(aria-label); display: block; margin-top: 20px; }
@@ -114,6 +117,10 @@
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <link rel="stylesheet" href="/halftone.css?v=flow-1" />
     <link rel="stylesheet" href="/precision.css?v=wave-3" />
+    <link rel="stylesheet" href="/software.css?v=business-1" />
+    <link rel="stylesheet" href="/changeover.css?v=2" />
+    <script defer src="/part-view.js?v=1"></script>
+    <script defer src="/skill-grid.js?v=preview-1"></script>
     <link rel="stylesheet" href="/planner.css?v=4" />
     <script defer src="/planner.js?v=4"></script>
   </head>
@@ -153,7 +160,7 @@
           <p class="bench-method">Apple’s AMP1 benchmarks measure task success. We propose five tests to see whether Yugo can <a href="#changeover-costs">cut changeover costs on your line</a>.</p>
           <div class="stack-actions">
             <a class="button hero-primary" href="#RoboLab-120">Compare results <span aria-hidden="true">↓</span></a>
-            <a class="t-link" href="https://apple-aiml-research.github.io/ml-amp/#benchmarks">Apple research <span aria-hidden="true">↗</span></a>
+            <a class="t-link" href="#skill-grid">Try a changeover <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="bench-overview">
@@ -176,7 +183,7 @@
                 <span>RoboDojo</span><strong>84.1%</strong><i aria-hidden="true"></i>
               </a>
           </nav>
-          <p id="benchmark-source">AMP1 with Gemini 4 Argon. RoboLab-120 shows default instructions. RoboDojo shows AMP1+ after practice.</p>
+          <p id="benchmark-source">AMP1 with Gemini 4 Argon. RoboLab-120 shows default instructions. RoboDojo shows AMP1+ after practice. <a href="https://apple-aiml-research.github.io/ml-amp/#benchmarks">Apple research <span aria-hidden="true">↗</span></a></p>
         </div>
       </header>
       <section id="RoboLab-120" class="b-study t-block" aria-labelledby="RoboLab-120-title">
@@ -369,13 +376,101 @@
           </figure>
         </div>
       </section>
+      <section id="skill-grid" class="t-block" data-rule="sample" data-changeover aria-labelledby="skill-title">
+        <div class="t-frame">
+          <div class="t-intro" data-reveal>
+            <div>
+              <p class="t-label">Yugo changeover simulation</p>
+              <h2 id="skill-title">Change the rule. <em>Keep the motion.</em></h2>
+            </div>
+            <p>Cell 01 checks every tenth bearing. Choose a rule for Cell 02 and see how one line of Python reroutes parts without reteaching the arm.</p>
+          </div>
+          <!-- site-changeover:start -->
+          <div class="routing-demo" data-reveal>
+            <div class="routing-request">
+              <div class="routing-label" id="rule-label">Choose an instruction</div>
+              <div class="routing-options" role="group" aria-labelledby="rule-label" hidden>
+                <button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>
+                <button type="button" data-rule="start" aria-pressed="false">Inspect the first two in each batch.</button>
+                <button type="button" data-rule="batch" aria-pressed="false">Inspect every fourth batch.</button>
+              </div>
+              <p class="routing-static">“Inspect every fifth part.”</p>
+            </div>
+            <div class="routing-editor">
+              <div class="routing-file">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                route.py
+                <a download="route.py" data-download hidden title="Run the simulation offline with python3 route.py">Download .py <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
+              </div>
+              <pre aria-label="Example Python for Cell 02"><code><span><b>def</b> <i>route</i>(part, batch):</span>
+<span>    arm.<i>pick</i>(part)</span>
+<span data-previous>    if part.number % 10 == 0:</span>
+<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
+<span>    <b>else</b>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
+            </div>
+            <div class="part-view" data-part-view hidden aria-hidden="true">
+              <div class="part-space">
+                <canvas width="640" height="500"></canvas>
+              </div>
+              <div class="part-register">
+                <span>Cell 02</span>
+                <span data-part-id></span>
+              </div>
+              <div class="part-destination">
+                <small>Destination</small>
+                <span data-destination></span>
+              </div>
+              <svg class="part-axis" width="48" height="45" viewBox="0 0 48 45" fill="none">
+                <path d="M22 28V4m0 24 20-7m-20 7L6 17" stroke="#7992b6" stroke-width="1.25"/>
+                <circle cx="22" cy="4" r="2" fill="#b9d1ff"/><circle cx="42" cy="21" r="2" fill="#7ef0d3"/><circle cx="6" cy="17" r="2" fill="#638ef8"/>
+              </svg>
+            </div>
+            <figure class="routing-map" hidden>
+              <div class="routing-bar">
+                <div class="routing-label">Simulation <span> / 350 parts per cell</span></div>
+                <div class="routing-key">
+                  <span>Packing</span>
+                  <span>Inspection</span>
+                </div>
+                <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
+                </button>
+              </div>
+              <div class="compare-cells">
+                <div>
+                  <div class="cell-version">Cell 01 <span>Unchanged</span></div>
+                  <canvas data-reference aria-label="Cell 01 sends every tenth part to inspection" role="img"></canvas>
+                  <div class="cell-count">35 to inspection · 315 to packing</div>
+                </div>
+                <div>
+                  <div class="cell-version">Cell 02 <span data-release>Preview</span></div>
+                  <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part on Cell 02" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
+                  <div class="cell-count"><b data-inspected>70</b> to inspection · <b data-packed>280</b> to packing</div>
+                </div>
+              </div>
+              <figcaption>
+                <span data-route-detail aria-hidden="true"></span>
+                <span>50 batches · 7 parts per column</span>
+              </figcaption>
+              <span data-result aria-live="off"></span>
+            </figure>
+            <div class="release-bar" hidden>
+              <span data-check role="status"></span>
+              <button type="button" data-approve>Apply to Cell 02</button>
+            </div>
+          </div>
+          <!-- site-changeover:end -->
+        </div>
+      </section>
       <section id="changeover-costs" class="t-block" aria-labelledby="changeover-title">
         <div class="t-frame t-split" data-reveal>
           <div>
             <p class="t-label">Factory evaluation</p>
             <h2 id="changeover-title">What to measure <em>on your line.</em></h2>
             <p>Pick a changeover you repeat often. Run it with your current process and with Yugo, using the same robot, parts and acceptance criteria.</p>
-            <a class="t-link" href="/technology#skill-grid">Try a changeover <span aria-hidden="true">↗</span></a>
+            <a class="t-link" href="/technology#skill-grid">Adjust the inspection interval <span aria-hidden="true">↗</span></a>
           </div>
           <dl class="b-measures">
             <div>

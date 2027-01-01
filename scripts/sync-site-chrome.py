@@ -78,14 +78,16 @@ def render_component(html, name, content, route):
 for route in (*primary, *secondary, "pitch/index.html"):
     if route == "pitch/index.html":
         names = ("fleet", "changeover", "software-flow", "planner", "dialog")
+    elif route == "benchmarks.html":
+        names = ("footer", "dialog", "changeover", "planner")
     elif route in secondary:
         names = ("footer", "dialog", "planner")
     else:
         names = tuple(components)
     if args.only == "software":
-        if route in secondary:
-            continue
         names = tuple(name for name in names if name in ("changeover", "software-flow", "case-chart"))
+        if not names:
+            continue
     elif args.only:
         if args.only not in names:
             continue

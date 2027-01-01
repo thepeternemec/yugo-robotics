@@ -247,10 +247,18 @@
 }
 
 /* Connect the research to measurements on a production line. */
-#main .bench-method a, #main #changeover-costs .t-link { color: #9ebbff; text-underline-offset: .18em; }
-#main .bench-method a:hover, #main #changeover-costs .t-link:hover { text-decoration: underline; }
-#main #changeover-costs { border-top: 1px solid var(--line); }
-#main #changeover-title em { color: #90b0ff; }
+#main #benchmark-source a, #main .bench-method a, #main #changeover-costs .t-link { color: #9ebbff; text-underline-offset: .18em; }
+#main #benchmark-source a:hover, #main .bench-method a:hover, #main #changeover-costs .t-link:hover { text-decoration: underline; }
+#main :is(#skill-grid, #changeover-costs) { border-top: 1px solid var(--line); }
+#main :is(#skill-title, #changeover-title) em { color: #90b0ff; }
+#main #skill-grid { --soft: var(--text); padding-block: clamp(28px, 4.25vh, 60px); }
+#skill-grid .t-intro { margin-bottom: clamp(20px, 3vh, 38px); }
+#skill-grid .t-intro > p { color: var(--text); }
+@media (min-width: 1100px) and (max-height: 760px) {
+  #main #skill-title { font-size: min(2.7vw, 38px); }
+  #main #skill-title em { display: inline; }
+  #main #skill-grid .t-label { margin-bottom: 12px; }
+}
 .b-measures { margin: 0; }
 .b-measures > div { border-top: 1px solid var(--line); padding-block: 20px; }
 .b-measures > div:last-child { padding-bottom: 0; }
