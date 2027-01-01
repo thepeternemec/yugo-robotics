@@ -119,17 +119,17 @@
     >
     <script src="/site.js?v=forms-4" defer></script>
     <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
-    <script defer src="/part-view.js?v=1"></script>
-    <script defer src="/skill-grid.js?v=preview-1"></script>
+    <script defer src="/part-view.js?v=arm-1"></script>
+    <script defer src="/skill-grid.js?v=arm-1"></script>
     <link rel="stylesheet" href="/home-dark.css?v=rollout-1" />
     <link rel="stylesheet" href="/precision.css?v=wave-2" />
     <link rel="stylesheet" href="/duet-editor.css?v=2" />
     <script defer src="/duet-editor.js?v=1"></script>
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <link rel="stylesheet" href="/halftone.css?v=flow-1" />
-    <link rel="stylesheet" href="/software.css?v=pilot-1" />
+    <link rel="stylesheet" href="/software.css?v=pilot-2" />
     <link rel="stylesheet" href="/planner.css?v=4" />
-    <link rel="stylesheet" href="/changeover.css?v=2" />
+    <link rel="stylesheet" href="/changeover.css?v=arm-1" />
     <script defer src="/planner.js?v=4"></script>
   </head>
   <body class="landing-page" id="top">
@@ -298,8 +298,8 @@
         <section id="skill-grid" data-rule="sample" data-changeover aria-labelledby="skill-title">
           <div class="section-heading software-intro">
             <span class="section-index">01 / Robot programming</span>
-            <h2 id="skill-title">Change the rule. <em>Keep the motion.</em></h2>
-            <p>The next order calls for inspecting every fifth bearing instead of every tenth. Yugo updates one line of Python. Test the change on Cell 02 without reteaching the arm.</p>
+            <h2 id="skill-title">Change the job. <em>Keep the robot.</em></h2>
+            <p>A customer wants more parts inspected. Choose a rule and watch the arm switch between packing and inspection. Yugo reuses the moves your team already taught it.</p>
           </div>
           <!-- site-changeover:start -->
           <div class="routing-demo" data-reveal>
@@ -328,7 +328,8 @@
             </div>
             <div class="part-view" data-part-view hidden aria-hidden="true">
               <div class="part-space">
-                <canvas width="640" height="500"></canvas>
+                <canvas width="896" height="560"></canvas>
+                <div class="part-stations"><span>Inspection</span><span>Infeed</span><span>Packing</span></div>
               </div>
               <div class="part-register">
                 <span>Cell 02</span>
@@ -338,10 +339,6 @@
                 <small>Destination</small>
                 <span data-destination></span>
               </div>
-              <svg class="part-axis" width="48" height="45" viewBox="0 0 48 45" fill="none">
-                <path d="M22 28V4m0 24 20-7m-20 7L6 17" stroke="#7992b6" stroke-width="1.25"/>
-                <circle cx="22" cy="4" r="2" fill="#b9d1ff"/><circle cx="42" cy="21" r="2" fill="#7ef0d3"/><circle cx="6" cy="17" r="2" fill="#638ef8"/>
-              </svg>
             </div>
             <figure class="routing-map" hidden>
               <div class="routing-bar">
@@ -918,6 +915,7 @@ if not arms.in_sync():
           </figure>
           <!-- site-case-chart:end -->
           <section id="planner" class="pilot-review" aria-labelledby="review-title" data-reveal>
+            <!-- site-planner:start -->
             <h2 id="review-title">Evaluate Yugo <em>on your line.</em></h2>
             <ol>
               <li>
@@ -934,6 +932,7 @@ if not arms.in_sync():
               </li>
             </ol>
             <button type="button" class="button" data-open-brief>Discuss a pilot <span aria-hidden="true">↗</span></button>
+            <!-- site-planner:end -->
           </section>
         </section>
 

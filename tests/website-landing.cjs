@@ -91,6 +91,19 @@ async function checkPartPreview(page, touch = false) {
   assert.equal(await preview.evaluate(el => el.hasAttribute('data-playing')),
     !await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches));
   const step = await grid.evaluate(el => el.clientWidth / (el.clientHeight > el.clientWidth * .3 ? 25 : 50));
+  // The actual pose must change destinations along with the text and grid.
+  const pose = () => preview.locator('canvas').evaluate(canvas => {
+    const {width:w, height:h} = canvas;
+    const pixels = canvas.getContext('2d').getImageData(0,0,w,h).data;
+    // At release, the wrist and tool sit above the left or right station.
+    let balance = 0;
+    for (let y=Math.floor(h*.46); y<h*.7; y+=2) {
+      for (let x=0; x<w*.28; x+=2) {
+        balance += pixels[4*(y*w+x)+3] - pixels[4*(y*w+w-1-x)+3];
+      }
+    }
+    return balance > 0 ? 'inspection' : 'packing';
+  });
   // Under the every-fifth rule the first column switches route at part 5.
   for (const [part, route] of [[4, 'packing'], [5, 'inspection']]) {
     const position = {x: step / 2, y: (part - .5) * step};
@@ -99,6 +112,7 @@ async function checkPartPreview(page, touch = false) {
     assert.equal(await grid.getAttribute('aria-valuenow'), String(part));
     assert.ok((await grid.getAttribute('aria-valuetext')).toLowerCase().endsWith(route));
     assert.equal(await preview.getAttribute('data-route'), route);
+    assert.equal(await pose(), route);
   }
   await grid.press('ArrowLeft');
   assert.equal(await preview.evaluate(el => el.hasAttribute('data-playing')), false);

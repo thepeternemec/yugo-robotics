@@ -339,7 +339,9 @@ async function checkRecovery(page) {
       await slide.screenshot({path:path.join(artifacts, `slide-${index + 1}.png`)});
     }
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A8 / 08');
-    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Changeover example');
+    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'On-site pilot');
+    assert.ok(await page.locator('#planner .pilot-review [data-open-brief]').isVisible());
+    assert.doesNotMatch(await page.locator('#notes-content').textContent(), /130 hours|15 minutes/i);
     await page.keyboard.press('Home');
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 10');
 

@@ -26,18 +26,18 @@
     <link rel="stylesheet" href="/recovery.css?v=1" />
     <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
     <link rel="stylesheet" href="/founders.css?v=1" />
-    <link rel="stylesheet" href="/software.css?v=1" />
-    <link rel="stylesheet" href="/changeover.css?v=2" />
-    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=bearing-1" />
+    <link rel="stylesheet" href="/software.css?v=pilot-2" />
+    <link rel="stylesheet" href="/changeover.css?v=arm-1" />
+    <link rel="stylesheet" href="/pitch/pitch-deck.css?v=pilot-1" />
     <script defer src="/story.js?v=rollout-1"></script>
-    <script defer src="/part-view.js?v=1"></script>
-    <script defer src="/skill-grid.js?v=preview-1"></script>
+    <script defer src="/part-view.js?v=arm-1"></script>
+    <script defer src="/skill-grid.js?v=arm-1"></script>
     <link rel="stylesheet" href="/halftone.css?v=rollout-1" />
     <script defer src="/hero-signal.js?v=software-1"></script>
     <script>
       document.documentElement.classList.remove('no-js');
     </script>
-    <script src="/pitch/pitch.js?v=business-4" defer></script>
+    <script src="/pitch/pitch.js?v=pilot-1" defer></script>
     <script src="/jobs.js?v=skills-4" defer></script>
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <script defer src="/site.js?v=forms-4"></script>
@@ -224,7 +224,7 @@
             <p class="tech-label">Proposed business model</p>
             <h2>One subscription <em>per robot.</em></h2>
             <p>We plan to sell directly to plant managers. A first installation brings in a setup fee. Each robot the plant adds brings in recurring revenue.</p>
-            <a class="detail-jump" href="#planner">See the changeover example <span aria-hidden="true">↗</span></a>
+            <a class="detail-jump" href="#planner">Explore the on-site pilot <span aria-hidden="true">↗</span></a>
           </div>
           <dl class="deal-terms">
             <div><dt>Initial setup fee</dt><dd>The fee covers connecting the robot and testing its first task with the plant’s engineers.</dd></div>
@@ -454,8 +454,8 @@
         <div id="skill-grid" data-rule="sample" data-changeover>
           <div class="deck-demo-intro">
             <p class="tech-label">Appendix / Interactive simulation</p>
-            <h2>Change the rule. <em>Keep the motion.</em></h2>
-            <p>Cell 01 checks every tenth bearing. Preview a new inspection rule on Cell 02.</p>
+            <h2>Change the job. <em>Keep the robot.</em></h2>
+            <p>Change which parts the arm sends to inspection on Cell 02. Cell 01 keeps running the original program.</p>
           </div>
           <!-- site-changeover:start -->
           <div class="routing-demo" data-reveal>
@@ -484,7 +484,8 @@
             </div>
             <div class="part-view" data-part-view hidden aria-hidden="true">
               <div class="part-space">
-                <canvas width="640" height="500"></canvas>
+                <canvas width="896" height="560"></canvas>
+                <div class="part-stations"><span>Inspection</span><span>Infeed</span><span>Packing</span></div>
               </div>
               <div class="part-register">
                 <span>Cell 02</span>
@@ -494,10 +495,6 @@
                 <small>Destination</small>
                 <span data-destination></span>
               </div>
-              <svg class="part-axis" width="48" height="45" viewBox="0 0 48 45" fill="none">
-                <path d="M22 28V4m0 24 20-7m-20 7L6 17" stroke="#7992b6" stroke-width="1.25"/>
-                <circle cx="22" cy="4" r="2" fill="#b9d1ff"/><circle cx="42" cy="21" r="2" fill="#7ef0d3"/><circle cx="6" cy="17" r="2" fill="#638ef8"/>
-              </svg>
             </div>
             <figure class="routing-map" hidden>
               <div class="routing-bar">
@@ -754,36 +751,25 @@ with cell.run(plan) as run:
         </div>
       </article>
 
-      <article class="slide appendix" id="planner" data-page="A8" aria-label="Appendix 8 of 8: Changeover example" hidden>
-        <div class="planner">
+      <article class="slide appendix" id="planner" data-page="A8" aria-label="Appendix 8 of 8: On-site pilot" hidden>
+        <div class="pilot-review" aria-labelledby="review-title">
           <!-- site-planner:start -->
-          <div data-reveal>
-            <span class="section-index">Changeover example</span>
-            <h2 id="planner-title">15 minutes saved.<br><em>130 hours a year.</em></h2>
-            <p>On a line with ten changeovers a week, saving 15 minutes each time could recover 130 production hours a year. A pilot would test that target at the same quality.</p>
-            <dl class="changeover-facts">
-              <div><dt>Downtime per changeover</dt><dd>45 min → 30 min</dd></div>
-              <div><dt>Changeovers per week</dt><dd>10</dd></div>
-              <div><dt>Operating weeks per year</dt><dd>52</dd></div>
-            </dl>
-          </div>
-          <div class="planner-display" data-reveal>
-            <div class="time-screen">
-              <div class="time-label">Potential time saved per week</div>
-              <div class="time-digits" role="img" aria-label="2 hours and 30 minutes">
-                <span>02</span><i>:</i><span>30</span>
-                <small>Hours</small><small>Minutes</small>
-              </div>
-              <div class="time-bars">
-                <div>Current weekly downtime <span>7 h 30 min</span></div>
-                <div>Target weekly downtime <span>5 h 00 min</span></div>
-              </div>
-              <div class="annual-value">
-                <span>Estimated annual savings before fees</span>
-                <strong>130 hours × hourly cost of downtime</strong>
-              </div>
-            </div>
-          </div>
+          <h2 id="review-title">Evaluate Yugo <em>on your line.</em></h2>
+          <ol>
+            <li>
+              <h3>Establish a baseline</h3>
+              <p>Choose a recurring changeover. Record engineering hours, line downtime and the share of parts that pass inspection without rework.</p>
+            </li>
+            <li>
+              <h3>Run an on-site pilot</h3>
+              <p>Your engineers review the revised program and test it on the same robot, with the same parts and quality checks.</p>
+            </li>
+            <li>
+              <h3>Review the business case</h3>
+              <p>Use the pilot results and each cell’s changeover schedule to decide where a wider rollout would pay off.</p>
+            </li>
+          </ol>
+          <button type="button" class="button" data-open-brief>Discuss a pilot <span aria-hidden="true">↗</span></button>
           <!-- site-planner:end -->
         </div>
       </article>
@@ -808,7 +794,7 @@ with cell.run(plan) as run:
       <a href="#recovery" data-go="14"><span>A5</span>Failure recovery</a>
       <a href="#product" data-go="15"><span>A6</span>Dual-arm motion</a>
       <a href="#foundation" data-go="16"><span>A7</span>Model research</a>
-      <a href="#planner" data-go="17"><span>A8</span>Changeover example</a>
+      <a href="#planner" data-go="17"><span>A8</span>On-site pilot</a>
     </aside>
     <aside id="deck-notes" class="deck-notes" hidden>
       <span class="micro">SPEAKER NOTES</span>

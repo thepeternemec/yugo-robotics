@@ -10,7 +10,7 @@ mode.add_argument("--dialog-only", dest="only", action="store_const", const="dia
 mode.add_argument("--fleet-only", dest="only", action="store_const", const="fleet", help="Refresh only the three rollout simulations")
 mode.add_argument("--footer-only", dest="only", action="store_const", const="footer", help="Refresh only the footer on all public pages")
 mode.add_argument("--software-only", dest="only", action="store_const", const="software", help="Refresh the shared changeover and software architecture")
-mode.add_argument("--planner-only", dest="only", action="store_const", const="planner", help="Refresh the shared changeover planner")
+mode.add_argument("--planner-only", dest="only", action="store_const", const="planner", help="Refresh the pilot review and changeover examples")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 parts = root / "website-source" / "partials"
@@ -36,15 +36,15 @@ def render_component(html, name, content, route):
         hint = ("Which changeover should we test together? Rough estimates are welcome."
                 if partner else "Ask a question or tell us about your changeover costs and downtime. Estimates are fine.")
         content = content.replace("{{contact_title}}", title).replace("{{contact_hint}}", hint)
-    if name == "planner":
+    if name == "planner" and route in (*primary, "pitch/index.html"):
+        content = (parts / "pilot-review.html").read_text().strip()
+    elif name == "planner":
         intro = {
             "about.html": "A shorter setup could make a small order worth taking. Here’s what saving 15 minutes on each changeover could mean for one line.",
             "blog.html": "Small programming changes can keep a line idle between orders. Reusing the parts of a program that still work could give that time back to production.",
             "blog/adaptive-arms.html": "Each custom batch needs two switches, one to the new tool kit and one back. Five batches a week would mean ten chances to save setup time.",
             "partners.html": "A pilot would compare the time from the last good part of one order to the first good part of the next. Here’s what a shorter changeover could be worth.",
-            "technology.html": "When an inspection rule changes, the team can reuse the robot’s existing moves. Here’s what cutting 15 minutes from each setup could mean for one line.",
             "benchmarks.html": "A benchmark measures a specific task. On the factory floor, the test is whether the next order starts sooner at the same quality. Consider one line.",
-            "pitch/index.html": "On a line with ten changeovers a week, saving 15 minutes each time could recover 130 production hours a year. A pilot would test that target at the same quality.",
         }[route]
         label = "02 / Changeover example" if route == "partners.html" else "Changeover example"
         content = content.replace("{{planner_label}}", label).replace("{{planner_intro}}", intro)
@@ -80,7 +80,7 @@ for route in (*primary, *secondary, "pitch/index.html"):
     elif route in secondary:
         names = ("footer", "dialog", "changeover", "planner")
     else:
-        names = tuple(name for name in components if route != "index.html" or name != "planner")
+        names = tuple(components)
     if args.only == "software":
         names = tuple(name for name in names if name in ("changeover", "software-flow", "case-chart"))
         if not names:

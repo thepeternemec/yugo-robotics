@@ -60,7 +60,8 @@
   let visible = !window.IntersectionObserver, timer = 0, last = 0, elapsed = 0, hovered = -1;
   // Show the first part affected by the new rule, including with reduced motion.
   let currentLine, lastPart, firstPart = preview ? 4 : 0;
-  const partMs = 920;
+  const partMs = 3000;
+  let armVisible = !window.IntersectionObserver;
   const running = () => visible && !document.hidden && !paused && !reduced.matches;
 
   // The reference cell never changes. Only Cell 02 accepts a simulated release.
@@ -130,7 +131,7 @@ if __name__ == "__main__":
     if (proposal.expression !== deployed.expression) {
       deployed = proposal;
       updateRelease(deployed);
-      elapsed = 0;
+      elapsed = paused ? .72*partMs : 0;
     } else if (deployed === baseline) {
       choose(interval === 10 ? 1 : 0);
     } else {
@@ -183,8 +184,13 @@ if __name__ == "__main__":
     condition.textContent = rule.expression;
     const result = section.querySelector('[data-result]');
     result.setAttribute('aria-live', active ? 'polite' : 'off');
-    const updating = !!active;
+    const previous = active;
     active = Array.from({length:total}, (_,i) => rule.inspect(i+1));
+    // Demonstrate a rerouted part immediately unless the visitor pinned one.
+    if (previous && !paused && previous[firstPart] === active[firstPart]) {
+      const changed = active.findIndex((inspect,i) => inspect !== previous[i]);
+      if (changed !== -1) firstPart = changed;
+    }
     if (reference) updateRelease(rule);
     const count = active.filter(Boolean).length;
     section.querySelector('[data-inspected]').textContent = count;
@@ -193,19 +199,23 @@ if __name__ == "__main__":
     result.textContent = request + ' ' + count +
       ' parts go to inspection and ' + (total-count) + ' to packing.';
     lastPart = -1;
-    elapsed = 0;
-    if (updating && running() && condition.animate) {
+    elapsed = paused ? .72*partMs : 0;
+    if (previous && running() && condition.animate) {
       condition.animate([{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0)'}],
         {duration: 380, easing: 'steps('+rule.expression.length+')'});
     }
   }
 
-  function draw() {
+  function draw(frameOnly = false) {
     if (!cells) return;
     const still = reduced.matches;
     const part = hovered >= 0 ? hovered : (Math.floor(elapsed/partMs) + firstPart) % total;
     const t = elapsed%partMs / partMs;
-    const line = hovered >= 0 || paused || still || t>=.56 ? (active[part] ? 3 : 5) : t<.24 ? 1 : 2;
+    const phase = hovered >= 0 || still ? .72 : t;
+    const line = phase<.24 ? 1 : phase<.31 ? 2 : active[part] ? 3 : 5;
+    if (armVisible && !document.hidden) preview?.drawCycle?.(phase, active[part]);
+    // The grid needs a repaint only during its reveal or on a code step.
+    if (frameOnly && elapsed>900 && line===currentLine && part===lastPart) return;
     if (currentLine !== line) {
       steps[currentLine]?.classList.remove('executing');
       steps[line].classList.add('executing');
@@ -243,27 +253,24 @@ if __name__ == "__main__":
     ctx.stroke(cells[part]);
   }
 
-  function tick() {
-    const now = performance.now();
-    elapsed += now-last;
+  function tick(now) {
+    timer = requestAnimationFrame(tick);
+    if (now-last < 31) return;
+    elapsed += Math.min(80,now-last);
     last = now;
-    draw();
-    // Only the short transition needs continuous frames. Otherwise wake on a code step.
-    const t = elapsed%partMs / partMs;
-    const next = t<.24 ? .24 : t<.56 ? .56 : 1;
-    timer = setTimeout(tick, elapsed < 850 ? 1000/30 : Math.max(16,(next-t)*partMs+1));
+    draw(true);
   }
 
   function sync() {
-    clearTimeout(timer);
+    cancelAnimationFrame(timer);
     if (preview) preview.toggleAttribute('data-playing', running() && hovered < 0);
     play.hidden = reduced.matches;
     play.setAttribute('aria-pressed',String(!paused));
     play.setAttribute('aria-label',paused ? 'Play simulation' : 'Pause simulation');
     play.querySelector('path').setAttribute('d',paused ? 'M5 3l11 7-11 7Z' : 'M5 4h3.5v12H5zm6.5 0H15v12h-3.5z');
     last = performance.now();
-    if (running() && hovered<0) tick();
-    else draw();
+    draw();
+    if (running() && hovered<0) timer = requestAnimationFrame(tick);
   }
 
   buttons.forEach((button,index) => button.addEventListener('click', () => {
@@ -306,7 +313,7 @@ if __name__ == "__main__":
     paused = true;
     hovered = -1;
     firstPart = i;
-    elapsed = .88*partMs;
+    elapsed = .72*partMs;
     sync();
   }
   canvas.addEventListener('pointermove', event => {
@@ -337,6 +344,10 @@ if __name__ == "__main__":
   reduced.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
   if (window.IntersectionObserver) {
+    if (preview) new IntersectionObserver(([entry]) => {
+      armVisible = entry.isIntersecting;
+      if (armVisible) draw();
+    }).observe(preview);
     new IntersectionObserver(([entry]) => { visible=entry.isIntersecting; sync(); }).observe(section.querySelector('.routing-demo'));
   }
   sync();

@@ -1,4 +1,4 @@
-/* One simulation, four views: instruction, part, Python and output. */
+/* One simulation, four views: instruction, robot, Python and output. */
 #skill-grid[data-changeover] .routing-demo {
   --pad: clamp(16px,1.8vw,26px);
   --edge: #242831;
@@ -38,7 +38,7 @@
   position: relative;
   isolation: isolate;
   min-height: 255px;
-  background: radial-gradient(ellipse at 60% 48%, #122344 0%, #0c121f 43%, #090b10 78%);
+  background: radial-gradient(ellipse at 50% 48%, #122344 0%, #0c121f 43%, #090b10 78%);
 }
 #skill-grid[data-changeover] .part-view[data-route=inspection] { --accent: var(--inspect); }
 .part-view::before {
@@ -55,10 +55,10 @@
 .part-view .part-space {
   position: absolute;
   top: 50%;
-  left: 59%;
-  height: 103%;
-  max-width: 82%;
-  aspect-ratio: 640/500;
+  left: 50%;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 8/5;
   transform: translate(-50%,-50%);
 }
 .part-space canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -74,7 +74,7 @@
 }
 .part-register { top: 22px; }
 .part-register [data-part-id] { color: #e6edff; }
-.part-destination { bottom: 23px; }
+.part-destination { top: 22px; left: auto; right: var(--pad); justify-items: end; }
 .part-destination small { font: inherit; }
 .part-destination [data-destination] {
   display: flex;
@@ -89,7 +89,17 @@
   content: ""; width: 8px; height: 8px; background: currentColor;
   box-shadow: 0 0 15px color-mix(in srgb,currentColor 45%,transparent);
 }
-.part-axis { position: absolute; right: 12px; bottom: 6px; }
+.part-stations {
+  position: absolute;
+  inset: auto 3.125% 4%;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  font: 11px/1.2 var(--mono);
+  text-align: center;
+  color: #a4afc2;
+}
+.part-view[data-route=inspection] .part-stations span:first-child,
+.part-view[data-route=packing] .part-stations span:last-child { color: var(--accent); }
 
 @media (min-width: 901px) {
   #skill-grid[data-changeover] .routing-demo {
@@ -132,12 +142,11 @@
   #skill-grid[data-changeover] .routing-demo { --pad: clamp(12px,4vw,16px); gap: 9px; }
   #skill-grid[data-changeover] .routing-request { padding-block: 6px 12px; }
   #skill-grid[data-changeover] .part-view { min-height: clamp(192px,56vw,248px); }
-  .part-view .part-space { left: 62%; height: 99%; max-width: 78%; }
+  .part-stations { font-size: 10px; }
   .part-register, .part-destination { font-size: 10px; gap: 3px; }
   .part-register { top: 15px; }
-  .part-destination { bottom: 14px; }
+  .part-destination { top: 15px; }
   .part-destination [data-destination] { font-size: 16px; gap: 6px; }
-  .part-axis { width: 30px; height: 28px; bottom: 3px; right: 7px; }
   #skill-grid[data-changeover] .routing-map { padding-block: 3px 12px; }
   #skill-grid[data-changeover] .routing-editor { padding-block: 2px 14px; }
   #skill-grid[data-changeover] .routing-editor pre { margin-top: 0; }

@@ -812,7 +812,7 @@
   #approach .software-flow { margin-top: 20px; }
   #approach .software-flow svg { max-height: 110px; margin-bottom: 12px; }
 }
-/* Keep the Python and the bearing side by side on portrait tablets. */
+/* Keep the Python and the robot side by side on portrait tablets. */
 @media screen and (min-width:681px) and (max-width:900px) {
   #performance #skill-grid .routing-demo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   #performance #skill-grid .routing-request { grid-column: 1/-1; padding-block: 8px; }
@@ -820,8 +820,7 @@
   #performance #skill-grid .routing-editor { grid-area: 2 / 1; padding-block: 6px 12px; }
   #performance #skill-grid .routing-editor pre { font-size: 12px; }
   #performance #skill-grid .part-view { grid-area: 2 / 2; min-height: 200px; }
-  #performance .part-space { left: 61%; height: 95%; }
-  #performance .part-destination { bottom: 12px; }
+  #performance .part-destination { top: 12px; }
   #performance .part-destination [data-destination] { font-size: 16px; }
   #performance #skill-grid .release-bar { grid-row: 4; }
 }

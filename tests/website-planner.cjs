@@ -28,8 +28,13 @@ async function checkPlanner(page, route, base) {
   const example = page.locator('#planner');
   await example.waitFor();
   await page.evaluate(() => document.fonts.ready);
-  if (route === '/') {
-    assert.equal(await page.locator('.time-screen, .time-digits').count(), 0);
+  const pilot = ['/', '/technology', '/pitch'].includes(route);
+  if (pilot) {
+    const review = page.locator(route === '/pitch' ? 'article#planner > .pilot-review' : 'section#planner.pilot-review');
+    assert.equal((await review.locator('#review-title').textContent()).trim(), 'Evaluate Yugo on your line.', route);
+    assert.deepEqual(await review.locator('ol > li > h3').allTextContents(),
+      ['Establish a baseline', 'Run an on-site pilot', 'Review the business case'], route);
+    assert.equal(await page.locator('.time-screen, .time-digits').count(), 0, route);
     assert.doesNotMatch(await page.locator('main').innerText(), /130\s+hours/i);
   } else {
     assert.equal(await example.locator('a,button,input,select,textarea,[tabindex]').count(), 0, route);
@@ -37,9 +42,9 @@ async function checkPlanner(page, route, base) {
     assert.equal(await example.locator('.time-digits').getAttribute('aria-label'), '2 hours and 30 minutes');
     assert.deepEqual(await example.locator('.time-digits span').allTextContents(), ['02', '30'], 'Reduced motion shows the final time');
     assert.match(await example.locator('.annual-value').innerText(), /130 hours × hourly cost/i);
-    if (route === '/pitch') {
-      assert.ok(await example.evaluate(el => el.scrollHeight <= el.clientHeight + 4), 'Laptop slide fit');
-    }
+  }
+  if (route === '/pitch') {
+    assert.ok(await example.evaluate(el => el.scrollHeight <= el.clientHeight + 4), 'Laptop slide fit');
   }
   for (const width of [1280, 320]) {
     if (width === 320) await page.setViewportSize({width, height:640});
@@ -47,7 +52,7 @@ async function checkPlanner(page, route, base) {
       el.scrollWidth <= el.clientWidth + 1), route + ' at ' + width);
   }
   const dialog = page.locator('#brief-dialog');
-  if (route === '/') {
+  if (pilot) {
     await example.locator('button[data-open-brief]').click();
     assert.ok(await dialog.locator('#deployment-panel').isVisible());
     await page.keyboard.press('Escape');
@@ -151,6 +156,6 @@ async function checkSession(page, base) {
     }
     await checkSession(page, base);
     await checkClockMotion(page, base);
-    console.log('PASS: Homepage pilot review, read-only examples, mobile clock and bars, reduced motion, form estimates, session reuse and manual edits.');
+    console.log('PASS: Homepage, technology and pitch pilot reviews, read-only examples, mobile clock and bars, reduced motion, form estimates, session reuse and manual edits.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; }).finally(() => server.close());
