@@ -1,114 +1,140 @@
-// The site and investor presentation use the same local, illustrative calculation.
+// The page example is static. Only a visitor's own figures belong in an inquiry.
 (() => {
-  const planner = document.querySelector('#planner');
-  const changes = planner.querySelector('#changes');
-  const current = planner.querySelector('#current');
-  const target = planner.querySelector('#target');
-  const digits = planner.querySelector('.time-digits');
-  const two = n => String(n).padStart(2, '0');
-  const duration = minutes => Math.floor(minutes / 60) + ' h ' + two(minutes % 60) + ' min';
-  const fields = [changes, current, target];
-  const storageKey = 'yugo.changeover.v1';
-  let active = false;
-  let timeBack;
-
-  function updateWeek() {
-    // Limit the target to current downtime, including when the baseline is lowered.
-    target.max = current.value;
-    for (const field of fields) {
-      const value = field.value + (field === changes ? '' : ' min');
-      planner.querySelector('[data-value="' + field.id + '"]').textContent = value;
-      field.setAttribute('aria-valuetext', value);
-      const ratio = (field.valueAsNumber - field.min) / (field.max - field.min);
-      field.style.setProperty('--fill', ratio * 100 + '%');
-    }
-    const before = current.valueAsNumber * changes.valueAsNumber;
-    const after = target.valueAsNumber * changes.valueAsNumber;
-    const saved = before - after;
-    digits.querySelector('[data-hours]').textContent = two(Math.floor(saved / 60));
-    digits.querySelector('[data-minutes]').textContent = two(saved % 60);
-    timeBack = duration(saved);
-    planner.querySelector('#time-back').value = timeBack + ' back per week';
-    planner.querySelector('#week-now').textContent = duration(before);
-    planner.querySelector('#week-target').textContent = duration(after);
-    planner.style.setProperty('--target-width', after / before * 100 + '%');
-  }
-
-  // Keep only the three estimates in this tab. The example stays out of
-  // general inquiries until the visitor adjusts it or uses a planner button.
-  function remember() {
-    active = true;
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify(fields.map(field => field.valueAsNumber)));
-    } catch { /* The current page still works with storage blocked. */ }
-  }
-
-  function restore() {
-    try {
-      const values = JSON.parse(sessionStorage.getItem(storageKey));
-      if (!Array.isArray(values) || values.length !== fields.length) return;
-      if (!fields.every((field, i) => Number.isInteger(values[i]) &&
-        values[i] >= Number(field.min) && values[i] <= (field === target ? values[1] : Number(field.max)) &&
-        (values[i] - field.min) % (field.step || 1) === 0)) return;
-      changes.value = values[0];
-      current.value = values[1];
-      target.max = current.value;
-      target.value = values[2];
-      active = true;
-    } catch { /* Ignore unavailable or malformed session data. */ }
-  }
-
-  planner.addEventListener('input', () => {
-    active = true;
-    updateWeek();
-  });
-  // Write once per completed adjustment, outside the slider animation.
-  planner.addEventListener('change', remember);
-  window.addEventListener('pageshow', event => {
-    if (event.persisted) {
-      restore();
-      updateWeek();
-    }
-  });
-  restore();
-  updateWeek();
-  planner.querySelector('.planner-inputs').hidden = false;
-  planner.querySelector('.planner-display').hidden = false;
-
-  // Refresh only our own draft text. Even clearing a suggestion is an edit.
-  const generated = new WeakMap();
-  function suggest(field, text) {
-    if (field.value !== (generated.get(field) ?? '') || field.value === text) return;
-    field.value = text;
-    generated.set(field, text);
-    field.dispatchEvent(new Event('input', {bubbles:true}));
-  }
-
   const dialog = document.querySelector('#brief-dialog');
-  const deploymentHint = dialog.querySelector('#deployment-panel .inquiry-intro p');
-  const originalHint = deploymentHint.textContent;
-  dialog.addEventListener('reset', event => {
-    if (event.target.id === 'brief-form') deploymentHint.textContent = originalHint;
-    for (const field of event.target.elements) generated.delete(field);
-  });
-  dialog.addEventListener('inquiry:select', ({detail: {opener, form}}) => {
-    if (planner.contains(opener)) remember();
-    if (!active || form.hasAttribute('aria-busy')) return;
+  const template = dialog.querySelector('#estimate-fields');
+  const key = 'yugo.inquiry-estimate.v1';
+  const drafts = new WeakMap();
+  const formats = new Map();
+  const round = n => Math.round(n * 100) / 100;
 
-    const frequency = changes.value + (changes.value === '1' ? ' changeover' : ' changeovers') + ' per week';
-    const contact = form.id === 'contact-form';
-    const goal = 'downtime from ' + current.value + ' to ' + target.value + ' minutes per changeover';
-    const summary = current.value === target.value
-      ? 'We plan for ' + frequency + '. Current and target downtime are both ' + current.value + ' minutes per changeover.'
-      : (contact ? 'Could we cut ' + goal + '? ' : 'Cut ' + goal + '. ') +
-        'At ' + frequency + ', that would save ' + timeBack + '.';
-    suggest(form.elements.namedItem('downtime'), current.value + ' min');
-    const details = form.elements.namedItem(contact ? 'message' : 'success');
-    suggest(details, summary);
-    if (!contact) {
-      deploymentHint.textContent = details.value === summary
-        ? 'Your planner target is ' + target.value + ' min per changeover. Review the estimates below.'
-        : originalHint;
+  function money(amount, currency) {
+    const digits = Number.isInteger(amount) ? 0 : 2;
+    const id = currency + digits;
+    if (!formats.has(id)) {
+      formats.set(id, new Intl.NumberFormat('en-GB', {
+        style: 'currency', currency, minimumFractionDigits: digits, maximumFractionDigits: digits
+      }));
     }
+    return formats.get(id).format(amount);
+  }
+
+  // Free-form downtime also accepts the existing "45 min" and "1.5 hours" formats.
+  function minutes(value) {
+    const parts = value.trim().match(/^(\d{1,5}(?:[.,]\d{1,2})?)\s*(minutes?|mins?|m|hours?|hrs?|h)?$/i);
+    if (!parts) return null;
+    return round(Number(parts[1].replace(',', '.')) * (/^h/i.test(parts[2]) ? 60 : 1));
+  }
+
+  function suggest(input, value) {
+    if (input.value !== (drafts.get(input) ?? '') || value === input.value) return;
+    input.value = value;
+    drafts.set(input, value);
+  }
+
+  // Save just the numeric assumptions in this tab, never contact details or prose.
+  function read() {
+    try {
+      const data = JSON.parse(sessionStorage.getItem(key));
+      if (data && [data.current, data.target, data.frequency, data.rate].every(n =>
+        n === null || (Number.isFinite(n) && n >= 0)) && ['EUR','GBP','USD','CHF'].includes(data.currency)) return data;
+    } catch { /* Storage is optional. */ }
+  }
+  let shared = read();
+  function save() {
+    try {
+      if (shared) sessionStorage.setItem(key, JSON.stringify(shared));
+      else sessionStorage.removeItem(key);
+    } catch { /* Same-page tab switching still works. */ }
+  }
+
+  function setup(form) {
+    const {downtime, changeoverCost} = form.elements;
+    const block = template.content.firstElementChild.cloneNode(true);
+    downtime.closest('label').after(block);
+    const frequency = block.querySelector('[data-frequency]');
+    const target = block.querySelector('[data-target]');
+    const rate = block.querySelector('[data-rate]');
+    const currency = block.querySelector('[data-currency]');
+    const note = block.querySelector('.estimate-note');
+    const total = block.querySelector('summary span');
+    const estimate = form.elements.savingsEstimate;
+    const text = form.elements[form.id === 'contact-form' ? 'message' : 'success'];
+
+    function update() {
+      const current = minutes(downtime.value);
+      const count = /^\d{1,5}$/.test(frequency.value.trim()) ? Number(frequency.value) : null;
+      const goal = minutes(target.value);
+      const hourly = /^\d{1,8}([.,]\d{1,2})?$/.test(rate.value.trim()) ? Number(rate.value.trim().replace(',', '.')) : null;
+      const unit = currency.value;
+      let prompt = '';
+      if (!current) prompt = 'Enter the current downtime above in minutes or hours.';
+      else if (!count) prompt = 'Enter the number of changeovers in a typical week.';
+      else if (goal === null || goal > current) prompt = 'Enter a target between 0 and ' + current + ' minutes.';
+      else if (rate.value.trim() && hourly === null) prompt = 'Use a non-negative hourly cost with up to two decimal places.';
+
+      let summary = '';
+      let annual = '';
+      let cost = '';
+      if (!prompt) {
+        const saved = round((current - goal) * count);
+        const mins = round(saved % 60);
+        const duration = [saved >= 60 && Math.floor(saved / 60) + ' h', (mins || !saved) && mins + ' min']
+          .filter(Boolean).join(' ');
+        summary = count + (count === 1 ? ' changeover' : ' changeovers') + ' per week, from ' + current +
+          ' to ' + goal + ' minutes each. Estimated time saved per week is ' + duration + '.';
+        if (hourly !== null) {
+          // Annualize the unrounded time rather than multiplying a displayed currency value.
+          annual = money(round(saved * 52 * hourly / 60), unit);
+          cost = money(round(current * hourly / 60), unit) + ' (downtime only)';
+          summary += ' At ' + money(hourly, unit) + ' per hour, estimated annual savings are ' +
+            annual + ' over 52 weeks, before fees.';
+        }
+      }
+      suggest(changeoverCost, cost);
+      const request = goal === current
+        ? 'We want to review our current changeover time of ' + current + ' minutes.'
+        : 'We want to reduce downtime from ' + current + ' to ' + goal + ' minutes per changeover.';
+      suggest(text, summary ? request : '');
+      note.textContent = prompt || summary;
+      total.textContent = annual || (summary ? 'Time only' : 'Optional');
+      estimate.value = summary;
+      estimate.disabled = !summary;
+      return {current, target:goal, frequency:count, rate:hourly, currency:unit};
+    }
+
+    form.addEventListener('input', event => {
+      if (event.target !== downtime && !block.contains(event.target)) return;
+      const data = update();
+      if (event.target === downtime && !block.open && !shared) return;
+      shared = frequency.value || target.value || rate.value ? data : null;
+      save();
+    });
+    form.addEventListener('reset', () => {
+      for (const field of form.elements) drafts.delete(field);
+      block.open = false;
+      estimate.disabled = true;
+      note.textContent = '';
+      total.textContent = 'Optional';
+    });
+
+    return () => {
+      if (shared && shared.current !== null) suggest(downtime, shared.current + ' min');
+      frequency.value = shared?.frequency ?? '';
+      target.value = shared?.target ?? '';
+      rate.value = shared?.rate ?? '';
+      currency.value = shared?.currency ?? 'EUR';
+      update();
+      if (!estimate.disabled) block.open = true;
+    };
+  }
+
+  const show = new Map();
+  dialog.addEventListener('inquiry:select', ({detail: {form}}) => {
+    if (form.hasAttribute('aria-busy')) return;
+    if (!show.has(form)) show.set(form, setup(form));
+    show.get(form)();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) shared = read();
   });
 })();

@@ -330,7 +330,7 @@ async function checkRecovery(page) {
       await slide.screenshot({path:path.join(artifacts, `slide-${index + 1}.png`)});
     }
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A8 / 08');
-    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Changeover planner');
+    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Changeover example');
     await page.keyboard.press('Home');
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 10');
 

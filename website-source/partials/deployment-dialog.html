@@ -63,4 +63,17 @@
     </form>
   </section>
   <p class="inquiry-note">Prefer email? <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a></p>
+  <template id="estimate-fields">
+    <details class="inquiry-estimate wide">
+      <summary>Estimate annual savings <span>Optional</span></summary>
+      <div class="inquiry-fields">
+        <label>Changeovers per week<input data-frequency inputmode="numeric" autocomplete="off"></label>
+        <label>Target downtime (min)<input data-target inputmode="decimal" autocomplete="off"></label>
+        <label>Downtime cost per hour<input data-rate inputmode="decimal" placeholder="Optional" autocomplete="off"></label>
+        <label>Currency<select data-currency><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option></select></label>
+        <p class="wide estimate-note" role="status"></p>
+        <input type="hidden" name="savingsEstimate" disabled>
+      </div>
+    </details>
+  </template>
 </dialog>

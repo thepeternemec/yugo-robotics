@@ -1,4 +1,4 @@
-/* A single line, one week. Controls and results stay together on small screens. */
+/* Read-only changeover example. */
 .planner {
   display: grid;
   grid-template-columns: minmax(0,.9fr) minmax(0,1fr);
@@ -13,8 +13,8 @@
 #main .planner h2 em { display: inline; color: #90b0ff; font-style: normal; }
 #main .planner h2 { max-width: 17ch; }
 .planner h2 + p { max-width: 43ch; margin-top: 18px; color: #a5a9b2; }
-.planner-inputs { margin-top: 28px; max-width: 460px; }
-.planner-inputs label, .time-bars div {
+.changeover-facts { margin: 28px 0 0; max-width: 460px; }
+.changeover-facts div, .time-bars div {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -22,38 +22,13 @@
   font-size: 16px;
   letter-spacing: -.015em;
 }
-.planner-inputs label span, .time-bars span {
+.changeover-facts div { padding: 14px 0; border-top: 1px solid #252b35; color: #e0e5ef; }
+.changeover-facts dd, .time-bars span {
+  margin: 0;
   color: #a9c2ff;
   white-space: nowrap;
   font: 14px/1.4 var(--mono);
 }
-.planner-inputs input {
-  display: block;
-  width: 100%;
-  height: 42px;
-  touch-action: pan-y;
-  margin: 0 0 9px;
-  appearance: none;
-  background: linear-gradient(to right,#769fff var(--fill),#303644 var(--fill)) center / 100% 3px no-repeat;
-  cursor: pointer;
-}
-.planner-inputs input::-webkit-slider-thumb {
-  appearance: none;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: #dce8ff;
-  box-shadow: 0 0 0 5px #6994ff33;
-}
-.planner-inputs input::-moz-range-thumb {
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: #dce8ff;
-  border: none;
-  box-shadow: 0 0 0 5px #6994ff33;
-}
-.planner-inputs input:active { cursor: grabbing; }
 .planner-display { container-type: inline-size; }
 .time-screen {
   position: relative;
@@ -68,13 +43,6 @@
   text-align: center;
   text-transform: uppercase;
   letter-spacing: .12em;
-}
-#time-back {
-  position: absolute;
-  height: 1px;
-  width: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 .time-digits {
   display: grid;
@@ -110,39 +78,18 @@
 }
 .time-bars div + div::after {
   background-image: linear-gradient(90deg,#487dff,#a6c2ff);
-  background-size: var(--target-width) 100%;
+  background-size: 66.6667% 100%;
 }
-.planner-actions {
+.annual-value {
   display: grid;
-  grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
-  gap: 10px;
-  margin-top: 14px;
+  gap: 5px;
+  border-top: 1px solid #27344a;
+  margin-top: clamp(16px,5cqw,26px);
+  padding-top: clamp(14px,4cqw,22px);
+  color: #b7c4da;
+  font-size: clamp(13px,3cqw,16px);
 }
-:is(#main, #presentation) .planner-actions button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 4px 6px;
-  border: 1px solid #414754;
-  border-radius: 999px;
-  color: #f9fafb;
-  background: transparent;
-  cursor: pointer;
-  font: 490 clamp(13px,3.8cqw,15px)/1.3 var(--sans);
-  letter-spacing: -.015em;
-}
-:is(#main, #presentation) .planner-actions button[data-open-brief] {
-  background: #f9fafb;
-  border-color: transparent;
-  color: #090a0d;
-}
-:is(#main, #presentation) .planner-actions button:focus-visible { outline: 2px solid #92b3ff; outline-offset: 3px; }
-@media (hover:hover) {
-  :is(#main, #presentation) .planner-actions button:hover { border-color: #92b3ff; color: #a9c2ff; }
-  :is(#main, #presentation) .planner-actions button[data-open-brief]:hover { background: #c9daff; color: #090a0d; }
-}
+.annual-value strong { color: #abcaff; font: 500 clamp(14px,3.8cqw,21px)/1.32 var(--sans); letter-spacing: -.02em; }
 
 #main .planner .section-index, #presentation .planner .section-index {
   display: flex;
@@ -164,33 +111,66 @@
 }
 #presentation .planner { padding: 0; border: 0; color: #f9fafb; }
 #presentation .planner h2 + p { color: #a5a9b2; font-size: clamp(16px,1.3vw,19px); line-height: 1.48; margin-top: 16px; }
-@media (prefers-reduced-motion:no-preference) {
-  .time-bars div + div::after { transition: background-size .18s ease-out; }
+@media (max-width: 1040px) {
+  .pitch-header .deck-label { display: none; }
+}
+@media (max-width: 440px) {
+  .pitch-header { gap: 6px; padding-inline: 12px; }
+  .pitch-header button.pitch-contact { padding-inline: 6px; min-height: 44px; border-color: transparent; }
 }
 @media (max-width:900px) {
   .planner { grid-template-columns: minmax(0,1fr); gap: 12px; }
-  .planner-inputs { max-width: none; margin-top: 20px; }
-  .planner-inputs input { margin-bottom: 4px; }
+  .changeover-facts { max-width: none; margin-top: 20px; }
   #presentation .planner { max-width: 600px; margin-inline: auto; }
 }
 @media (max-width:480px) {
   #main .planner h2, #main #business-case .planner h2, #presentation .planner h2 { font-size: clamp(29px,8.5vw,36px); }
   .planner h2 + p { margin-top: 12px; }
-  .planner-inputs label { font-size: 14px; }
-  .planner-inputs label span { font-size: 13px; }
+  .changeover-facts div { font-size: 14px; padding-block: 11px; }
+  .changeover-facts dd { font-size: 12px; }
+  .time-bars div { gap: 6px; }
+  .time-screen { padding-inline: 16px; }
 }
 @media (min-width:901px) and (max-height:760px) {
   #presentation .planner-display { width: min(100%, 70dvh); justify-self: center; }
-  #presentation .planner-inputs { margin-top: 16px; }
-  #presentation .planner-inputs input { margin-bottom: 2px; }
+  #presentation .time-screen { padding-block: 20px; }
+  #presentation .time-digits { margin-block: 2cqw 3cqw; }
 }
 
 @media (max-width:680px) {
   #presentation .planner { gap: 6px; }
   #presentation .planner .section-index { margin-bottom: 10px; }
   #presentation .planner h2 + p { font-size: 15px; line-height: 1.4; margin-top: 10px; }
-  #presentation .planner-inputs { margin-top: 14px; }
+  #presentation .changeover-facts { margin-top: 14px; }
+  #presentation .changeover-facts div { padding-block: 8px; }
   #presentation .time-screen { padding-block: 14px; }
   #presentation .time-digits { font-size: 24cqw; margin-block: 2cqw 4cqw; }
   #presentation .time-bars div + div { margin-top: 12px; }
+}
+
+/* Optional estimates live in the inquiry forms, separate from the example. */
+.inquiry-estimate {
+  border-block: 1px solid #2d3440;
+  color: #b6ccff;
+  font: 470 14px/1.4 var(--sans);
+}
+.inquiry-estimate summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 46px;
+  padding-block: 9px;
+  cursor: pointer;
+  list-style: none;
+}
+.inquiry-estimate summary::-webkit-details-marker { display: none; }
+.inquiry-estimate summary span { margin-left: auto; font-size: 13px; color: #a9b5ca; }
+.inquiry-estimate summary::after { content: "+"; width: 18px; text-align: center; font-size: 19px; }
+.inquiry-estimate[open] summary::after { content: "−"; }
+.inquiry-estimate .inquiry-fields { padding: 6px 0 16px; }
+.inquiry-estimate .estimate-note { font: 400 14px/1.48 var(--sans); color: #bbceee; margin: 0; }
+@media (max-width: 400px) {
+  .inquiry-estimate summary { font-size: 13px; }
+  .inquiry-estimate summary span { font-size: 12px; }
 }

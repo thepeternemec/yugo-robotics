@@ -35,12 +35,12 @@
     <script>
       document.documentElement.classList.remove('no-js');
     </script>
-    <script src="/pitch/pitch.js?v=business-3" defer></script>
+    <script src="/pitch/pitch.js?v=business-4" defer></script>
     <script src="/jobs.js?v=skills-4" defer></script>
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
-    <script defer src="/site.js?v=forms-3"></script>
-    <link rel="stylesheet" href="/planner.css?v=2" />
-    <script defer src="/planner.js?v=2"></script>
+    <script defer src="/site.js?v=forms-4"></script>
+    <link rel="stylesheet" href="/planner.css?v=3" />
+    <script defer src="/planner.js?v=3"></script>
   </head>
   <body class="pitch-page technology-page">
     <a class="skip" href="#presentation">Skip to presentation</a>
@@ -73,6 +73,7 @@
       ><span class="deck-label">Investor presentation</span>
       <button class="notes-toggle" aria-pressed="false" aria-controls="deck-notes">Speaker notes</button>
       <button class="print-deck">Print / save PDF</button>
+      <button type="button" class="pitch-contact" data-open-contact>Contact</button>
       <button class="overview-toggle" aria-expanded="false" aria-controls="deck-overview">Slides +</button>
       <a href="/">Website</a>
     </header>
@@ -221,7 +222,7 @@
             <p class="tech-label">Proposed business model</p>
             <h2>One subscription <em>per robot.</em></h2>
             <p>We plan to sell directly to plant managers. A first installation brings in a setup fee. Each robot the plant adds brings in recurring revenue.</p>
-            <a class="detail-jump" href="#planner">Try the changeover planner <span aria-hidden="true">↗</span></a>
+            <a class="detail-jump" href="#planner">See the changeover example <span aria-hidden="true">↗</span></a>
           </div>
           <dl class="deal-terms">
             <div><dt>Initial setup fee</dt><dd>The fee covers connecting the robot and testing its first task with the plant’s engineers.</dd></div>
@@ -734,39 +735,34 @@ with cell.run(plan) as run:
         </div>
       </article>
 
-      <article class="slide appendix" id="planner" data-page="A8" aria-label="Appendix 8 of 8: Changeover planner" hidden>
+      <article class="slide appendix" id="planner" data-page="A8" aria-label="Appendix 8 of 8: Changeover example" hidden>
         <div class="planner">
           <!-- site-planner:start -->
           <div data-reveal>
-            <span class="section-index">Changeover planner</span>
-            <h2 id="planner-title">How much time could you <em>get back?</em></h2>
-            <p>Set a downtime target. A pilot would test whether the line can meet it at the same quality.</p>
-            <div class="planner-inputs" hidden>
-              <label for="changes">Changeovers per week <span data-value="changes"></span></label>
-              <input id="changes" type="range" min="1" max="24" value="8">
-              <label for="current">Downtime per changeover <span data-value="current"></span></label>
-              <input id="current" type="range" min="10" max="240" step="5" value="45">
-              <label for="target">Target downtime <span data-value="target"></span></label>
-              <input id="target" type="range" min="5" max="45" step="5" value="25">
-            </div>
-            <noscript><p>Subtract your target downtime from today’s downtime, then multiply by the number of changeovers each week.</p></noscript>
+            <span class="section-index">Changeover example</span>
+            <h2 id="planner-title">15 minutes saved.<br><em>130 hours a year.</em></h2>
+            <p>On a line with ten changeovers a week, saving 15 minutes each time could recover 130 production hours a year. A pilot would test that target at the same quality.</p>
+            <dl class="changeover-facts">
+              <div><dt>Downtime per changeover</dt><dd>45 min → 30 min</dd></div>
+              <div><dt>Changeovers per week</dt><dd>10</dd></div>
+              <div><dt>Operating weeks per year</dt><dd>52</dd></div>
+            </dl>
           </div>
-          <div class="planner-display" data-reveal hidden>
+          <div class="planner-display" data-reveal>
             <div class="time-screen">
-              <div class="time-label">Estimated time back per week</div>
-              <output for="changes current target" id="time-back" aria-live="polite" aria-atomic="true"></output>
-              <div class="time-digits" aria-hidden="true">
-                <span data-hours></span><i>:</i><span data-minutes></span>
+              <div class="time-label">Potential time saved per week</div>
+              <div class="time-digits" role="img" aria-label="2 hours and 30 minutes">
+                <span>02</span><i>:</i><span>30</span>
                 <small>Hours</small><small>Minutes</small>
               </div>
               <div class="time-bars">
-                <div>Current downtime <span id="week-now"></span></div>
-                <div>Target downtime <span id="week-target"></span></div>
+                <div>Current weekly downtime <span>7 h 30 min</span></div>
+                <div>Target weekly downtime <span>5 h 00 min</span></div>
               </div>
-            </div>
-            <div class="planner-actions">
-              <button type="button" data-open-contact data-estimate>Contact <span aria-hidden="true">↗</span></button>
-              <button type="button" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
+              <div class="annual-value">
+                <span>Estimated annual savings before fees</span>
+                <strong>130 hours × hourly cost of downtime</strong>
+              </div>
             </div>
           </div>
           <!-- site-planner:end -->
@@ -793,7 +789,7 @@ with cell.run(plan) as run:
       <a href="#recovery" data-go="14"><span>A5</span>Failure recovery</a>
       <a href="#product" data-go="15"><span>A6</span>Dual-arm motion</a>
       <a href="#foundation" data-go="16"><span>A7</span>Model research</a>
-      <a href="#planner" data-go="17"><span>A8</span>Changeover planner</a>
+      <a href="#planner" data-go="17"><span>A8</span>Changeover example</a>
     </aside>
     <aside id="deck-notes" class="deck-notes" hidden>
       <span class="micro">SPEAKER NOTES</span>
@@ -874,6 +870,19 @@ with cell.run(plan) as run:
     </form>
   </section>
   <p class="inquiry-note">Prefer email? <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a></p>
+  <template id="estimate-fields">
+    <details class="inquiry-estimate wide">
+      <summary>Estimate annual savings <span>Optional</span></summary>
+      <div class="inquiry-fields">
+        <label>Changeovers per week<input data-frequency inputmode="numeric" autocomplete="off"></label>
+        <label>Target downtime (min)<input data-target inputmode="decimal" autocomplete="off"></label>
+        <label>Downtime cost per hour<input data-rate inputmode="decimal" placeholder="Optional" autocomplete="off"></label>
+        <label>Currency<select data-currency><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option></select></label>
+        <p class="wide estimate-note" role="status"></p>
+        <input type="hidden" name="savingsEstimate" disabled>
+      </div>
+    </details>
+  </template>
 </dialog>
 <!-- site-dialog:end -->
   </body>

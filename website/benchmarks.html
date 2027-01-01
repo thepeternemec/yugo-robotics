@@ -108,14 +108,14 @@
         #RoboLab-120 ul::before { content: attr(aria-label); display: block; margin-top: 20px; }
       </style></noscript
     >
-    <script src="/site.js?v=forms-3" defer></script>
+    <script src="/site.js?v=forms-4" defer></script>
     <link rel="stylesheet" href="/engineering-dark.css?v=bench-3" />
     <link rel="stylesheet" href="/editorial-dark.css?v=journal-2" />
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <link rel="stylesheet" href="/halftone.css?v=flow-1" />
     <link rel="stylesheet" href="/precision.css?v=wave-3" />
-    <link rel="stylesheet" href="/planner.css?v=2" />
-    <script defer src="/planner.js?v=2"></script>
+    <link rel="stylesheet" href="/planner.css?v=3" />
+    <script defer src="/planner.js?v=3"></script>
   </head>
   <body class="landing-page benchmarks-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -396,35 +396,30 @@
       <section id="planner" class="planner t-block t-frame" aria-labelledby="planner-title">
         <!-- site-planner:start -->
         <div data-reveal>
-          <span class="section-index">Changeover planner</span>
-          <h2 id="planner-title">How much time could you <em>get back?</em></h2>
-          <p>Use your line’s downtime and changeover frequency to set a weekly target. The benchmark scores don’t predict time savings.</p>
-          <div class="planner-inputs" hidden>
-            <label for="changes">Changeovers per week <span data-value="changes"></span></label>
-            <input id="changes" type="range" min="1" max="24" value="8">
-            <label for="current">Downtime per changeover <span data-value="current"></span></label>
-            <input id="current" type="range" min="10" max="240" step="5" value="45">
-            <label for="target">Target downtime <span data-value="target"></span></label>
-            <input id="target" type="range" min="5" max="45" step="5" value="25">
-          </div>
-          <noscript><p>Subtract your target downtime from today’s downtime, then multiply by the number of changeovers each week.</p></noscript>
+          <span class="section-index">Changeover example</span>
+          <h2 id="planner-title">15 minutes saved.<br><em>130 hours a year.</em></h2>
+          <p>A benchmark measures a specific task. On the factory floor, the test is whether the next order starts sooner at the same quality. Consider one line.</p>
+          <dl class="changeover-facts">
+            <div><dt>Downtime per changeover</dt><dd>45 min → 30 min</dd></div>
+            <div><dt>Changeovers per week</dt><dd>10</dd></div>
+            <div><dt>Operating weeks per year</dt><dd>52</dd></div>
+          </dl>
         </div>
-        <div class="planner-display" data-reveal hidden>
+        <div class="planner-display" data-reveal>
           <div class="time-screen">
-            <div class="time-label">Estimated time back per week</div>
-            <output for="changes current target" id="time-back" aria-live="polite" aria-atomic="true"></output>
-            <div class="time-digits" aria-hidden="true">
-              <span data-hours></span><i>:</i><span data-minutes></span>
+            <div class="time-label">Potential time saved per week</div>
+            <div class="time-digits" role="img" aria-label="2 hours and 30 minutes">
+              <span>02</span><i>:</i><span>30</span>
               <small>Hours</small><small>Minutes</small>
             </div>
             <div class="time-bars">
-              <div>Current downtime <span id="week-now"></span></div>
-              <div>Target downtime <span id="week-target"></span></div>
+              <div>Current weekly downtime <span>7 h 30 min</span></div>
+              <div>Target weekly downtime <span>5 h 00 min</span></div>
             </div>
-          </div>
-          <div class="planner-actions">
-            <button type="button" data-open-contact data-estimate>Contact <span aria-hidden="true">↗</span></button>
-            <button type="button" data-open-brief>Plan deployment <span aria-hidden="true">↗</span></button>
+            <div class="annual-value">
+              <span>Estimated annual savings before fees</span>
+              <strong>130 hours × hourly cost of downtime</strong>
+            </div>
           </div>
         </div>
         <!-- site-planner:end -->
@@ -555,6 +550,19 @@
     </form>
   </section>
   <p class="inquiry-note">Prefer email? <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a></p>
+  <template id="estimate-fields">
+    <details class="inquiry-estimate wide">
+      <summary>Estimate annual savings <span>Optional</span></summary>
+      <div class="inquiry-fields">
+        <label>Changeovers per week<input data-frequency inputmode="numeric" autocomplete="off"></label>
+        <label>Target downtime (min)<input data-target inputmode="decimal" autocomplete="off"></label>
+        <label>Downtime cost per hour<input data-rate inputmode="decimal" placeholder="Optional" autocomplete="off"></label>
+        <label>Currency<select data-currency><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option></select></label>
+        <p class="wide estimate-note" role="status"></p>
+        <input type="hidden" name="savingsEstimate" disabled>
+      </div>
+    </details>
+  </template>
 </dialog>
 <!-- site-dialog:end -->
   </body>

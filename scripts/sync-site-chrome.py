@@ -38,16 +38,16 @@ def render_component(html, name, content, route):
         content = content.replace("{{contact_title}}", title).replace("{{contact_hint}}", hint)
     if name == "planner":
         intro = {
-            "about.html": "Think of a short order you’d like to take. Set a target for each changeover and see how much production time that could free up.",
-            "blog.html": "Try the numbers from your line. See how a few minutes saved between orders add up over a week.",
-            "blog/adaptive-arms.html": "For the tool kits, count two changeovers per custom batch. Include the switch back to the standard kit in your weekly total.",
-            "partners.html": "Try a week on one line. Set a target for downtime between orders and see how the minutes add up.",
-            "index.html": "Compare engineering time and downtime at the same quality. Would a year of savings cover setup and the per-robot subscription?",
-            "technology.html": "If you could reuse the robot’s moves and change just the inspection rule, how much sooner could the line restart? Try a target for one week.",
-            "benchmarks.html": "Use your line’s downtime and changeover frequency to set a weekly target. The benchmark scores don’t predict time savings.",
-            "pitch/index.html": "Set a downtime target. A pilot would test whether the line can meet it at the same quality.",
+            "about.html": "A shorter setup could make a small order worth taking. Here’s what saving 15 minutes on each changeover could mean for one line.",
+            "blog.html": "Small programming changes can keep a line idle between orders. Reusing the parts of a program that still work could give that time back to production.",
+            "blog/adaptive-arms.html": "Each custom batch needs two switches, one to the new tool kit and one back. Five batches a week would mean ten chances to save setup time.",
+            "partners.html": "A pilot would compare the time from the last good part of one order to the first good part of the next. Here’s what a shorter changeover could be worth.",
+            "index.html": "When the next order needs a different inspection, Yugo reuses the robot’s existing moves. A shorter setup could make room for more small orders on the same line.",
+            "technology.html": "When an inspection rule changes, the team can reuse the robot’s existing moves. Here’s what cutting 15 minutes from each setup could mean for one line.",
+            "benchmarks.html": "A benchmark measures a specific task. On the factory floor, the test is whether the next order starts sooner at the same quality. Consider one line.",
+            "pitch/index.html": "On a line with ten changeovers a week, saving 15 minutes each time could recover 130 production hours a year. A pilot would test that target at the same quality.",
         }[route]
-        label = "01 / Changeover planner" if route == "partners.html" else "Changeover planner"
+        label = "01 / Changeover example" if route == "partners.html" else "Changeover example"
         content = content.replace("{{planner_label}}", label).replace("{{planner_intro}}", intro)
     if name == "changeover":
         sample = '<button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>'

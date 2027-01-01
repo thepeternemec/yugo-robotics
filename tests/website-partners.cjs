@@ -43,19 +43,9 @@ const server = http.createServer((request, response) => {
       return background && background.match(/\d+/g).slice(0, 3).every(value => Number(value) < 90);
     }), 'Partners has a dark background');
 
-    const result = main.locator('#time-back');
-    const hours = main.locator('[data-hours]');
-    const minutes = main.locator('[data-minutes]');
-    const current = main.locator('#current');
-    assert.equal(await result.textContent(), '2 h 40 min back per week');
-    await main.locator('#changes').press('ArrowRight');
-    assert.equal(await hours.innerText(), '03');
-    assert.equal(await minutes.innerText(), '00');
-    await current.press('Home');
-    assert.equal(await main.locator('#target').inputValue(), '10');
-    assert.equal(await result.textContent(), '0 h 00 min back per week');
-    await current.press('ArrowRight');
-    assert.equal(await result.textContent(), '0 h 45 min back per week');
+    const example = main.locator('#planner');
+    assert.match(await example.innerText(), /130 hours a year/);
+    assert.equal(await example.locator('input,button,select,a').count(), 0);
 
     for (const [role, prompt] of [['manufacturer', /products share a line/i], ['integrator', /robot brands/i]]) {
       const choice = main.getByRole('button', {name:new RegExp('^' + role + 's$', 'i')});
@@ -69,18 +59,13 @@ const server = http.createServer((request, response) => {
       await page.keyboard.press('Escape');
       await page.locator('#brief-dialog').waitFor({state:'hidden'});
     }
-    const estimate = main.locator('[data-estimate]');
-    await estimate.click();
+    const contact = main.locator('[data-partner=integrator]');
+    await contact.click();
     const message = page.locator('#contact-form [name=message]');
-    const downtime = page.locator('#contact-form [name=downtime]');
-    assert.equal(await downtime.inputValue(), '15 min');
-    assert.match(await message.inputValue(), /15 to 10 minutes.*9 changeovers/);
     await message.fill('Please keep my notes.');
     await page.keyboard.press('Escape');
-    await current.press('ArrowRight');
-    await estimate.click();
+    await contact.click();
     assert.equal(await message.inputValue(), 'Please keep my notes.');
-    assert.equal(await downtime.inputValue(), '20 min');
     await page.keyboard.press('Escape');
 
     const signal = page.locator('#main .studio-signal');
@@ -115,6 +100,6 @@ const server = http.createServer((request, response) => {
     assert.equal(await fallback.locator('.partner-options article:visible').count(), 2);
     assert.equal(await fallback.locator('#planner input:visible').count(), 0);
     assert.deepEqual(errors, []);
-    console.log('PASS: Partner planner, trial switch, draft preservation, trace artwork, responsive layout, reduced motion and no-JS email fallback.');
+    console.log('PASS: Partner example, trial switch, draft preservation, trace artwork, responsive layout, reduced motion and no-JS email fallback.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
