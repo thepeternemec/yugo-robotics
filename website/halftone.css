@@ -172,11 +172,14 @@
 
 @media screen and (prefers-reduced-motion: no-preference) {
   :is(#pilot .cx-final-inner, #main .tech-final).in-frame::before {
-    animation: trace-arrive 4.8s cubic-bezier(.16,.76,.24,1) both;
+    background-image: url("/assets/tool-traces.svg?v=2#flow");
+    animation: trace-flow 9s ease-in-out infinite;
+    transform-origin: 70% 50%;
   }
-  @keyframes trace-arrive {
-    from { transform: translateX(10%) scale(.91) rotate(-4deg); opacity: .28; }
-    to { transform: translateX(-1%) scale(1.05) rotate(2deg); opacity: 1; }
+  @keyframes trace-flow {
+    0%, 100% { transform: translate3d(1%,0,0) scale(1.08,1.02) skew(-4deg,2deg); }
+    30% { transform: translate3d(-2%,3%,0) scale(1.12,.93) skew(4deg,-2deg); }
+    65% { transform: translate3d(2%,-2%,0) scale(1.04,1.07) skew(1deg,3deg); }
   }
 
   #questions .faq-list.in-frame > details[name],

@@ -93,7 +93,10 @@ const server = http.createServer((request, response) => {
       await final.scrollIntoViewIfNeeded();
       return page.locator('#main .tech-final.in-frame').evaluate(el => getComputedStyle(el, '::before').animationName);
     };
-    assert.equal(await trace(), 'trace-arrive');
+    assert.equal(await trace(), 'trace-flow');
+    assert.equal(await final.evaluate(el => getComputedStyle(el, '::before').animationIterationCount), 'infinite');
+    await page.locator('#planner').scrollIntoViewIfNeeded();
+    await page.locator('#main .tech-final:not(.in-frame)').waitFor({state:'attached'});
     for (const width of [1440,1024,768,390,320]) {
       await page.setViewportSize({width,height:900});
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow at ' + width);

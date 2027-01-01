@@ -10,6 +10,7 @@ mode.add_argument("--dialog-only", dest="only", action="store_const", const="dia
 mode.add_argument("--fleet-only", dest="only", action="store_const", const="fleet", help="Refresh only the three rollout simulations")
 mode.add_argument("--footer-only", dest="only", action="store_const", const="footer", help="Refresh only the footer on all public pages")
 mode.add_argument("--software-only", dest="only", action="store_const", const="software", help="Refresh the shared changeover and software architecture")
+mode.add_argument("--planner-only", dest="only", action="store_const", const="planner", help="Refresh the shared changeover planner")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 parts = root / "website-source" / "partials"
@@ -20,6 +21,7 @@ components = {
     "fleet": (parts / "fleet-preview.html").read_text().strip(),
     "software-flow": (parts / "software-flow.html").read_text().rstrip(),
     "changeover": (parts / "changeover.html").read_text().rstrip(),
+    "planner": (parts / "changeover-planner.html").read_text().strip(),
     "case-chart": (parts / "case-chart.html").read_text().strip(),
 }
 primary = ("index.html", "technology.html")
@@ -34,6 +36,16 @@ def render_component(html, name, content, route):
         hint = ("Which changeover should we test together? Rough estimates are welcome."
                 if partner else "Ask a question or tell us about your changeover costs and downtime. Estimates are fine.")
         content = content.replace("{{contact_title}}", title).replace("{{contact_hint}}", hint)
+    if name == "planner":
+        intro = {
+            "partners.html": "Try a week on one line. Set a target for downtime between orders and see how the minutes add up.",
+            "index.html": "Compare engineering time and downtime at the same quality. Would a year of savings cover setup and the per-robot subscription?",
+            "pitch/index.html": "Set a downtime target. A pilot would test whether the line can meet it at the same quality.",
+        }[route]
+        label = "01 / Changeover planner" if route == "partners.html" else "Changeover planner"
+        action = "" if route == "pitch/index.html" else '<button type="button" class="t-link" data-open-contact data-estimate>Discuss this target <span aria-hidden="true">↗</span></button>'
+        content = content.replace("{{planner_label}}", label).replace("{{planner_intro}}", intro)
+        content = content.replace("    {{planner_action}}\n", ("    " + action + "\n") if action else "")
     if name == "changeover":
         sample = '<button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>'
         if route == "technology.html":
@@ -49,7 +61,7 @@ def render_component(html, name, content, route):
         # Preserve whitespace inside the Python example's <pre>.
         if name in ("software-flow", "changeover"):
             return f"{match[1]}<!-- site-{name}:start -->\n{content}\n{match[1]}<!-- site-{name}:end -->"
-        if name in ("fleet", "case-chart"):
+        if name in ("fleet", "case-chart", "planner"):
             return "\n".join(match[1] + line for line in block.splitlines())
         return match[1] + block
 
@@ -61,11 +73,13 @@ def render_component(html, name, content, route):
 
 for route in (*primary, *secondary, "pitch/index.html"):
     if route == "pitch/index.html":
-        names = ("fleet", "changeover", "software-flow")
+        names = ("fleet", "changeover", "software-flow", "planner")
+    elif route == "partners.html":
+        names = ("footer", "dialog", "planner")
     elif route in secondary:
         names = ("footer", "dialog")
     else:
-        names = tuple(components)
+        names = tuple(name for name in components if name != "planner" or route == "index.html")
     if args.only == "software":
         if route in secondary:
             continue

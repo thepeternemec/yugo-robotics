@@ -1,0 +1,32 @@
+<div data-reveal>
+  <span class="section-index">{{planner_label}}</span>
+  <h2 id="planner-title">How much time could you <em>get back?</em></h2>
+  <p>{{planner_intro}}</p>
+  <div class="planner-inputs" hidden>
+    <label for="changes">Changeovers per week <span data-value="changes"></span></label>
+    <input id="changes" type="range" min="1" max="24" value="8">
+    <label for="current">Downtime per changeover <span data-value="current"></span></label>
+    <input id="current" type="range" min="10" max="240" step="5" value="45">
+    <label for="target">Target downtime <span data-value="target"></span></label>
+    <input id="target" type="range" min="5" max="45" step="5" value="25">
+  </div>
+  <noscript><p>Subtract your target downtime from today’s downtime, then multiply by the number of changeovers each week.</p></noscript>
+</div>
+<div class="planner-display" data-reveal hidden>
+  <div class="time-screen">
+    <div class="time-label">Weekly time back</div>
+    <output for="changes current target" id="time-back" aria-live="polite" aria-atomic="true"></output>
+    <div class="time-digits" aria-hidden="true">
+      <span data-hours></span><i>:</i><span data-minutes></span>
+      <small>Hours</small><small>Minutes</small>
+    </div>
+    <div class="time-bars">
+      <div>Current downtime <span id="week-now"></span></div>
+      <div>Target downtime <span id="week-target"></span></div>
+    </div>
+  </div>
+  <div class="planner-actions">
+    <small>Illustrative scenario</small>
+    {{planner_action}}
+  </div>
+</div>

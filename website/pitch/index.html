@@ -35,8 +35,10 @@
     <script>
       document.documentElement.classList.remove('no-js');
     </script>
-    <script src="/pitch/pitch.js?v=business-1" defer></script>
+    <script src="/pitch/pitch.js?v=business-2" defer></script>
     <script src="/jobs.js?v=skills-4" defer></script>
+    <link rel="stylesheet" href="/planner.css?v=1" />
+    <script defer src="/planner.js?v=1"></script>
   </head>
   <body class="pitch-page technology-page">
     <a class="skip" href="#presentation">Skip to presentation</a>
@@ -217,6 +219,7 @@
             <p class="tech-label">Proposed business model</p>
             <h2>One subscription <em>per robot.</em></h2>
             <p>We plan to sell directly to plant managers. A first installation brings in a setup fee. Each robot the plant adds brings in recurring revenue.</p>
+            <a class="detail-jump" href="#planner">Try the changeover planner <span aria-hidden="true">↗</span></a>
           </div>
           <dl class="deal-terms">
             <div><dt>Initial setup fee</dt><dd>The fee covers connecting the robot and testing its first task with the plant’s engineers.</dd></div>
@@ -377,7 +380,7 @@
         </div>
       </article>
 
-      <article class="slide appendix" id="approach" data-page="A1" aria-label="Appendix 1 of 7: Software architecture" hidden>
+      <article class="slide appendix" id="approach" data-page="A1" aria-label="Appendix 1 of 8: Software architecture" hidden>
         <div class="deck-software">
           <div class="deck-intro">
             <p class="tech-label">Appendix / Yugo software</p>
@@ -442,7 +445,7 @@
         </div>
       </article>
 
-      <article class="slide appendix" id="performance" data-page="A2" aria-label="Appendix 2 of 7: Changeover demo" hidden>
+      <article class="slide appendix" id="performance" data-page="A2" aria-label="Appendix 2 of 8: Changeover demo" hidden>
         <div id="skill-grid" data-rule="sample" data-changeover>
           <div class="deck-demo-intro">
             <p class="tech-label">Appendix / Interactive simulation</p>
@@ -512,7 +515,7 @@
         </div>
       </article>
 
-      <article class="slide appendix" id="fleet" data-page="A3" aria-label="Appendix 3 of 7: Fleet rollout" hidden>
+      <article class="slide appendix" id="fleet" data-page="A3" aria-label="Appendix 3 of 8: Fleet rollout" hidden>
         <div class="fleet-business">
           <div class="tech-copy">
             <p class="tech-label">Appendix / Fleet simulation</p>
@@ -545,7 +548,7 @@
         </div>
       </article>
 
-      <article class="slide appendix" id="solution" data-page="A4" aria-label="Appendix 4 of 7: Applications" hidden>
+      <article class="slide appendix" id="solution" data-page="A4" aria-label="Appendix 4 of 8: Applications" hidden>
         <div class="job-stage" data-cycle>
           <div class="job-copy tech-copy">
             <p class="tech-label">Appendix / Skill simulation</p>
@@ -610,7 +613,7 @@
         </div>
       </article>
 
-      <article class="slide appendix" id="recovery" data-page="A5" aria-label="Appendix 5 of 7: Failure recovery" data-case="shifted" data-render="fallback" hidden>
+      <article class="slide appendix" id="recovery" data-page="A5" aria-label="Appendix 5 of 8: Failure recovery" data-case="shifted" data-render="fallback" hidden>
         <div class="recovery-story">
           <div class="tech-copy">
             <p class="tech-label">Research goal / Failure recovery</p>
@@ -673,7 +676,7 @@
         </div>
       </article>
 
-      <article class="slide tech-hero python-demo appendix" id="product" data-page="A6" aria-label="Appendix 6 of 7: Dual-arm motion" hidden>
+      <article class="slide tech-hero python-demo appendix" id="product" data-page="A6" aria-label="Appendix 6 of 8: Dual-arm motion" hidden>
         <div class="tech-hero-inner">
           <div class="tech-copy">
             <p class="tech-label">Appendix / Motion simulation</p>
@@ -710,7 +713,7 @@ with cell.run(plan) as run:
         </div>
       </article>
 
-      <article class="slide appendix" id="foundation" data-page="A7" aria-label="Appendix 7 of 7: Model research" hidden>
+      <article class="slide appendix" id="foundation" data-page="A7" aria-label="Appendix 7 of 8: Model research" hidden>
         <div class="tech-split">
           <div class="tech-copy">
             <p class="tech-label">Appendix / Model development</p>
@@ -726,6 +729,44 @@ with cell.run(plan) as run:
             <p>Founder-reported comparison of motion time on one simulated task. Hardware performance and production output remain unverified.</p>
             <p class="chart-source">A repeatable comparison needs the baseline model version, run count and timing logs.</p>
           </figure>
+        </div>
+      </article>
+
+      <article class="slide appendix" id="planner" data-page="A8" aria-label="Appendix 8 of 8: Changeover planner" hidden>
+        <div class="planner">
+          <!-- site-planner:start -->
+          <div data-reveal>
+            <span class="section-index">Changeover planner</span>
+            <h2 id="planner-title">How much time could you <em>get back?</em></h2>
+            <p>Set a downtime target. A pilot would test whether the line can meet it at the same quality.</p>
+            <div class="planner-inputs" hidden>
+              <label for="changes">Changeovers per week <span data-value="changes"></span></label>
+              <input id="changes" type="range" min="1" max="24" value="8">
+              <label for="current">Downtime per changeover <span data-value="current"></span></label>
+              <input id="current" type="range" min="10" max="240" step="5" value="45">
+              <label for="target">Target downtime <span data-value="target"></span></label>
+              <input id="target" type="range" min="5" max="45" step="5" value="25">
+            </div>
+            <noscript><p>Subtract your target downtime from today’s downtime, then multiply by the number of changeovers each week.</p></noscript>
+          </div>
+          <div class="planner-display" data-reveal hidden>
+            <div class="time-screen">
+              <div class="time-label">Weekly time back</div>
+              <output for="changes current target" id="time-back" aria-live="polite" aria-atomic="true"></output>
+              <div class="time-digits" aria-hidden="true">
+                <span data-hours></span><i>:</i><span data-minutes></span>
+                <small>Hours</small><small>Minutes</small>
+              </div>
+              <div class="time-bars">
+                <div>Current downtime <span id="week-now"></span></div>
+                <div>Target downtime <span id="week-target"></span></div>
+              </div>
+            </div>
+            <div class="planner-actions">
+              <small>Illustrative scenario</small>
+            </div>
+          </div>
+          <!-- site-planner:end -->
         </div>
       </article>
     </main>
@@ -749,6 +790,7 @@ with cell.run(plan) as run:
       <a href="#recovery" data-go="14"><span>A5</span>Failure recovery</a>
       <a href="#product" data-go="15"><span>A6</span>Dual-arm motion</a>
       <a href="#foundation" data-go="16"><span>A7</span>Model research</a>
+      <a href="#planner" data-go="17"><span>A8</span>Changeover planner</a>
     </aside>
     <aside id="deck-notes" class="deck-notes" hidden>
       <span class="micro">SPEAKER NOTES</span>

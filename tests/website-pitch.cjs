@@ -127,13 +127,13 @@ async function checkRecovery(page) {
     await page.waitForSelector('#vision .factory-scene[data-duet][data-precision][data-render="ready"]', {timeout:30000});
     const mainSlides = ['vision','problem','offer','revenue','market','model','advantage','milestones','founders','next'];
     const mainCount = mainSlides.length;
-    assert.equal(await page.locator('.slide.appendix').count(), 7);
-    assert.equal(await page.locator('#presentation > .slide').count(), mainCount + 7, 'Keep slides as siblings');
+    assert.equal(await page.locator('.slide.appendix').count(), 8);
+    assert.equal(await page.locator('#presentation > .slide').count(), mainCount + 8, 'Keep slides as siblings');
     assert.deepEqual(await page.locator('.slide:not(.appendix)').evaluateAll(slides => slides.map(s => s.id)), mainSlides);
     assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 10');
     assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Investment case');
-    assert.equal(await page.locator('.deck-overview a').count(), mainCount + 7);
+    assert.equal(await page.locator('.deck-overview a').count(), mainCount + 8);
     assert.match(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
     assert.equal(await page.locator('.p-hero-copy h1').evaluate(el => getComputedStyle(el).fontWeight), '440');
     assert.match(await page.locator('.next-slide').evaluate(el => getComputedStyle(el).fontFamily), /Geist/);
@@ -273,7 +273,7 @@ async function checkRecovery(page) {
       await page.evaluate(() => document.getAnimations().forEach(animation => {
         if (animation.effect.getTiming().iterations !== Infinity) animation.finish();
       }));
-      assert.equal((await page.locator('.deck-counter').textContent()).trim(), index < mainCount ? String(index + 1).padStart(2, '0') + ' / ' + mainCount : 'A' + (index + 1 - mainCount) + ' / 07');
+      assert.equal((await page.locator('.deck-counter').textContent()).trim(), index < mainCount ? String(index + 1).padStart(2, '0') + ' / ' + mainCount : 'A' + (index + 1 - mainCount) + ' / 08');
       assert.equal(await page.locator('.slide:not([hidden])').count(), 1);
       const slide = page.locator('.slide:not([hidden])');
       assert.doesNotMatch(await page.locator('#notes-content').textContent(), outdatedTask);
@@ -329,8 +329,8 @@ async function checkRecovery(page) {
       if (ids[index] === '#founders') await checkFounderArt(page);
       await slide.screenshot({path:path.join(artifacts, `slide-${index + 1}.png`)});
     }
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A7 / 07');
-    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Model research');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A8 / 08');
+    assert.equal((await page.locator('.deck-title').textContent()).trim(), 'Changeover planner');
     await page.keyboard.press('Home');
     assert.equal((await page.locator('.deck-counter').textContent()).trim(), '01 / 10');
 
@@ -338,7 +338,7 @@ async function checkRecovery(page) {
     await page.locator('.overview-toggle').click();
     assert.equal(await page.locator('#deck-overview').isVisible(), true);
     await page.locator('#deck-overview a[href="#product"]').click();
-    assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A6 / 07');
+    assert.equal((await page.locator('.deck-counter').textContent()).trim(), 'A6 / 08');
     assert.equal(await page.locator('#deck-overview').isVisible(), false);
     await page.locator('.notes-toggle').click();
     assert.ok((await page.locator('#notes-content').innerText()).length > 20);
@@ -499,7 +499,7 @@ async function checkRecovery(page) {
 
     assert.deepEqual(errors, [], 'No uncaught page exceptions');
     assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
-    console.log('PASS: 10 business slides, 7 appendix slides, navigation, slide fit, overview, notes, precision duet and mirrored scenes, job controls, recovery decisions and replay, reduced motion, no-JS and no-WebGL fallback, print, responsive widths, and no remote runtime dependencies.');
+    console.log('PASS: 10 business slides, 8 appendix slides, navigation, slide fit, overview, notes, precision duet and mirrored scenes, job controls, recovery decisions and replay, reduced motion, no-JS and no-WebGL fallback, print, responsive widths, and no remote runtime dependencies.');
     console.log('Artifacts:', artifacts);
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

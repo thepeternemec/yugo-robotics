@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" preserveAspectRatio="none" fill="none">
+  <style>
+    /* Only the visible closing section requests the #flow view. */
+    #flow:target { animation: travel 3.2s steps(96) infinite; }
+    @keyframes travel { to { stroke-dashoffset: -61; } }
+  </style>
   <defs>
     <linearGradient id="light" x1="0" y1="0" x2="0.88" y2="0.42">
       <stop stop-color="#234fef"/>
@@ -8,7 +13,7 @@
       <stop offset="1" stop-color="#658fff"/>
     </linearGradient>
   </defs>
-  <g stroke="url(#light)" stroke-dasharray=".1 6" stroke-linecap="round">
+  <g id="flow" stroke="url(#light)" stroke-dasharray=".1 6" stroke-linecap="round">
     <path d="M-15 396 C285 390 256 48 481 48 S694 441 933 412" stroke-width="2.7" opacity="0.96"/>
     <path d="M-15 399 C289 392 267 59 489 59 S699 427 933 394" stroke-width="2.6" opacity="0.93"/>
     <path d="M-15 402 C293 393 277 70 496 69 S704 414 933 377" stroke-width="2.5" opacity="0.90"/>

@@ -78,7 +78,7 @@ async function checkFounders(page) {
       await final.scrollIntoViewIfNeeded();
       return page.locator('#main .tech-final.in-frame').evaluate(el => getComputedStyle(el, '::before').animationName);
     };
-    assert.equal(await trace(), 'trace-arrive');
+    assert.equal(await trace(), 'trace-flow');
     for (const path of ['/technology','/partners']) {
       assert.ok(await page.locator('main a[href="' + path + '"]').first().isVisible(), path);
     }

@@ -59,7 +59,7 @@ const server = http.createServer((request, response) => {
         assert.ok(await final.locator('[data-open-brief]').isVisible());
         await final.scrollIntoViewIfNeeded();
         const trace = await page.locator('#main .tech-final.in-frame').evaluate(el => getComputedStyle(el, '::before').animationName);
-        assert.equal(trace, width === 320 ? 'none' : 'trace-arrive');
+        assert.equal(trace, width === 320 ? 'none' : 'trace-flow');
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route + ' overflow at ' + width);
       }
       const active = page.locator('button[data-trial][aria-pressed="true"]');

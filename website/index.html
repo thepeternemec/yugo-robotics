@@ -125,8 +125,10 @@
     <link rel="stylesheet" href="/duet-editor.css?v=2" />
     <script defer src="/duet-editor.js?v=1"></script>
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
-    <link rel="stylesheet" href="/halftone.css?v=rollout-1" />
-    <link rel="stylesheet" href="/software.css?v=business-1" />
+    <link rel="stylesheet" href="/halftone.css?v=flow-1" />
+    <link rel="stylesheet" href="/software.css?v=business-2" />
+    <link rel="stylesheet" href="/planner.css?v=1" />
+    <script defer src="/planner.js?v=1"></script>
   </head>
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -310,9 +312,41 @@
             <div class="case-key" aria-hidden="true"><span>Programming &amp; tests</span><span>Production</span></div>
           </figure>
           <!-- site-case-chart:end -->
-          <div class="case-test">
-            <h3>When does Yugo pay off?</h3>
-            <p>Compare engineering time and line downtime at the same quality. Do the savings over a year of changeovers cover setup and the per-robot subscription?</p>
+          <div id="planner" class="planner" role="region" aria-labelledby="planner-title">
+            <!-- site-planner:start -->
+            <div data-reveal>
+              <span class="section-index">Changeover planner</span>
+              <h2 id="planner-title">How much time could you <em>get back?</em></h2>
+              <p>Compare engineering time and downtime at the same quality. Would a year of savings cover setup and the per-robot subscription?</p>
+              <div class="planner-inputs" hidden>
+                <label for="changes">Changeovers per week <span data-value="changes"></span></label>
+                <input id="changes" type="range" min="1" max="24" value="8">
+                <label for="current">Downtime per changeover <span data-value="current"></span></label>
+                <input id="current" type="range" min="10" max="240" step="5" value="45">
+                <label for="target">Target downtime <span data-value="target"></span></label>
+                <input id="target" type="range" min="5" max="45" step="5" value="25">
+              </div>
+              <noscript><p>Subtract your target downtime from today’s downtime, then multiply by the number of changeovers each week.</p></noscript>
+            </div>
+            <div class="planner-display" data-reveal hidden>
+              <div class="time-screen">
+                <div class="time-label">Weekly time back</div>
+                <output for="changes current target" id="time-back" aria-live="polite" aria-atomic="true"></output>
+                <div class="time-digits" aria-hidden="true">
+                  <span data-hours></span><i>:</i><span data-minutes></span>
+                  <small>Hours</small><small>Minutes</small>
+                </div>
+                <div class="time-bars">
+                  <div>Current downtime <span id="week-now"></span></div>
+                  <div>Target downtime <span id="week-target"></span></div>
+                </div>
+              </div>
+              <div class="planner-actions">
+                <small>Illustrative scenario</small>
+                <button type="button" class="t-link" data-open-contact data-estimate>Discuss this target <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+            <!-- site-planner:end -->
           </div>
         </section>
 
