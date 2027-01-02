@@ -4,6 +4,17 @@
   const active = new Map();
   const figures = document.querySelectorAll('.b-study figure');
 
+  // On phones, expanding the editor adds a row above the arms.
+  const demo = document.querySelector('.motion-workbench');
+  const edit = demo.querySelector('.duet-code');
+  edit.addEventListener('click', () => {
+    if (edit.getAttribute('aria-expanded') !== 'true' || !matchMedia('(max-width:900px)').matches) return;
+    const rect = demo.getBoundingClientRect();
+    if (rect.top < 64 || rect.bottom > innerHeight) {
+      demo.scrollIntoView({block:'center', behavior:reduced.matches ? 'instant' : 'smooth'});
+    }
+  });
+
   function finish(figure) {
     const run = active.get(figure);
     if (!run) return;
@@ -50,9 +61,11 @@
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       observer.unobserve(entry.target);
-      play(entry.target);
+      if (entry.target.matches('.bench-overview')) entry.target.classList.add('in-view');
+      else play(entry.target);
     }
   }, {threshold: .18});
+  if (observer) observer.observe(document.querySelector('.bench-overview'));
   for (const figure of figures) {
     if (observer) observer.observe(figure);
     figure.querySelector('[data-replay]').addEventListener('click', () => play(figure));

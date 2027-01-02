@@ -38,8 +38,37 @@ const server = http.createServer((request, response) => {
     }), 'Benchmark traces are visible and let pointer input reach the links');
     const nav = page.locator('#main-nav a[href="/benchmarks"]');
     assert.equal(await nav.getAttribute('aria-current'), 'page');
-    assert.match(await page.locator('.stack-lead').innerText(), /existing robots.*entirely on premises/i);
+    assert.match(await page.locator('.bench-opening .stack-lead').innerText(), /existing robots.*entirely on premises/i);
     assert.equal(await page.locator('main .b-sculpture, main .stack-art, main > header :is(svg,img,canvas,video)').count(), 0);
+    const stage = page.locator('.motion-workbench');
+    const scene = stage.locator('[data-precision]');
+    const steps = stage.locator('.trace-lines button');
+    assert.equal(await steps.count(), 10);
+    await steps.nth(2).click();
+    assert.equal(await scene.getAttribute('data-phase'), 'cross');
+    assert.equal(await steps.nth(2).getAttribute('aria-current'), 'step');
+    assert.equal(await stage.locator('.duet-tracks input').inputValue(), '5800');
+    await stage.locator('.duet-code').click();
+    await stage.locator('#tip-spacing').fill('140');
+    await page.waitForFunction(() => Number(document.querySelector('[data-mm]').textContent) === 140);
+    await stage.locator('[data-close-duet]').click();
+    await page.setViewportSize({width:390, height:844});
+    const preview = stage.locator('[data-hero-line]');
+    assert.ok(await preview.isVisible());
+    await stage.locator('.duet-tracks input').fill('16300');
+    assert.equal(await scene.getAttribute('data-phase'), 'orbit');
+    assert.equal(await preview.textContent(), 'arms.orbit(pivot)');
+    await stage.locator('.scene-play').click();
+    await stage.locator('.duet-code').click();
+    await page.waitForFunction(() => {
+      const box = document.querySelector('.motion-workbench').getBoundingClientRect();
+      return box.top >= 60 && box.bottom <= innerHeight;
+    });
+    await page.keyboard.press('Escape');
+    assert.ok(await stage.locator('#precision-program').isHidden());
+    await page.setViewportSize({width:1440, height:1000});
+    await page.locator('.bench-opening a[href="#results"]').click();
+    await page.waitForSelector('#results .bench-overview.in-view');
     const method = await page.locator('.bench-method:visible').innerText();
     assert.match(method, /\bApple\b/);
     assert.match(method, /task success/i);
@@ -142,6 +171,6 @@ const server = http.createServer((request, response) => {
     await page.keyboard.press('Escape');
     assert.ok(await nav.isHidden());
     assert.deepEqual(errors, []);
-    console.log('PASS: bearing preview, Python rule and synchronized routing, all five benchmarks, 50 score labels and bars, replay controls, instruction styles, responsive navigation and reduced motion.');
+    console.log('PASS: synchronized Python and dual-arm controls, bearing preview, Python rule and synchronized routing, all five benchmarks, 50 score labels and bars, replay controls, instruction styles, responsive navigation and reduced motion.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
