@@ -207,12 +207,13 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const active = new Set();
   const landing = !!document.querySelector('.hero-camera');
-  // The homepage stylesheet follows scroll position in supporting browsers.
-  if (landing && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: cover 30% cover 70%')) return;
+  const technology = document.body.matches('.landing-page.technology-page');
+  // home-motion.css follows scroll position without a JS scroll listener.
+  if ((landing || technology) && CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: cover 30% cover 70%')) return;
   function reveal(node, delay = 0, distance = 22) {
     if (reduced.matches || !node.animate) return;
     const animation = node.animate([
-      {opacity:0, transform:'translateY(' + distance + 'px)'},
+      {opacity:technology ? .52 : 0, transform:'translateY(' + distance + 'px)'},
       {opacity:1, transform:'translateY(0)'}
     ], {duration:760, delay, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
     active.add(animation);
@@ -229,6 +230,10 @@
       observer.unobserve(target);
       // An anchor jump or a fast swipe may already have brought this into view.
       if (reduced.matches || boundingClientRect.top < innerHeight * .8 || target.matches(':focus-within')) return;
+      if (technology) {
+        reveal(target, 0, 14);
+        return;
+      }
       if (target.hasAttribute('data-reveal')) {
         // Stagger only items that came into view together.
         reveal(target, Math.min(75 * order++, 225), 20);
@@ -256,6 +261,13 @@
   ]);
   sections.forEach(section => {
     // Reveal independent columns as they enter, including when stacked on mobile.
+    if (technology) {
+      // Keep canvases and controls fixed while their introductions enter.
+      if (section.matches('.pilot-review')) observer.observe(section);
+      section.querySelectorAll('.t-intro, .section-heading, .t-split > div:first-child, .case-chart, .tech-final > .t-frame')
+        .forEach(part => observer.observe(part));
+      return;
+    }
     const parts = section.querySelectorAll('[data-reveal], .b-copy');
     for (const part of parts.length ? parts : [section]) {
       if (part.getBoundingClientRect().top >= innerHeight) observer.observe(part);

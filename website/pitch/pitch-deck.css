@@ -108,8 +108,9 @@
 .slide-progress {
   height: 100%;
   background: var(--blue);
-  width: 10%;
-  transition: width 0.2s;
+  transform-origin: left;
+  transform: scaleX(.1);
+  transition: transform .32s cubic-bezier(.16,1,.3,1);
 }
 .deck-counter {
   font: 12px var(--mono);
@@ -214,6 +215,7 @@
   padding: clamp(24px, 5dvh, 60px) var(--side);
   background-color: var(--studio);
   scrollbar-width: thin;
+  overscroll-behavior-y: contain;
 }
 .slide > div {
   flex: none;
@@ -350,8 +352,16 @@
 }
 .slide .contact:hover { text-decoration: underline; }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .slide:not([hidden]) > div { animation: slide-in .35s ease-out both; }
-  @keyframes slide-in { from { opacity: 0; transform: translateY(10px); } }
+  /* Each slide is its own scroll container. Keep live 3D surfaces stationary. */
+  .slide, .deck-overview, .deck-notes { scroll-behavior: smooth; }
+  .slide:not([hidden]) > div > :is(.tech-copy, .deck-intro, .deck-demo-intro, .tech-label, h2) {
+    animation: enter-section .46s cubic-bezier(.16,1,.3,1) backwards;
+  }
+  .slide:not([hidden]) > .tech-split > :last-child,
+  #founders:not([hidden]) .company-people,
+  #planner:not([hidden]) .pilot-review > ol {
+    animation: enter-section .5s cubic-bezier(.16,1,.3,1) 70ms backwards;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .pitch-page *, .pitch-page *::after { animation: none !important; transition: none !important; }

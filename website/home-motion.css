@@ -8,6 +8,11 @@
 @media (max-width: 500px) {
   .landing-page #main .hero-stage { padding-block: 34px 26px; }
 }
+/* The same short entrance works on page scroll and slide changes. */
+@keyframes enter-section {
+  from { opacity: .52; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
 @supports (animation-timeline: view()) and (animation-range: cover 30% cover 70%) {
   @media screen and (prefers-reduced-motion: no-preference) {
     .landing-page .hero-composio-inner > h1 { animation: none; }
@@ -15,12 +20,10 @@
     .hero-stage h1 > span + span { animation-delay: 80ms; }
     .hero-stage .hero-composio-inner > p { animation-delay: 130ms; }
     .hero-stage .hero-actions { animation-delay: 180ms; }
-    @keyframes enter-section {
-      from { opacity: .52; transform: translateY(14px); }
-      to { opacity: 1; transform: none; }
-    }
     .landing-page :is(.section-heading, .cx-feature-copy, .case-copy, .case-chart,
-                       .pilot-review, #questions > h2, .cx-final-inner) {
+                       .pilot-review, #questions > h2, .cx-final-inner),
+    .technology-page #main :is(.t-intro, .t-split > div:first-child, .tech-final > .t-frame),
+    .pitch-page .slide :is(.deal-terms, .market-route, .company-people, .pilot-review ol) > :is(article, li, div) {
       animation: enter-section ease-out both;
       animation-timeline: view();
       animation-range: entry 0% cover 20%;

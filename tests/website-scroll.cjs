@@ -1,4 +1,4 @@
-/* Landing-page scroll motion and reachability.
+/* Landing, Technology and pitch scroll motion and reachability.
  * PLAYWRIGHT_PATH=/absolute/path/to/playwright CHROMIUM_PATH=/absolute/path/to/chrome \
  * node tests/website-scroll.cjs
  */
@@ -120,6 +120,55 @@ async function checkScroll(page, reduced = false) {
   });
 }
 
+async function checkTechnologyAndPitch(browser, url) {
+  const page = await browser.newPage({viewport:{width:390,height:844}, hasTouch:true, isMobile:true});
+  page.setDefaultTimeout(7500);
+  await page.goto(new URL('/technology.html', url).href);
+  await page.locator('#architecture a[href="#skill-grid"]').click();
+  await page.waitForFunction(() => {
+    const top = document.querySelector('#skill-grid').getBoundingClientRect().top;
+    return top >= document.querySelector('.site-header').getBoundingClientRect().bottom && top < 105;
+  });
+  assert.equal(await page.locator('#skill-grid .t-intro').evaluate(el => getComputedStyle(el).animationName), 'enter-section');
+  for (const demo of ['.routing-demo', '.policy-demo', '.recovery-lab']) {
+    assert.equal(await page.locator(demo).evaluate(el => getComputedStyle(el).scale), 'none');
+  }
+  await page.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await page.locator('#skill-grid .t-intro').evaluate(el => getComputedStyle(el).animationName), 'none');
+
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.goto(new URL('/pitch/#performance', url).href);
+  const slide = page.locator('#presentation > .slide:not([hidden])');
+  assert.equal(await slide.getAttribute('id'), 'performance');
+  assert.equal(await slide.evaluate(el => getComputedStyle(el).scrollBehavior), 'smooth');
+  assert.ok(await slide.evaluate(el => el.scrollHeight > el.clientHeight), 'Tall demo can scroll');
+  await slide.evaluate(el => el.scrollTo({top:el.scrollHeight}));
+  await page.waitForFunction(() => {
+    const el = document.getElementById('performance');
+    return el.scrollTop > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+  });
+  assert.equal(await slide.getAttribute('id'), 'performance');
+  await page.locator('.next-slide').click();
+  await page.locator('.prev-slide').click();
+  assert.equal(await slide.evaluate(el => el.scrollTop), 0);
+  assert.equal(await slide.evaluate(el => el.scrollWidth <= el.clientWidth), true);
+
+  await page.setViewportSize({width:1440,height:900});
+  await page.keyboard.press('Home');
+  await page.locator('#vision .studio-slot').dispatchEvent('wheel', {deltaY:125});
+  assert.equal(await slide.getAttribute('id'), 'vision');
+  await page.waitForTimeout(250);
+  await page.evaluate(() => {
+    for (const deltaY of [40,50,90,120]) {
+      document.querySelector('.slide:not([hidden])').dispatchEvent(new WheelEvent('wheel', {deltaY, bubbles:true}));
+    }
+  });
+  assert.equal(await slide.getAttribute('id'), 'problem', 'Momentum never skips slides');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await slide.evaluate(el => getComputedStyle(el).scrollBehavior), 'auto');
+  await page.close();
+}
+
 (async () => {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const url = process.env.SITE_URL || `http://127.0.0.1:${server.address().port}/`;
@@ -133,6 +182,7 @@ async function checkScroll(page, reduced = false) {
       await checkScroll(page, reduced);
       await page.close();
     }
-    console.log('PASS: natural scrolling, stable job selection and photo alignment, reduced motion, mobile overflow, footer and hero actions.');
+    await checkTechnologyAndPitch(browser, url);
+    console.log('PASS: Technology introductions, deck scrolling and momentum, natural scrolling, stable job selection and photo alignment, reduced motion, mobile overflow, footer and hero actions.');
   } finally { await browser.close(); server.close(); }
 })().catch(error => { console.error(error); server.close(); process.exitCode = 1; });

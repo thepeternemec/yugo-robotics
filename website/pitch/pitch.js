@@ -69,7 +69,7 @@ function showSlide(index, updateHash = true, origin = null) {
   }
   slides.forEach((s, i) => {
     s.hidden = i !== current;
-    if (i === current) s.scrollTop = 0;
+    if (i === current) s.scrollTo({top: 0, behavior: 'instant'});
   });
   if (active.id === 'recovery') showRecovery(active);
   const inAppendix = current >= mainCount;
@@ -77,7 +77,7 @@ function showSlide(index, updateHash = true, origin = null) {
   const position = current + 1 - (inAppendix ? mainCount : 0);
   document.querySelector('.deck-counter').textContent = active.dataset.page + ' / ' + String(count).padStart(2, '0');
   document.querySelector('.deck-title').textContent = links[current].lastChild.textContent.trim();
-  document.querySelector('.slide-progress').style.width = (position / count) * 100 + '%';
+  document.querySelector('.slide-progress').style.transform = 'scaleX(' + position / count + ')';
   document.querySelector('.prev-slide').disabled = current === 0;
   const next = document.querySelector('.next-slide');
   next.textContent = returnIndex !== null ? 'Back to pitch' : current === mainCount - 1 ? 'Appendix' : current === slides.length - 1 ? 'Restart' : 'Next';
@@ -112,6 +112,7 @@ overviewToggle.addEventListener('click', () => {
   overview.hidden = !overview.hidden;
   overviewToggle.setAttribute('aria-expanded', String(!overview.hidden));
   overviewToggle.textContent = overview.hidden ? 'Slides +' : 'Close ×';
+  if (!overview.hidden) links[current].scrollIntoView({block: 'nearest'});
 });
 document.querySelector('.notes-toggle').addEventListener('click', (e) => {
   notes.hidden = !notes.hidden;
@@ -176,11 +177,41 @@ document.querySelectorAll('.pilot-link, .detail-jump').forEach((link) => {
 window.addEventListener('hashchange', fromHash);
 // Leave vertical reading, browser edge gestures and all demo controls alone.
 const stage = document.querySelector('#presentation');
+// A wheel gesture can turn one page only if it starts at the edge.
+// Let the browser handle tall slides and every scroll inside a demo.
+const controls = 'button,a,canvas,summary,input,label,pre,[role="slider"],[contenteditable]';
+function turnPage(direction) {
+  if (direction < 0 && current > 0) step(-1);
+  if (direction > 0 && current !== mainCount - 1 && current < slides.length - 1) step(1);
+}
+let wheelEnd = 0, travel = 0, wheelSlide = null;
+stage.addEventListener('wheel', event => {
+  const {deltaX, deltaY, timeStamp} = event;
+  const start = timeStamp > wheelEnd;
+  wheelEnd = timeStamp + 210;
+  if (start) {
+    const slide = slides[current];
+    travel = 0;
+    const edge = deltaY > 0 ? slide.scrollHeight - slide.clientHeight - slide.scrollTop : slide.scrollTop;
+    wheelSlide = edge <= 1 ? slide : null;
+  }
+  if (wheelSlide !== slides[current] || event.ctrlKey || event.shiftKey || event.defaultPrevented ||
+      !overview.hidden || !notes.hidden || Math.abs(deltaX) >= Math.abs(deltaY) ||
+      event.target.closest(controls + ',.job-photos,.routing-demo,.fleet-preview,.recovery-lab,.studio-slot')) {
+    wheelSlide = null;
+    return;
+  }
+  travel += deltaY * (event.deltaMode === 1 ? 24 : event.deltaMode === 2 ? innerHeight : 1);
+  if (Math.abs(travel) < 64) return;
+  wheelSlide = null;
+  turnPage(Math.sign(travel));
+}, {passive:true});
+
 let swipe;
 stage.addEventListener('touchstart', event => {
   swipe = null;
   if (event.touches.length !== 1 || !overview.hidden || !notes.hidden ||
-      event.target.closest('button,a,canvas,summary,input,label,pre,[role="slider"]')) return;
+      event.target.closest(controls)) return;
   const {clientX:x, clientY:y} = event.touches[0];
   if (x > 24 && x < window.innerWidth - 24) swipe = {x, y, current};
 }, {passive:true});
@@ -192,7 +223,6 @@ stage.addEventListener('touchend', event => {
   const {clientX:x, clientY:y} = event.changedTouches[0];
   const dx = x - start.x;
   if (Math.abs(dx) < Math.max(54, innerWidth * .14) || Math.abs(dx) < 2 * Math.abs(y - start.y)) return;
-  if (dx > 0 && current > 0) step(-1);
-  if (dx < 0 && current !== mainCount - 1 && current < slides.length - 1) step(1);
+  turnPage(-Math.sign(dx));
 }, {passive:true});
 fromHash();
