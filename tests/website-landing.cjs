@@ -247,9 +247,9 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     assert.equal(await page.locator('[data-hero-rotator]').count(), 1);
     async function checkHeroCopy() {
       const readText = async selector => (await page.locator(selector).innerText()).replace(/\s+/g, ' ').trim();
-      assert.match(await readText('h1'), /^Make small orders worth taking\.$/i);
+      assert.match(await readText('h1'), /in plain language\.$/i);
       const product = await readText('.hero-composio .hero-product');
-      assert.match(product, /switch jobs faster.*industrial robots/i);
+      assert.match(product, /Python.*shorten changeovers/i);
       assert.match(product, /\bacross robot brands\b/i);
       assert.match(product, /\bentirely on premises\b/i);
     }
@@ -282,6 +282,12 @@ async function checkSkillStudy(page, { reducedMotion = false } = {}) {
     const seek = page.locator('.duet-tracks input');
     const toggleCode = page.locator('.duet-code');
     const hero = page.locator('.hero-cell');
+    const trace = page.locator('.trace-lines button');
+    assert.equal(await trace.count(), 10);
+    await trace.nth(6).click();
+    assert.equal(await hero.getAttribute('data-phase'), 'orbit');
+    assert.equal(await trace.nth(6).getAttribute('aria-current'), 'step');
+    assert.equal(await seek.inputValue(), '16300');
     await toggleCode.click();
     assert.equal(await toggleCode.getAttribute('aria-expanded'), 'true');
     assert.equal(await toggleCode.getAttribute('aria-controls'), 'precision-program');

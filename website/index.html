@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#030405" />
     <title>Yugo Robotics | AI Software for Industrial Robot Arms</title>
-    <meta name="description" content="Make small orders worth taking. Yugo helps manufacturers reduce changeover time by reusing robot programs across brands, entirely on premises." />
+    <meta name="description" content="Yugo turns plain-language instructions into Python for industrial robots. Reuse skills across robot brands and shorten changeovers, entirely on premises." />
     <link rel="canonical" href="https://yugorobotics.com/" />
     <meta property="og:url" content="https://yugorobotics.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Yugo Robotics" />
     <meta property="og:title" content="Yugo Robotics | AI Software for Industrial Robot Arms" />
-    <meta property="og:description" content="Make small orders worth taking. Yugo helps manufacturers reduce changeover time by reusing robot programs across brands, entirely on premises." />
+    <meta property="og:description" content="Yugo turns plain-language instructions into Python for industrial robots. Reuse skills across robot brands and shorten changeovers, entirely on premises." />
     <meta property="og:image" content="https://yugorobotics.com/assets/precision-duet.webp?v=1" />
     <meta property="og:image:alt" content="Two robotic arms tracing coordinated paths in a Yugo motion simulation" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -42,7 +42,7 @@
           "@id": "https://yugorobotics.com/#webpage",
           "url": "https://yugorobotics.com/",
           "name": "Yugo Robotics | AI Software for Industrial Robot Arms",
-          "description": "Make small orders worth taking. Yugo helps manufacturers reduce changeover time by reusing robot programs across brands, entirely on premises.",
+          "description": "Yugo turns plain-language instructions into Python for industrial robots. Reuse skills across robot brands and shorten changeovers, entirely on premises.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://yugorobotics.com/#website"
@@ -131,6 +131,8 @@
     <link rel="stylesheet" href="/planner.css?v=restore-1" />
     <link rel="stylesheet" href="/changeover.css?v=arm-1" />
     <script defer src="/planner.js?v=restore-1"></script>
+    <link rel="stylesheet" href="/programming.css?v=1" />
+    <script defer src="/motion-trace.js?v=1"></script>
   </head>
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -162,17 +164,27 @@
       <section class="hero hero-composio">
         <div class="hero-stage">
           <div class="hero-composio-inner">
-            <h1>
-              <span class="hero-first">Make small orders</span>
-              <span class="hero-highlight">worth taking.</span>
+            <span class="product-label">Industrial robot software</span>
+            <h1 aria-label="Reprogram robots in plain language.">
+              <span class="hero-first"><span data-hero-rotator>Reprogram robots</span></span>
+              <span class="hero-highlight">in plain language.</span>
             </h1>
-            <p class="hero-product">
-              Yugo software helps you switch jobs faster on the industrial robots you own. Reuse programs <strong>across robot brands</strong>, <strong>entirely on premises.</strong>
-              <span class="hero-example"><span data-hero-rotator>Teach a new task</span> <span>in plain language.</span></span>
-            </p>
+            <p class="hero-product">Yugo turns instructions into Python your engineers can review and run <strong>entirely on premises.</strong> Reuse skills <strong>across robot brands</strong> to shorten changeovers.</p>
             <div class="hero-actions">
               <a class="button hero-primary" href="#skill-grid">Try a changeover <span aria-hidden="true">↓</span></a>
               <button type="button" class="button hero-outline" data-open-contact>Talk to us <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div class="motion-workbench">
+          <div class="program-pane">
+            <div class="motion-trace">
+              <div class="trace-title"><span>precision.py</span><span>Dual-arm simulation</span></div>
+              <div class="trace-lines" role="group" aria-label="Select a Python line to preview that motion">
+                <code>arms.<i>reach</i>(start_points)</code>
+                <code>left.<i>sweep</i>(upper_arc)</code>
+                <code>right.<i>pass_under</i>(left)</code>
+              </div>
+              <p class="trace-help">Example Python for coordinated motion.</p>
             </div>
             <div class="duet-program" id="precision-program" role="group" aria-label="Example Python for coordinated arm motion" hidden>
               <div class="duet-file">
@@ -257,6 +269,7 @@
               </div>
             </div>
           </div>
+          </div>
         </div>
         <div class="hero-rail">
           <div class="rail-links">
@@ -270,7 +283,7 @@
                 </defs>
                 <rect y="0" width="76" height="40" fill="url(#batches)"/>
               </svg>
-              <small>Reprogramming</small>
+              <small>Python editor</small>
               <span>Change an inspection rule</span>
             </a>
             <a class="hero-architecture" href="#cell">
@@ -279,8 +292,8 @@
                 <path d="M39 6h39M39 34h27M51 40h27M39 12h21" stroke="#82a8ff" stroke-width="4" stroke-dasharray="4 2"/>
                 <path d="M63 12h15M39 40h10" stroke="#92f5de" stroke-width="4" stroke-dasharray="4 2"/>
               </svg>
-              <small>Existing equipment</small>
-              <span>Reuse a robot program</span>
+              <small>Controller adapters</small>
+              <span>Reuse skills across brands</span>
             </a>
             <a href="#business-case">
               <svg class="rail-art" viewBox="0 0 80 46" fill="none" stroke-width="4" stroke-dasharray="4 2" aria-hidden="true">
@@ -298,8 +311,8 @@
         <section id="skill-grid" data-rule="sample" data-changeover aria-labelledby="skill-title">
           <div class="section-heading software-intro">
             <span class="section-index">01 / Robot programming</span>
-            <h2 id="skill-title">Change the job. <em>Keep the robot.</em></h2>
-            <p>A customer wants more parts inspected. Choose a rule and watch the arm switch between packing and inspection. Yugo reuses the moves your team already taught it.</p>
+            <h2 id="skill-title">Change the rule. <em>Keep the motion.</em></h2>
+            <p>A customer wants more parts inspected. Choose a new sampling rule for Cell 02. Yugo changes one line of Python and keeps the pick and place motions your team already tested.</p>
           </div>
           <!-- site-changeover:start -->
           <div class="routing-demo" data-reveal>
@@ -380,8 +393,8 @@
         <section id="cell" aria-labelledby="software-title">
           <div class="section-heading software-intro">
             <span class="section-index">02 / Software architecture</span>
-            <h2 id="software-title">Reuse the skills <em>you’ve paid for.</em></h2>
-            <p>When a second line needs the same job, start with the program your team already tested. Yugo adapts it to a compatible controller. Your engineers check the new arm’s tooling, reach and limits.</p>
+            <h2 id="software-title">One program. <em>Different robots.</em></h2>
+            <p>The Python program decides which parts to inspect. A controller adapter translates each move for the installed arm. Your engineers can reuse the rule across brands and verify the tooling, reach and limits on each line.</p>
           </div>
           <!-- site-software-flow:start -->
           <div class="software-flow" data-reveal>
@@ -439,7 +452,7 @@
           </div>
           <!-- site-software-flow:end -->
           <div class="software-links">
-            <a href="/technology">Explore the technology <span aria-hidden="true">→</span></a>
+            <a href="/technology">Explore the software <span aria-hidden="true">→</span></a>
             <a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Read the proposed test protocol <span aria-hidden="true">↗</span></a>
           </div>
         </section>

@@ -70,7 +70,7 @@ const server = http.createServer((request, response) => {
       assert.ok(await readout.isVisible());
       assert.equal(await readout.locator('[data-deg]').count(), 2);
       assert.equal(await readout.locator('[data-mm]').count(), 1);
-      const waitForPose = elapsed => page.waitForFunction(({pose, elapsed}) => {
+      const waitForPose = (elapsed, expectedPose = pose) => page.waitForFunction(({pose, elapsed}) => {
         const {running, paused, elapsed: now} = document.querySelector('#architecture [data-precision]').factorySnapshot();
         const read = node => Number(node.textContent.trim().replace('−', '-'));
         const panel = document.querySelector('#architecture .precision-readout');
@@ -78,7 +78,16 @@ const server = http.createServer((request, response) => {
         const gap = read(panel.querySelector('[data-mm]'));
         const expected = elapsed === null ? paused && !running : !paused && running && now !== elapsed;
         return expected && [...angles, gap].every((value, i) => value === pose[i]);
-      }, {pose, elapsed});
+      }, {pose:expectedPose, elapsed});
+      for (const [index, target] of [[0,[-60,60,100]], [1,[0,0,160]]]) {
+        const preset = architecture.locator('[data-pose]').nth(index);
+        await preset.click();
+        await waitForPose(null, target);
+        assert.deepEqual(await values(numbers),target);
+        assert.deepEqual(await values(ranges),target);
+        assert.equal(await preset.getAttribute('aria-pressed'), 'true');
+      }
+      await architecture.locator('[data-reset-duet]').click();
       // Exercise both directions of the linked number and slider controls.
       await numbers.nth(0).fill('26');
       await numbers.nth(1).fill('-34');
@@ -110,7 +119,7 @@ const server = http.createServer((request, response) => {
     assert.deepEqual(await page.locator('#software .software-flow h3').allTextContents(),
       ['Saved skills','Python program','Controller adapters']);
     assert.equal(await page.locator('#software .flow-pulse').count(), 3);
-    assert.match(await architecture.locator('h1').innerText(), /cost of\s+changeovers/i);
+    assert.match(await architecture.locator('h1').innerText(), /From instruction\s+to Python/i);
     const costs = page.locator('#skill-grid .routing-demo + #changeover-costs');
     assert.match(await costs.innerText(), /reuse the pick and place motions[\s\S]*downtime[\s\S]*subscription per robot/i);
     assert.equal(await costs.locator('.case-bar').count(), 2);

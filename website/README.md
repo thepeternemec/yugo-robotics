@@ -15,11 +15,12 @@ ask. Choose Appendix to open the supporting material or use Slides to jump
 directly to a topic. The closing slide is accessible at `/pitch#ask`.
 Print or save as PDF to export just the ten main slides.
 
-The homepage shows how manufacturers can adapt a robot program for a
-new order. Visitors can try a change to an inspection rule, see how parts
-move between production cells, and explore local execution, rollout and
-the business case. The arm controls and task picker stay in the normal
-page flow. Scrolling preserves the visitor’s selected task.
+The homepage pairs the dual-arm simulation with the example Python in
+`precision.py`. The desktop buttons in `motion-trace.js` use the existing
+editor timeline. Phones show the active instruction above the arms. Technology
+adds two example instructions to the editable pose controls. Both pages let
+visitors change an inspection rule, compare production cells and explore
+local execution, rollout and the cost of a changeover.
 
 The inspection demo is shared with Technology, the pitch appendix, About us,
 Partners, Benchmarks, Blog and the article. The five editorial pages also

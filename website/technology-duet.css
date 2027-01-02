@@ -1,42 +1,69 @@
-/* Pair the editable example with the same live scene as the cover. */
+/* Put the editable program and the simulated output on the same row. */
 #main #architecture {
-  row-gap: 0;
-  grid-template-columns: minmax(330px, .78fr) minmax(0, 1.22fr);
-  grid-template-areas: "intro scene" "editor scene" "links scene";
-  column-gap: clamp(32px, 5vw, 78px);
-  align-content: center;
-  align-items: start;
-  padding-block: clamp(46px, 7svh, 90px);
+  grid-template-columns: minmax(375px,.82fr) minmax(0,1.18fr);
+  grid-template-areas: "intro intro" "links links" "editor scene";
+  gap: 0;
+  align-items: stretch;
+  min-height: 0;
+  padding-block: clamp(32px,5svh,78px) clamp(36px,5vw,72px);
 }
-#architecture > :first-child { grid-area: intro; }
+#architecture > :first-child { grid-area: intro; text-align: center; }
+#main #architecture .t-label {
+  justify-content: center;
+  font: 400 12px/1.5 var(--mono);
+  letter-spacing: 0;
+  color: #a4acbd;
+  text-transform: none;
+  margin-bottom: 14px;
+}
+#architecture .t-label::before {
+  content: "";
+  width: 20px;
+  height: 12px;
+  background: radial-gradient(circle,#8dafff 1.05px,transparent 1.35px) 0 0/4px 4px;
+}
 #main #architecture #tech-title {
+  font-size: clamp(40px,4.65vw,68px) !important;
   font-weight: 490 !important;
-  line-height: 1.045;
-  letter-spacing: -.056em;
+  line-height: 1.1;
+  letter-spacing: -.055em;
 }
-@media (min-width: 901px) {
-  #main #architecture #tech-title { font-size: clamp(42px, 4.62vw, 62px) !important; }
+#architecture .stack-lead {
+  max-width: 42em;
+  margin: 16px auto 0;
+  text-wrap: balance;
+  font-size: clamp(17px,1.33vw,19px);
 }
-#architecture .stack-actions { grid-area: links; margin-top: 24px; }
-#architecture .hero-cell {
+#main #architecture .stack-actions { grid-area: links; justify-content: center; margin: 22px auto clamp(28px,4svh,54px); }
+#main #architecture .hero-cell {
   grid-area: scene;
-  align-self: center;
+  align-self: stretch;
+  display: grid;
+  align-items: center;
   position: relative;
   min-width: 0;
   isolation: isolate;
+  overflow: clip;
   margin: 0;
+  background: #06080b;
+  border: 1px solid #282d38;
+  border-left: none;
+  border-radius: 0 16px 16px 0;
+  padding-bottom: 50px;
 }
+#architecture .studio-signal { inset: 0; }
 #architecture .factory-viewport {
-  width: 100%;
+  width: min(96%, max(470px, 60svh));
+  margin: auto;
   height: auto;
   aspect-ratio: 320 / 224;
   overflow: visible;
 }
 #architecture .factory-fallback { mix-blend-mode: normal; filter: brightness(1.38); }
-#architecture .precision-readout { top: -4%; }
+#architecture .precision-readout { top: 4%; }
 #architecture .duet-playback {
   position: absolute;
-  inset: auto 0 -12px;
+  inset: auto 0 14px;
   display: flex;
   justify-content: center;
   pointer-events: none;
@@ -65,11 +92,11 @@
 #architecture .duet-editor {
   grid-area: editor;
   min-width: 0;
-  margin: 24px 0 0;
+  margin: 0;
   padding: 0;
   overflow: hidden;
   border: 1px solid #282d38;
-  border-radius: 14px;
+  border-radius: 16px 0 0 16px;
   background: #0a0c11;
   color: #dadee9;
   text-align: left;
@@ -138,25 +165,62 @@
 @media (max-width: 370px) {
   #skill-grid .sample-controls [data-rule] svg { display: none; }
 }
+.pose-examples {
+  display: grid;
+  gap: 7px;
+  padding: 18px var(--pad) 14px;
+  border-bottom: 1px solid #252b34;
+  margin-bottom: 6px;
+}
+.pose-examples > span {
+  font: 400 11px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #a4acbd;
+  margin-bottom: 4px;
+}
+.pose-examples button {
+  min-height: 44px;
+  text-align: left;
+  border: 1px solid #29313f;
+  border-radius: 8px;
+  background: #0e131c;
+  color: #e4e9f2;
+  font: 440 clamp(14px,1.05vw,16px)/1.4 var(--sans);
+  letter-spacing: -.012em;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+.pose-examples button:is(:hover, [aria-pressed=true]) {
+  border-color: #537bc7;
+  background: #122347;
+  color: #c4dbff;
+}
+.duet-editor:disabled .pose-examples { display: none; }
 @media (max-width: 900px) {
   #main #architecture {
     grid-template-columns: minmax(0,1fr);
     grid-template-areas: "intro" "links" "scene" "editor";
-    gap: 20px;
+    gap: 0;
     padding-block: 36px;
   }
-  #architecture .hero-cell { width: min(94%, 560px); margin: 16px auto 0; }
-  #architecture .duet-editor { width: min(100%, 470px); margin: 0 auto; }
-  #architecture .stack-actions { margin-top: 0; }
-  #main #architecture .hero-cell { margin-top: 16px; }
-  #architecture .duet-playback { bottom: 0; }
-}
-@media (max-width: 600px) {
-  #main #architecture { gap: 16px; padding-block: 28px 36px; }
-  #architecture .hero-cell { width: 100%; margin-top: 8px; padding-bottom: 22px; }
-  #architecture .precision-readout { top: -5%; }
-  #architecture .stack-lead { margin-top: 12px; }
-  #architecture .duet-playback { bottom: -3px; }
+  #main #architecture .hero-cell, #architecture .duet-editor {
+    width: min(100%,560px);
+    margin: 0 auto;
+    border: 1px solid #282d38;
+  }
+  #main #architecture .hero-cell {
+    border-bottom: none;
+    border-radius: 16px 16px 0 0;
+    padding: 18px 0 52px;
+  }
+  #architecture .duet-editor { border-radius: 0 0 16px 16px; }
+  #architecture .factory-viewport { width: 100%; }
+  #architecture .precision-readout { top: 0; }
+  #architecture .duet-playback { bottom: 10px; }
+  #main #architecture #tech-title { font-size: min(10vw,54px) !important; }
+  #architecture .stack-lead { font-size: clamp(14px,4.14vw,17px); margin-top: 12px; }
+  #main #architecture .stack-actions { margin-top: 18px; }
   .duet-heading button { min-height: 44px; }
 }
 @media (max-width: 360px) {

@@ -58,10 +58,15 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
       await page.locator('.hero .factory-scene').scrollIntoViewIfNeeded();
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
       const size=await page.locator('.hero .factory-canvas').boundingBox();
-      // The desktop canvas fills 112% of the 57% art column, capped at 60vw.
-      const stage=await page.locator('.hero-stage').boundingBox();
-      const expected=width<=900 ? Math.min(width*1.02,640) : Math.min(width*.6,stage.width*.57*1.12);
-      assert.ok(Math.abs(size.width-expected)<1 && size.height>200, `Hero canvas ${size.width} at ${width}px`);
+      const panel=await page.locator('.motion-workbench').boundingBox();
+      const scene=await page.locator('.hero-cell').boundingBox();
+      const expected=width<=900 ? scene.width : Math.min(scene.width*.96, 1100*.63);
+      assert.ok(Math.abs(size.width-expected)<1 && size.height>=196, 'Canvas fills the simulation column at '+width);
+      assert.ok(size.x>=panel.x && size.x+size.width<=panel.x+panel.width+1, 'Canvas contained at '+width);
+      if (width>900) {
+        const code=await page.locator('.trace-lines').boundingBox();
+        assert.ok(code.width>=300 && code.x+code.width<=size.x+1, 'Python stays beside the simulation');
+      }
       for (const button of ['.hero .factory-scene .scene-play']) {
         const control=page.locator(button);
         // Reduced motion intentionally hides the pause control; the landing suite

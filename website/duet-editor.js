@@ -67,6 +67,8 @@
       ranges.forEach(drawSlider);
       if (gap) gap.textContent = ranges[2].value;
       const detail = custom ? ranges.map(input => input.valueAsNumber) : null;
+      examples.forEach(button => button.setAttribute('aria-pressed',
+        String(custom && detail.join(',') === button.dataset.pose)));
       host.classList.toggle('custom-pose', custom);
       host.dispatchEvent(new CustomEvent('duetedit', {detail}));
     }
@@ -96,6 +98,17 @@
     });
     field.addEventListener('keydown', event => {
       if (event.key === 'Enter') field.blur();
+    });
+  });
+  // The instruction examples use the same bounded inputs as a manual edit.
+  const examples = editor.querySelectorAll('[data-pose]');
+  examples.forEach(button => {
+    button.addEventListener('click', () => {
+      button.dataset.pose.split(',').forEach((value,i) => {
+        ranges[i].value = value;
+        fields[i].value = ranges[i].value;
+      });
+      showPose(true);
     });
   });
   function reset() {
