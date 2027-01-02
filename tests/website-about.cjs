@@ -55,9 +55,11 @@ async function checkFounders(page) {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('#main-nav a[href="/about"]').getAttribute('aria-current'), 'page');
     assert.equal(await page.locator('#main > header :is(img, svg, canvas, video)').count(), 0, 'About introduction uses CSS artwork');
-    await page.locator('.stack-actions a[href="#founders"]').click();
-    assert.equal(new URL(page.url()).hash, '#founders');
-    await page.waitForFunction(() => document.getElementById('founders').getBoundingClientRect().top < innerHeight);
+    for (const id of ['mission','founders']) {
+      await page.locator('main a[href="#' + id + '"]').first().click();
+      assert.equal(new URL(page.url()).hash, '#' + id);
+      await page.waitForFunction(id => document.getElementById(id).getBoundingClientRect().top < innerHeight, id);
+    }
     const mission = page.locator('#mission');
     assert.match(await page.locator('.stack-lead').innerText(), /multiple tasks.*entirely on premises/i);
     assert.ok(await mission.locator('a[href="https://github.com/rokbenko/caap"]').isVisible());
@@ -66,6 +68,12 @@ async function checkFounders(page) {
     assert.match(await page.locator('.stack-lead').innerText(), /changeover costs/i);
     assert.match(await mission.innerText(), /small order/i);
     await checkFounders(page);
+    assert.equal(await page.locator('#skill-grid + #planner').count(), 1);
+    const demo = page.locator('#skill-grid');
+    assert.ok(await demo.locator('[data-part-view] canvas').isVisible());
+    await demo.locator('canvas[data-grid]').press('End');
+    assert.equal(await demo.locator('[data-part-id]').textContent(), 'Part 350');
+    assert.equal(await demo.locator('[data-destination]').textContent(), 'Inspection');
     const signal = page.locator('#main .studio-signal');
     assert.ok(await signal.isVisible());
     assert.ok(await signal.evaluate(el => el.matches('.company-intro .studio-signal[aria-hidden="true"]:empty')
@@ -101,7 +109,8 @@ async function checkFounders(page) {
     const fallback = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:900}});
     await fallback.goto(about);
     await checkFounders(fallback);
-    assert.ok(await fallback.locator('.stack-actions a[href="#founders"]').isVisible());
+    assert.equal(await fallback.locator('#skill-grid code [data-expression]').innerText(), 'part.number % 5 == 0');
+    assert.equal(await fallback.locator('#skill-grid button:visible').count(), 0);
     assert.deepEqual(errors, []);
     console.log('PASS: About navigation, mission, founder portraits with and without JS, links, contact dialog, responsive layout and reduced motion.');
   } finally { await browser.close(); server.close(); }

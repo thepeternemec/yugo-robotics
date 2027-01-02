@@ -15,12 +15,15 @@ ask. Choose Appendix to open the supporting material or use Slides to jump
 directly to a topic. The closing slide is accessible at `/pitch#ask`.
 Print or save as PDF to export just the ten main slides.
 
-The homepage introduces robot programming in plain language. Visitors can
-explore a dual-arm simulation, select welding, painting or assembly, and
-discuss a pilot on their own equipment. The short-run example links to the
-interactive Python and inspection simulation at `/technology#skill-grid`.
-The same demonstration is available in the pitch appendix. Other public pages
-link to the technical detail where relevant.
+The homepage shows how manufacturers can adapt a robot program for a
+new order. Visitors can try a change to an inspection rule, see how parts
+move between production cells, and explore local execution, rollout and
+the business case. The arm controls and task picker stay in the normal
+page flow. Scrolling preserves the visitor’s selected task.
+
+The inspection demo is shared with Technology, the pitch appendix, About us,
+Partners, Benchmarks, Blog and the article. The five editorial pages also
+include an illustrative weekly downtime comparison.
 
 The pitch remains unlisted and disallowed in robots.txt.
 
@@ -101,7 +104,7 @@ Geist Sans and JetBrains Mono are served locally.
 - `home-motion.css` keeps the hero in the document flow and limits scroll
   animations to section entrances. `jobs.js` loads the selected task view.
 - `site.js` handles navigation, bookmarks and inquiries. `planner.js` powers
-  optional estimates in the two forms.
+  the weekly downtime example and optional estimates in the two forms.
 - `story.js` handles section reveals and the halftone footer.
 
 The landing demo and pitch opening share `factory-3d.js` and `factory-3d.css`.
@@ -153,7 +156,7 @@ node tests/website-pitch.cjs
 ```
 
 The landing suite checks the hero controls, job selection, pilot form,
-responsive navigation, reduced motion and the linked changeover demo.
+responsive navigation, reduced motion and the interactive changeover demo.
 `website-scroll.cjs` checks natural scrolling, section links and task selection.
 `website-constrained.cjs` checks embedded browsers and low-bandwidth fallbacks.
 The pitch suite checks navigation, slide fit, speaker notes, motion controls
@@ -171,4 +174,5 @@ Edit the shared HTML in `website-source/partials/`, then run
 `python3 scripts/sync-site-chrome.py` from the repository root. Commit the
 rendered HTML alongside the partials so visitors can navigate without JavaScript.
 The homepage, Technology page and pitch share the on-site evaluation in
-`pilot-review.html`. Use `--planner-only` to refresh just that section.
+`pilot-review.html`. Use `--planner-only` to refresh those evaluations and the
+weekly downtime examples from `changeover-planner.html`.

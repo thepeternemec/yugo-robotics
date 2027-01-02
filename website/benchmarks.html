@@ -63,6 +63,7 @@
     <link rel="stylesheet" href="/light.css?v=forms-1" />
     <link rel="stylesheet" href="/studio.css?v=1" />
     <link rel="stylesheet" href="/policy.css?v=1" />
+    <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
     <link rel="stylesheet" href="/benchmarks.css?v=bearing-1" />
     <script src="/benchmarks.js?v=lab-1" defer></script>
     <noscript
@@ -103,6 +104,8 @@
           width: 100%;
           overflow: auto;
         }
+        #main #skill-grid .routing-demo { display: block; }
+        #main #skill-grid .routing-editor { margin-top: 12px; }
         .style-picker, [data-replay] { display: none !important; }
         #RoboLab-120 ul[hidden] { display: block !important; }
         #RoboLab-120 ul::before { content: attr(aria-label); display: block; margin-top: 20px; }
@@ -115,8 +118,11 @@
     <link rel="stylesheet" href="/halftone.css?v=flow-1" />
     <link rel="stylesheet" href="/precision.css?v=wave-3" />
     <link rel="stylesheet" href="/software.css?v=business-1" />
-    <link rel="stylesheet" href="/planner.css?v=forms-5" />
-    <script defer src="/planner.js?v=forms-5"></script>
+    <link rel="stylesheet" href="/changeover.css?v=arm-1" />
+    <script defer src="/part-view.js?v=arm-1"></script>
+    <script defer src="/skill-grid.js?v=arm-1"></script>
+    <link rel="stylesheet" href="/planner.css?v=restore-1" />
+    <script defer src="/planner.js?v=restore-1"></script>
   </head>
   <body class="landing-page benchmarks-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -154,6 +160,7 @@
           <p class="bench-method">Apple’s AMP1 benchmarks measure task success. We propose five tests to see whether Yugo can <a href="#changeover-costs">cut changeover costs on your line</a>.</p>
           <div class="stack-actions">
             <a class="button hero-primary" href="#RoboLab-120">Compare results <span aria-hidden="true">↓</span></a>
+            <a class="t-link" href="#skill-grid">Try a changeover <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <div class="bench-overview">
@@ -369,6 +376,91 @@
           </figure>
         </div>
       </section>
+      <section id="skill-grid" class="t-block" data-rule="sample" data-changeover aria-labelledby="skill-title">
+        <div class="t-frame">
+          <div class="t-intro" data-reveal>
+            <div>
+              <p class="t-label">Yugo changeover simulation</p>
+              <h2 id="skill-title">Change the rule. <em>Keep the motion.</em></h2>
+            </div>
+            <p>Cell 01 checks every tenth bearing. Choose a rule for Cell 02 and see how one line of Python reroutes parts without reteaching the arm.</p>
+          </div>
+          <!-- site-changeover:start -->
+          <div class="routing-demo" data-reveal>
+            <div class="routing-request">
+              <div class="routing-label" id="rule-label">Choose an instruction</div>
+              <div class="routing-options" role="group" aria-labelledby="rule-label" hidden>
+                <button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>
+                <button type="button" data-rule="start" aria-pressed="false">Inspect the first two in each batch.</button>
+                <button type="button" data-rule="batch" aria-pressed="false">Inspect every fourth batch.</button>
+              </div>
+              <p class="routing-static">“Inspect every fifth part.”</p>
+            </div>
+            <div class="routing-editor">
+              <div class="routing-file">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                route.py
+                <a download="route.py" data-download hidden title="Run the simulation offline with python3 route.py">Download .py <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
+              </div>
+              <pre aria-label="Example Python for Cell 02"><code><span><b>def</b> <i>route</i>(part, batch):</span>
+<span>    arm.<i>pick</i>(part)</span>
+<span data-previous>    if part.number % 10 == 0:</span>
+<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
+<span>    <b>else</b>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
+            </div>
+            <div class="part-view" data-part-view hidden aria-hidden="true">
+              <div class="part-space">
+                <canvas width="896" height="560"></canvas>
+                <div class="part-stations"><span>Inspection</span><span>Infeed</span><span>Packing</span></div>
+              </div>
+              <div class="part-register">
+                <span>Cell 02</span>
+                <span data-part-id></span>
+              </div>
+              <div class="part-destination">
+                <small>Destination</small>
+                <span data-destination></span>
+              </div>
+            </div>
+            <figure class="routing-map" hidden>
+              <div class="routing-bar">
+                <div class="routing-label">Simulation <span> / 350 parts per cell</span></div>
+                <div class="routing-key">
+                  <span>Packing</span>
+                  <span>Inspection</span>
+                </div>
+                <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
+                </button>
+              </div>
+              <div class="compare-cells">
+                <div>
+                  <div class="cell-version">Cell 01 <span>Unchanged</span></div>
+                  <canvas data-reference aria-label="Cell 01 sends every tenth part to inspection" role="img"></canvas>
+                  <div class="cell-count">35 to inspection · 315 to packing</div>
+                </div>
+                <div>
+                  <div class="cell-version">Cell 02 <span data-release>Preview</span></div>
+                  <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part on Cell 02" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
+                  <div class="cell-count"><b data-inspected>70</b> to inspection · <b data-packed>280</b> to packing</div>
+                </div>
+              </div>
+              <figcaption>
+                <span data-route-detail aria-hidden="true"></span>
+                <span>50 batches · 7 parts per column</span>
+              </figcaption>
+              <span data-result aria-live="off"></span>
+            </figure>
+            <div class="release-bar" hidden>
+              <span data-check role="status"></span>
+              <button type="button" data-approve>Apply to Cell 02</button>
+            </div>
+          </div>
+          <!-- site-changeover:end -->
+        </div>
+      </section>
       <section id="changeover-costs" class="t-block" aria-labelledby="changeover-title">
         <div class="t-frame t-split" data-reveal>
           <div>
@@ -393,6 +485,38 @@
           </dl>
         </div>
       </section>
+      <section id="planner" class="planner t-block t-frame" aria-labelledby="planner-title">
+        <!-- site-planner:start -->
+        <div data-reveal>
+          <span class="section-index">Changeover example</span>
+          <h2 id="planner-title">15 minutes saved.<br><em>130 hours a year.</em></h2>
+          <p>A benchmark measures a specific task. On the factory floor, the test is whether the next order starts sooner at the same quality. Consider one line.</p>
+          <dl class="changeover-facts">
+            <div><dt>Downtime per changeover</dt><dd>45 min → 30 min</dd></div>
+            <div><dt>Changeovers per week</dt><dd>10</dd></div>
+            <div><dt>Operating weeks per year</dt><dd>52</dd></div>
+          </dl>
+        </div>
+        <div class="planner-display" data-reveal>
+          <div class="time-screen">
+            <div class="time-label">Potential time saved per week</div>
+            <div class="time-digits" role="img" aria-label="2 hours and 30 minutes">
+              <span>02</span><i>:</i><span>30</span>
+              <small>Hours</small><small>Minutes</small>
+            </div>
+            <div class="time-bars">
+              <div>Current weekly downtime <span>7 h 30 min</span></div>
+              <div>Target weekly downtime <span>5 h 00 min</span></div>
+            </div>
+            <div class="annual-value">
+              <span>Estimated annual savings before fees</span>
+              <strong>130 hours × hourly cost of downtime</strong>
+            </div>
+          </div>
+        </div>
+        <!-- site-planner:end -->
+      </section>
+
       <aside class="cx-final tech-final">
         <div class="cx-final-inner">
           <h2>Would Yugo <em>pay for itself?</em></h2>

@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#030405" />
     <title>Yugo Robotics | AI Software for Industrial Robot Arms</title>
-    <meta name="description" content="Reprogram industrial robots in plain language. Yugo helps manufacturers cut changeover time by reusing robot programs across brands, entirely on premises." />
+    <meta name="description" content="Make small orders worth taking. Yugo helps manufacturers reduce changeover time by reusing robot programs across brands, entirely on premises." />
     <link rel="canonical" href="https://yugorobotics.com/" />
     <meta property="og:url" content="https://yugorobotics.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Yugo Robotics" />
     <meta property="og:title" content="Yugo Robotics | AI Software for Industrial Robot Arms" />
-    <meta property="og:description" content="Reprogram industrial robots in plain language. Yugo helps manufacturers cut changeover time by reusing robot programs across brands, entirely on premises." />
+    <meta property="og:description" content="Make small orders worth taking. Yugo helps manufacturers reduce changeover time by reusing robot programs across brands, entirely on premises." />
     <meta property="og:image" content="https://yugorobotics.com/assets/precision-duet.webp?v=1" />
     <meta property="og:image:alt" content="Two robotic arms tracing coordinated paths in a Yugo motion simulation" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -42,7 +42,7 @@
           "@id": "https://yugorobotics.com/#webpage",
           "url": "https://yugorobotics.com/",
           "name": "Yugo Robotics | AI Software for Industrial Robot Arms",
-          "description": "Reprogram industrial robots in plain language. Yugo helps manufacturers cut changeover time by reusing robot programs across brands, entirely on premises.",
+          "description": "Make small orders worth taking. Yugo helps manufacturers reduce changeover time by reusing robot programs across brands, entirely on premises.",
           "inLanguage": "en",
           "isPartOf": {
             "@id": "https://yugorobotics.com/#website"
@@ -61,16 +61,26 @@
     <link rel="stylesheet" href="/landing.css?v=motion-1" />
     <link rel="stylesheet" href="/story.css?v=speed-1" />
     <link rel="stylesheet" href="/light.css?v=forms-1" />
+    <link rel="stylesheet" href="/technology.css?v=line-2" />
+    <link rel="stylesheet" href="/assembly.css?v=single-cell" />
+    <style>
+      #platform .model-credit {font:12px/1.6 "JetBrains Mono",monospace;color:#575c67}
+    </style>
     <script src="/hero-signal.js?v=software-1" defer></script>
+    <script src="/app.js?v=workflow-2" defer></script>
     <script src="/story.js?v=rollout-1" defer></script>
+    <link rel="stylesheet" href="/production.css?v=single-cell" />
     <link rel="stylesheet" href="/studio.css?v=jobs-2" />
+    <link rel="stylesheet" href="/industries.css?v=seam-1" />
     <script defer src="/jobs.js?v=skills-4"></script>
+    <script defer src="/skill-study.js?v=1"></script>
     <noscript
       ><style>
         .menu-toggle,
         .header-actions,
         [data-open-contact],
-        [data-open-brief] {
+        [data-open-brief],
+        [data-copy-code] {
           display: none !important;
         }
         .site-header {
@@ -94,9 +104,22 @@
           background: none;
           border: 0;
         }
+        #main-nav .nav-drop {
+          position: static;
+        }
+        .cx-demo-rail,
+        .cx-feature-tabs {
+          display: none;
+        }
+        .cx-feature-split {
+          grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+        }
       </style></noscript
     >
     <script src="/site.js?v=focus-1" defer></script>
+    <link rel="stylesheet" href="/skill-grid.css?v=rollout-1" />
+    <script defer src="/part-view.js?v=arm-1"></script>
+    <script defer src="/skill-grid.js?v=arm-1"></script>
     <link rel="stylesheet" href="/home-dark.css?v=rollout-1" />
     <link rel="stylesheet" href="/precision.css?v=wave-2" />
     <link rel="stylesheet" href="/duet-editor.css?v=2" />
@@ -104,9 +127,10 @@
     <link rel="stylesheet" href="/chrome.css?v=forms-1" />
     <link rel="stylesheet" href="/halftone.css?v=flow-1" />
     <link rel="stylesheet" href="/software.css?v=pilot-2" />
-    <link rel="stylesheet" href="/home-motion.css?v=focus-1" />
-    <link rel="stylesheet" href="/planner.css?v=forms-5" />
-    <script defer src="/planner.js?v=forms-5"></script>
+    <link rel="stylesheet" href="/home-motion.css?v=restore-1" />
+    <link rel="stylesheet" href="/planner.css?v=restore-1" />
+    <link rel="stylesheet" href="/changeover.css?v=arm-1" />
+    <script defer src="/planner.js?v=restore-1"></script>
   </head>
   <body class="landing-page" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -139,15 +163,16 @@
         <div class="hero-stage">
           <div class="hero-composio-inner">
             <h1>
-              <span class="hero-first">Reprogram robots</span>
-              <span class="hero-highlight">in plain language.</span>
+              <span class="hero-first">Make small orders</span>
+              <span class="hero-highlight">worth taking.</span>
             </h1>
             <p class="hero-product">
-              Yugo adapts your existing robot programs so you can switch jobs with less downtime. It works <strong>across brands</strong> and runs <strong>entirely on premises.</strong>
+              Yugo software helps you switch jobs faster on the industrial robots you own. Reuse programs <strong>across robot brands</strong>, <strong>entirely on premises.</strong>
+              <span class="hero-example"><span data-hero-rotator>Teach a new task</span> <span>in plain language.</span></span>
             </p>
             <div class="hero-actions">
-              <a class="button hero-primary" href="#teach">See it in action <span aria-hidden="true">↓</span></a>
-              <a class="button hero-outline" href="#planner">Plan a pilot <span aria-hidden="true">↓</span></a>
+              <a class="button hero-primary" href="#skill-grid">Try a changeover <span aria-hidden="true">↓</span></a>
+              <button type="button" class="button hero-outline" data-open-contact>Talk to us <span aria-hidden="true">↗</span></button>
             </div>
             <div class="duet-program" id="precision-program" role="group" aria-label="Example Python for coordinated arm motion" hidden>
               <div class="duet-file">
@@ -233,13 +258,309 @@
             </div>
           </div>
         </div>
+        <div class="hero-rail">
+          <div class="rail-links">
+            <a href="#skill-grid" class="rail-intro">
+              <svg class="rail-art" viewBox="0 0 80 46" aria-hidden="true">
+                <defs>
+                  <pattern id="batches" width="30" height="42" patternUnits="userSpaceOnUse">
+                    <path stroke="#497df4" stroke-width="4" stroke-dasharray="4 2" d="M2 0v42M8 0v42M14 0v42M20 0v42M26 0v42"/>
+                    <path fill="#92f5de" d="M0 24h4v4H0zM6 12h4v4H6zM12 0h4v4h-4zM12 30h4v4h-4zM18 18h4v4h-4zM24 6h4v4h-4zM24 36h4v4h-4z"/>
+                  </pattern>
+                </defs>
+                <rect y="0" width="76" height="40" fill="url(#batches)"/>
+              </svg>
+              <small>Reprogramming</small>
+              <span>Change an inspection rule</span>
+            </a>
+            <a class="hero-architecture" href="#cell">
+              <svg class="rail-art" viewBox="0 0 80 46" fill="none" aria-hidden="true">
+                <path d="M0 23h10c17 0 12-14 28-14M10 23c17 0 12 14 28 14" stroke="#739bea" stroke-width="2.5" stroke-dasharray="2 2"/>
+                <path d="M39 6h39M39 34h27M51 40h27M39 12h21" stroke="#82a8ff" stroke-width="4" stroke-dasharray="4 2"/>
+                <path d="M63 12h15M39 40h10" stroke="#92f5de" stroke-width="4" stroke-dasharray="4 2"/>
+              </svg>
+              <small>Existing equipment</small>
+              <span>Reuse a robot program</span>
+            </a>
+            <a href="#business-case">
+              <svg class="rail-art" viewBox="0 0 80 46" fill="none" stroke-width="4" stroke-dasharray="4 2" aria-hidden="true">
+                <path stroke="#92f5de" d="M0 5h22M0 11h22M0 17h22M0 29h22M0 35h22M0 41h22"/>
+                <path stroke="#6797f7" d="M24 5h52M24 11h52M24 17h52M24 29h16M24 35h16M24 41h16"/>
+              </svg>
+              <small>Business case</small>
+              <span>When Yugo pays off</span>
+            </a>
+          </div>
+        </div>
       </section>
 
       <div class="light-sections">
+        <section id="skill-grid" data-rule="sample" data-changeover aria-labelledby="skill-title">
+          <div class="section-heading software-intro">
+            <span class="section-index">01 / Robot programming</span>
+            <h2 id="skill-title">Change the job. <em>Keep the robot.</em></h2>
+            <p>A customer wants more parts inspected. Choose a rule and watch the arm switch between packing and inspection. Yugo reuses the moves your team already taught it.</p>
+          </div>
+          <!-- site-changeover:start -->
+          <div class="routing-demo" data-reveal>
+            <div class="routing-request">
+              <div class="routing-label" id="rule-label">Choose an instruction</div>
+              <div class="routing-options" role="group" aria-labelledby="rule-label" hidden>
+                <button type="button" data-rule="sample" aria-pressed="true">Inspect every fifth part.</button>
+                <button type="button" data-rule="start" aria-pressed="false">Inspect the first two in each batch.</button>
+                <button type="button" data-rule="batch" aria-pressed="false">Inspect every fourth batch.</button>
+              </div>
+              <p class="routing-static">“Inspect every fifth part.”</p>
+            </div>
+            <div class="routing-editor">
+              <div class="routing-file">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                route.py
+                <a download="route.py" data-download hidden title="Run the simulation offline with python3 route.py">Download .py <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
+              </div>
+              <pre aria-label="Example Python for Cell 02"><code><span><b>def</b> <i>route</i>(part, batch):</span>
+<span>    arm.<i>pick</i>(part)</span>
+<span data-previous>    if part.number % 10 == 0:</span>
+<span class="routing-rule">    <b>if</b> <strong data-expression>part.number % 5 == 0</strong>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"inspection"</span>)</span>
+<span>    <b>else</b>:</span>
+<span>        arm.<i>place</i>(<span class="routing-string">"packing"</span>)</span></code></pre>
+            </div>
+            <div class="part-view" data-part-view hidden aria-hidden="true">
+              <div class="part-space">
+                <canvas width="896" height="560"></canvas>
+                <div class="part-stations"><span>Inspection</span><span>Infeed</span><span>Packing</span></div>
+              </div>
+              <div class="part-register">
+                <span>Cell 02</span>
+                <span data-part-id></span>
+              </div>
+              <div class="part-destination">
+                <small>Destination</small>
+                <span data-destination></span>
+              </div>
+            </div>
+            <figure class="routing-map" hidden>
+              <div class="routing-bar">
+                <div class="routing-label">Simulation <span> / 350 parts per cell</span></div>
+                <div class="routing-key">
+                  <span>Packing</span>
+                  <span>Inspection</span>
+                </div>
+                <button type="button" data-grid-play aria-pressed="true" aria-label="Pause simulation" hidden>
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3.5v12H5zm6.5 0H15v12h-3.5z"/></svg>
+                </button>
+              </div>
+              <div class="compare-cells">
+                <div>
+                  <div class="cell-version">Cell 01 <span>Unchanged</span></div>
+                  <canvas data-reference aria-label="Cell 01 sends every tenth part to inspection" role="img"></canvas>
+                  <div class="cell-count">35 to inspection · 315 to packing</div>
+                </div>
+                <div>
+                  <div class="cell-version">Cell 02 <span data-release>Preview</span></div>
+                  <canvas data-grid role="slider" tabindex="0" aria-label="Explore a simulated part on Cell 02" aria-valuemin="1" aria-valuemax="350" aria-valuenow="1"></canvas>
+                  <div class="cell-count"><b data-inspected>70</b> to inspection · <b data-packed>280</b> to packing</div>
+                </div>
+              </div>
+              <figcaption>
+                <span data-route-detail aria-hidden="true"></span>
+                <span>50 batches · 7 parts per column</span>
+              </figcaption>
+              <span data-result aria-live="off"></span>
+            </figure>
+            <div class="release-bar" hidden>
+              <span data-check role="status"></span>
+              <button type="button" data-approve>Apply to Cell 02</button>
+            </div>
+          </div>
+          <!-- site-changeover:end -->
+        </section>
+
+        <section id="cell" aria-labelledby="software-title">
+          <div class="section-heading software-intro">
+            <span class="section-index">02 / Software architecture</span>
+            <h2 id="software-title">Reuse the skills <em>you’ve paid for.</em></h2>
+            <p>When a second line needs the same job, start with the program your team already tested. Yugo adapts it to a compatible controller. Your engineers check the new arm’s tooling, reach and limits.</p>
+          </div>
+          <!-- site-software-flow:start -->
+          <div class="software-flow" data-reveal>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <defs>
+                  <path id="skill-wave" pathLength="300" d="M0 64h25c21 0 22-38 39-38s18 75 37 75c21 0 24-84 47-84s24 94 44 94 17-70 36-70 11 23 43 23h29"/>
+                </defs>
+                <g stroke="#497df4" stroke-dasharray="2 3" stroke-width="2.6">
+                  <use href="#skill-wave" transform="translate(0 26) scale(1 .60)" opacity=".72"/>
+                  <use href="#skill-wave" transform="translate(0 13) scale(1 .80)"/>
+                  <use href="#skill-wave" stroke="#b6ceff"/>
+                  <use href="#skill-wave" transform="translate(0 44) scale(1 .30)" opacity=".7"/>
+                  <use href="#skill-wave" transform="translate(0 78) scale(1 -.22)" opacity=".4"/>
+                </g>
+                <use class="flow-pulse" href="#skill-wave" stroke="#fff" stroke-width="3"/>
+              </svg>
+              <h3>Saved skills</h3>
+              <p>Engineers teach a motion once. Yugo keeps the steps and the limits that matter for the next job.</p>
+            </article>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <path d="M0 64h40M258 64h42" stroke="#829acc" stroke-dasharray="2 3"/>
+                <g stroke-width="5" stroke-dasharray="5 2">
+                  <path stroke="#b19afb" d="M55 19h33M76 53h18M76 87h26"/>
+                  <path stroke="#6995ff" d="M97 19h68M76 36h103M97 70h40M97 104h47"/>
+                  <path stroke="#96b9ff" d="M174 19h40M188 36h26M104 53h53M166 53h47"/>
+                  <path stroke="#89e8cd" d="M146 70h99M153 104h63"/>
+                </g>
+                <path class="flow-pulse" d="M0 64h36v-45h195v34H76v17h185v-6h39" stroke="#d8eaff" stroke-width="2" pathLength="300"/>
+              </svg>
+              <h3>Python program</h3>
+              <p>AI turns an instruction into Python that calls those skills. Your team can inspect the changes, test them and approve a version.</p>
+            </article>
+            <article>
+              <svg viewBox="0 0 300 128" fill="none" aria-hidden="true">
+                <defs>
+                  <path id="adapter-branch" d="M0 64h30c38 0 39-31 81-31h166"/>
+                  <pattern id="adapter-stream" width="14" height="14" patternUnits="userSpaceOnUse">
+                    <path fill="#6194fa" d="M0 0h5v5H0zM7 7h5v5H7z"/>
+                    <path fill="#adc8ff" d="M7 0h5v5H7z"/>
+                  </pattern>
+                </defs>
+                <g stroke="#719eff" stroke-width="2" stroke-dasharray="2 3">
+                  <use href="#adapter-branch"/><use href="#adapter-branch" transform="translate(0 128) scale(1 -1)"/>
+                </g>
+                <path fill="#090d15" d="M112 10h170v108H112z"/>
+                <path fill="url(#adapter-stream)" d="M112 21h49v26h-49zM168 21h21v26h-21zM196 21h77v26h-77zM112 84h77v26h-77zM196 84h42v26h-42zM245 84h28v26h-28z"/>
+                <path stroke="#92f5de" stroke-dasharray="5 2" stroke-width="5" d="M196 30h68M112 94h61M245 101h26"/>
+                <path class="flow-pulse" d="M0 64h30c38 0 39-31 81-31h166" stroke="#daeaff" stroke-width="2" pathLength="300"/>
+              </svg>
+              <h3>Controller adapters</h3>
+              <p>Each adapter translates the skill into commands for a compatible robot. Its controller executes the motion locally.</p>
+            </article>
+          </div>
+          <!-- site-software-flow:end -->
+          <div class="software-links">
+            <a href="/technology">Explore the technology <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/thepeternemec/yugo-robotics/blob/main/docs/yugo/industrial-validation.md">Read the proposed test protocol <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+
+        <section id="platform" class="platform">
+          <div class="section-heading">
+            <span class="section-index">03 / Workflow</span>
+            <h2>From instruction <em>to motion.</em></h2>
+            <p>Follow a change to the dual-arm routine above. AI writes the program. Once approved, Python runs it locally without calling a model for each move.</p>
+          </div>
+          <div class="cx-demo python-demo">
+            <div class="cx-demo-rail" role="tablist" aria-label="Explore the Yugo workflow">
+              <button id="tab-task" role="tab" data-step="task" aria-controls="workflow-panel" aria-selected="true">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5Z M14 3v5h5 M9 12h6 M9 16h4" /></svg>
+                Task
+              </button>
+              <button id="tab-policy" role="tab" data-step="policy" aria-controls="workflow-panel" aria-selected="false" tabindex="-1">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>
+                Policy
+              </button>
+              <button id="tab-review" role="tab" data-step="review" aria-controls="workflow-panel" aria-selected="false" tabindex="-1">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v5c0 5.2-4 8.5-8 10.5C8 19.5 4 16.2 4 11V6Z M8.7 11.6l2.2 2.2 4.7-4.7" /></svg>
+                Review
+              </button>
+              <button id="tab-execute" role="tab" data-step="execute" aria-controls="workflow-panel" aria-selected="false" tabindex="-1">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m10 8 6 4-6 4Z" /></svg>
+                Execute
+              </button>
+              <button id="tab-verify" role="tab" data-step="verify" aria-controls="workflow-panel" aria-selected="false" tabindex="-1">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M7.5 12l3 3 6-6" /></svg>
+                Verify
+              </button>
+              <button id="tab-log" role="tab" data-step="log" aria-controls="workflow-panel" aria-selected="false" tabindex="-1">
+                <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h1m-1 7h1m-1 7h1" /></svg>
+                Logs
+              </button>
+            </div>
+
+            <div id="workflow-panel" role="tabpanel" aria-labelledby="tab-task" tabindex="0" class="workflow-panel">
+              <div class="workflow-caption">
+                <span id="step-count">01 / 06</span>
+                <span id="panel-stage">TASK INSTRUCTION</span>
+              </div>
+              <div id="workflow-content">
+                <div data-stage="task" data-title="TASK INSTRUCTION">
+                  <h3>“Mirror the left arm’s path on the right. Keep them in sync.”</h3>
+                  <p>The operator starts with a saved motion and describes what should change.</p>
+                </div>
+                <div data-stage="policy" data-title="ON-PREMISES POLICY" aria-hidden="true">
+                  <h3>Yugo writes a Python program using this cell’s skills.</h3>
+                  <p>Yugo mirrors the path around the center of the workspace and plans the timing for both arms.</p>
+                </div>
+                <div data-stage="review" data-title="REVIEW & VALIDATION" aria-hidden="true">
+                  <h3>The operator reviews the sequence before either arm moves.</h3>
+                  <dl class="workflow-details">
+                    <div><dt>Allowed skills</dt><dd>Check policy</dd></div>
+                    <div><dt>Arm clearance</dt><dd>Simulate motion</dd></div>
+                    <div><dt>Final release</dt><dd>Operator approval</dd></div>
+                  </dl>
+                </div>
+                <div data-stage="execute" data-title="LOCAL EXECUTION" aria-hidden="true">
+                  <h3>Both arms follow the approved policy on premises.</h3>
+                  <p>The local controller runs the two paths together. Each arm stays on its own side of the workspace.</p>
+                </div>
+                <div data-stage="verify" data-title="COMPLETION CHECK" aria-hidden="true">
+                  <h3>If either arm falls out of sync, pause both.</h3>
+                  <dl class="workflow-details">
+                    <div><dt>Path</dt><dd>Within limits</dd></div>
+                    <div><dt>Timing</dt><dd>In sync</dd></div>
+                    <div><dt>Result</dt><dd>Complete</dd></div>
+                  </dl>
+                </div>
+                <div data-stage="log" data-title="LOCAL RECORD" aria-hidden="true">
+                  <h3>The cell records each step locally.</h3>
+                  <ol class="workflow-log" aria-label="Example cycle log">
+                    <li><time>09:41:02</time>Task received</li>
+                    <li><time>09:41:03</time>Policy generated</li>
+                    <li><time>09:41:18</time>Operator approved</li>
+                    <li><time>09:41:24</time>Motion started</li>
+                    <li><time>09:41:26</time><span>Timing verified</span></li>
+                    <li><time>09:41:27</time><span>Paths complete</span></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="workflow-actions">
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <path d="M9 9h6v6H9zM8 2v2m8-2v2M8 20v2m8-2v2M2 8h2m-2 8h2m16-8h2m-2 8h2" />
+                  </svg>
+                  On premises
+                </span>
+                <button type="button" class="workflow-next" hidden>
+                  <span>Next step</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="assembly-code">
+              <div class="code-top">
+                <span><svg viewBox="0 0 24 24" role="presentation"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" /></svg>mirror.py</span>
+                Example policy
+              </div>
+              <pre aria-label="Illustrative Python policy for mirrored motion"><code><span class="op-pick">path = left.<i>saved_path</i>()</span>
+<span class="op-place">mirror = path.<i>reflect</i>(center)</span>
+<span class="op-plan">plan = <i>sync</i>(left=path, right=mirror)</span>
+<span class="op-clear">cell.<i>check_clearance</i>(plan)</span>
+<span class="op-retract">cell.<i>require_approval</i>(plan)</span>
+<span class="op-run"><b>with</b> cell.<i>run</i>(plan) <b>as</b> run:</span>
+<span class="op-scan">    run.<i>pause_on_drift</i>()</span>
+<span class="op-release">log.<i>save</i>(run.result)</span></code></pre>
+            </div>
+          </div>
+          <p class="model-credit">3D simulations · <a href="/assets/yam-license.txt">I2RT YAM models ↗</a></p>
+        </section>
+
         <section id="teach" aria-labelledby="teach-title">
           <div class="job-stage">
             <div class="job-copy section-heading">
-              <span class="section-index">01 / Robot skills</span>
+              <span class="section-index">04 / Robot skills</span>
               <h2 id="teach-title">Teach it to
                 <em class="job-verbs">
                   <span class="job-verb" data-job="weld">weld.</span>
@@ -247,7 +568,7 @@
                   <span class="job-verb" data-job="assemble">assemble.</span>
                 </em>
               </h2>
-              <p>Choose a tool and describe the job. Yugo turns your instruction into a program your engineers can review and test on site.</p>
+              <p>A new order can call for a different tool. See how one arm could take on three jobs.</p>
               <div class="job-picker" role="radiogroup" aria-label="Explore the same arm with different tools">
                 <label data-job="weld">
                   <input type="radio" name="lesson" value="weld" aria-label="Weld a steel joint" checked>
@@ -307,12 +628,279 @@
           </div>
         </section>
 
+        <section id="applications" aria-labelledby="industries-title">
+          <div class="section-heading" data-reveal>
+            <span class="section-index">05 / Our 2030 vision</span>
+            <h2 id="industries-title">New products. <em>Same robots.</em></h2>
+            <p>We’re building Yugo so a team can teach a skill once and adapt it to new parts across robot brands. Faster changeovers could make smaller orders worth taking. <a href="/technology#runtime">Explore a robot skill <span aria-hidden="true">↗</span></a></p>
+          </div>
+          <figure class="skill-study" data-reveal>
+            <figcaption>
+              <span class="study-label">Seam welding / Concept</span>
+              <h3>“Keep both endpoints. Follow the new seam.”</h3>
+              <p>Yugo adapts the saved torch path to the new part. Your team tests and approves the change on site.</p>
+              <div class="study-key">
+                <span>Saved path</span><span>New path</span>
+                <button type="button" aria-label="Replay the path change" hidden>Replay</button>
+              </div>
+            </figcaption>
+            <svg viewBox="0 0 840 490" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="study-light">
+                  <stop stop-color="#98afff"/><stop offset=".18" stop-color="#2e62fc"/>
+                  <stop offset=".43" stop-color="#b3d5ff"/><stop offset=".62" stop-color="#416afa"/>
+                  <stop offset=".85" stop-color="#6285ff"/><stop offset="1" stop-color="#c5e0ff"/>
+                </linearGradient>
+                <radialGradient id="study-halo">
+                  <stop stop-color="#e4faff"/><stop offset=".08" stop-color="#a1d5ff" stop-opacity=".85"/>
+                  <stop offset=".32" stop-color="#4586ff" stop-opacity=".46"/><stop offset="1" stop-color="#1751fe" stop-opacity="0"/>
+                </radialGradient>
+                <path id="study-saved" d="M56 306 C181 306 232 420 366 394 C493 369 512 168 621 128 C688 103 742 158 787 158"/>
+                <path id="study-new" d="M56 306 C179 306 168 68 325 68 C504 68 489 360 640 329 C737 309 708 158 787 158"/>
+                <g id="study-anchor">
+                  <circle r="24" fill="url(#study-halo)"/>
+                  <circle r="10" stroke="#fff" stroke-opacity=".46"/>
+                  <circle r="4" fill="white"/>
+                </g>
+              </defs>
+              <g class="study-traces" stroke="url(#study-light)"></g>
+              <use href="#study-saved" stroke="#d8e2ee" stroke-width="2.4" stroke-dasharray="6 6"/>
+              <use href="#study-new" stroke="#285dff" stroke-width="12" opacity=".52" class="study-glow"/>
+              <use href="#study-new" stroke="#447dff" stroke-width="4.5"/>
+              <use href="#study-new" stroke="#c7e9ff" stroke-width="1.5"/>
+              <g class="study-pulse" opacity="0">
+                <circle r="69" fill="url(#study-halo)"/>
+                <circle r="6" fill="white"/>
+              </g>
+              <use href="#study-anchor" x="56" y="306"/>
+              <use href="#study-anchor" x="787" y="158"/>
+            </svg>
+          </figure>
+        </section>
+
+        <section id="origin" aria-labelledby="fleet-title">
+          <div class="section-heading">
+            <span class="section-index">06 / Fleet rollout</span>
+            <h2 id="fleet-title">Start with one arm. <em>Add the next line.</em></h2>
+            <p>Roll out a new weld path only where you need it. Check each <a href="#cell">cell’s tooling and limits</a> before approval. The other cells keep running their existing programs.</p>
+            <a class="fleet-link" href="#platform">See the workflow <span aria-hidden="true">↗</span></a>
+          </div>
+          <!-- site-fleet:start -->
+          <form class="fleet-preview" aria-labelledby="fleet-label">
+            <div class="fleet-head">
+              <span class="section-index" id="fleet-label">Rollout simulation</span>
+              <button type="reset">Reset <span aria-hidden="true">↺</span></button>
+            </div>
+            <p id="fleet-instruction">Choose cells for the new weld path.</p>
+            <div class="fleet-map" role="group" aria-labelledby="fleet-instruction">
+              <div class="fleet-skill"><span>weld.py</span><strong>v2</strong></div>
+              <svg class="fleet-lines" viewBox="0 0 200 210" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M0 105 C90 105 85 35 162 35 H200"/>
+                <path d="M0 105 H200"/>
+                <path d="M0 105 C90 105 85 175 162 175 H200"/>
+              </svg>
+              <div class="fleet-cells">
+                <label><input type="checkbox" checked aria-label="Use version 2 on Cell 01">Cell 01<span>v1</span><strong>v2</strong></label>
+                <label><input type="checkbox" aria-label="Use version 2 on Cell 02">Cell 02<span>v1</span><strong>v2</strong></label>
+                <label><input type="checkbox" aria-label="Use version 2 on Cell 03">Cell 03<span>v1</span><strong>v2</strong></label>
+              </div>
+            </div>
+            <p class="fleet-note">Unselected cells keep running v1.</p>
+          </form>
+          <!-- site-fleet:end -->
+        </section>
+
+        <section class="cx-feature-section" id="technology" data-feature-section>
+          <div class="section-heading">
+            <span class="section-index">07 / Local execution</span>
+            <h2>Every task runs <em>on premises.</em></h2>
+            <p>
+              Images, instructions, robot state, and code stay on the factory network. No policy processing happens in
+              the cloud.
+            </p>
+          </div>
+          <div class="cx-feature-split">
+            <div class="cx-feature-copy">
+              <div
+                class="cx-feature-tabs"
+                role="tablist"
+                aria-orientation="vertical"
+                aria-label="Inspect local policy controls"
+              >
+                <button
+                  id="feature-tab-policy"
+                  class="cx-feature-tab active"
+                  data-feature-tab="policy"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="feature-stage"
+                >
+                  <span class="cx-feature-icon"
+                    ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="m9 8-4 4 4 4m6-8 4 4-4 4M13 5l-2 14" /></svg></span
+                  ><span
+                    ><strong>Generate the policy.</strong
+                    ><small>Translate an instruction into a sequence of allowed robot actions.</small></span
+                  ><span class="cx-feature-plus">−</span>
+                </button>
+                <button
+                  id="feature-tab-review"
+                  class="cx-feature-tab"
+                  data-feature-tab="review"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="feature-stage"
+                >
+                  <span class="cx-feature-icon"
+                    ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <path d="m9 12 2 2 4-4M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" /></svg></span
+                  ><span
+                    ><strong>Review before motion.</strong
+                    ><small>Test the sequence in simulation, then get operator approval.</small></span
+                  ><span class="cx-feature-plus">+</span>
+                </button>
+                <button
+                  id="feature-tab-runtime"
+                  class="cx-feature-tab"
+                  data-feature-tab="runtime"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="feature-stage"
+                >
+                  <span class="cx-feature-icon"
+                    ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                      <rect x="4" y="4" width="16" height="16" rx="2" />
+                      <path d="m10 8 6 4-6 4V8Z" /></svg></span
+                  ><span
+                    ><strong>On-premises execution.</strong
+                    ><small>Run the approved sequence without a live model call in the motion loop.</small></span
+                  ><span class="cx-feature-plus">+</span>
+                </button>
+              </div>
+            </div>
+            <div
+              class="cx-feature-stage"
+              id="feature-stage"
+              role="tabpanel"
+              aria-labelledby="feature-tab-policy"
+              aria-live="polite"
+            >
+              <div class="cx-feature-sky">
+                <div class="cx-feature-window" data-feature-panel="policy">
+                  <div class="cx-feature-window-top">
+                    <span class="cx-dots"><i></i><i></i><i></i></span><span>POLICY.PY / CELL 01</span
+                    ><span class="cx-feature-badge">LOCAL</span>
+                  </div>
+                  <div class="cx-feature-window-body">
+                    <div class="cx-feature-skill">
+                      <span class="cx-feature-icon"
+                        ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                          <path d="m9 8-4 4 4 4m6-8 4 4-4 4M13 5l-2 14" /></svg
+                      ></span>
+                      <div><b>Policy loaded.</b><small>Constrained skill API</small></div>
+                      <span class="cx-feature-status">READY</span>
+                    </div>
+                    <pre class="cx-feature-code"><code><span class="cx-code-muted"># local policy · cell 01</span>
+if not arms.in_sync():
+    cell.hold()</code></pre>
+                    <div class="cx-feature-checks">
+                      <span><b>✓</b> Skill API checks</span><span><b>✓</b> Cell constraints</span
+                      ><span><b>○</b> Operator approval</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="cx-feature-window" data-feature-panel="review" hidden>
+                  <div class="cx-feature-window-top">
+                    <span class="cx-dots"><i></i><i></i><i></i></span><span>REVIEW / CELL 01</span
+                    ><span class="cx-feature-badge">REVIEW</span>
+                  </div>
+                  <div class="cx-feature-window-body">
+                    <div class="cx-feature-skill">
+                      <span class="cx-feature-icon"
+                        ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                          <path d="m9 12 2 2 4-4M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" /></svg
+                      ></span>
+                      <div><b>Review gate.</b><small>Before motion</small></div>
+                      <span class="cx-feature-status">ACTIVE</span>
+                    </div>
+                    <div class="cx-feature-review">
+                      <div><span>Skill API &amp; policy checks</span><b>PASS</b></div>
+                      <div><span>Motion &amp; cell constraints</span><b>SIMULATED</b></div>
+                      <div><span>Task completion &amp; recovery</span><b>TESTED</b></div>
+                      <div><span>Release the policy</span><b>OPERATOR APPROVAL</b></div>
+                    </div>
+                    <p class="cx-feature-note">
+                      A human review point sits before the robot moves. Safety depends on the complete cell and its
+                      controls.
+                    </p>
+                  </div>
+                </div>
+                <div class="cx-feature-window" data-feature-panel="runtime" hidden>
+                  <div class="cx-feature-window-top">
+                    <span class="cx-dots"><i></i><i></i><i></i></span><span>RUNTIME / CELL 01</span
+                    ><span class="cx-feature-badge">ON PREMISES</span>
+                  </div>
+                  <div class="cx-feature-window-body">
+                    <div class="cx-feature-skill">
+                      <span class="cx-feature-icon"
+                        ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                          <rect x="4" y="4" width="16" height="16" rx="2" />
+                          <path d="m10 8 6 4-6 4V8Z" /></svg
+                      ></span>
+                      <div><b>Local runtime.</b><small>Cell 01 · approved policy</small></div>
+                      <span class="cx-feature-status">RUNNING</span>
+                    </div>
+                    <div class="cx-feature-runtime">
+                      <div><span>Policy generation</span><b>ON PREMISES</b></div>
+                      <div><span>Execution</span><b>ON PREMISES</b></div>
+                      <div><span>Cloud calls</span><b>NONE</b></div>
+                      <div><span>Model in motion loop</span><b>NONE</b></div>
+                    </div>
+                    <div class="cx-feature-progress"><i></i></div>
+                    <p class="cx-feature-note">The approved policy runs locally without live model calls.</p>
+                  </div>
+                </div>
+                <p class="cx-feature-caption">Local generation. Operator review. On-premises execution.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="performance" class="performance">
+          <div class="section-heading">
+            <span class="section-index">08 / Simulation study</span>
+            <h2><em>4.3× faster</em> robot motion.</h2>
+            <p>On one simulated task, a Python program completed the same motion in less than a quarter of the time taken by a vision-language-action (VLA) model.</p>
+          </div>
+          <div class="motion-chart" id="motion-chart">
+            <div class="panel-top">
+              <span>Motion speed · Simulation</span>
+              <button type="button" class="speed-replay" hidden aria-label="Replay speed comparison">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg>
+                Replay
+              </button>
+            </div>
+            <div class="chart-body" role="img" aria-label="Relative motion speed in one simulation. VLA baseline 1 times. Yugo 4.3 times as fast. Higher is faster.">
+              <div class="bar-label">VLA baseline <span>1×</span></div>
+              <div class="track"><i></i></div>
+              <div class="bar-label">Yugo <span>4.3×</span></div>
+              <div class="track"><i></i></div>
+            </div>
+          </div>
+          <p class="fine">This simulation measures motion only. Cell throughput and accuracy still need hardware testing. <a href="/technology#benchmark">See the comparison ↗</a></p>
+          <a class="model-result" href="/benchmarks">
+            <span class="model-text"><strong>Research behind Yugo</strong>
+              <span>Explore Apple’s five AMP1 benchmarks and the tests we propose for Yugo on physical robots.</span>
+            </span>
+            <span class="model-link">Explore benchmarks <span aria-hidden="true">→</span></span>
+          </a>
+        </section>
         <section id="business-case" aria-labelledby="case-title">
           <div class="case-copy">
-            <span class="section-index">02 / Changeover costs</span>
-            <h2 id="case-title">Make short runs <em>worth taking.</em></h2>
-            <p>Programming a robot can take as long for a small order as for a large one. When a customer changes an inspection rule, Yugo keeps the pick and place moves you’ve already tested.</p>
-            <a class="case-link" href="/technology#skill-grid">Try the changeover demo <span aria-hidden="true">↗</span></a>
+            <span class="section-index">09 / Changeover costs</span>
+            <h2 id="case-title">When does a <em>small order pay?</em></h2>
+            <p>Short runs spread the cost of programming and testing over fewer parts. Reusing an approved routine can cut engineering time and downtime between orders.</p>
+            <p>Check that part quality holds, then compare the value of the time saved with the setup fee and annual subscription.</p>
           </div>
           <!-- site-case-chart:start -->
           <figure class="case-chart">
@@ -346,6 +934,90 @@
             <button type="button" class="button" data-open-brief>Discuss a pilot <span aria-hidden="true">↗</span></button>
             <!-- site-planner:end -->
           </section>
+        </section>
+
+        <section id="questions" aria-labelledby="faq-title">
+          <div class="faq-intro">
+            <h2 id="faq-title">Common questions</h2>
+            <button type="button" class="fleet-link" data-open-contact>Ask our team <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="faq-list">
+            <details name="home-faq">
+              <summary>Can I use my existing robots?</summary>
+              <p>Yes. Yugo works with arms from different brands. Share your robot model, controller and tooling so we can check compatibility for your task.</p>
+            </details>
+            <details name="home-faq">
+              <summary>Does anything go to the cloud?</summary>
+              <p>
+                No. Policy generation, processing, review, and execution run on premises. Factory images, instructions,
+                robot state, and policies stay inside your factory network.
+              </p>
+            </details>
+            <details name="home-faq">
+              <summary>When can I see a Yugo cell in action?</summary>
+              <p>Hardware demos are coming soon. The interactive workcell above is a simulation. <a href="#pilot">Request a demo</a> and tell us what task you’d like to see.</p>
+            </details>
+            <details class="faq-more">
+              <summary><span>Show 8 more questions</span><span>Show fewer questions</span></summary>
+              <details name="home-faq">
+                <summary>Can the same arm handle different jobs?</summary>
+                <p>Yes, within its reach and payload limits. A new task may need different tooling. Your team checks the motion and approves the new program before it runs.</p>
+              </details>
+              <details name="home-faq">
+                <summary>Do operators need to code?</summary>
+                <p>
+                  Operators describe the task and review the policy. Your engineering team configures the robot
+                  interfaces, skills, and cell constraints.
+                </p>
+              </details>
+              <details name="home-faq">
+                <summary>What does the 4.3× result measure?</summary>
+                <p>
+                  It compares motion time against a VLA baseline on one simulated task. See <a href="/technology#benchmark">how we compared the two motions</a>.
+                </p>
+              </details>
+              <details name="home-faq">
+                <summary>How does pricing work?</summary>
+                <p>Our proposed pricing includes a setup fee to connect your robot and test its first task, then a subscription per robot based on agreed working hours. Start with one changeover you repeat often.</p>
+              </details>
+              <details name="home-faq">
+                <summary>What happens when a new AI model comes out?</summary>
+                <p>We use GPT-6.3 Astra for robot training and track advances in models like Claude Mythos 5.2. A model release never changes the program on your line automatically. Your team tests and approves each update.</p>
+              </details>
+              <details name="home-faq">
+                <summary>Who approves the robot policy?</summary>
+                <p>
+                  Your team reviews, tests, and approves the policy for the defined task and cell before execution. The
+                  cell’s safety controls remain part of the deployment.
+                </p>
+              </details>
+              <details name="home-faq">
+                <summary>Can it run without an internet connection?</summary>
+                <p>
+                  The policy loop runs on your factory network. Generation, processing, review, and execution operate
+                  without cloud processing.
+                </p>
+              </details>
+              <details name="home-faq">
+                <summary>How do we plan our deployment?</summary>
+                <p>
+                  Describe your workspace, the task you want to automate, and the cycle-time and quality targets
+                  you want to achieve. Share these requirements with
+                  <a href="mailto:contact@yugorobotics.com">contact@yugorobotics.com</a> to discuss your deployment.
+                </p>
+              </details>
+            </details>
+          </div>
+        </section>
+        <section id="pilot" class="cx-final" aria-labelledby="pilot-title">
+          <div class="cx-final-inner">
+            <h2 id="pilot-title">How long is your <em>changeover?</em></h2>
+            <p>Bring us one job you switch to often. We’ll help you identify what your robot can reuse and how to measure the time saved.</p>
+            <div class="hero-actions">
+              <button type="button" class="button" data-open-contact>Request a demo <span aria-hidden="true">↗</span></button>
+              <a class="button" href="#teach">View simulations</a>
+            </div>
+          </div>
         </section>
       </div>
     </main>

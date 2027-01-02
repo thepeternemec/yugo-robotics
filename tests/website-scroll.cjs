@@ -31,6 +31,18 @@ async function scroll(page, top) {
 
 async function checkScroll(page, reduced = false) {
   const {width, height} = page.viewportSize();
+  assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
+    reduced ? 'auto' : 'smooth', 'Native anchor scrolling respects reduced motion');
+  assert.deepEqual(await page.locator('#main section[id]:visible').evaluateAll(sections => sections.map(el => el.id)),
+    ['skill-grid', 'cell', 'platform', 'teach', 'applications', 'origin', 'technology', 'performance',
+      'business-case', 'planner', 'questions', 'pilot'], 'Full homepage in reading order');
+  assert.deepEqual(await page.locator('.hero-rail a:visible').evaluateAll(links => links.map(link => link.hash)),
+    ['#skill-grid', '#cell', '#business-case']);
+  assert.deepEqual(await page.locator('#platform .cx-demo-rail [role=tab]:visible').evaluateAll(tabs => tabs.map(tab => tab.dataset.step)),
+    ['task', 'policy', 'review', 'execute', 'verify', 'log']);
+  assert.deepEqual(await page.locator('#technology .cx-feature-tabs [role=tab]:visible').evaluateAll(tabs => tabs.map(tab => tab.dataset.featureTab)),
+    ['policy', 'review', 'runtime']);
+
   const hero = page.locator('.hero-cell');
   await scroll(page, 0);
   const start = await hero.boundingBox();
@@ -44,8 +56,8 @@ async function checkScroll(page, reduced = false) {
     'Scrolling leaves the hero scale and horizontal position unchanged');
 
   const scene = page.locator('#teach');
-  assert.ok(await scene.evaluate(el => !el.hasAttribute('data-scroll') &&
-    getComputedStyle(el.querySelector('.job-stage')).position !== 'sticky'));
+  assert.ok(await scene.evaluate(el => !el.matches('[data-scroll], [data-scroll-jobs]') &&
+    getComputedStyle(el.querySelector('.job-stage')).position !== 'sticky'), 'The tool picker stays in document flow');
   await scroll(page, await scene.evaluate(el => scrollY + el.getBoundingClientRect().top - 80));
   const labels = await scene.locator('.job-picker label:visible').allInnerTexts();
   assert.equal(labels.length, 3);
@@ -76,20 +88,36 @@ async function checkScroll(page, reduced = false) {
   assert.equal(await scene.locator('input:checked').inputValue(), 'assemble');
   if (reduced) assert.ok(await scene.locator('.job-playback').isHidden());
 
+  const study = page.locator('#applications .skill-study');
+  await scroll(page, await study.evaluate(el => scrollY + el.getBoundingClientRect().top - innerHeight * .85));
+  const entering = await study.boundingBox();
+  await scroll(page, await study.evaluate(el => scrollY + el.getBoundingClientRect().top - (innerHeight - el.offsetHeight) / 2));
+  assert.ok(Math.abs((await study.boundingBox()).width - entering.width) < 1, 'The study stays at a consistent scale');
+
+  const planner = page.locator('#business-case #planner.pilot-review');
+  assert.equal(await planner.locator('ol > li:visible').count(), 3);
+  await scroll(page, await planner.evaluate(el => scrollY + el.getBoundingClientRect().top - 100));
+  const heading = await planner.locator('h2').boundingBox();
+  assert.ok(heading.y >= 0 && heading.y + heading.height <= height, 'Pilot review reachable by scrolling');
+
   await scroll(page, await page.evaluate(() => document.documentElement.scrollHeight));
   const footer = await page.locator('footer').boundingBox();
   assert.ok(footer.y < height && footer.y + footer.height > 0, 'Footer reachable by scrolling');
   await scroll(page, top - 80);
   assert.equal(await scene.locator('input:checked').inputValue(), 'assemble', 'Revisiting does not reset a chosen job');
-  for (const [button, target] of [['.hero-primary', '#teach'], ['.hero-outline', '#planner']]) {
-    await scroll(page, 0);
-    await page.locator(button).click();
-    assert.equal(new URL(page.url()).hash, target);
-    await page.waitForFunction(selector => {
-      const box = document.querySelector(selector).getBoundingClientRect();
-      return box.top < innerHeight / 2 && box.bottom > 0;
-    }, target);
-  }
+  await scroll(page, 0);
+  await page.locator('button.hero-outline').click();
+  const dialog = page.locator('#brief-dialog');
+  await dialog.locator('#contact-panel').waitFor({state:'visible'});
+  assert.equal(await dialog.locator('#contact-tab').getAttribute('aria-selected'), 'true');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({state:'hidden'});
+
+  await page.locator('.hero-primary[href="#skill-grid"]').click();
+  await page.waitForFunction(() => {
+    const box = document.querySelector('#skill-grid').getBoundingClientRect();
+    return location.hash === '#skill-grid' && box.top < innerHeight / 2 && box.bottom > 0;
+  });
 }
 
 (async () => {

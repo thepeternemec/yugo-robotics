@@ -1,21 +1,6 @@
 /* Keep the scene in the normal scroll flow. The controls stay with the arms. */
 .hero-camera { display: contents; }
-.landing-page #main .hero-composio {
-  --stage-height: clamp(468px, 100svh - var(--bar), 850px);
-}
 .landing-page #main .hero-product { text-wrap: pretty; }
-.landing-page #main .case-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .45em;
-  color: #a4c1ff;
-  min-height: 44px;
-  margin-top: 12px;
-  font: 470 16px/1.35 var(--sans);
-  letter-spacing: -.02em;
-}
-.landing-page #main .case-link:hover { color: #fff; }
-.landing-page #main .case-link span { font-size: 19px; }
 @media (max-width: 900px) {
   .landing-page #main .hero-stage { padding-bottom: 36px; }
   .landing-page #main .hero-product { text-wrap: balance; }
@@ -34,7 +19,8 @@
       from { opacity: .52; transform: translateY(14px); }
       to { opacity: 1; transform: none; }
     }
-    #teach .job-copy, .case-copy, .case-chart, .pilot-review {
+    .landing-page :is(.section-heading, .cx-feature-copy, .case-copy, .case-chart,
+                       .pilot-review, #questions > h2, .cx-final-inner) {
       animation: enter-section ease-out both;
       animation-timeline: view();
       animation-range: entry 0% cover 20%;
