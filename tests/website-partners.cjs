@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const checkMotion = require('./website-editorial-motion.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
@@ -27,13 +28,14 @@ const server = http.createServer((request, response) => {
     page.setDefaultTimeout(10000);
     const partners = new URL('/partners', url).href;
     await page.goto(partners);
+    await checkMotion(page);
     await page.evaluate(() => document.fonts.ready);
     const main = page.locator('main');
     assert.match(await main.locator('h1').innerText(), /partner/i);
     assert.match(await main.locator('.stack-lead').innerText(), /changeover costs/i);
     assert.match(await main.locator('.partner-options').innerText(), /last good part.*first good part/i);
     assert.match(await main.locator('.tech-final').innerText(), /setup fee.*subscription/i);
-    assert.equal(await main.locator('img, picture, :is(svg, canvas):not(#skill-grid *), video, iframe, object, model-viewer').count(), 0, 'Partners uses CSS artwork outside the changeover demo');
+    assert.equal(await main.locator('img:not(.motion-workbench .factory-fallback), picture, :is(svg, canvas):not(#skill-grid *, .motion-workbench *), video, iframe, object, model-viewer').count(), 0, 'Partners uses CSS artwork outside the simulations');
     assert.ok(await main.evaluate(el => [el, ...el.querySelectorAll('*')].every(node =>
       !getComputedStyle(node).backgroundImage.includes('url('))), 'Keep background artwork on pseudo-elements');
     assert.ok(await main.evaluate(el => {
@@ -78,7 +80,7 @@ const server = http.createServer((request, response) => {
 
     const signal = page.locator('#main .studio-signal');
     assert.ok(await signal.isVisible());
-    assert.ok(await signal.evaluate(el => el.matches('.company-intro .studio-signal[aria-hidden="true"]:empty')
+    assert.ok(await signal.evaluate(el => el.matches('.editorial-motion .studio-signal[aria-hidden="true"]:empty')
       && getComputedStyle(el, '::before').backgroundImage.includes('/assets/tool-traces.svg')));
     const final = page.locator('#main .tech-final');
     assert.ok(await final.locator('[data-open-brief]').isVisible());

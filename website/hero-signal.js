@@ -12,6 +12,7 @@ window.yugoScenes = (() => {
     || navigator.deviceMemory <= 2 || !window.WebGL2RenderingContext
     || !window.IntersectionObserver || !window.ResizeObserver;
   const host = document.querySelector('[data-factory-scene]');
+  if (compact && host?.hasAttribute('data-compact-pixels')) lite = true;
   const poster = host?.querySelector('.factory-fallback');
   const scenes = {
     compact,

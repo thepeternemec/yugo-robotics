@@ -10,6 +10,7 @@ mode.add_argument("--dialog-only", dest="only", action="store_const", const="dia
 mode.add_argument("--fleet-only", dest="only", action="store_const", const="fleet", help="Refresh only the three rollout simulations")
 mode.add_argument("--footer-only", dest="only", action="store_const", const="footer", help="Refresh only the footer on all public pages")
 mode.add_argument("--software-only", dest="only", action="store_const", const="software", help="Refresh the shared changeover and software architecture")
+mode.add_argument("--motion-only", dest="only", action="store_const", const="motion", help="Refresh the editorial Python motion demos")
 mode.add_argument("--planner-only", dest="only", action="store_const", const="planner", help="Refresh the pilot review and changeover examples")
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
@@ -18,6 +19,7 @@ components = {
     "header": (parts / "header.html").read_text().strip(),
     "footer": (parts / "footer.html").read_text().strip(),
     "dialog": (parts / "deployment-dialog.html").read_text().strip(),
+    "motion": (parts / "motion.html").read_text().strip(),
     "fleet": (parts / "fleet-preview.html").read_text().strip(),
     "software-flow": (parts / "software-flow.html").read_text().rstrip(),
     "changeover": (parts / "changeover.html").read_text().rstrip(),
@@ -66,7 +68,7 @@ def render_component(html, name, content, route):
         # Preserve whitespace inside the Python example's <pre>.
         if name in ("software-flow", "changeover"):
             return f"{match[1]}<!-- site-{name}:start -->\n{content}\n{match[1]}<!-- site-{name}:end -->"
-        if name in ("fleet", "case-chart", "planner"):
+        if name in ("fleet", "case-chart", "planner", "motion"):
             return "\n".join(match[1] + line for line in block.splitlines())
         return match[1] + block
 
@@ -82,9 +84,11 @@ for route in (*primary, *secondary, "pitch/index.html"):
     elif route in secondary:
         names = ("header", "footer", "dialog", "changeover", "planner")
     else:
-        names = tuple(components)
+        names = tuple(name for name in components if name != "motion")
+    if route in ("about.html", "partners.html", "blog.html"):
+        names += ("motion",)
     if args.only == "software":
-        names = tuple(name for name in names if name in ("changeover", "software-flow", "case-chart"))
+        names = tuple(name for name in names if name in ("changeover", "software-flow", "case-chart", "motion"))
         if not names:
             continue
     elif args.only:

@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const checkMotion = require('./website-editorial-motion.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
@@ -52,6 +53,7 @@ async function checkFounders(page) {
     page.setDefaultTimeout(10000);
     const about = new URL('/about', url).href;
     await page.goto(about);
+    await checkMotion(page);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('#main-nav a[href="/about"]').getAttribute('aria-current'), 'page');
     assert.equal(await page.locator('#main > header :is(img, svg, canvas, video)').count(), 0, 'About introduction uses CSS artwork');
@@ -76,7 +78,7 @@ async function checkFounders(page) {
     assert.equal(await demo.locator('[data-destination]').textContent(), 'Inspection');
     const signal = page.locator('#main .studio-signal');
     assert.ok(await signal.isVisible());
-    assert.ok(await signal.evaluate(el => el.matches('.company-intro .studio-signal[aria-hidden="true"]:empty')
+    assert.ok(await signal.evaluate(el => el.matches('.editorial-motion .studio-signal[aria-hidden="true"]:empty')
       && getComputedStyle(el, '::before').backgroundImage.includes('/assets/tool-traces.svg')));
     const final = page.locator('#main .tech-final');
     assert.ok(await final.locator('[data-open-contact]').isVisible());

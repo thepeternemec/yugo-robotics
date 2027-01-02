@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const checkMotion = require('./website-editorial-motion.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
@@ -38,6 +39,7 @@ const server = http.createServer((request, response) => {
       await page.setViewportSize({width,height:900});
       await page.emulateMedia({reducedMotion:width === 320 ? 'reduce' : 'no-preference'});
       await page.goto(new URL('/blog', url).href);
+      if (width !== 320) await checkMotion(page);
       for (const route of ['/blog', article]) {
         if (route === article) {
           assert.match(await page.locator('.stack-lead').innerText(), /changeover costs/i);
@@ -48,12 +50,12 @@ const server = http.createServer((request, response) => {
         await page.waitForURL(new URL(route, url).href);
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.locator('main h1').count(), 1);
-        assert.equal(await page.locator('main :is(img, picture, image, .journal-art, .journal-photo)').count(), 0, route + ' contains artwork');
+        assert.equal(await page.locator('main :is(img, picture, image, .journal-art, .journal-photo):not(.motion-workbench .factory-fallback)').count(), 0, route + ' contains artwork');
         assert.doesNotMatch(await page.locator('main').innerHTML(), artwork);
         assert.equal(await page.locator('.journal-sidebar, .journal-toc, .journal-jump').count(), 0);
         const signal = page.locator('#main .studio-signal');
         assert.ok(await signal.isVisible());
-        assert.ok(await signal.evaluate(el => el.matches('.company-intro .studio-signal[aria-hidden="true"]:empty')
+        assert.ok(await signal.evaluate(el => el.matches(':is(.company-intro,.editorial-motion) .studio-signal[aria-hidden="true"]:empty')
           && getComputedStyle(el, '::before').backgroundImage.includes('/assets/tool-traces.svg')));
         const final = page.locator('#main .tech-final');
         assert.ok(await final.locator('[data-open-brief]').isVisible());

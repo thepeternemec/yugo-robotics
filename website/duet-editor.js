@@ -44,6 +44,12 @@
     if (show && host.closest('.hero-camera') && window.scrollY > 24) {
       window.scrollTo({top:0, behavior:'smooth'});
     }
+    // Keep the new editor row and the arms together on narrow screens.
+    if (show && host.closest('.editorial-motion') && matchMedia('(max-width:900px)').matches) {
+      const demo = program.closest('.motion-workbench');
+      const rect = demo.getBoundingClientRect();
+      if (rect.top < 64 || rect.bottom > innerHeight) demo.scrollIntoView({block:'center'});
+    }
     if (focus) (show ? close : toggle).focus({preventScroll:true});
   }
   if (toggle) {
