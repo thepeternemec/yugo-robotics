@@ -122,12 +122,7 @@ export async function playPixels(host,reduced) {
   host.querySelector('.factory-viewport').append(canvas);
   const printing=matchMedia('print');
   let visible=false, paused=false, frame=0, elapsed=0, last;
-  const timeline=finish && precision.attach(t => {
-    paused=true;
-    finish.seek(t);
-    paint(t);
-    sync();
-  });
+  const timeline=host.querySelector('.duet-transport') && precision.attach(seek);
   function paint(t) {
     const phase=draw(t);
     precision.trace(screen,width*2,height*2);
@@ -136,14 +131,15 @@ export async function playPixels(host,reduced) {
   }
   let start=initial;
   const editor=host.matches('#architecture [data-duet-editor]');
-  precision.connectEditor((time,hold) => {
+  precision.connectEditor(seek);
+  function seek(time,hold=true) {
     paused=hold;
     start=time;
     finish?.seek(time);
     elapsed=0;
     paint(time);
     sync();
-  });
+  }
   paint(initial);
   function tick(time) {
     if(last===undefined) last=time;

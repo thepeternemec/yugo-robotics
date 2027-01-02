@@ -168,11 +168,18 @@ async function checkRecovery(page) {
       assert.match(await studio.getAttribute('data-phase'), /^(reach|sweep|cross|roll|align|lock|orbit|tilt|level|trim|parked)$/);
     };
     await checkCover();
-    assert.match(await page.locator('#vision .tech-lead').innerText(), /reprogramming robots.*across brands.*entirely on premises/i);
+    assert.match(await page.locator('#vision .tech-lead').innerText(), /plain language into Python.*across brands.*entirely on premises/i);
     await page.waitForFunction(() => document.querySelector('#vision .tech-studio').factorySnapshot().elapsed > 200);
     assert.ok(await studio.evaluate(el => el.factorySnapshot().triangles > 0), 'The precision duet renders on slide 1');
     await studio.locator('.scene-play').click();
     assert.ok(await studio.evaluate(el => el.factorySnapshot().paused && !el.factorySnapshot().running));
+    await studio.locator('.scene-play').click();
+    const trace = page.locator('#vision .trace-lines button');
+    assert.equal(await trace.count(), 10);
+    await trace.nth(2).click();
+    assert.equal(await studio.getAttribute('data-phase'), 'cross');
+    assert.equal(await trace.nth(2).getAttribute('aria-current'), 'step');
+    assert.equal(await studio.locator('.duet-tracks input').inputValue(), '5800');
     await studio.locator('.scene-play').click();
     const toggleCode = page.locator('#vision .duet-code');
     assert.equal(await toggleCode.getAttribute('aria-controls'), 'precision-program');
@@ -437,6 +444,13 @@ async function checkRecovery(page) {
     for (const width of [390,320]) {
       await page.setViewportSize({width,height:844});
       await page.keyboard.press('Home');
+      const preview = studio.locator('[data-hero-line]');
+      assert.ok(await preview.isVisible());
+      await studio.locator('.duet-tracks input').fill('16300');
+      assert.equal(await studio.getAttribute('data-phase'), 'orbit');
+      assert.equal(await preview.textContent(), 'arms.orbit(pivot)');
+      await studio.locator('.scene-play').click();
+      await page.locator('#presentation').focus();
       for (let n=0; n<ids.length; n++) {
         if (n) await advance(n);
         const fit = await page.locator('.slide:not([hidden])').evaluate(el => el.scrollWidth - el.clientWidth);

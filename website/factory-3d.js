@@ -305,12 +305,7 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   const precision = duet?.createPrecision(host);
   const initial = duet?.start;
   let finish = precision && entrance ? duetClock(initial) : null;
-  const timeline = finish && precision.attach(t => {
-    paused = true;
-    finish.seek(t);
-    drawPose(t);
-    sync();
-  });
+  const timeline = precision && host.querySelector('.duet-transport') && precision.attach(seek);
   const followTips = t => precision.move(t,left.positionGrip,right.positionGrip);
   const mirror = !lesson && (!duet || presentation) ? mirrorStudy() : null;
   let start, duration, study;
@@ -335,18 +330,19 @@ export function initializeFactory(host,{buffer,duet,skills,models,studioFinish=f
   }
   function drawPose(t) {
     const phase = study(t);
-    timeline?.();
+    if (study === followTips) timeline?.();
     if (host.dataset.phase !== phase) host.dataset.phase = phase;
   }
   selectStudy();
-  precision?.connectEditor((time,hold) => {
+  precision?.connectEditor(seek);
+  function seek(time,hold=true) {
     paused=hold;
     start=time;
     finish?.seek(time);
     elapsed=0;
     drawPose(time);
     sync();
-  });
+  }
   // Batch repeated hardware while leaving the moving links independent.
   table.updateMatrixWorld(true);
   const batches=new Map();
